@@ -1,0 +1,10 @@
+build/
+build-*/
+.cache/
+CMakeLists.txt.user*
+compile_commands.json
+*.qmlc
+*.jsc
+
+# Private notes (a clone of a separate private repository)
+notes/

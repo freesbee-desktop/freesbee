@@ -1,0 +1,99 @@
+pragma Singleton
+import QtQuick
+import Mahina
+
+// The freesbee theme, applied on top of Mahina.
+// Colors come from the interface mockup. Mahina's Theme.load() takes colors
+// and fonts only; radii and spacing stay Mahina's.
+QtObject {
+    // freesbee's own colors, for what Mahina does not cover (logo, shell).
+    readonly property color navy: "#14283D"
+    readonly property color honey: "#F5B700"
+    readonly property color coral: "#E5533D"
+    readonly property color offWhite: "#F5F5F2"
+
+    readonly property var tokens: ({
+        primary: "#14283D",
+        primaryHover: "#1D3B5C",
+        primaryActive: "#0E1A27",
+        primarySubtle: "#E1E8F0",
+        textOnPrimary: "#FFFFFF",
+        success: "#2E7D3E",
+        warning: "#B86E08",
+        error: "#C4391F",
+        info: "#2F6FDE",
+        successSubtle: "#DFF1E4",
+        warningSubtle: "#FDF0D5",
+        errorSubtle: "#FBE3DE",
+        infoSubtle: "#E1EAFB",
+        fontFamily: "Inter Variable",
+        fontFamilyMono: "JetBrains Mono",
+        light: {
+            background: "#F5F5F2",
+            panel: "#F4F5F7",
+            surface: "#FFFFFF",
+            surfaceVariant: "#F1F2F4",
+            hover: "#E8EAEE",
+            overlay: "#990B141F",
+            border: "#E4E6EA",
+            borderStrong: "#C9CED6",
+            textPrimary: "#1F2933",
+            textSecondary: "#4A5462",
+            textDisabled: "#9AA3AE",
+            shadowColor: "#330E1A27"
+        },
+        dark: {
+            background: "#0E1A27",
+            panel: "#141A22",
+            surface: "#1A2433",
+            surfaceVariant: "#223044",
+            hover: "#2A3A50",
+            overlay: "#CC000000",
+            border: "#2A323D",
+            borderStrong: "#3E4A5A",
+            textPrimary: "#EEF1F4",
+            textSecondary: "#AEB7C2",
+            textDisabled: "#6B7480",
+            shadowColor: "#66000000"
+        }
+    })
+
+    // Mahina has one primary color for both modes, and navy disappears on the
+    // dark panels, so the primary set is swapped with the mode: navy in light
+    // mode, honey in dark mode.
+    readonly property var accentLight: ({
+        primary: "#14283D",
+        primaryHover: "#1D3B5C",
+        primaryActive: "#0E1A27",
+        primarySubtle: "#E1E8F0",
+        textOnPrimary: "#FFFFFF"
+    })
+
+    readonly property var accentDark: ({
+        primary: "#F5B700",
+        primaryHover: "#FFC933",
+        primaryActive: "#D9A200",
+        primarySubtle: "#2A3A50",
+        textOnPrimary: "#14283D"
+    })
+
+    property bool applied: false
+
+    property Connections _modeWatcher: Connections {
+        target: Theme
+        function onDarkChanged() {
+            Theme.load(Theme.dark ? accentDark : accentLight)
+        }
+    }
+
+    // Light mode is freesbee's default (Mahina starts with Theme.dark false);
+    // dark mode is opt-in from quick settings or, later, Settings → Appearance.
+    // Safe to call more than once; only the first call loads the theme.
+    function apply() {
+        if (applied)
+            return
+        Theme.load(tokens)
+        Theme.load(Theme.dark ? accentDark : accentLight)
+        applied = true
+    }
+}

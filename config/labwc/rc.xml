@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+<!--
+  labwc configuration for freesbee.
+  Copy to ~/.config/labwc/rc.xml (or merge it with yours).
+  The title bar layout needs a recent labwc (0.8 or newer):
+  check the version in ports before using it.
+
+  There is no maximize button. The ways to maximize are:
+    - double-click the title bar;
+    - drag the window to the top edge (sides: half screen);
+    - Super+Up (Super+Down restores);
+    - right-click the title bar, then Maximize.
+-->
+<labwc_config>
+  <core>
+    <decoration>server</decoration>
+    <gap>0</gap>
+  </core>
+
+  <theme>
+    <name>freesbee</name>
+    <cornerRadius>12</cornerRadius>
+    <font place="ActiveWindow">
+      <name>Inter</name>
+      <size>10</size>
+      <weight>bold</weight>
+    </font>
+    <titlebar>
+      <!-- Minimize and close only, on the right. -->
+      <layout>:iconify,close</layout>
+    </titlebar>
+  </theme>
+
+  <!-- Four workspaces, matching the bottom bar. -->
+  <desktops>
+    <number>4</number>
+  </desktops>
+
+  <!-- Drag to an edge: top maximizes, sides take half the screen. -->
+  <snapping>
+    <range>10</range>
+    <overlay>
+      <enabled>yes</enabled>
+    </overlay>
+    <topMaximize>yes</topMaximize>
+  </snapping>
+
+  <keyboard>
+    <default />
+
+    <keybind key="W-Return">
+      <action name="Execute" command="foot" />
+    </keybind>
+
+    <!-- Windows -->
+    <keybind key="W-Up">
+      <action name="Maximize" />
+    </keybind>
+    <keybind key="W-Down">
+      <action name="UnMaximize" />
+    </keybind>
+    <keybind key="W-Left">
+      <action name="SnapToEdge" direction="left" />
+    </keybind>
+    <keybind key="W-Right">
+      <action name="SnapToEdge" direction="right" />
+    </keybind>
+    <keybind key="W-m">
+      <action name="Iconify" />
+    </keybind>
+    <keybind key="A-F4">
+      <action name="Close" />
+    </keybind>
+    <!-- Workspaces: Super+1..4 -->
+    <keybind key="W-1">
+      <action name="GoToDesktop" to="1" />
+    </keybind>
+    <keybind key="W-2">
+      <action name="GoToDesktop" to="2" />
+    </keybind>
+    <keybind key="W-3">
+      <action name="GoToDesktop" to="3" />
+    </keybind>
+    <keybind key="W-4">
+      <action name="GoToDesktop" to="4" />
+    </keybind>
+    <!-- The right-click window menu, from the keyboard (accessibility). -->
+    <keybind key="A-space">
+      <action name="ShowMenu" menu="client-menu" />
+    </keybind>
+  </keyboard>
+
+  <mouse>
+    <default />
+    <context name="Title">
+      <mousebind button="Left" action="DoubleClick">
+        <action name="ToggleMaximize" />
+      </mousebind>
+      <mousebind button="Right" action="Press">
+        <action name="ShowMenu" menu="client-menu" />
+      </mousebind>
+    </context>
+  </mouse>
+</labwc_config>

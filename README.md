@@ -1,0 +1,187 @@
+# Freesbee
+
+A FreeBSD desktop, made for FreeBSD.
+
+Freesbee is not another generic desktop environment made for Linux that also
+runs on FreeBSD. It was planned from the beginning to focus entirely on
+FreeBSD, and there is no intention to make it work on any other system.
+
+Freesbee stands for "Free is B", the B of BSD, which is where the "bee" comes
+from. It's just a joke I tell myself every time I read the name FreeBSD.
+
+The goals are simple:
+- a well-functioning desktop with a small set of native apps and one
+  consistent look;
+- FreeBSD's main features in the interface: ZFS, boot environments, `pkg`,
+  jails;
+- safe by default.
+
+The native apps, in no particular order: a terminal, a file manager, Settings
+(including system updates), a text editor, a calculator, a calendar, notes, a
+clock, a package manager, an image and PDF viewer, a system monitor, a
+screenshot tool, a disk manager, an archive manager, a music and video player, a
+jail manager, and Help, which shows the user documentation offline.
+
+Browsers, office suites, email and image editors are not among them: well-known
+apps already do those jobs, and Freesbee makes them fit in instead.
+
+## Development status
+
+Early. The bars, app grid, quick settings, wallpaper, a calculator and a text
+editor exist as real QML and can be seen in `freesbee-preview`; most of them
+are not wired to the system yet.
+
+![The Freesbee desktop in dark mode, with the calculator open](docs/screenshots/desktop-dark.png)
+
+## Layout
+
+```
+freesbee/
+├── CMakeLists.txt            # main project (Qt 6, Mahina, LayerShellQt)
+├── ui/                       # FreesbeeUI: theme and components on top of Mahina
+│   ├── include/freesbee/     # C++ API for apps (prepareEngine)
+│   ├── application.cpp       # prepareEngine: fonts, QML import path, FREESBEE_SCREENSHOT
+│   ├── FreesbeeTheme.qml     # Freesbee colors, applied with Theme.load()
+│   ├── FreesbeeWindow.qml    # base window for apps
+│   ├── LogoMark.qml          # the top bar's mark: the bee's striped body
+│   └── Logo.qml              # Freesbee logo: the bee
+├── shell/                    # Freesbee.Shell (bars, app grid, desktop icons) and freesbee-shell
+│   ├── main.cpp              # loads the bars and pins them to the edges (layer-shell)
+│   ├── system.h/.cpp         # bridge to FreeBSD (battery via sysctl, launching apps)
+│   ├── TopPanel.qml          # top bar: Freesbee's mark, focused app's menus, status icons, clock
+│   ├── BottomPanel.qml       # bottom bar: Apps, open apps, Show Desktop
+│   ├── WorkspaceSwitcher.qml # workspace buttons at the right of the bottom bar
+│   ├── AppGrid.qml           # full-screen grid of installed apps
+│   ├── AppIcon.qml           # an app's rounded icon, used in the grid and bars
+│   ├── DesktopIcon.qml       # a desktop shortcut: icon and label
+│   ├── Wallpaper.qml         # the desktop background: the bee and the tagline, or an image
+│   ├── Tagline.qml           # the wallpaper's art: the bee and the tagline, centered
+│   ├── QuickSettings.qml     # the panel under the top bar's status icons
+│   ├── QuickToggle.qml       # one toggle tile in quick settings
+│   ├── Apps.qml              # the app catalog (fixed list until .desktop files are read)
+│   ├── TopBar.qml            # layer-shell window for the top panel
+│   └── BottomBar.qml         # layer-shell window for the bottom panel
+├── apps/calculator/          # freesbee-calculator
+├── apps/text-editor/         # the text editor's view (no executable until it opens and saves files)
+├── tools/desktop-preview/    # freesbee-preview: the whole desktop in one window, for reviews
+├── docs/                     # architecture rules and screenshots
+├── examples/hello-freesbee/  # the smallest Freesbee app: copy it to start one
+└── config/labwc/             # compositor configuration (labwc)
+```
+
+The rules that keep this layout working are in [docs/architecture.md](docs/architecture.md).
+
+## Dependencies (FreeBSD)
+
+```sh
+pkg install cmake ninja git qt6-base qt6-declarative labwc seatd foot
+pkg install layer-shell-qt   # exact package name may differ; check with `pkg search layer-shell`
+```
+
+For Wayland on real hardware you also need the graphics driver (`drm-kmod`),
+`seatd` enabled (`sysrc seatd_enable=YES`) and your user in the `video` group.
+
+CMake fetches Mahina automatically (FetchContent). To use an installed Mahina,
+pass `-DFREESBEE_USE_SYSTEM_MAHINA=ON`. To build against a Mahina checkout you
+are changing, pass `-DFETCHCONTENT_SOURCE_DIR_MAHINA=/path/to/mahina`.
+
+## Building
+
+```sh
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+cmake --build build
+```
+
+This builds `freesbee-shell`, `freesbee-calculator`, `freesbee-preview` and the
+`hello-freesbee` example.
+
+## Running
+
+**Inside labwc (the real thing):** copy `config/labwc/rc.xml`,
+`config/labwc/menu.xml` and `config/labwc/autostart` to `~/.config/labwc/`,
+install (`cmake --install build`) and start labwc.
+
+**Inside another desktop (development):** if LayerShellQt is not found at build
+time, the bars open as plain windows at the top and bottom of the screen.
+
+**Desktop preview:** `build/tools/desktop-preview/freesbee-preview` shows the
+whole desktop (wallpaper, bars, an app window) in one 1440×900 window, built
+from the real QML. Add `--app-grid` to open the app grid, `--quick-settings`
+to open quick settings, `--dark` for dark mode, `--text-editor` to show the
+text editor maximized, `--show-desktop` to press Show Desktop, `--menu <name>`
+(for example `--menu File`) to open one of the focused app's menus in the top
+bar, or `--wallpaper <image>` to try an image as wallpaper. Window frames are
+mocked, since labwc draws them.
+
+**Screenshots without a display:** any app that calls `Freesbee::prepareEngine`
+saves its windows as PNG and quits when `FREESBEE_SCREENSHOT` is set:
+
+```sh
+QT_QPA_PLATFORM=offscreen FREESBEE_SCREENSHOT=shots ./build/examples/hello-freesbee/hello-freesbee
+```
+
+## Writing an app
+
+Start from [`examples/hello-freesbee`](examples/hello-freesbee). In short:
+
+1. **QML:** `import Freesbee.UI` and use `FreesbeeWindow` as the root.
+2. **C++:** call `Freesbee::prepareEngine(engine)` before loading QML, and set `setDesktopFileName()` to your `.desktop` name.
+3. **CMake:** link `FreesbeeUI::FreesbeeUI`. Outside the freesbee tree, the example's CMakeLists fetches freesbee with FetchContent.
+4. **Desktop integration:** install a `.desktop` file and an SVG icon (hicolor theme) so the app shows up in the app grid.
+
+FreesbeeUI is a static library because Mahina is static: every app carries its own copy, so there is no shared library version to keep in sync. Installing FreesbeeUI system-wide (`find_package(FreesbeeUI)`) will come later, following Mahina's `Mahina::All` recipe.
+
+## Roadmap
+
+- Measure performance from the start, in CI.
+- App grid, open windows and quick settings working in the real session.
+- System updates in Settings, with automatic boot environments.
+- A control API for Settings and scripts, designed for security first.
+- Help with offline documentation, opened with F1.
+- Translations, starting with Brazilian Portuguese.
+
+## Contributing
+
+Contributions are welcome. Before you start, open an issue describing what you
+want to work on and how, so we can agree on the approach before any code is
+written.
+
+If you use AI tools, read the [AI disclaimer](#ai-disclaimer) first.
+
+Every contribution must:
+- follow the [architecture rules](docs/architecture.md);
+- be understood by you: you must be able to explain every line you submit;
+- be tested, on FreeBSD when it touches the system.
+
+> [!IMPORTANT]
+> Do not report security problems in public issues: please report them directly
+> to security@freesbee.dev, so we can work together to solve them without
+> putting anyone at risk.
+
+By contributing, you agree that your work is licensed under the BSD-2-Clause
+license, like the rest of Freesbee.
+
+## AI disclaimer
+
+Building a desktop environment usually takes years of work from an experienced
+team. As a one-person team aiming to build something different and
+FreeBSD-specific, I used generative language models to help shorten this
+timeline.
+
+It is important to emphasize that this is not an AI project. Every decision was
+mine, and the reasoning behind them was carefully thought through and
+researched. AI tools helped me write code faster, but they did not decide what
+Freesbee is.
+
+Because I used them myself, I am not against generative models here. If you
+use them while contributing, the rules in [Contributing](#contributing) apply
+to you as to everyone else, and you must also say in the pull request that AI
+tools were used, and for which parts.
+
+I will not accept AI slop. This is not a toy project: it is a desktop
+environment that I want to be safe and reliable, for me and for anyone who
+decides to use it.
+
+## License
+
+BSD-2-Clause. See [LICENSE](LICENSE).

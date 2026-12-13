@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Hello freesbee
+Comment=The smallest freesbee app
+Exec=hello-freesbee
+Icon=hello-freesbee
+Terminal=false
+Categories=Development;

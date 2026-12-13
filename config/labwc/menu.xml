@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  labwc menus for freesbee.
+  Copy to ~/.config/labwc/menu.xml.
+
+  client-menu: shown on right-click on the title bar and with Alt+Space.
+  Shortcuts (set in rc.xml): Super+M minimizes, Super+Up maximizes, Alt+F4 closes.
+  labwc does not show shortcuts next to menu items; the freesbee mockup does
+  (that needs freesbee's own compositor, phase 2).
+-->
+<openbox_menu>
+  <menu id="client-menu">
+    <item label="Minimize">
+      <action name="Iconify" />
+    </item>
+    <item label="Maximize / restore">
+      <action name="ToggleMaximize" />
+    </item>
+    <item label="Move">
+      <action name="Move" />
+    </item>
+    <item label="Resize">
+      <action name="Resize" />
+    </item>
+    <separator />
+    <item label="Always on top">
+      <action name="ToggleAlwaysOnTop" />
+    </item>
+    <!-- labwc's built-in submenu listing the workspaces. -->
+    <menu id="client-send-to-menu" label="Move to workspace" />
+    <separator />
+    <item label="Close">
+      <action name="Close" />
+    </item>
+  </menu>
+</openbox_menu>

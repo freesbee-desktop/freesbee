@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Calculator
+Comment=Add, subtract, multiply and divide
+Exec=freesbee-calculator
+Icon=freesbee-calculator
+Categories=Utility;Calculator;
+Keywords=math;arithmetic;

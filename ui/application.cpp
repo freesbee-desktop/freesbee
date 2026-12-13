@@ -1,0 +1,62 @@
+#include "freesbee/application.h"
+
+#include <QDir>
+#include <QFontDatabase>
+#include <QGuiApplication>
+#include <QImage>
+#include <QQmlEngine>
+#include <QQuickWindow>
+#include <QRegularExpression>
+#include <QTimer>
+
+namespace Freesbee {
+
+namespace {
+
+// FREESBEE_SCREENSHOT=<dir>: one second after start, save every visible window
+// to <dir>/<n>-<title>.png and quit. For docs, CI and reviewing changes.
+// Pair it with QT_QPA_PLATFORM=offscreen to render without a display.
+void scheduleScreenshots(const QString &dir)
+{
+    QTimer::singleShot(1000, qGuiApp, [dir] {
+        QDir().mkpath(dir);
+        int n = 0;
+        for (QWindow *window : QGuiApplication::topLevelWindows()) {
+            auto *quickWindow = qobject_cast<QQuickWindow *>(window);
+            if (!quickWindow || !quickWindow->isVisible())
+                continue;
+            QString name = quickWindow->title().toLower();
+            name.replace(QRegularExpression(QStringLiteral("[^a-z0-9]+")), QStringLiteral("-"));
+            const QString file = QDir(dir).filePath(QStringLiteral("%1-%2.png").arg(++n).arg(name));
+            const bool saved = quickWindow->grabWindow().save(file);
+            qInfo("freesbee: %s %s", saved ? "saved" : "could not save", qPrintable(file));
+        }
+        QCoreApplication::quit();
+    });
+}
+
+} // namespace
+
+void prepareEngine(QQmlEngine &engine)
+{
+    static const bool once = [] {
+        // Mahina's text fonts and the Phosphor icon fonts behind Icon { name: Icons.x }.
+        const char *fonts[] = {
+            "InterVariable", "JetBrainsMonoVariable",
+            "Phosphor-Regular", "Phosphor-Thin", "Phosphor-Light",
+            "Phosphor-Bold", "Phosphor-Fill", "Phosphor-Duotone",
+        };
+        for (const char *font : fonts)
+            QFontDatabase::addApplicationFont(QStringLiteral(":/qt/qml/Mahina/assets/fonts/%1.ttf").arg(QLatin1String(font)));
+
+        const QString dir = qEnvironmentVariable("FREESBEE_SCREENSHOT");
+        if (!dir.isEmpty())
+            scheduleScreenshots(dir);
+        return true;
+    }();
+    Q_UNUSED(once);
+
+    engine.addImportPath(QStringLiteral("qrc:/qt/qml"));
+}
+
+} // namespace Freesbee
