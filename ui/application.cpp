@@ -1,9 +1,11 @@
 #include "freesbee/application.h"
+#include "freesbee/probes.h"
 
 #include <QDir>
 #include <QFontDatabase>
 #include <QGuiApplication>
 #include <QImage>
+#include <QQmlApplicationEngine>
 #include <QQmlEngine>
 #include <QQuickWindow>
 #include <QRegularExpression>
@@ -57,6 +59,17 @@ void prepareEngine(QQmlEngine &engine)
     Q_UNUSED(once);
 
     engine.addImportPath(QStringLiteral("qrc:/qt/qml"));
+
+    Probe::startup("engine");
+    if (auto *appEngine = qobject_cast<QQmlApplicationEngine *>(&engine)) {
+        QObject::connect(appEngine, &QQmlApplicationEngine::objectCreated, appEngine,
+                         [](QObject *object, const QUrl &) {
+            if (auto *window = qobject_cast<QQuickWindow *>(object)) {
+                Probe::startup("window");
+                Probe::watchFrames(window);
+            }
+        });
+    }
 }
 
 } // namespace Freesbee

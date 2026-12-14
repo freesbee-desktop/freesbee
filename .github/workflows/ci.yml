@@ -1,5 +1,6 @@
-# Builds Freesbee on FreeBSD, runs the smoke test (tools/ci/smoke.sh) and
-# measures performance (tools/perf/perf.py).
+# Builds Freesbee on FreeBSD, runs the smoke test (tools/ci/smoke.sh), checks
+# the DTrace probes (tools/ci/dtrace.sh) and measures performance
+# (tools/perf/perf.py).
 # GitHub has no FreeBSD runners, so the job boots FreeBSD in a VM on Ubuntu
 # (vmactions/freebsd-vm). Packages come from the release's default branch
 # (quarterly), the Qt most FreeBSD users have.
@@ -35,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Build, smoke test and measure
+      - name: Build, smoke test, probes and measure
         uses: vmactions/freebsd-vm@v1
         with:
           release: ${{ matrix.release }}
@@ -52,6 +53,7 @@ jobs:
             cmake --build build
             end=$(date +%s)
             sh tools/ci/smoke.sh build shots
+            sh tools/ci/dtrace.sh build
             python3 tools/perf/perf.py measure --build build --runs 5 \
                 --build-seconds $((end - start)) --out perf/result.json
 

@@ -65,7 +65,7 @@ freesbee/
 ├── apps/text-editor/         # the text editor's view (no executable until it opens and saves files)
 ├── tools/desktop-preview/    # freesbee-preview: the whole desktop in one window, for reviews
 ├── tools/ci/                 # smoke test run by CI
-├── tools/perf/               # performance measurements (perf.py)
+├── tools/perf/               # performance measurements (perf.py, DTrace scripts)
 ├── docs/                     # architecture rules and screenshots
 ├── examples/hello-freesbee/  # the smallest Freesbee app: copy it to start one
 └── config/labwc/             # compositor configuration (labwc)
@@ -122,6 +122,13 @@ phase, memory use and object counts as JSON. `tools/perf/perf.py measure
 --build build --out result.json` runs it five times and keeps the median;
 `perf.py compare old.json new.json` prints the difference. CI measures every
 commit on FreeBSD and keeps the results on the `perf` branch.
+
+**DTrace:** on FreeBSD, Freesbee has static probes (provider `freesbee`):
+`startup` (phases up to the first frame), `frame` (time between frames, per
+window) and `event` (actions such as opening the app grid, fired from QML
+with `Probes.event()`). They cost nothing until a script enables them, so they
+stay in release builds. Ready-made scripts are in `tools/perf/dtrace/`, for
+example `dtrace -qZs tools/perf/dtrace/frames.d` while using the desktop.
 
 **Screenshots without a display:** any app that calls `Freesbee::prepareEngine`
 saves its windows as PNG and quits when `FREESBEE_SCREENSHOT` is set:

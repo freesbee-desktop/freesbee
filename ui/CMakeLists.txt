@@ -11,7 +11,11 @@
 if(FREESBEE_SHARED)
     qt_add_library(FreesbeeUI SHARED
         include/freesbee/application.h
+        include/freesbee/export.h
+        include/freesbee/probes.h
         application.cpp
+        probes/probes.cpp
+        probes/probes_qml.h
     )
     set_target_properties(FreesbeeUI PROPERTIES
         VERSION   ${PROJECT_VERSION}
@@ -21,7 +25,11 @@ if(FREESBEE_SHARED)
 else()
     qt_add_library(FreesbeeUI STATIC
         include/freesbee/application.h
+        include/freesbee/export.h
+        include/freesbee/probes.h
         application.cpp
+        probes/probes.cpp
+        probes/probes_qml.h
     )
 endif()
 
@@ -32,7 +40,63 @@ set_target_properties(FreesbeeUI PROPERTIES
     CXX_VISIBILITY_PRESET   hidden
     VISIBILITY_INLINES_HIDDEN ON)
 
-target_include_directories(FreesbeeUI PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_include_directories(FreesbeeUI PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/probes)
+
+# ---------------------------------------------------------------- DTrace
+# The probe sites (probes/sites.cpp) are an object library of their own,
+# because on FreeBSD `dtrace -G` has to rewrite that object: it turns each probe
+# call into no-ops DTrace can patch at run time, and writes an object with the
+# provider's description that registers it when the library loads. Without
+# dtrace, the sites compile to empty functions.
+find_program(FREESBEE_DTRACE_EXECUTABLE dtrace)
+if(CMAKE_SYSTEM_NAME STREQUAL "FreeBSD" AND FREESBEE_DTRACE_EXECUTABLE)
+    set(_freesbee_dtrace_default ON)
+else()
+    set(_freesbee_dtrace_default OFF)
+endif()
+option(FREESBEE_DTRACE "Build the DTrace probes (FreeBSD)" ${_freesbee_dtrace_default})
+
+add_library(FreesbeeProbeSites OBJECT probes/sites.h probes/sites.cpp)
+# No Qt here, and no moc: the target must hold exactly the one object dtrace
+# rewrites.
+set_target_properties(FreesbeeProbeSites PROPERTIES
+    AUTOMOC OFF
+    AUTOUIC OFF
+    AUTORCC OFF
+    POSITION_INDEPENDENT_CODE ON
+    CXX_VISIBILITY_PRESET hidden)
+
+set(_freesbee_provider ${CMAKE_CURRENT_SOURCE_DIR}/probes/freesbee.d)
+if(FREESBEE_DTRACE)
+    set(_freesbee_probes_header ${CMAKE_CURRENT_BINARY_DIR}/freesbee_probes.h)
+    set(_freesbee_probes_object ${CMAKE_CURRENT_BINARY_DIR}/freesbee_probes_dof.o)
+    add_custom_command(
+        OUTPUT ${_freesbee_probes_header}
+        COMMAND ${FREESBEE_DTRACE_EXECUTABLE} -h -s ${_freesbee_provider} -o ${_freesbee_probes_header}
+        DEPENDS ${_freesbee_provider}
+        COMMENT "Generating the DTrace probe header")
+    target_sources(FreesbeeProbeSites PRIVATE ${_freesbee_probes_header})
+    target_include_directories(FreesbeeProbeSites PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+    target_compile_definitions(FreesbeeProbeSites PRIVATE FREESBEE_HAVE_DTRACE)
+
+    # dtrace -G rewrites the object it is given, so it gets a copy: rewriting the
+    # compiler's own output would make an incremental build run it twice.
+    set(_freesbee_sites_object ${CMAKE_CURRENT_BINARY_DIR}/freesbee_probe_sites.o)
+    add_custom_command(
+        OUTPUT ${_freesbee_sites_object} ${_freesbee_probes_object}
+        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_OBJECTS:FreesbeeProbeSites> ${_freesbee_sites_object}
+        COMMAND ${FREESBEE_DTRACE_EXECUTABLE} -G -s ${_freesbee_provider} -o ${_freesbee_probes_object}
+                ${_freesbee_sites_object}
+        DEPENDS ${_freesbee_provider} $<TARGET_OBJECTS:FreesbeeProbeSites>
+        COMMENT "Linking the DTrace probes")
+    # In a static FreesbeeUI (FREESBEE_SHARED=OFF) nothing references the
+    # provider object, so the final link leaves it out and the probes do not
+    # register: they work in the shared build, the default.
+    target_sources(FreesbeeUI PRIVATE ${_freesbee_sites_object} ${_freesbee_probes_object})
+    message(STATUS "freesbee: DTrace probes enabled")
+else()
+    target_sources(FreesbeeUI PRIVATE $<TARGET_OBJECTS:FreesbeeProbeSites>)
+endif()
 
 set_source_files_properties(FreesbeeTheme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
