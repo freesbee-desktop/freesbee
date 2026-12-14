@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 977.0,
+  "commit": "94871b626e43f31ba4457943cb3a0e56ed6b9507",
+  "date": "2026-12-14T20:11:59Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 135404,
+    "resident": 136972
+  },
+  "objects": {
+    "items": 1237,
+    "qobjects": 1976
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 103,
+    "freesbee-preview": 659,
+    "freesbee-shell": 433,
+    "libFreesbeeUI.so": 155,
+    "libMahina.so": 32238
+  },
+  "startup_ms": {
+    "app": 0.94,
+    "engine": 8.14,
+    "first_frame": 110.44,
+    "qml": 99.92
+  },
+  "subject": "feat(ui): add DTrace probes for startup, frames and events"
+}
