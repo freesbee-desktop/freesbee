@@ -10,6 +10,23 @@ option(FREESBEE_BUILD_SHELL "Build freesbee-shell" ${PROJECT_IS_TOP_LEVEL})
 option(FREESBEE_BUILD_APPS "Build the freesbee apps" ${PROJECT_IS_TOP_LEVEL})
 option(FREESBEE_BUILD_EXAMPLES "Build the example apps" ${PROJECT_IS_TOP_LEVEL})
 
+# Freesbee's own apps share one copy of Mahina and FreesbeeUI as shared
+# libraries: static, each executable carried about 30 MB of Mahina. An app
+# that pulls freesbee into its own build stays static and self-contained.
+option(FREESBEE_SHARED "Build Mahina and FreesbeeUI as shared libraries" ${PROJECT_IS_TOP_LEVEL})
+
+include(GNUInstallDirs)
+if(FREESBEE_SHARED)
+    # Private to freesbee, so they cannot clash with a Mahina installed for
+    # something else. Executables find them through $ORIGIN, wherever the
+    # prefix is (FreeBSD's rtld and glibc's both expand it).
+    set(FREESBEE_LIBDIR "${CMAKE_INSTALL_LIBDIR}/freesbee")
+    file(RELATIVE_PATH _freesbee_bin_to_lib
+        "/${CMAKE_INSTALL_BINDIR}" "/${FREESBEE_LIBDIR}")
+    set(CMAKE_INSTALL_RPATH "$ORIGIN/${_freesbee_bin_to_lib}")
+    set(MAHINA_SHARED ON CACHE BOOL "Set by freesbee (FREESBEE_SHARED)" FORCE)
+endif()
+
 find_package(Qt6 6.5 REQUIRED COMPONENTS Gui Qml Quick)
 qt_standard_project_setup(REQUIRES 6.5)
 
@@ -21,16 +38,15 @@ endif()
 
 # ---------------------------------------------------------------- Mahina
 option(FREESBEE_USE_SYSTEM_MAHINA "Use an installed Mahina (find_package) instead of fetching it" OFF)
-# Mahina main after #63 (Tonal/Neutral buttons, Button.radius). Switch to the
-# next release tag once it is out.
-set(FREESBEE_MAHINA_TAG "c57a856fb63d640d8a6fe0410310d7ff1db4aa8c" CACHE STRING "Mahina tag or commit used by FetchContent")
+# Mahina main after #64 (MAHINA_SHARED, Mahina::All in the build tree).
+# Switch to the next release tag once it is out.
+set(FREESBEE_MAHINA_TAG "4631839d0ffa0bd6f1c3486e2530feb829ab71d3" CACHE STRING "Mahina tag or commit used by FetchContent")
 
+# Mahina::All links what either build of Mahina needs, static or shared.
 if(TARGET Mahina)
     # Already provided by an enclosing project.
-    set(FREESBEE_MAHINA_LIBS Mahina Mahinaplugin Mahinaplugin_init)
 elseif(FREESBEE_USE_SYSTEM_MAHINA)
     find_package(Mahina REQUIRED)
-    set(FREESBEE_MAHINA_LIBS Mahina::All)
 else()
     include(FetchContent)
     FetchContent_Declare(Mahina
@@ -38,7 +54,13 @@ else()
         GIT_TAG        ${FREESBEE_MAHINA_TAG}
     )
     FetchContent_MakeAvailable(Mahina)
-    set(FREESBEE_MAHINA_LIBS Mahina Mahinaplugin Mahinaplugin_init)
+endif()
+set(FREESBEE_MAHINA_LIBS Mahina::All)
+
+# Ships the fetched Mahina with freesbee. An installed one (system Mahina) is
+# its own package's to install.
+if(FREESBEE_SHARED AND TARGET Mahina)
+    install(TARGETS Mahina LIBRARY DESTINATION ${FREESBEE_LIBDIR} NAMELINK_SKIP)
 endif()
 
 add_subdirectory(ui)

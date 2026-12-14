@@ -85,7 +85,9 @@ For Wayland on real hardware you also need the graphics driver (`drm-kmod`),
 
 CMake fetches Mahina automatically (FetchContent). To use an installed Mahina,
 pass `-DFREESBEE_USE_SYSTEM_MAHINA=ON`. To build against a Mahina checkout you
-are changing, pass `-DFETCHCONTENT_SOURCE_DIR_MAHINA=/path/to/mahina`.
+are changing, pass `-DFETCHCONTENT_SOURCE_DIR_MAHINA=/path/to/mahina`. Mahina and
+FreesbeeUI are built as shared libraries; `-DFREESBEE_SHARED=OFF` links them
+statically into every executable instead.
 
 ## Building
 
@@ -137,7 +139,7 @@ Start from [`examples/hello-freesbee`](examples/hello-freesbee). In short:
 3. **CMake:** link `FreesbeeUI::FreesbeeUI`. Outside the freesbee tree, the example's CMakeLists fetches freesbee with FetchContent.
 4. **Desktop integration:** install a `.desktop` file and an SVG icon (hicolor theme) so the app shows up in the app grid.
 
-FreesbeeUI is a static library because Mahina is static: every app carries its own copy, so there is no shared library version to keep in sync. Installing FreesbeeUI system-wide (`find_package(FreesbeeUI)`) will come later, following Mahina's `Mahina::All` recipe.
+Freesbee's own apps share Mahina and FreesbeeUI as shared libraries, installed privately in `lib/freesbee/` (`FREESBEE_SHARED`, on by default). An app that fetches freesbee into its own build gets both as static libraries instead, so it is self-contained and needs nothing installed beside it. Installing FreesbeeUI system-wide (`find_package(FreesbeeUI)`) will come later, following Mahina's `Mahina::All` recipe.
 
 ## Roadmap
 
