@@ -1,0 +1,54 @@
+# Builds Freesbee on FreeBSD and runs the smoke test (tools/ci/smoke.sh).
+# GitHub has no FreeBSD runners, so the job boots FreeBSD in a VM on Ubuntu
+# (vmactions/freebsd-vm). Packages come from the release's default branch
+# (quarterly), the Qt most FreeBSD users have.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  freebsd:
+    name: FreeBSD ${{ matrix.release }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        release: ["15.1"]
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build and smoke test
+        uses: vmactions/freebsd-vm@v1
+        with:
+          release: ${{ matrix.release }}
+          usesh: true
+          prepare: |
+            pkg install -y cmake ninja git qt6-base qt6-declarative plasma6-layer-shell-qt
+          run: |
+            set -e
+            freebsd-version
+            pkg query '%n %v' qt6-base qt6-declarative
+            cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+            cmake --build build
+            sh tools/ci/smoke.sh build shots
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-freebsd-${{ matrix.release }}
+          path: shots/
+          if-no-files-found: ignore
