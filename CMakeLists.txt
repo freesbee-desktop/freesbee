@@ -40,7 +40,15 @@ endif()
 option(FREESBEE_USE_SYSTEM_MAHINA "Use an installed Mahina (find_package) instead of fetching it" OFF)
 # Mahina main after #64 (MAHINA_SHARED, Mahina::All in the build tree).
 # Switch to the next release tag once it is out.
-set(FREESBEE_MAHINA_TAG "4631839d0ffa0bd6f1c3486e2530feb829ab71d3" CACHE STRING "Mahina tag or commit used by FetchContent")
+# Not a cache variable: a cached pin would stay in existing build directories
+# when it changes here. FREESBEE_MAHINA_TAG overrides it.
+set(_freesbee_mahina_pin "4631839d0ffa0bd6f1c3486e2530feb829ab71d3")
+set(FREESBEE_MAHINA_TAG "" CACHE STRING "Mahina tag or commit to fetch instead of the pinned one")
+if(FREESBEE_MAHINA_TAG)
+    set(_freesbee_mahina_tag ${FREESBEE_MAHINA_TAG})
+else()
+    set(_freesbee_mahina_tag ${_freesbee_mahina_pin})
+endif()
 
 # Mahina::All links what either build of Mahina needs, static or shared.
 if(TARGET Mahina)
@@ -51,7 +59,7 @@ else()
     include(FetchContent)
     FetchContent_Declare(Mahina
         GIT_REPOSITORY https://github.com/ajunior/mahina.git
-        GIT_TAG        ${FREESBEE_MAHINA_TAG}
+        GIT_TAG        ${_freesbee_mahina_tag}
     )
     FetchContent_MakeAvailable(Mahina)
 endif()
