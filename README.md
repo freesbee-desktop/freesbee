@@ -75,7 +75,7 @@ The rules that keep this layout working are in [docs/architecture.md](docs/archi
 
 ```sh
 pkg install cmake ninja git qt6-base qt6-declarative labwc seatd foot
-pkg install layer-shell-qt   # exact package name may differ; check with `pkg search layer-shell`
+pkg install plasma6-layer-shell-qt
 ```
 
 For Wayland on real hardware you also need the graphics driver (`drm-kmod`),
