@@ -1,0 +1,33 @@
+{
+  "arch": "x86_64",
+  "build_s": 1479.0,
+  "commit": "b2fe886e26fcc730f9ab0dece6c616e994006d60",
+  "date": "2026-12-14T10:58:15Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 132944,
+    "resident": 134140
+  },
+  "objects": {
+    "items": 1237,
+    "qobjects": 1976
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 29692,
+    "freesbee-preview": 30227,
+    "freesbee-shell": 30004
+  },
+  "startup_ms": {
+    "app": 1.14,
+    "engine": 9.89,
+    "first_frame": 154.02,
+    "qml": 139.95
+  },
+  "subject": "feat(preview): measure startup, memory and object counts"
+}
