@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 1467.0,
+  "commit": "a0e67506ffa4b54ce14d2cd556b81f554b14b7bc",
+  "date": "2026-12-14T12:09:21Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 131460,
+    "resident": 136964
+  },
+  "objects": {
+    "items": 1237,
+    "qobjects": 1976
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 103,
+    "freesbee-preview": 659,
+    "freesbee-shell": 433,
+    "libFreesbeeUI.so": 133,
+    "libMahina.so": 32238
+  },
+  "startup_ms": {
+    "app": 1.39,
+    "engine": 10.17,
+    "first_frame": 153.31,
+    "qml": 138.49
+  },
+  "subject": "build: share Mahina and FreesbeeUI as shared libraries"
+}
