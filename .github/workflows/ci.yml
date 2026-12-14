@@ -1,7 +1,12 @@
-# Builds Freesbee on FreeBSD and runs the smoke test (tools/ci/smoke.sh).
+# Builds Freesbee on FreeBSD, runs the smoke test (tools/ci/smoke.sh) and
+# measures performance (tools/perf/perf.py).
 # GitHub has no FreeBSD runners, so the job boots FreeBSD in a VM on Ubuntu
 # (vmactions/freebsd-vm). Packages come from the release's default branch
 # (quarterly), the Qt most FreeBSD users have.
+#
+# Performance results are compared with the latest one on the `perf` branch
+# and shown in the run's summary. On pushes to main they are added to that
+# branch, one JSON file per commit, so the history is kept.
 name: CI
 
 on:
@@ -30,20 +35,37 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Build and smoke test
+      - name: Build, smoke test and measure
         uses: vmactions/freebsd-vm@v1
         with:
           release: ${{ matrix.release }}
           usesh: true
           prepare: |
-            pkg install -y cmake ninja git qt6-base qt6-declarative plasma6-layer-shell-qt
+            pkg install -y cmake ninja git python3 qt6-base qt6-declarative plasma6-layer-shell-qt
           run: |
             set -e
             freebsd-version
             pkg query '%n %v' qt6-base qt6-declarative
-            cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+            git config --global --add safe.directory "$PWD"
+            cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+            start=$(date +%s)
             cmake --build build
+            end=$(date +%s)
             sh tools/ci/smoke.sh build shots
+            python3 tools/perf/perf.py measure --build build --runs 5 \
+                --build-seconds $((end - start)) --out perf/result.json
+
+      - name: Compare with the baseline
+        run: |
+          baseline=""
+          if git fetch --depth=1 origin perf 2>/dev/null; then
+            latest=$(git ls-tree --name-only FETCH_HEAD results/ | sort | tail -n 1)
+            if [ -n "$latest" ]; then
+              git show "FETCH_HEAD:$latest" > perf/baseline.json
+              baseline=perf/baseline.json
+            fi
+          fi
+          python3 tools/perf/perf.py compare "$baseline" perf/result.json >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload screenshots
         if: always()
@@ -52,3 +74,49 @@ jobs:
           name: screenshots-freebsd-${{ matrix.release }}
           path: shots/
           if-no-files-found: ignore
+
+      - name: Upload performance results
+        uses: actions/upload-artifact@v7
+        with:
+          name: perf-freebsd-${{ matrix.release }}
+          path: perf/result.json
+
+  # Adds the results to the `perf` branch. Only for pushes to main, and the only
+  # job that can write to the repository.
+  store-perf:
+    name: Store performance results
+    needs: freebsd
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: perf-freebsd-15.1
+          path: ${{ runner.temp }}/perf
+
+      - name: Commit to the perf branch
+        env:
+          RESULT: ${{ runner.temp }}/perf/result.json
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin perf 2>/dev/null; then
+            git switch -C perf FETCH_HEAD
+          else
+            git switch --orphan perf
+            printf '%s\n' "# Performance results" "" \
+              "One JSON file per commit on main, written by CI (tools/perf/perf.py)." \
+              "Files are named <date>-<commit>.json, so the newest sorts last." > README.md
+            git add README.md
+          fi
+          mkdir -p results
+          date=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['date'].replace(':', '-'))" "$RESULT")
+          cp "$RESULT" "results/${date}-${GITHUB_SHA::7}.json"
+          git add results
+          git commit -m "perf: results for ${GITHUB_SHA::7}"
+          git push origin perf

@@ -64,6 +64,8 @@ freesbee/
 ├── apps/calculator/          # freesbee-calculator
 ├── apps/text-editor/         # the text editor's view (no executable until it opens and saves files)
 ├── tools/desktop-preview/    # freesbee-preview: the whole desktop in one window, for reviews
+├── tools/ci/                 # smoke test run by CI
+├── tools/perf/               # performance measurements (perf.py)
 ├── docs/                     # architecture rules and screenshots
 ├── examples/hello-freesbee/  # the smallest Freesbee app: copy it to start one
 └── config/labwc/             # compositor configuration (labwc)
@@ -112,6 +114,12 @@ text editor maximized, `--show-desktop` to press Show Desktop, `--menu <name>`
 (for example `--menu File`) to open one of the focused app's menus in the top
 bar, or `--wallpaper <image>` to try an image as wallpaper. Window frames are
 mocked, since labwc draws them.
+
+**Performance:** `freesbee-preview --measure <file>` writes startup time by
+phase, memory use and object counts as JSON. `tools/perf/perf.py measure
+--build build --out result.json` runs it five times and keeps the median;
+`perf.py compare old.json new.json` prints the difference. CI measures every
+commit on FreeBSD and keeps the results on the `perf` branch.
 
 **Screenshots without a display:** any app that calls `Freesbee::prepareEngine`
 saves its windows as PNG and quits when `FREESBEE_SCREENSHOT` is set:
