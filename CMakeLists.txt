@@ -92,6 +92,7 @@ if(FREESBEE_BUILD_SHELL)
     endif()
 
     add_subdirectory(shell)
+    add_subdirectory(session)
 
     # Desktop preview: needs both the shell and the apps it shows.
     if(FREESBEE_BUILD_APPS)

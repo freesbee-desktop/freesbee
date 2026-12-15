@@ -1,3 +1,4 @@
-# Copy to ~/.config/labwc/autostart
-# Starts the freesbee bars together with labwc.
-freesbee-shell >/dev/null 2>&1 &
+# Run by labwc when the session starts (freesbee-session).
+# Starts the freesbee shell: desktop, top bar and bottom bar.
+# Its messages go to labwc's log.
+freesbee-shell &

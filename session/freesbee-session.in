@@ -1,0 +1,64 @@
+#!/bin/sh
+# freesbee-session: starts a freesbee session. It prepares the environment and
+# runs labwc with freesbee's configuration; labwc then starts freesbee-shell
+# (see the autostart file).
+#
+# Start it from a console login (type freesbee-session), or pick "Freesbee" in
+# a display manager (share/wayland-sessions/freesbee.desktop).
+#
+# Arguments are passed to labwc, for example freesbee-session -d for debug logs.
+#
+# To change the labwc configuration, copy the files from
+# @FREESBEE_LABWC_CONFIG_DIR@ to ~/.config/freesbee/labwc/ and edit them there.
+set -u
+
+bindir="@CMAKE_INSTALL_FULL_BINDIR@"
+datadir="@CMAKE_INSTALL_FULL_DATADIR@"
+
+die() {
+    echo "freesbee-session: $*" >&2
+    exit 1
+}
+
+command -v labwc >/dev/null 2>&1 || die "labwc is not installed (pkg install labwc)"
+
+# Wayland needs a private runtime directory. FreeBSD does not create one unless
+# pam_xdg(8) is enabled, so fall back to one in /tmp, made only by this user.
+if [ -z "${XDG_RUNTIME_DIR:-}" ]; then
+    XDG_RUNTIME_DIR="${TMPDIR:-/tmp}/freesbee-runtime-$(id -u)"
+    mkdir -m 0700 "$XDG_RUNTIME_DIR" 2>/dev/null
+    if [ -L "$XDG_RUNTIME_DIR" ] || [ ! -d "$XDG_RUNTIME_DIR" ] || [ ! -O "$XDG_RUNTIME_DIR" ]; then
+        die "$XDG_RUNTIME_DIR exists and is not a directory of yours; remove it or set XDG_RUNTIME_DIR"
+    fi
+    chmod 0700 "$XDG_RUNTIME_DIR" || die "cannot make $XDG_RUNTIME_DIR private"
+    export XDG_RUNTIME_DIR
+fi
+
+export XDG_SESSION_TYPE=wayland
+export XDG_SESSION_DESKTOP=freesbee
+# "wlroots" keeps xdg-desktop-portal-wlr working (screen sharing, screenshots).
+export XDG_CURRENT_DESKTOP=freesbee:wlroots
+export QT_QPA_PLATFORM=wayland
+
+# Find freesbee's programs, its apps' .desktop files and icons, and its labwc
+# theme, wherever it was installed.
+case ":$PATH:" in
+    *":$bindir:"*) ;;
+    *) PATH="$bindir:$PATH" ;;
+esac
+export PATH
+data_dirs="${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+case ":$data_dirs:" in
+    *":$datadir:"*) ;;
+    *) data_dirs="$datadir:$data_dirs" ;;
+esac
+export XDG_DATA_DIRS="$data_dirs"
+
+config="${XDG_CONFIG_HOME:-$HOME/.config}/freesbee/labwc"
+[ -f "$config/rc.xml" ] || config="@FREESBEE_LABWC_CONFIG_DIR@"
+
+# A session bus, for apps that need D-Bus (notifications, portals).
+if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && command -v dbus-run-session >/dev/null 2>&1; then
+    exec dbus-run-session -- labwc -C "$config" "$@"
+fi
+exec labwc -C "$config" "$@"

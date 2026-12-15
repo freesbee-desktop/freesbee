@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Freesbee
+Comment=A FreeBSD desktop, made for FreeBSD
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/freesbee-session
+TryExec=@CMAKE_INSTALL_FULL_BINDIR@/freesbee-session
+DesktopNames=freesbee;wlroots

@@ -45,14 +45,16 @@ freesbee/
 │   ├── FreesbeeWindow.qml    # base window for apps
 │   ├── LogoMark.qml          # the top bar's mark: the bee's striped body
 │   └── Logo.qml              # Freesbee logo: the bee
-├── shell/                    # Freesbee.Shell (bars, app grid, desktop icons) and freesbee-shell
-│   ├── main.cpp              # loads the bars and pins them to the edges (layer-shell)
+├── shell/                    # Freesbee.Shell (desktop, bars, app grid) and freesbee-shell
+│   ├── main.cpp              # loads the desktop and the bars and puts them on layer-shell layers
 │   ├── system.h/.cpp         # bridge to FreeBSD (battery via sysctl, launching apps)
 │   ├── TopPanel.qml          # top bar: Freesbee's mark, focused app's menus, status icons, clock
 │   ├── BottomPanel.qml       # bottom bar: Apps, open apps, Show Desktop
 │   ├── WorkspaceSwitcher.qml # workspace buttons at the right of the bottom bar
 │   ├── AppGrid.qml           # full-screen grid of installed apps
 │   ├── AppIcon.qml           # an app's rounded icon, used in the grid and bars
+│   ├── Desktop.qml           # background-layer window: wallpaper and desktop shortcuts
+│   ├── DesktopIcons.qml      # the column of desktop shortcuts
 │   ├── DesktopIcon.qml       # a desktop shortcut: icon and label
 │   ├── Wallpaper.qml         # the desktop background: the bee and the tagline, or an image
 │   ├── Tagline.qml           # the wallpaper's art: the bee and the tagline, centered
@@ -68,7 +70,9 @@ freesbee/
 ├── tools/perf/               # performance measurements (perf.py, DTrace scripts)
 ├── docs/                     # architecture rules and screenshots
 ├── examples/hello-freesbee/  # the smallest Freesbee app: copy it to start one
-└── config/labwc/             # compositor configuration (labwc)
+├── session/                  # freesbee-session and its entry for display managers
+├── config/labwc/             # compositor configuration (labwc), installed for freesbee-session
+└── config/labwc-theme/       # labwc theme: window frames, menus, window switcher
 ```
 
 The rules that keep this layout working are in [docs/architecture.md](docs/architecture.md).
@@ -80,8 +84,20 @@ pkg install cmake ninja git qt6-base qt6-declarative labwc seatd foot
 pkg install plasma6-layer-shell-qt
 ```
 
-For Wayland on real hardware you also need the graphics driver (`drm-kmod`),
-`seatd` enabled (`sysrc seatd_enable=YES`) and your user in the `video` group.
+To run the session on real hardware, set up the graphics driver and seatd
+once (as root):
+
+```sh
+pkg install drm-kmod dbus
+sysrc kld_list+=i915kms        # Intel; amdgpu for AMD, radeonkms for older AMD
+sysrc seatd_enable=YES dbus_enable=YES
+service seatd start
+pw groupmod video -m <your user>
+```
+
+seatd gives labwc the screen and input devices without running as root; the
+`video` group lets your user use the GPU. Log out and back in (or reboot, for
+the driver) before the first `freesbee-session`.
 
 CMake fetches Mahina automatically (FetchContent). To use an installed Mahina,
 pass `-DFREESBEE_USE_SYSTEM_MAHINA=ON`. To build against a Mahina checkout you
@@ -101,9 +117,24 @@ This builds `freesbee-shell`, `freesbee-calculator`, `freesbee-preview` and the
 
 ## Running
 
-**Inside labwc (the real thing):** copy `config/labwc/rc.xml`,
-`config/labwc/menu.xml` and `config/labwc/autostart` to `~/.config/labwc/`,
-install (`cmake --install build`) and start labwc.
+**As your desktop (the real thing):** build in Release and install:
+
+```sh
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+sudo cmake --install build
+```
+
+Then start `freesbee-session` from a console login, or pick **Freesbee** in a
+display manager (the entry goes to `share/wayland-sessions/`).
+`freesbee-session` sets up the session's environment (a private
+`XDG_RUNTIME_DIR` when PAM did not set one, `XDG_CURRENT_DESKTOP`, Qt on
+Wayland, a D-Bus session bus when `dbus-run-session` is installed) and runs
+labwc with freesbee's configuration from `share/freesbee/labwc/`; labwc then
+starts `freesbee-shell`. To change the labwc configuration, copy that directory
+to `~/.config/freesbee/labwc/` and edit the copy. Your own `~/.config/labwc/`
+is left alone, so labwc on its own keeps working as before. Arguments go to
+labwc: `freesbee-session -d` logs debug output.
 
 **Inside another desktop (development):** if LayerShellQt is not found at build
 time, the bars open as plain windows at the top and bottom of the screen.

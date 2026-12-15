@@ -1,0 +1,69 @@
+# labwc theme for freesbee (light), installed to share/themes/freesbee/labwc/.
+# Colors are FreesbeeTheme's light palette; sizes follow the window frame
+# mocked in tools/desktop-preview/WindowDecoration.qml: a 40 px title bar,
+# title on the left, minimize and close on the right.
+# The title bar layout, corner radius and font are set in rc.xml (<theme>).
+# labwc themes are static, so frames stay light in dark mode for now.
+
+# ---------------------------------------------------------------- Frame
+border.width: 1
+window.active.border.color: #0E1A27
+window.inactive.border.color: #C9CED6
+window.active.indicator.toggled-keybind.color: #0E1A27
+
+# Title bar: 26 px buttons + 2 × 7 px padding = 40 px.
+window.titlebar.padding.width: 6
+window.titlebar.padding.height: 7
+window.active.title.bg: Solid
+window.active.title.bg.color: #FFFFFF
+window.inactive.title.bg: Solid
+window.inactive.title.bg.color: #F1F2F4
+window.active.label.text.color: #1F2933
+window.inactive.label.text.color: #9AA3AE
+window.label.text.justify: Left
+
+# ---------------------------------------------------------------- Buttons
+window.button.width: 26
+window.button.height: 26
+window.button.spacing: 2
+window.button.hover.bg.color: #E8EAEE
+window.button.hover.bg.corner-radius: 6
+window.active.button.unpressed.image.color: #4A5462
+window.inactive.button.unpressed.image.color: #9AA3AE
+
+# ---------------------------------------------------------------- Shadows
+# Shown only with <theme><dropShadows>yes</dropShadows> in rc.xml.
+window.active.shadow.size: 40
+window.inactive.shadow.size: 24
+window.active.shadow.color: #0E1A2733
+window.inactive.shadow.color: #0E1A271F
+
+# ---------------------------------------------------------------- Menus
+menu.border.width: 1
+menu.border.color: #E4E6EA
+menu.items.padding.x: 12
+menu.items.padding.y: 6
+menu.items.bg.color: #FFFFFF
+menu.items.text.color: #1F2933
+menu.items.active.bg.color: #E8EAEE
+menu.items.active.text.color: #1F2933
+menu.separator.width: 1
+menu.separator.padding.width: 6
+menu.separator.padding.height: 4
+menu.separator.color: #E4E6EA
+menu.title.bg.color: #F1F2F4
+menu.title.text.color: #4A5462
+
+# ---------------------------------------------------------------- OSD
+# Window switcher (Alt+Tab) and workspace switcher.
+osd.bg.color: #FFFFFF
+osd.border.color: #E4E6EA
+osd.border.width: 1
+osd.label.text.color: #1F2933
+
+# ---------------------------------------------------------------- Snapping
+# The preview shown while dragging a window to an edge.
+snapping.overlay.region.bg.color: #2F6FDE33
+snapping.overlay.edge.bg.color: #2F6FDE33
+snapping.overlay.region.border.color: #2F6FDE
+snapping.overlay.edge.border.color: #2F6FDE

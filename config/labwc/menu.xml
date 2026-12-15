@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   labwc menus for freesbee.
-  Copy to ~/.config/labwc/menu.xml.
+  Installed next to rc.xml (share/freesbee/labwc/).
 
   client-menu: shown on right-click on the title bar and with Alt+Space.
   Shortcuts (set in rc.xml): Super+M minimizes, Super+Up maximizes, Alt+F4 closes.

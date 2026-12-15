@@ -1,9 +1,10 @@
 <?xml version="1.0"?>
 <!--
   labwc configuration for freesbee.
-  Copy to ~/.config/labwc/rc.xml (or merge it with yours).
-  The title bar layout needs a recent labwc (0.8 or newer):
-  check the version in ports before using it.
+  Installed to share/freesbee/labwc/ and used by freesbee-session. To change
+  it, copy this directory to ~/.config/freesbee/labwc/ and edit the copy.
+  The title bar layout needs a recent labwc (0.8 or newer).
+  The theme (colors, sizes) is config/labwc-theme/themerc.
 
   There is no maximize button. The ways to maximize are:
     - double-click the title bar;
