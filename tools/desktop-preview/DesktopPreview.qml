@@ -55,29 +55,10 @@ FreesbeeWindow {
     }
 
     // ------------------------------------------------------- Desktop icons
-    Column {
+    DesktopIcons {
         x: 20
         y: topPanel.height + 20
-        spacing: 14
-
-        Repeater {
-            model: [
-                { name: qsTr("Home"),      icon: Icons.house,          tint: Apps.tints.blue },
-                { name: qsTr("Documents"), icon: Icons.fileText,       tint: Apps.tints.amber },
-                { name: qsTr("Terminal"),  icon: Icons.terminalWindow, tint: Apps.tints.slate },
-                { name: qsTr("Packages"),  icon: Icons.cube,           tint: Apps.tints.teal },
-                { name: qsTr("Settings"),  icon: Icons.gear,           tint: Apps.tints.violet },
-                { name: qsTr("Trash"),     icon: Icons.trash,          tint: Apps.tints.gray }
-            ]
-
-            delegate: DesktopIcon {
-                required property var modelData
-                name: modelData.name
-                icon: modelData.icon
-                onLight: wallpaper.light
-                tint: modelData.tint
-            }
-        }
+        onLight: wallpaper.light
     }
 
     // ---------------------------------------------------------- App window

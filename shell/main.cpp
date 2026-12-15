@@ -21,16 +21,21 @@ QQuickWindow *load(QQmlApplicationEngine &engine, const char *component)
 }
 
 #ifdef FREESBEE_HAVE_LAYERSHELL
-// Pins the window to a screen edge and reserves its space so other windows
-// do not go underneath. Must happen before the window is shown.
-void pin(QQuickWindow *window, LayerShellQt::Window::Anchors edges, const QString &scope)
+using Layer = LayerShellQt::Window;
+
+// Puts the window on a layer-shell layer, attached to the given screen edges.
+// A positive exclusive zone reserves that much space at the edge, so other
+// windows do not go underneath; -1 covers the whole screen, even the space
+// reserved by others. Must happen before the window is shown.
+void pin(QQuickWindow *window, Layer::Layer layer, Layer::Anchors edges, int exclusiveZone,
+         const QString &scope)
 {
-    auto *layer = LayerShellQt::Window::get(window);
-    layer->setLayer(LayerShellQt::Window::LayerTop);
-    layer->setAnchors(edges);
-    layer->setExclusiveZone(window->height());
-    layer->setKeyboardInteractivity(LayerShellQt::Window::KeyboardInteractivityNone);
-    layer->setScope(scope);
+    auto *surface = Layer::get(window);
+    surface->setLayer(layer);
+    surface->setAnchors(edges);
+    surface->setExclusiveZone(exclusiveZone);
+    surface->setKeyboardInteractivity(Layer::KeyboardInteractivityNone);
+    surface->setScope(scope);
 }
 #endif
 
@@ -55,9 +60,21 @@ int main(int argc, char *argv[])
     bottomBar->setWidth(screen.width());
 
 #ifdef FREESBEE_HAVE_LAYERSHELL
-    using W = LayerShellQt::Window;
-    pin(topBar, W::Anchors(W::AnchorTop | W::AnchorLeft | W::AnchorRight), QStringLiteral("freesbee-top-bar"));
-    pin(bottomBar, W::Anchors(W::AnchorBottom | W::AnchorLeft | W::AnchorRight), QStringLiteral("freesbee-bottom-bar"));
+    const auto top = Layer::Anchors(Layer::AnchorTop | Layer::AnchorLeft | Layer::AnchorRight);
+    const auto bottom = Layer::Anchors(Layer::AnchorBottom | Layer::AnchorLeft | Layer::AnchorRight);
+    pin(topBar, Layer::LayerTop, top, topBar->height(), QStringLiteral("freesbee-top-bar"));
+    pin(bottomBar, Layer::LayerTop, bottom, bottomBar->height(), QStringLiteral("freesbee-bottom-bar"));
+
+    // The desktop (wallpaper and shortcuts) behind every window. Only with
+    // layer-shell: inside another desktop it would cover everything.
+    QQuickWindow *desktop = load(engine, "Desktop");
+    if (!desktop)
+        return 1;
+    desktop->setGeometry(screen);
+    desktop->setProperty("topInset", topBar->height());
+    pin(desktop, Layer::LayerBackground, Layer::Anchors(top | Layer::AnchorBottom), -1,
+        QStringLiteral("freesbee-desktop"));
+    desktop->show();
 #else
     // Development mode: plain windows, placed by hand.
     topBar->setPosition(screen.topLeft());

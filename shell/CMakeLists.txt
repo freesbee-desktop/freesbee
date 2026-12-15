@@ -1,4 +1,4 @@
-# Freesbee.Shell: the desktop's QML pieces (bars, app grid, desktop icons) as a
+# Freesbee.Shell: the desktop's QML pieces (desktop, bars, app grid) as a
 # static library, so freesbee-shell and the desktop preview share them.
 
 qt_add_library(FreesbeeShell STATIC)
@@ -15,6 +15,8 @@ qt_add_qml_module(FreesbeeShell
         AppIcon.qml
         AppGrid.qml
         DesktopIcon.qml
+        DesktopIcons.qml
+        Desktop.qml
         TopPanel.qml
         BottomPanel.qml
         WorkspaceSwitcher.qml

@@ -4,8 +4,8 @@ import Freesbee.UI
 // The desktop background: off-white in light mode and navy in dark mode, with
 // the tagline in the center (Tagline). With a `source` it shows that image
 // instead, cropped to fill.
-// TODO: read `source` from the user's settings (Settings → Appearance) and show
-// it in a layer-shell background window in freesbee-shell.
+// freesbee-shell shows it in the desktop window (Desktop.qml).
+// TODO: read `source` from the user's settings (Settings → Appearance).
 Rectangle {
     id: root
 
