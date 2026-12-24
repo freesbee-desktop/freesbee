@@ -9,6 +9,7 @@ Rectangle {
     // The focused app's name (in freesbee-shell, from the compositor).
     property string appName: qsTr("Freesbee")
     property int battery: -1              // percent; -1 hides it
+    property bool onAC: false             // plugged in: the charging icon
     property date now: new Date()
     property bool live: true              // false keeps `now` fixed (previews)
     property bool quickSettingsOpen: false
@@ -124,7 +125,8 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
 
                     Icon {
-                        name: root.battery > 60 ? Icons.batteryHigh
+                        name: root.onAC ? Icons.batteryCharging
+                            : root.battery > 60 ? Icons.batteryHigh
                             : root.battery > 25 ? Icons.batteryMedium
                             : Icons.batteryLow
                         size: 18

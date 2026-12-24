@@ -95,6 +95,7 @@ Window {
         width: parent.width
         height: bar.barHeight
         battery: System.battery
+        onAC: System.onAC
         appName: {
             if (bar.windowId < 0)
                 return qsTr("Freesbee")

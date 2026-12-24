@@ -15,7 +15,8 @@ class System : public QObject
 
     // Battery charge in percent, or -1 when there is no battery (acpi_battery(4)).
     Q_PROPERTY(int battery READ battery NOTIFY changed)
-    // On AC power and not full (hw.acpi.acline).
+    // Plugged in (hw.acpi.acline), and plugged in and not full.
+    Q_PROPERTY(bool onAC READ onAC NOTIFY changed)
     Q_PROPERTY(bool charging READ charging NOTIFY changed)
     // Master volume in percent (sound(4) mixer), or -1 without a mixer.
     Q_PROPERTY(int volume READ volume NOTIFY changed)
@@ -30,6 +31,7 @@ public:
     explicit System(QObject *parent = nullptr);
 
     int battery() const { return m_battery; }
+    bool onAC() const { return m_onAC; }
     bool charging() const { return m_charging; }
     int volume() const { return m_volume; }
     int brightness() const { return m_brightness; }
@@ -52,11 +54,14 @@ signals:
 
 private:
     void readWifi();
+    void readPower();
 
     int m_battery = -1;
+    bool m_onAC = false;
     bool m_charging = false;
     int m_volume = -1;
     int m_brightness = -1;
     QString m_wifiNetwork;
     QTimer m_timer;
+    QTimer m_powerTimer;
 };

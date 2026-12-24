@@ -69,6 +69,11 @@ System::System(QObject *parent)
     m_timer.setInterval(30 * 1000);
     connect(&m_timer, &QTimer::timeout, this, &System::refresh);
     m_timer.start();
+    // Plugging in the charger should show within a moment: two sysctls
+    // every couple of seconds cost next to nothing.
+    m_powerTimer.setInterval(2 * 1000);
+    connect(&m_powerTimer, &QTimer::timeout, this, &System::readPower);
+    m_powerTimer.start();
     refresh();
 }
 
@@ -80,18 +85,30 @@ QString System::userName() const
 void System::refresh()
 {
 #ifdef __FreeBSD__
-    const int battery = sysctlInt("hw.acpi.battery.life", -1);
-    const bool charging = battery >= 0 && battery < 100 && sysctlInt("hw.acpi.acline", 0) == 1;
+    readPower();
     const int volume = readVolume();
     const int brightness = readBrightness();
-    if (battery != m_battery || charging != m_charging || volume != m_volume || brightness != m_brightness) {
-        m_battery = battery;
-        m_charging = charging;
+    if (volume != m_volume || brightness != m_brightness) {
         m_volume = volume;
         m_brightness = brightness;
         emit changed();
     }
     readWifi();
+#endif
+}
+
+void System::readPower()
+{
+#ifdef __FreeBSD__
+    const int battery = sysctlInt("hw.acpi.battery.life", -1);
+    const bool onAC = battery >= 0 && sysctlInt("hw.acpi.acline", 0) == 1;
+    const bool charging = onAC && battery < 100;
+    if (battery != m_battery || onAC != m_onAC || charging != m_charging) {
+        m_battery = battery;
+        m_onAC = onAC;
+        m_charging = charging;
+        emit changed();
+    }
 #endif
 }
 
