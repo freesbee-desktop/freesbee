@@ -17,7 +17,8 @@ Window {
 
     BottomPanel {
         anchors.fill: parent
-        // TODO: open the app grid in its own layer-shell window (AppGrid.qml).
-        onLaunch: app => System.launch(app.command)
+        appGridOpen: ShellState.appGridOpen
+        onAppsClicked: ShellState.appGridOpen = !ShellState.appGridOpen
+        onLaunch: app => Apps.launch(app)
     }
 }

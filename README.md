@@ -48,10 +48,13 @@ freesbee/
 ├── shell/                    # Freesbee.Shell (desktop, bars, app grid) and freesbee-shell
 │   ├── main.cpp              # loads the desktop and the bars and puts them on layer-shell layers
 │   ├── system.h/.cpp         # bridge to FreeBSD (battery via sysctl, launching apps)
+│   ├── desktopentries.h/.cpp # the installed apps, read from their .desktop files
 │   ├── TopPanel.qml          # top bar: Freesbee's mark, focused app's menus, status icons, clock
 │   ├── BottomPanel.qml       # bottom bar: Apps, open apps, Show Desktop
 │   ├── WorkspaceSwitcher.qml # workspace buttons at the right of the bottom bar
-│   ├── AppGrid.qml           # full-screen grid of installed apps
+│   ├── AppGrid.qml           # full-screen grid of installed apps: search, categories
+│   ├── AppGridWindow.qml     # layer-shell window for the app grid, opened by the Apps button
+│   ├── ShellState.qml        # state shared by the shell's windows (app grid open)
 │   ├── AppIcon.qml           # an app's rounded icon, used in the grid and bars
 │   ├── Desktop.qml           # background-layer window: wallpaper and desktop shortcuts
 │   ├── DesktopIcons.qml      # the column of desktop shortcuts
@@ -60,7 +63,7 @@ freesbee/
 │   ├── Tagline.qml           # the wallpaper's art: the bee and the tagline, centered
 │   ├── QuickSettings.qml     # the panel under the top bar's status icons
 │   ├── QuickToggle.qml       # one toggle tile in quick settings
-│   ├── Apps.qml              # the app catalog (fixed list until .desktop files are read)
+│   ├── Apps.qml              # the app catalog: installed apps, or a fixed sample in the preview
 │   ├── TopBar.qml            # layer-shell window for the top panel
 │   └── BottomBar.qml         # layer-shell window for the bottom panel
 ├── apps/calculator/          # freesbee-calculator
@@ -144,6 +147,14 @@ labwc: `freesbee-session -d` logs debug output.
 
 **Inside another desktop (development):** if LayerShellQt is not found at build
 time, the bars open as plain windows at the top and bottom of the screen.
+
+**App grid:** the Apps button opens every installed app, read from the
+`.desktop` files in `$XDG_DATA_HOME/applications` and each
+`$XDG_DATA_DIRS/applications`; apps installed with `pkg` show up without a
+restart. Type to search (name and keywords), Enter starts the first result,
+Escape closes. `freesbee-shell --app-grid` opens it at start. The desktop
+preview shows a fixed sample of apps instead, so its screenshots do not depend
+on the machine.
 
 **Desktop preview:** `build/tools/desktop-preview/freesbee-preview` shows the
 whole desktop (wallpaper, bars, an app window) in one 1440×900 window, built

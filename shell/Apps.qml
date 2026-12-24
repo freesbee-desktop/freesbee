@@ -2,8 +2,10 @@ pragma Singleton
 import QtQuick
 import Freesbee.UI
 
-// The apps the shell knows about: app grid, bottom bar and desktop shortcuts.
-// TODO: read the installed .desktop files (XDG) instead of this fixed list.
+// The apps the shell knows about, for the app grid and the bottom bar.
+// In freesbee-shell they are the installed apps (DesktopEntries, from the
+// .desktop files). The desktop preview never scans, so there `all` is the
+// fixed list below, which keeps its screenshots the same on every machine.
 QtObject {
     id: apps
 
@@ -28,7 +30,8 @@ QtObject {
         { id: "system",      name: qsTr("System") }
     ]
 
-    readonly property var all: [
+    // The preview's apps. icon is a Phosphor glyph drawn on a tile in tint.
+    readonly property var sample: [
         { id: "browser",    name: qsTr("Browser"),           category: "internet",    icon: Icons.globe,          tint: tints.blue,   command: "firefox" },
         { id: "mail",       name: qsTr("Mail"),              category: "internet",    icon: Icons.envelopeSimple, tint: tints.teal,   command: "thunderbird" },
         { id: "terminal",   name: qsTr("Terminal"),          category: "development", icon: Icons.terminalWindow, tint: tints.slate,  command: "foot" },
@@ -48,13 +51,41 @@ QtObject {
         { id: "monitor",    name: qsTr("System Monitor"),    category: "system",      icon: Icons.pulse,          tint: tints.pink,   command: "freesbee-monitor" }
     ]
 
+    // Glyph and tint for installed apps without an icon file, by category.
+    readonly property var fallbacks: ({
+        internet:    { icon: Icons.globe,    tint: tints.blue },
+        development: { icon: Icons.code,     tint: tints.violet },
+        office:      { icon: Icons.fileText, tint: tints.amber },
+        multimedia:  { icon: Icons.image,    tint: tints.pink },
+        system:      { icon: Icons.gear,     tint: tints.gray },
+        "":          { icon: Icons.cube,     tint: tints.slate }
+    })
+
+    readonly property var installed: DesktopEntries.apps.map(app => {
+        const look = fallbacks[app.category] ?? fallbacks[""]
+        return Object.assign({ icon: look.icon, tint: look.tint }, app)
+    })
+
+    readonly property var all: installed.length > 0 ? installed : sample
+
     function byId(id) {
         return all.find(app => app.id === id)
     }
 
     function filtered(category, query) {
         const q = query.trim().toLowerCase()
+        const matches = app => app.name.toLowerCase().includes(q)
+            || (app.keywords ?? []).some(k => k.toLowerCase().includes(q))
         return all.filter(app => (category === "all" || app.category === category)
-                                 && (q === "" || app.name.toLowerCase().includes(q)))
+                                 && (q === "" || matches(app)))
+    }
+
+    // Starts an app: its argument list when it came from a .desktop file,
+    // otherwise its command line.
+    function launch(app) {
+        if (app.argv)
+            System.run(app.argv)
+        else
+            System.launch(app.command)
     }
 }

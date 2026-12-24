@@ -8,20 +8,20 @@ Column {
 
     property bool onLight: false      // dark labels for light backgrounds
 
-    // Double-click on a shortcut; app is the Apps entry it opens, or
-    // undefined when there is nothing to open yet.
-    signal activated(var app)
+    // Double-click on a shortcut; command is the program it opens, or ""
+    // when there is nothing to open yet.
+    signal activated(string command)
 
     spacing: 14
 
     Repeater {
         model: [
-            { name: qsTr("Home"),      icon: Icons.house,          tint: Apps.tints.blue,   app: "files" },
-            { name: qsTr("Documents"), icon: Icons.fileText,       tint: Apps.tints.amber,  app: "" },
-            { name: qsTr("Terminal"),  icon: Icons.terminalWindow, tint: Apps.tints.slate,  app: "terminal" },
-            { name: qsTr("Packages"),  icon: Icons.cube,           tint: Apps.tints.teal,   app: "packages" },
-            { name: qsTr("Settings"),  icon: Icons.gear,           tint: Apps.tints.violet, app: "settings" },
-            { name: qsTr("Trash"),     icon: Icons.trash,          tint: Apps.tints.gray,   app: "" }
+            { name: qsTr("Home"),      icon: Icons.house,          tint: Apps.tints.blue,   command: "pcmanfm-qt" },
+            { name: qsTr("Documents"), icon: Icons.fileText,       tint: Apps.tints.amber,  command: "" },
+            { name: qsTr("Terminal"),  icon: Icons.terminalWindow, tint: Apps.tints.slate,  command: "foot" },
+            { name: qsTr("Packages"),  icon: Icons.cube,           tint: Apps.tints.teal,   command: "freesbee-packages" },
+            { name: qsTr("Settings"),  icon: Icons.gear,           tint: Apps.tints.violet, command: "freesbee-settings" },
+            { name: qsTr("Trash"),     icon: Icons.trash,          tint: Apps.tints.gray,   command: "" }
         ]
 
         delegate: DesktopIcon {
@@ -30,7 +30,7 @@ Column {
             icon: modelData.icon
             tint: modelData.tint
             onLight: root.onLight
-            onActivated: root.activated(modelData.app !== "" ? Apps.byId(modelData.app) : undefined)
+            onActivated: root.activated(modelData.command)
         }
     }
 }

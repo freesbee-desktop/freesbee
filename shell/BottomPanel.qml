@@ -19,6 +19,8 @@ Rectangle {
     property bool desktopShown: false
 
     signal launch(var app)
+    // The Apps button: the owner opens or closes the app grid (appGridOpen).
+    signal appsClicked()
 
     implicitHeight: 56
     color: Theme.panel
@@ -37,7 +39,7 @@ Rectangle {
         text: qsTr("Apps")
         iconName: Icons.dotsNine
         variant: root.appGridOpen ? Button.Variant.Filled : Button.Variant.Ghost
-        onClicked: root.appGridOpen = !root.appGridOpen
+        onClicked: root.appsClicked()
     }
 
     Row {
@@ -64,6 +66,7 @@ Rectangle {
                     size: 40
                     icon: pin.modelData.icon
                     tint: pin.modelData.tint
+                    source: pin.modelData.iconSource ?? ""
                 }
 
                 Rectangle {

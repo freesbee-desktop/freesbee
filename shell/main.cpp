@@ -5,6 +5,8 @@
 
 #include <freesbee/application.h>
 
+#include "desktopentries.h"
+
 #ifdef FREESBEE_HAVE_LAYERSHELL
 #include <LayerShellQt/Window>
 #endif
@@ -25,16 +27,18 @@ using Layer = LayerShellQt::Window;
 
 // Puts the window on a layer-shell layer, attached to the given screen edges.
 // A positive exclusive zone reserves that much space at the edge, so other
-// windows do not go underneath; -1 covers the whole screen, even the space
-// reserved by others. Must happen before the window is shown.
+// windows do not go underneath; 0 keeps the window out of the space others
+// reserved; -1 covers the whole screen, even that space.
+// Must happen before the window is shown.
 void pin(QQuickWindow *window, Layer::Layer layer, Layer::Anchors edges, int exclusiveZone,
-         const QString &scope)
+         const QString &scope,
+         Layer::KeyboardInteractivity keyboard = Layer::KeyboardInteractivityNone)
 {
     auto *surface = Layer::get(window);
     surface->setLayer(layer);
     surface->setAnchors(edges);
     surface->setExclusiveZone(exclusiveZone);
-    surface->setKeyboardInteractivity(Layer::KeyboardInteractivityNone);
+    surface->setKeyboardInteractivity(keyboard);
     surface->setScope(scope);
 }
 #endif
@@ -50,9 +54,14 @@ int main(int argc, char *argv[])
     QQmlApplicationEngine engine;
     Freesbee::prepareEngine(engine);
 
+    // The installed apps, before any window reads them (Apps.qml).
+    engine.singletonInstance<DesktopEntries *>("Freesbee.Shell", "DesktopEntries")->scan();
+
     QQuickWindow *topBar = load(engine, "TopBar");
     QQuickWindow *bottomBar = load(engine, "BottomBar");
-    if (!topBar || !bottomBar)
+    // Hidden until the Apps button opens it (ShellState.appGridOpen).
+    QQuickWindow *appGrid = load(engine, "AppGridWindow");
+    if (!topBar || !bottomBar || !appGrid)
         return 1;
 
     const QRect screen = app.primaryScreen()->geometry();
@@ -64,6 +73,10 @@ int main(int argc, char *argv[])
     const auto bottom = Layer::Anchors(Layer::AnchorBottom | Layer::AnchorLeft | Layer::AnchorRight);
     pin(topBar, Layer::LayerTop, top, topBar->height(), QStringLiteral("freesbee-top-bar"));
     pin(bottomBar, Layer::LayerTop, bottom, bottomBar->height(), QStringLiteral("freesbee-bottom-bar"));
+    // Between the bars, with the keyboard while open.
+    appGrid->setGeometry(screen);
+    pin(appGrid, Layer::LayerTop, Layer::Anchors(top | Layer::AnchorBottom), 0,
+        QStringLiteral("freesbee-app-grid"), Layer::KeyboardInteractivityExclusive);
 
     // The desktop (wallpaper and shortcuts) behind every window. Only with
     // layer-shell: inside another desktop it would cover everything.
@@ -79,10 +92,16 @@ int main(int argc, char *argv[])
     // Development mode: plain windows, placed by hand.
     topBar->setPosition(screen.topLeft());
     bottomBar->setPosition(screen.left(), screen.bottom() - bottomBar->height() + 1);
+    appGrid->setGeometry(screen.left(), screen.top() + topBar->height(), screen.width(),
+                         screen.height() - topBar->height() - bottomBar->height());
 #endif
 
     topBar->show();
     bottomBar->show();
+
+    // --app-grid opens the app grid at start, for screenshots and the smoke test.
+    if (app.arguments().contains(QStringLiteral("--app-grid")))
+        engine.singletonInstance<QObject *>("Freesbee.Shell", "ShellState")->setProperty("appGridOpen", true);
 
     return app.exec();
 }

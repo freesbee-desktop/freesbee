@@ -3,7 +3,7 @@
 
 qt_add_library(FreesbeeShell STATIC)
 
-set_source_files_properties(Apps.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+set_source_files_properties(Apps.qml ShellState.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
 qt_add_qml_module(FreesbeeShell
     URI Freesbee.Shell
@@ -12,6 +12,8 @@ qt_add_qml_module(FreesbeeShell
     DEPENDENCIES TARGET FreesbeeUI
     QML_FILES
         Apps.qml
+        ShellState.qml
+        AppGridWindow.qml
         AppIcon.qml
         AppGrid.qml
         DesktopIcon.qml
@@ -29,6 +31,8 @@ qt_add_qml_module(FreesbeeShell
     SOURCES
         system.h
         system.cpp
+        desktopentries.h
+        desktopentries.cpp
 )
 
 target_link_libraries(FreesbeeShell PUBLIC Qt6::Gui Qt6::Quick FreesbeeUI::FreesbeeUI)

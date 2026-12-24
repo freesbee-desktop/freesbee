@@ -21,6 +21,9 @@ public:
 
     // Starts a program from a command line ("foot", "firefox --new-window").
     Q_INVOKABLE bool launch(const QString &command);
+    // Starts a program from its argument list (program first), as read from a
+    // .desktop file: no splitting, so arguments with spaces stay whole.
+    Q_INVOKABLE bool run(const QStringList &argv);
 
 signals:
     void batteryChanged();

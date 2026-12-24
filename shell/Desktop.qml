@@ -27,9 +27,9 @@ Window {
         x: 20
         y: desktop.topInset + 20
         onLight: wallpaper.light
-        onActivated: app => {
-            if (app)
-                System.launch(app.command)
+        onActivated: command => {
+            if (command !== "")
+                System.launch(command)
         }
     }
 }

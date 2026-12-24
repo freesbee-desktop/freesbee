@@ -44,4 +44,16 @@ run show-desktop     "$preview" --show-desktop
 run calculator       "$build/apps/calculator/freesbee-calculator"
 run hello            "$build/examples/hello-freesbee/hello-freesbee"
 
+# The real shell with its app grid open, reading .desktop files: the ones of
+# the apps built here, plus one whose program is missing (must not show up).
+data=$(mktemp -d)
+mkdir -p "$data/applications" "$data/icons/hicolor/scalable/apps"
+cp apps/calculator/freesbee-calculator.desktop examples/hello-freesbee/hello-freesbee.desktop "$data/applications/"
+cp apps/calculator/freesbee-calculator.svg examples/hello-freesbee/hello-freesbee.svg "$data/icons/hicolor/scalable/apps/"
+printf '[Desktop Entry]\nType=Application\nName=Missing\nExec=freesbee-missing-program\n' > "$data/applications/missing.desktop"
+run shell-app-grid env XDG_DATA_HOME="$data/none" XDG_DATA_DIRS="$data" \
+    PATH="$build/apps/calculator:$build/examples/hello-freesbee:$PATH" \
+    "$build/shell/freesbee-shell" --app-grid
+rm -rf "$data"
+
 exit $failed

@@ -1,5 +1,6 @@
 #include "system.h"
 
+#include <QDir>
 #include <QProcess>
 
 #ifdef __FreeBSD__
@@ -34,9 +35,13 @@ void System::refresh()
 
 bool System::launch(const QString &command)
 {
-    QStringList parts = QProcess::splitCommand(command);
-    if (parts.isEmpty())
+    return run(QProcess::splitCommand(command));
+}
+
+bool System::run(const QStringList &argv)
+{
+    if (argv.isEmpty())
         return false;
-    const QString program = parts.takeFirst();
-    return QProcess::startDetached(program, parts);
+    // Apps start in the home directory, not wherever the shell was started.
+    return QProcess::startDetached(argv.first(), argv.mid(1), QDir::homePath());
 }
