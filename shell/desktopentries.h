@@ -20,7 +20,8 @@ class DesktopEntries : public QObject
 
     // One map per app, sorted by name: id, name, comment, keywords,
     // category (Apps.categories id, or "" when none fits), iconSource (file
-    // URL, or empty when no icon was found), command and argv (program and
+    // URL, or empty when no icon was found), wmClass (StartupWMClass, which
+    // some apps use as their window's app id), command and argv (program and
     // arguments, field codes removed).
     Q_PROPERTY(QVariantList apps READ apps NOTIFY appsChanged)
 

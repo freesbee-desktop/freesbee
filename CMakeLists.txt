@@ -35,6 +35,15 @@ qt_standard_project_setup(REQUIRES 6.5)
 if(QT_KNOWN_POLICY_QTP0005)
     qt_policy(SET QTP0005 NEW)
 endif()
+# Optional: D-Bus for app menus in the top bar, Wayland client for the shell's
+# window list and workspaces. Found here so every target that links them
+# (the shell, and the preview through it) sees the same imported targets.
+find_package(Qt6 QUIET COMPONENTS DBus WaylandClient)
+# Protocol code generated for the shell stays private to it (known once the
+# Wayland client is found).
+if(QT_KNOWN_POLICY_QTP0006)
+    qt_policy(SET QTP0006 NEW)
+endif()
 
 # ---------------------------------------------------------------- Mahina
 option(FREESBEE_USE_SYSTEM_MAHINA "Use an installed Mahina (find_package) instead of fetching it" OFF)

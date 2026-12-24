@@ -33,6 +33,18 @@ else()
     )
 endif()
 
+# Menus in the top bar (MenuExport): over D-Bus when Qt has it.
+target_sources(FreesbeeUI PRIVATE
+    include/freesbee/dbus.h
+    menus/menuexport.h
+    menus/menuexport.cpp)
+if(Qt6DBus_FOUND)
+    target_link_libraries(FreesbeeUI PRIVATE Qt6::DBus)
+    target_compile_definitions(FreesbeeUI PRIVATE FREESBEE_HAVE_DBUS)
+else()
+    message(STATUS "freesbee: Qt D-Bus NOT found, app menus stay out of the top bar")
+endif()
+
 # Only FREESBEE_UI_EXPORT functions and the QML registration are exported, as in
 # Mahina: the QML compiled to C++ would otherwise export thousands of symbols
 # the dynamic loader has to read at every start.
@@ -40,7 +52,8 @@ set_target_properties(FreesbeeUI PROPERTIES
     CXX_VISIBILITY_PRESET   hidden
     VISIBILITY_INLINES_HIDDEN ON)
 
-target_include_directories(FreesbeeUI PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/probes)
+target_include_directories(FreesbeeUI PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include
+    PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/probes ${CMAKE_CURRENT_SOURCE_DIR}/menus)
 
 # ---------------------------------------------------------------- DTrace
 # The probe sites (probes/sites.cpp) are an object library of their own,

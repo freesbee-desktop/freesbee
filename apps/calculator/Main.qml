@@ -8,6 +8,7 @@ FreesbeeWindow {
     minimumHeight: view.implicitHeight
     visible: true
     title: qsTr("Calculator")
+    menus: view.menus
 
     CalculatorView {
         id: view

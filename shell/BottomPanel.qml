@@ -10,17 +10,19 @@ Rectangle {
     id: root
 
     property bool appGridOpen: false
-    // TODO: fill both from the foreign-toplevel protocol.
+    // App ids of the open apps, and the focused one (in freesbee-shell, from
+    // the compositor's window list).
     property var running: []
     property string active: ""
+    property int workspaceCount: 4
     property int workspace: 0
-    // TODO: minimize and restore through foreign-toplevel, remembering which
-    // windows this minimized; also on Super+D.
     property bool desktopShown: false
 
     signal launch(var app)
-    // The Apps button: the owner opens or closes the app grid (appGridOpen).
+    // The owner acts on these and updates the properties above.
     signal appsClicked()
+    signal showDesktopClicked()
+    signal workspaceClicked(int index)
 
     implicitHeight: 56
     color: Theme.panel
@@ -48,8 +50,7 @@ Rectangle {
 
         Repeater {
             model: root.running
-                .map(id => Apps.byId(id))
-                .filter(app => app !== undefined)
+                .map(id => Apps.forWindow(id))
 
             delegate: Column {
                 id: pin
@@ -95,7 +96,7 @@ Rectangle {
             iconName: Icons.desktop
             variant: root.desktopShown ? Button.Variant.Filled : Button.Variant.Ghost
             Accessible.name: root.desktopShown ? qsTr("Restore Windows") : qsTr("Show Desktop")
-            onClicked: root.desktopShown = !root.desktopShown
+            onClicked: root.showDesktopClicked()
         }
 
         // Keeps Show Desktop from reading as one more workspace tile.
@@ -108,8 +109,9 @@ Rectangle {
 
         WorkspaceSwitcher {
             anchors.verticalCenter: parent.verticalCenter
+            count: root.workspaceCount
             current: root.workspace
-            onActivated: index => root.workspace = index
+            onActivated: index => root.workspaceClicked(index)
         }
     }
 }

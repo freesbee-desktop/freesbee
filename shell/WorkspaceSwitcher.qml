@@ -4,7 +4,8 @@ import Freesbee.UI
 // Workspace buttons for the bottom bar: one small tile per workspace, the
 // current one filled. Mahina's SegmentedControl draws a single pill, which
 // reads as a setting rather than as places to go, so the shell has its own.
-// TODO: follow labwc's workspaces (ext-workspace protocol) instead of `count`.
+// The owner sets count and current (in freesbee-shell, from labwc's
+// workspaces) and switches on activated.
 Row {
     id: root
 
@@ -49,10 +50,7 @@ Row {
 
             HoverHandler { id: hover }
             TapHandler {
-                onTapped: {
-                    root.current = tile.index
-                    root.activated(tile.index)
-                }
+                onTapped: root.activated(tile.index)
             }
         }
     }

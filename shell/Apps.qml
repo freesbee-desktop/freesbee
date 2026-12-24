@@ -68,6 +68,16 @@ QtObject {
 
     readonly property var all: installed.length > 0 ? installed : sample
 
+    // The entry for a window's app id: by .desktop file id, then by
+    // StartupWMClass, ignoring case; an app without a .desktop file gets a
+    // plain entry named after its app id.
+    function forWindow(appId) {
+        const id = appId.toLowerCase()
+        return all.find(app => app.id.toLowerCase() === id)
+            ?? all.find(app => (app.wmClass ?? "").toLowerCase() === id)
+            ?? { id: appId, name: appId, icon: fallbacks[""].icon, tint: fallbacks[""].tint }
+    }
+
     function byId(id) {
         return all.find(app => app.id === id)
     }

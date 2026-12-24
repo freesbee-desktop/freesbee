@@ -6,15 +6,16 @@ import Freesbee.UI
 Rectangle {
     id: root
 
-    // TODO: name of the focused app (foreign-toplevel protocol).
+    // The focused app's name (in freesbee-shell, from the compositor).
     property string appName: qsTr("Freesbee")
     property int battery: -1              // percent; -1 hides it
     property date now: new Date()
     property bool live: true              // false keeps `now` fixed (previews)
     property bool quickSettingsOpen: false
     // Menus of the focused app, in Mahina MenuBar's format, shown after its name.
-    // TODO: get them from the focused app (a freesbee app protocol, or KDE's
-    // appmenu D-Bus interface for Qt and KDE apps).
+    // TopBar builds them from what the app sent and a Window menu.
+    // TODO: menus of Qt and KDE apps (dbusmenu), once labwc can tell which
+    // window they belong to (notes: app integration).
     property var menus: []
     property alias activeMenu: menuBar.activeMenu
 
@@ -59,8 +60,7 @@ Rectangle {
 
         // MenuBar puts its click-outside-to-close area in its parent, with
         // anchors.fill, which a Row does not allow; this Item is that parent.
-        // TODO: in freesbee-shell, open menus in a popup so clicking anywhere
-        // on screen closes them.
+        // In freesbee-shell, TopBar closes menus on clicks elsewhere.
         Item {
             width: menuBar.implicitWidth
             height: 24

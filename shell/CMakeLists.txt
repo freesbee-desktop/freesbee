@@ -33,9 +33,35 @@ qt_add_qml_module(FreesbeeShell
         system.cpp
         desktopentries.h
         desktopentries.cpp
+        windows.h
+        windows.cpp
+        workspaces.h
+        workspaces.cpp
+        shellmenus.h
+        shellmenus.cpp
 )
 
 target_link_libraries(FreesbeeShell PUBLIC Qt6::Gui Qt6::Quick FreesbeeUI::FreesbeeUI)
+
+# Windows and workspaces come from the compositor over Wayland protocols
+# (protocols/, copied from wlr-protocols and wayland-protocols). Without Qt's
+# Wayland client the lists stay empty, as in the desktop preview.
+if(Qt6WaylandClient_FOUND)
+    enable_language(C)  # wayland-scanner writes the protocol code in C
+    qt6_generate_wayland_protocol_client_sources(FreesbeeShell FILES
+        ${CMAKE_CURRENT_SOURCE_DIR}/protocols/wlr-foreign-toplevel-management-unstable-v1.xml
+        ${CMAKE_CURRENT_SOURCE_DIR}/protocols/ext-workspace-v1.xml)
+    target_link_libraries(FreesbeeShell PUBLIC Qt6::WaylandClient)
+    target_compile_definitions(FreesbeeShell PRIVATE FREESBEE_HAVE_WAYLAND)
+else()
+    message(STATUS "freesbee: Qt Wayland client NOT found, the shell will not see windows or workspaces")
+endif()
+
+# App menus in the top bar arrive over D-Bus (ShellMenus).
+if(Qt6DBus_FOUND)
+    target_link_libraries(FreesbeeShell PUBLIC Qt6::DBus)
+    target_compile_definitions(FreesbeeShell PRIVATE FREESBEE_HAVE_DBUS)
+endif()
 
 add_library(FreesbeeShell_All INTERFACE)
 target_link_libraries(FreesbeeShell_All INTERFACE FreesbeeShell FreesbeeShellplugin FreesbeeShellplugin_init)

@@ -325,6 +325,7 @@ void DesktopEntries::scan()
                 {QStringLiteral("keywords"), splitList(localized(entry, QStringLiteral("Keywords")))},
                 {QStringLiteral("category"), category(splitList(entry.value(QStringLiteral("Categories"))))},
                 {QStringLiteral("iconSource"), icon.isEmpty() ? QString() : QUrl::fromLocalFile(icon).toString()},
+                {QStringLiteral("wmClass"), entry.value(QStringLiteral("StartupWMClass"))},
                 {QStringLiteral("command"), argv.join(u' ')},
                 {QStringLiteral("argv"), argv},
             };

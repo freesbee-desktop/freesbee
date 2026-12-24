@@ -49,6 +49,10 @@ freesbee/
 │   ├── main.cpp              # loads the desktop and the bars and puts them on layer-shell layers
 │   ├── system.h/.cpp         # bridge to FreeBSD (battery via sysctl, launching apps)
 │   ├── desktopentries.h/.cpp # the installed apps, read from their .desktop files
+│   ├── windows.h/.cpp        # open windows from labwc (foreign-toplevel): focus, minimize, Show Desktop
+│   ├── workspaces.h/.cpp     # labwc's workspaces (ext-workspace)
+│   ├── shellmenus.h/.cpp     # app menus for the top bar, received over D-Bus
+│   ├── protocols/            # Wayland protocol files (wlr-protocols, wayland-protocols)
 │   ├── TopPanel.qml          # top bar: Freesbee's mark, focused app's menus, status icons, clock
 │   ├── BottomPanel.qml       # bottom bar: Apps, open apps, Show Desktop
 │   ├── WorkspaceSwitcher.qml # workspace buttons at the right of the bottom bar
@@ -84,7 +88,7 @@ The rules that keep this layout working are in [docs/architecture.md](docs/archi
 
 ```sh
 pkg install cmake ninja git qt6-base qt6-declarative labwc seatd foot dejavu
-pkg install plasma6-layer-shell-qt
+pkg install qt6-wayland plasma6-layer-shell-qt
 ```
 
 To run the session on real hardware, set up the graphics driver and seatd
@@ -148,6 +152,15 @@ labwc: `freesbee-session -d` logs debug output.
 **Inside another desktop (development):** if LayerShellQt is not found at build
 time, the bars open as plain windows at the top and bottom of the screen.
 
+**Windows and workspaces:** the bottom bar shows the open apps (click one to
+focus it, or to minimize it when it has focus), Show Desktop minimizes every
+window and a second click brings them back, and the workspace tiles follow
+labwc's workspaces (Super+1..4 too). The top bar shows the focused app's name
+and menus: the ones a FreesbeeUI app sends, then a Window menu (Minimize,
+Zoom, Close) that every app gets. These come from labwc over Wayland
+protocols (foreign-toplevel, ext-workspace), so they need a build with Qt's
+Wayland client (`qt6-wayland`).
+
 **App grid:** the Apps button opens every installed app, read from the
 `.desktop` files in `$XDG_DATA_HOME/applications` and each
 `$XDG_DATA_DIRS/applications`; apps installed with `pkg` show up without a
@@ -190,9 +203,10 @@ QT_QPA_PLATFORM=offscreen FREESBEE_SCREENSHOT=shots ./build/examples/hello-frees
 Start from [`examples/hello-freesbee`](examples/hello-freesbee). In short:
 
 1. **QML:** `import Freesbee.UI` and use `FreesbeeWindow` as the root.
-2. **C++:** call `Freesbee::prepareEngine(engine)` before loading QML, and set `setDesktopFileName()` to your `.desktop` name.
-3. **CMake:** link `FreesbeeUI::FreesbeeUI`. Outside the freesbee tree, the example's CMakeLists fetches freesbee with FetchContent.
-4. **Desktop integration:** install a `.desktop` file and an SVG icon (hicolor theme) so the app shows up in the app grid.
+2. **C++:** call `Freesbee::prepareEngine(engine)` before loading QML, and set `setDesktopFileName()` to your `.desktop` name: it is the window's app id, which the shell uses to match the window to the app.
+3. **Menus:** set `menus` on `FreesbeeWindow` (Mahina `MenuBar` format, with an `action` function per item). While the window has focus, freesbee-shell shows them in the top bar, over D-Bus.
+4. **CMake:** link `FreesbeeUI::FreesbeeUI`. Outside the freesbee tree, the example's CMakeLists fetches freesbee with FetchContent.
+5. **Desktop integration:** install a `.desktop` file and an SVG icon (hicolor theme) so the app shows up in the app grid.
 
 Freesbee's own apps share Mahina and FreesbeeUI as shared libraries, installed privately in `lib/freesbee/` (`FREESBEE_SHARED`, on by default). An app that fetches freesbee into its own build gets both as static libraries instead, so it is self-contained and needs nothing installed beside it. Installing FreesbeeUI system-wide (`find_package(FreesbeeUI)`) will come later, following Mahina's `Mahina::All` recipe.
 
