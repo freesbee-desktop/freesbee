@@ -1,0 +1,8 @@
+# Default apps in a freesbee session (freedesktop "Association between MIME
+# types and applications"). xdg-open reads it because XDG_CURRENT_DESKTOP
+# starts with "freesbee"; the user's own ~/.config/mimeapps.list still wins.
+#
+# pcmanfm-qt is the file manager until freesbee has its own (notes: files).
+[Default Applications]
+inode/directory=pcmanfm-qt.desktop
+x-scheme-handler/trash=pcmanfm-qt.desktop

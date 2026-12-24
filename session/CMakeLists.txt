@@ -1,6 +1,6 @@
 # The freesbee session: freesbee-session (starts labwc with freesbee's
 # configuration), its entry for display managers, the labwc configuration, the
-# labwc theme and the Inter font.
+# labwc theme, the default apps and the Inter font.
 
 include(GNUInstallDirs)
 
@@ -23,6 +23,11 @@ install(PROGRAMS ${_labwc}/autostart
 # under $XDG_DATA_DIRS/themes, which freesbee-session points at this prefix.
 install(FILES ${PROJECT_SOURCE_DIR}/config/labwc-theme/themerc
     DESTINATION ${CMAKE_INSTALL_DATADIR}/themes/freesbee/labwc)
+
+# Default apps (the file manager) for xdg-open, which looks for
+# freesbee-mimeapps.list under $XDG_DATA_DIRS/applications.
+install(FILES ${PROJECT_SOURCE_DIR}/config/mime/freesbee-mimeapps.list
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 
 # Inter, for labwc's window titles, menus and window switcher (rc.xml). The
 # apps load it from Mahina's resources, but labwc only sees installed fonts,

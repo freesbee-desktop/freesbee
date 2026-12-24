@@ -319,8 +319,10 @@ bool DesktopFolder::open(const QString &key)
     const QString path = filePath(key);
     if (path.isEmpty())
         return false;
+    // The trash as a trash (restore, empty), not as the folder it keeps
+    // files in: the file manager handles trash:/// (freesbee-mimeapps.list).
     if (key == trashKey)
-        QDir().mkpath(path);
+        return xdgOpen(QStringLiteral("trash:///"));
     const QFileInfo info(path);
     if (key.endsWith(QLatin1String(".desktop")) && info.isFile()) {
         if (!isTrusted(info))

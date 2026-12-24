@@ -81,7 +81,8 @@ freesbee/
 ├── examples/hello-freesbee/  # the smallest Freesbee app: copy it to start one
 ├── session/                  # freesbee-session and its entry for display managers
 ├── config/labwc/             # compositor configuration (labwc), installed for freesbee-session
-└── config/labwc-theme/       # labwc theme: window frames, menus, window switcher
+├── config/labwc-theme/       # labwc theme: window frames, menus, window switcher
+└── config/mime/              # the session's default apps (file manager) for xdg-open
 ```
 
 The rules that keep this layout working are in [docs/architecture.md](docs/architecture.md).
@@ -89,7 +90,7 @@ The rules that keep this layout working are in [docs/architecture.md](docs/archi
 ## Dependencies (FreeBSD)
 
 ```sh
-pkg install cmake ninja git qt6-base qt6-declarative labwc seatd foot dejavu xdg-utils
+pkg install cmake ninja git qt6-base qt6-declarative labwc seatd foot dejavu xdg-utils pcmanfm-qt
 pkg install qt6-wayland plasma6-layer-shell-qt
 ```
 
@@ -178,7 +179,10 @@ on the machine.
 **Desktop:** shows the files in your desktop folder (`XDG_DESKTOP_DIR`,
 usually `~/Desktop`) plus Home and Trash. Double-click opens an item: apps
 start, folders and files open in their default app through `xdg-open`
-(`xdg-utils`). Right-click an app in the app grid and pick **Add to Desktop**
+(`xdg-utils`). Until freesbee has its own file manager, the session makes
+`pcmanfm-qt` the default for folders and the Trash
+(`share/applications/freesbee-mimeapps.list`); your own
+`~/.config/mimeapps.list` still wins. Right-click an app in the app grid and pick **Add to Desktop**
 to put a shortcut there (a link to its `.desktop` file); right-click an item on
 the desktop to remove a shortcut, move a file to the Trash (with Undo), or hide
 Home or Trash. Icon positions are kept in `~/.local/state/freesbee/desktop.json`,
