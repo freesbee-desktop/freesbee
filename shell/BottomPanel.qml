@@ -2,18 +2,17 @@ import QtQuick
 import Freesbee.UI
 
 // Contents of the bottom bar: Apps button, open apps and workspaces.
-// Only open apps are shown: apps are launched from the app grid or the desktop.
-// The dot marks the focused app. Show Desktop minimizes every window; a second
-// click brings back the ones it minimized.
+// Only open apps are shown, so there is no open-app marker: apps are launched
+// from the app grid or the desktop. Show Desktop minimizes every window; a
+// second click brings back the ones it minimized.
 // BottomBar puts it in a layer-shell window; the desktop preview uses it directly.
 Rectangle {
     id: root
 
     property bool appGridOpen: false
-    // App ids of the open apps, and the focused one (in freesbee-shell, from
-    // the compositor's window list).
+    // App ids of the open apps (in freesbee-shell, from the compositor's
+    // window list).
     property var running: []
-    property string active: ""
     property int workspaceCount: 4
     property int workspace: 0
     property bool desktopShown: false
@@ -52,12 +51,13 @@ Rectangle {
             model: root.running
                 .map(id => Apps.forWindow(id))
 
-            delegate: Column {
+            delegate: Item {
                 id: pin
 
                 required property var modelData
 
-                spacing: 3
+                width: 40
+                height: 40
                 opacity: hover.hovered ? 0.85 : 1
 
                 Accessible.role: Accessible.Button
@@ -68,14 +68,6 @@ Rectangle {
                     icon: pin.modelData.icon
                     tint: pin.modelData.tint
                     source: pin.modelData.iconSource ?? ""
-                }
-
-                Rectangle {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    width: 5
-                    height: 5
-                    radius: 2.5
-                    color: pin.modelData.id === root.active ? Theme.primary : "transparent"
                 }
 
                 HoverHandler { id: hover }

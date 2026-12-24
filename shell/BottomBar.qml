@@ -19,7 +19,6 @@ Window {
         anchors.fill: parent
         appGridOpen: ShellState.appGridOpen
         running: Windows.appIds
-        active: Windows.activeAppId
         desktopShown: Windows.desktopShown
         // labwc's workspaces; four tiles until it has told us.
         workspaceCount: Workspaces.available ? Workspaces.names.length : 4

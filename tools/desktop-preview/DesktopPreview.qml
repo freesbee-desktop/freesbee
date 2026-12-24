@@ -139,7 +139,6 @@ FreesbeeWindow {
         height: implicitHeight
         appGridOpen: desktop.appGridOpen
         running: ["files", "monitor", desktop.textEditorOpen ? "text" : "calculator"]
-        active: desktopShown ? "" : desktop.textEditorOpen ? "text" : "calculator"
         desktopShown: Qt.application.arguments.indexOf("--show-desktop") >= 0
         onShowDesktopClicked: desktopShown = !desktopShown
         onWorkspaceClicked: index => workspace = index
