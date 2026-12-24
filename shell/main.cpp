@@ -6,6 +6,8 @@
 #include <freesbee/application.h>
 
 #include "desktopentries.h"
+#include "windows.h"
+#include "workspaces.h"
 
 #ifdef FREESBEE_HAVE_LAYERSHELL
 #include <LayerShellQt/Window>
@@ -56,6 +58,12 @@ int main(int argc, char *argv[])
 
     // The installed apps, before any window reads them (Apps.qml).
     engine.singletonInstance<DesktopEntries *>("Freesbee.Shell", "DesktopEntries")->scan();
+
+    // Windows keeps track of which workspace each window is on.
+    auto *windows = engine.singletonInstance<Windows *>("Freesbee.Shell", "Windows");
+    auto *workspaces = engine.singletonInstance<Workspaces *>("Freesbee.Shell", "Workspaces");
+    QObject::connect(workspaces, &Workspaces::changed, windows,
+                     [windows, workspaces] { windows->setCurrentWorkspace(workspaces->current()); });
 
     QQuickWindow *topBar = load(engine, "TopBar");
     QQuickWindow *bottomBar = load(engine, "BottomBar");

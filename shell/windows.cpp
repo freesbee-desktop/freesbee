@@ -1,6 +1,7 @@
 #include "windows.h"
 
 #include <QGuiApplication>
+#include <QTimer>
 #include <QVariantMap>
 
 #include <algorithm>
@@ -30,6 +31,8 @@ public:
 
     QString title, appId;
     bool activated = false, minimized = false, maximized = false;
+    bool gainedFocus = false;  // activated in the last done, not before
+    int workspace = -1;
     std::function<void()> onDone, onClosed;
 
 protected:
@@ -52,6 +55,7 @@ protected:
     {
         title = m_title;
         appId = m_appId;
+        gainedFocus = m_activated && !activated;
         activated = m_activated;
         minimized = m_minimized;
         maximized = m_maximized;
@@ -129,12 +133,17 @@ Windows::Windows(QObject *parent)
     d->manager.onToplevel = [this](::zwlr_foreign_toplevel_handle_v1 *handle) {
         const int id = d->nextId++;
         auto toplevel = std::make_unique<Toplevel>(handle);
+        toplevel->workspace = m_workspace;  // windows open on the current workspace
         toplevel->onDone = [this, id] {
             Toplevel *t = d->find(id);
             if (t && t->activated) {
                 d->recent.removeAll(id);
                 d->recent.append(id);
             }
+            // The workspace may change in the same burst of events, after
+            // this one: decide once they are all in.
+            if (t && t->gainedFocus)
+                QTimer::singleShot(0, this, &Windows::assignFocusedToCurrent);
             update();
         };
         toplevel->onClosed = [this, id] {
@@ -167,6 +176,7 @@ QVariantList Windows::windows() const
             {QStringLiteral("activated"), w.handle->activated},
             {QStringLiteral("minimized"), w.handle->minimized},
             {QStringLiteral("maximized"), w.handle->maximized},
+            {QStringLiteral("workspace"), w.handle->workspace},
         };
     }
     return list;
@@ -176,7 +186,7 @@ QStringList Windows::appIds() const
 {
     QStringList ids;
     for (const auto &w : d->windows) {
-        if (!w.handle->appId.isEmpty() && !ids.contains(w.handle->appId))
+        if (onCurrent(w.handle->workspace) && !w.handle->appId.isEmpty() && !ids.contains(w.handle->appId))
             ids << w.handle->appId;
     }
     return ids;
@@ -246,7 +256,7 @@ bool Windows::activateApp(const QString &appId)
 {
     QList<int> ids;
     for (const auto &w : d->windows) {
-        if (w.handle->appId == appId)
+        if (w.handle->appId == appId && onCurrent(w.handle->workspace))
             ids << w.id;
     }
     if (ids.isEmpty())
@@ -290,7 +300,7 @@ void Windows::toggleShowDesktop()
     m_hidden.clear();
     d->confirmed.clear();
     for (const auto &w : d->windows) {
-        if (!w.handle->minimized) {
+        if (!w.handle->minimized && onCurrent(w.handle->workspace)) {
             m_hidden << w.id;
             w.handle->set_minimized();
         }
@@ -307,6 +317,8 @@ void Windows::update()
     if (m_desktopShown) {
         bool back = false;
         for (const auto &w : d->windows) {
+            if (!onCurrent(w.handle->workspace))
+                continue;
             const bool hidden = m_hidden.contains(w.id);
             if (w.handle->minimized) {
                 if (hidden && !d->confirmed.contains(w.id))
@@ -322,6 +334,33 @@ void Windows::update()
         }
     }
     emit windowsChanged();
+}
+
+void Windows::setCurrentWorkspace(int index)
+{
+    if (index == m_workspace)
+        return;
+    m_workspace = index;
+    // labwc ends Show Desktop on a switch too.
+    m_hidden.clear();
+    d->confirmed.clear();
+    setDesktopShown(false);
+    // labwc focuses the topmost window of the new workspace (or nothing) as
+    // it switches, possibly before telling us about the switch.
+    QTimer::singleShot(0, this, &Windows::assignFocusedToCurrent);
+    emit windowsChanged();
+}
+
+void Windows::assignFocusedToCurrent()
+{
+    if (m_workspace < 0)
+        return;
+    for (const auto &w : d->windows) {
+        if (w.handle->activated && !w.handle->minimized && w.handle->workspace != m_workspace) {
+            w.handle->workspace = m_workspace;
+            emit windowsChanged();
+        }
+    }
 }
 
 #else // no Qt Wayland client: an empty list
@@ -344,6 +383,8 @@ void Windows::close(int) {}
 bool Windows::activateApp(const QString &) { return false; }
 void Windows::toggleShowDesktop() {}
 void Windows::update() {}
+void Windows::setCurrentWorkspace(int index) { m_workspace = index; }
+void Windows::assignFocusedToCurrent() {}
 
 #endif
 

@@ -153,10 +153,12 @@ labwc: `freesbee-session -d` logs debug output.
 **Inside another desktop (development):** if LayerShellQt is not found at build
 time, the bars open as plain windows at the top and bottom of the screen.
 
-**Windows and workspaces:** the bottom bar shows the open apps (click one to
-focus it, or to minimize it when it has focus), Show Desktop minimizes every
-window and a second click brings them back, and the workspace tiles follow
-labwc's workspaces (Super+1..4 too). The top bar shows the focused app's name
+**Windows and workspaces:** the bottom bar shows the apps open on the current
+workspace (click one to focus it, or to minimize it when it has focus), Show
+Desktop minimizes the workspace's windows and a second click brings them back,
+and the workspace tiles follow labwc's workspaces. Super+1..4 switches
+workspace and Super+Shift+1..4 moves the focused window, as does "Move to
+workspace" in the title bar's menu. The top bar shows the focused app's name
 and menus: the ones a FreesbeeUI app sends, then a Window menu (Minimize,
 Zoom, Close) that every app gets. The status icons open quick settings (volume
 through the sound(4) mixer, brightness through backlight(9), the Wi-Fi network,
