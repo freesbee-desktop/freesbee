@@ -21,10 +21,20 @@
   <theme>
     <name>freesbee</name>
     <cornerRadius>12</cornerRadius>
-    <font place="ActiveWindow">
-      <name>Inter</name>
+    <!-- Inter, the interface font, installed by freesbee (share/fonts/freesbee). -->
+    <font>
+      <name>Inter Variable</name>
       <size>10</size>
-      <weight>bold</weight>
+    </font>
+    <font place="ActiveWindow">
+      <name>Inter Variable</name>
+      <size>10</size>
+      <weight>semibold</weight>
+    </font>
+    <font place="InactiveWindow">
+      <name>Inter Variable</name>
+      <size>10</size>
+      <weight>semibold</weight>
     </font>
     <titlebar>
       <!-- Minimize and close only, on the right. -->

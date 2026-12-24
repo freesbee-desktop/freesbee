@@ -80,7 +80,7 @@ The rules that keep this layout working are in [docs/architecture.md](docs/archi
 ## Dependencies (FreeBSD)
 
 ```sh
-pkg install cmake ninja git qt6-base qt6-declarative labwc seatd foot
+pkg install cmake ninja git qt6-base qt6-declarative labwc seatd foot dejavu
 pkg install plasma6-layer-shell-qt
 ```
 
@@ -96,8 +96,14 @@ pw groupmod video -m <your user>
 ```
 
 seatd gives labwc the screen and input devices without running as root; the
-`video` group lets your user use the GPU. Log out and back in (or reboot, for
+`video` group lets your user use the GPU. `sysrc` only takes effect from the
+next boot, which is why seatd is also started by hand: without it labwc fails
+with "no backend was able to open a seat". Log out and back in (or reboot, for
 the driver) before the first `freesbee-session`.
+
+A fresh FreeBSD install has no fonts. freesbee installs Inter for labwc's
+window titles and menus; `dejavu` (in the package list above) covers foot and
+other programs.
 
 CMake fetches Mahina automatically (FetchContent). To use an installed Mahina,
 pass `-DFREESBEE_USE_SYSTEM_MAHINA=ON`. To build against a Mahina checkout you

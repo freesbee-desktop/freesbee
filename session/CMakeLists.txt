@@ -1,6 +1,6 @@
 # The freesbee session: freesbee-session (starts labwc with freesbee's
-# configuration), its entry for display managers, the labwc configuration and
-# the labwc theme.
+# configuration), its entry for display managers, the labwc configuration, the
+# labwc theme and the Inter font.
 
 include(GNUInstallDirs)
 
@@ -23,3 +23,17 @@ install(PROGRAMS ${_labwc}/autostart
 # under $XDG_DATA_DIRS/themes, which freesbee-session points at this prefix.
 install(FILES ${PROJECT_SOURCE_DIR}/config/labwc-theme/themerc
     DESTINATION ${CMAKE_INSTALL_DATADIR}/themes/freesbee/labwc)
+
+# Inter, for labwc's window titles, menus and window switcher (rc.xml). The
+# apps load it from Mahina's resources, but labwc only sees installed fonts,
+# and a fresh FreeBSD install has none. fontconfig finds it under share/fonts.
+if(TARGET Mahina)
+    get_target_property(_mahina_dir Mahina SOURCE_DIR)
+    set(_inter "${_mahina_dir}/assets/fonts/InterVariable.ttf")
+    if(EXISTS "${_inter}")
+        install(FILES "${_inter}" "${_mahina_dir}/assets/fonts/licenses/Inter-OFL.txt"
+            DESTINATION ${CMAKE_INSTALL_DATADIR}/fonts/freesbee)
+    else()
+        message(STATUS "freesbee: Inter not found in Mahina's sources; labwc will use another font")
+    endif()
+endif()
