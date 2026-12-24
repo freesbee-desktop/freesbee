@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 731.0,
+  "commit": "6054b00ddc17931c7d7d218c20fa075f74282c67",
+  "date": "2026-12-24T23:16:58Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 134036,
+    "resident": 139532
+  },
+  "objects": {
+    "items": 1263,
+    "qobjects": 2032
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 1046,
+    "freesbee-shell": 823,
+    "libFreesbeeUI.so": 180,
+    "libMahina.so": 32238
+  },
+  "startup_ms": {
+    "app": 1.13,
+    "engine": 9.51,
+    "first_frame": 147.82,
+    "qml": 133.64
+  },
+  "subject": "feat(shell): show the charging icon when on AC power"
+}
