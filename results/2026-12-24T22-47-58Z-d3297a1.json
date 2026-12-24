@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 482.0,
+  "commit": "d3297a16fb4ca9e06dc6f3f2fc5d717347cec08d",
+  "date": "2026-12-24T22:47:58Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 133296,
+    "resident": 139384
+  },
+  "objects": {
+    "items": 1265,
+    "qobjects": 2031
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 927,
+    "freesbee-shell": 700,
+    "libFreesbeeUI.so": 180,
+    "libMahina.so": 32238
+  },
+  "startup_ms": {
+    "app": 0.97,
+    "engine": 7.94,
+    "first_frame": 110.88,
+    "qml": 99.68
+  },
+  "subject": "feat(shell): open windows, Show Desktop, workspaces and app menus from labwc"
+}
