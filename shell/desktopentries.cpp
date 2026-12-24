@@ -257,7 +257,58 @@ bool intersects(const QStringList &a, const QStringList &b)
     return std::any_of(a.begin(), a.end(), [&](const QString &s) { return b.contains(s); });
 }
 
+// The app map for an entry, or an empty map when it cannot run (no name, no
+// program, TryExec missing).
+QVariantMap appMap(const Group &entry, const QString &id, const QString &path, const QStringList &dataDirs)
+{
+    const QString tryExec = entry.value(QStringLiteral("TryExec"));
+    if (!tryExec.isEmpty() && !hasProgram(tryExec))
+        return {};
+
+    QStringList argv = parseExec(entry.value(QStringLiteral("Exec")));
+    if (argv.isEmpty() || !hasProgram(argv.first()))
+        return {};
+    // TODO: use the terminal chosen in Settings.
+    if (isTrue(entry, QStringLiteral("Terminal")))
+        argv = QStringList{QStringLiteral("foot"), QStringLiteral("-e")} + argv;
+
+    const QString name = localized(entry, QStringLiteral("Name"));
+    if (name.isEmpty())
+        return {};
+
+    const QString icon = findIcon(entry.value(QStringLiteral("Icon")), dataDirs);
+    return QVariantMap{
+        {QStringLiteral("id"), id},
+        {QStringLiteral("name"), name},
+        {QStringLiteral("comment"), localized(entry, QStringLiteral("Comment"))},
+        {QStringLiteral("keywords"), splitList(localized(entry, QStringLiteral("Keywords")))},
+        {QStringLiteral("category"), category(splitList(entry.value(QStringLiteral("Categories"))))},
+        {QStringLiteral("iconSource"), icon.isEmpty() ? QString() : QUrl::fromLocalFile(icon).toString()},
+        {QStringLiteral("wmClass"), entry.value(QStringLiteral("StartupWMClass"))},
+        {QStringLiteral("command"), argv.join(u' ')},
+        {QStringLiteral("argv"), argv},
+        {QStringLiteral("path"), path},
+    };
+}
+
+bool isApplication(const Group &entry)
+{
+    return entry.value(QStringLiteral("Type")) == QLatin1String("Application")
+        && !isTrue(entry, QStringLiteral("Hidden"));
+}
+
 } // namespace
+
+QVariantMap DesktopEntries::readFile(const QString &path)
+{
+    const Group entry = readEntry(path);
+    if (!isApplication(entry))
+        return {};
+    QString id = QFileInfo(path).fileName();
+    id.chop(int(qstrlen(".desktop")));
+    return appMap(entry, id, path,
+                  QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation));
+}
 
 DesktopEntries::DesktopEntries(QObject *parent)
     : QObject(parent)
@@ -292,9 +343,7 @@ void DesktopEntries::scan()
             seen.insert(id);  // a hidden entry still hides the ones after it
 
             const Group entry = readEntry(path);
-            if (entry.value(QStringLiteral("Type")) != QLatin1String("Application")
-                || isTrue(entry, QStringLiteral("NoDisplay"))
-                || isTrue(entry, QStringLiteral("Hidden")))
+            if (!isApplication(entry) || isTrue(entry, QStringLiteral("NoDisplay")))
                 continue;
 
             const QStringList onlyIn = splitList(entry.value(QStringLiteral("OnlyShowIn")));
@@ -302,33 +351,9 @@ void DesktopEntries::scan()
             if ((!onlyIn.isEmpty() && !intersects(onlyIn, desktops)) || intersects(notIn, desktops))
                 continue;
 
-            const QString tryExec = entry.value(QStringLiteral("TryExec"));
-            if (!tryExec.isEmpty() && !hasProgram(tryExec))
-                continue;
-
-            QStringList argv = parseExec(entry.value(QStringLiteral("Exec")));
-            if (argv.isEmpty() || !hasProgram(argv.first()))
-                continue;
-            // TODO: use the terminal chosen in Settings.
-            if (isTrue(entry, QStringLiteral("Terminal")))
-                argv = QStringList{QStringLiteral("foot"), QStringLiteral("-e")} + argv;
-
-            const QString name = localized(entry, QStringLiteral("Name"));
-            if (name.isEmpty())
-                continue;
-
-            const QString icon = findIcon(entry.value(QStringLiteral("Icon")), dataDirs);
-            apps << QVariantMap{
-                {QStringLiteral("id"), id},
-                {QStringLiteral("name"), name},
-                {QStringLiteral("comment"), localized(entry, QStringLiteral("Comment"))},
-                {QStringLiteral("keywords"), splitList(localized(entry, QStringLiteral("Keywords")))},
-                {QStringLiteral("category"), category(splitList(entry.value(QStringLiteral("Categories"))))},
-                {QStringLiteral("iconSource"), icon.isEmpty() ? QString() : QUrl::fromLocalFile(icon).toString()},
-                {QStringLiteral("wmClass"), entry.value(QStringLiteral("StartupWMClass"))},
-                {QStringLiteral("command"), argv.join(u' ')},
-                {QStringLiteral("argv"), argv},
-            };
+            const QVariantMap app = appMap(entry, id, path, dataDirs);
+            if (!app.isEmpty())
+                apps << app;
         }
     }
 

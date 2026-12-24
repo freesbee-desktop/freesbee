@@ -49,6 +49,7 @@ freesbee/
 │   ├── main.cpp              # loads the desktop and the bars and puts them on layer-shell layers
 │   ├── system.h/.cpp         # bridge to FreeBSD: battery, volume, brightness, Wi-Fi, launching apps
 │   ├── desktopentries.h/.cpp # the installed apps, read from their .desktop files
+│   ├── desktopfolder.h/.cpp  # what the desktop shows: ~/Desktop, Home, Trash
 │   ├── windows.h/.cpp        # open windows from labwc (foreign-toplevel): focus, minimize, Show Desktop
 │   ├── workspaces.h/.cpp     # labwc's workspaces (ext-workspace)
 │   ├── shellmenus.h/.cpp     # app menus for the top bar, received over D-Bus
@@ -60,9 +61,9 @@ freesbee/
 │   ├── AppGridWindow.qml     # layer-shell window for the app grid, opened by the Apps button
 │   ├── ShellState.qml        # state shared by the shell's windows (app grid open)
 │   ├── AppIcon.qml           # an app's rounded icon, used in the grid and bars
-│   ├── Desktop.qml           # background-layer window: wallpaper and desktop shortcuts
-│   ├── DesktopIcons.qml      # the column of desktop shortcuts
-│   ├── DesktopIcon.qml       # a desktop shortcut: icon and label
+│   ├── Desktop.qml           # background-layer window: wallpaper and desktop items
+│   ├── DesktopIcons.qml      # the grid of desktop items, its menus and questions
+│   ├── DesktopIcon.qml       # a desktop item: icon and label
 │   ├── Wallpaper.qml         # the desktop background: the bee and the tagline, or an image
 │   ├── Tagline.qml           # the wallpaper's art: the bee and the tagline, centered
 │   ├── QuickSettings.qml     # the panel under the top bar's status icons
@@ -88,7 +89,7 @@ The rules that keep this layout working are in [docs/architecture.md](docs/archi
 ## Dependencies (FreeBSD)
 
 ```sh
-pkg install cmake ninja git qt6-base qt6-declarative labwc seatd foot dejavu
+pkg install cmake ninja git qt6-base qt6-declarative labwc seatd foot dejavu xdg-utils
 pkg install qt6-wayland plasma6-layer-shell-qt
 ```
 
@@ -160,11 +161,11 @@ and the workspace tiles follow labwc's workspaces. Super+1..4 switches
 workspace and Super+Shift+1..4 moves the focused window, as does "Move to
 workspace" in the title bar's menu. The top bar shows the focused app's name
 and menus: the ones a FreesbeeUI app sends, then a Window menu (Minimize,
-Zoom, Close) that every app gets. The status icons open quick settings (volume
-through the sound(4) mixer, brightness through backlight(9), the Wi-Fi network,
-battery, dark mode) and the clock opens a month calendar. These come from labwc over Wayland
+Zoom, Close) that every app gets. These come from labwc over Wayland
 protocols (foreign-toplevel, ext-workspace), so they need a build with Qt's
-Wayland client (`qt6-wayland`).
+Wayland client (`qt6-wayland`). The status icons open quick settings (volume
+through the sound(4) mixer, brightness through backlight(9), the Wi-Fi network,
+battery, dark mode) and the clock opens a month calendar.
 
 **App grid:** the Apps button opens every installed app, read from the
 `.desktop` files in `$XDG_DATA_HOME/applications` and each
@@ -173,6 +174,18 @@ restart. Type to search (name and keywords), Enter starts the first result,
 Escape closes. `freesbee-shell --app-grid` opens it at start. The desktop
 preview shows a fixed sample of apps instead, so its screenshots do not depend
 on the machine.
+
+**Desktop:** shows the files in your desktop folder (`XDG_DESKTOP_DIR`,
+usually `~/Desktop`) plus Home and Trash. Double-click opens an item: apps
+start, folders and files open in their default app through `xdg-open`
+(`xdg-utils`). Right-click an app in the app grid and pick **Add to Desktop**
+to put a shortcut there (a link to its `.desktop` file); right-click an item on
+the desktop to remove a shortcut, move a file to the Trash (with Undo), or hide
+Home or Trash. Icon positions are kept in `~/.local/state/freesbee/desktop.json`,
+never in the folder. A `.desktop` file that freesbee did not create (a
+download, say) does not run until you confirm, which marks it executable.
+The desktop preview shows sample items; `--desktop-folder` shows the real
+folder.
 
 **Desktop preview:** `build/tools/desktop-preview/freesbee-preview` shows the
 whole desktop (wallpaper, bars, an app window) in one 1440×900 window, built

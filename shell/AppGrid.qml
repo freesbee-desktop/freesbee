@@ -107,39 +107,63 @@ Rectangle {
             Repeater {
                 model: root.results
 
-                delegate: Column {
+                delegate: Item {
                     id: tile
 
                     required property var modelData
 
                     width: 136
-                    spacing: 10
+                    height: tileColumn.implicitHeight
                     opacity: tileHover.hovered ? 0.85 : 1
 
                     Accessible.role: Accessible.Button
                     Accessible.name: tile.modelData.name
                     Accessible.description: tile.modelData.comment ?? ""
 
-                    AppIcon {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        size: 72
-                        icon: tile.modelData.icon
-                        tint: tile.modelData.tint
-                        source: tile.modelData.iconSource ?? ""
-                    }
+                    Column {
+                        id: tileColumn
 
-                    Text {
                         width: parent.width
-                        text: tile.modelData.name
-                        horizontalAlignment: Text.AlignHCenter
-                        elide: Text.ElideRight
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Theme.textSm
-                        color: Theme.dark ? "#E6EBF0" : Theme.textPrimary
+                        spacing: 10
+
+                        AppIcon {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            size: 72
+                            icon: tile.modelData.icon
+                            tint: tile.modelData.tint
+                            source: tile.modelData.iconSource ?? ""
+                        }
+
+                        Text {
+                            width: parent.width
+                            text: tile.modelData.name
+                            horizontalAlignment: Text.AlignHCenter
+                            elide: Text.ElideRight
+                            font.family: Theme.fontFamily
+                            font.pixelSize: Theme.textSm
+                            color: Theme.dark ? "#E6EBF0" : Theme.textPrimary
+                        }
                     }
 
                     HoverHandler { id: tileHover }
                     TapHandler { onTapped: root.launch(tile.modelData) }
+
+                    // Installed apps (with a .desktop file) can go on the desktop.
+                    ContextMenu {
+                        anchor: tile
+                        model: [
+                            { label: qsTr("Open"), action: "open" },
+                            null,
+                            { label: qsTr("Add to Desktop"), icon: Icons.plus, action: "desktop",
+                              disabled: !(tile.modelData.path && DesktopFolder.active) }
+                        ]
+                        onTriggered: (index, item) => {
+                            if (item.action === "open")
+                                root.launch(tile.modelData)
+                            else if (item.action === "desktop")
+                                DesktopFolder.addApp(tile.modelData.path)
+                        }
+                    }
                 }
             }
         }

@@ -34,6 +34,8 @@ qt_add_qml_module(FreesbeeShell
         system.cpp
         desktopentries.h
         desktopentries.cpp
+        desktopfolder.h
+        desktopfolder.cpp
         windows.h
         windows.cpp
         workspaces.h

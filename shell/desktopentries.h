@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QTimer>
 #include <QVariantList>
+#include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
 // The installed apps, read from their .desktop files (XDG Desktop Entry spec):
@@ -22,13 +23,19 @@ class DesktopEntries : public QObject
     // category (Apps.categories id, or "" when none fits), iconSource (file
     // URL, or empty when no icon was found), wmClass (StartupWMClass, which
     // some apps use as their window's app id), command and argv (program and
-    // arguments, field codes removed).
+    // arguments, field codes removed), path (the .desktop file).
     Q_PROPERTY(QVariantList apps READ apps NOTIFY appsChanged)
 
 public:
     explicit DesktopEntries(QObject *parent = nullptr);
 
     QVariantList apps() const { return m_apps; }
+
+    // One .desktop file anywhere (a shortcut on the desktop), as a map like
+    // the ones in apps, or an empty map when it is not an app that can run.
+    // Unlike the app grid it ignores NoDisplay and OnlyShowIn: the user put
+    // it there.
+    static QVariantMap readFile(const QString &path);
 
     Q_INVOKABLE void scan();
 

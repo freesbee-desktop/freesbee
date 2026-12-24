@@ -6,6 +6,7 @@
 #include <freesbee/application.h>
 
 #include "desktopentries.h"
+#include "desktopfolder.h"
 #include "windows.h"
 #include "workspaces.h"
 
@@ -58,6 +59,8 @@ int main(int argc, char *argv[])
 
     // The installed apps, before any window reads them (Apps.qml).
     engine.singletonInstance<DesktopEntries *>("Freesbee.Shell", "DesktopEntries")->scan();
+    // And what the desktop shows (the desktop folder, Home, Trash).
+    engine.singletonInstance<DesktopFolder *>("Freesbee.Shell", "DesktopFolder")->scan();
 
     // Windows keeps track of which workspace each window is on.
     auto *windows = engine.singletonInstance<Windows *>("Freesbee.Shell", "Windows");
@@ -93,6 +96,7 @@ int main(int argc, char *argv[])
         return 1;
     desktop->setGeometry(screen);
     desktop->setProperty("topInset", topBar->height());
+    desktop->setProperty("bottomInset", bottomBar->height());
     pin(desktop, Layer::LayerBackground, Layer::Anchors(top | Layer::AnchorBottom), -1,
         QStringLiteral("freesbee-desktop"));
     desktop->show();

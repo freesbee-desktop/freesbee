@@ -3,14 +3,15 @@ import QtQuick.Window
 import Freesbee.UI
 import Freesbee.Shell
 
-// Desktop window: the wallpaper and the desktop shortcuts, behind every other
-// window. main.cpp puts it on the background layer (layer-shell) over the
+// Desktop window: the wallpaper and the desktop's items (DesktopIcons),
+// behind every other window. main.cpp puts it on the background layer (layer-shell) over the
 // whole screen, under the bars.
 Window {
     id: desktop
 
-    // Height of the top bar, so the shortcuts start below it.
+    // Heights of the bars, so the items stay between them.
     property int topInset: 0
+    property int bottomInset: 0
 
     visible: false
     title: qsTr("Freesbee desktop")
@@ -24,12 +25,9 @@ Window {
     }
 
     DesktopIcons {
-        x: 20
-        y: desktop.topInset + 20
+        anchors.fill: parent
+        anchors.topMargin: desktop.topInset
+        anchors.bottomMargin: desktop.bottomInset
         onLight: wallpaper.light
-        onActivated: command => {
-            if (command !== "")
-                System.launch(command)
-        }
     }
 }

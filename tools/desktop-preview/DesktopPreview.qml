@@ -55,10 +55,16 @@ FreesbeeWindow {
     }
 
     // ------------------------------------------------------- Desktop icons
+    // --desktop-folder shows the real desktop folder instead of the samples.
     DesktopIcons {
-        x: 20
-        y: topPanel.height + 20
+        anchors.fill: parent
+        anchors.topMargin: topPanel.height
+        anchors.bottomMargin: bottomPanel.height
         onLight: wallpaper.light
+        Component.onCompleted: {
+            if (Qt.application.arguments.indexOf("--desktop-folder") >= 0)
+                DesktopFolder.scan()
+        }
     }
 
     // ---------------------------------------------------------- App window
