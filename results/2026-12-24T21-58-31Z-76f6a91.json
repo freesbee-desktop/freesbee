@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 426.0,
+  "commit": "76f6a91382706377caefda2eace420180034fdc8",
+  "date": "2026-12-24T21:58:31Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 137776,
+    "resident": 137856
+  },
+  "objects": {
+    "items": 1265,
+    "qobjects": 2031
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 103,
+    "freesbee-preview": 803,
+    "freesbee-shell": 581,
+    "libFreesbeeUI.so": 155,
+    "libMahina.so": 32238
+  },
+  "startup_ms": {
+    "app": 1.06,
+    "engine": 8.97,
+    "first_frame": 119.34,
+    "qml": 107.07
+  },
+  "subject": "feat(shell): app grid from installed .desktop files in its own window"
+}
