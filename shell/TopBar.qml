@@ -7,21 +7,41 @@ import Freesbee.Shell
 // showing it, reserving the bar's height for it.
 //
 // It shows the focused app's name and menus: the ones the app sent
-// (ShellMenus, for FreesbeeUI apps), then a Window menu every app gets. While
-// a menu is open the window grows to the whole screen, transparent below the
-// bar, so the menu can drop down and a click anywhere else closes it; the
-// reserved space stays the bar's height, so windows do not move.
+// (ShellMenus, for FreesbeeUI apps), then a Window menu every app gets; the
+// status icons open quick settings and the clock opens the calendar.
+// While any of these is open the window grows to the whole screen,
+// transparent below the bar, so it can drop down and a click anywhere else
+// closes it; the reserved space stays the bar's height, so windows do not move.
 Window {
     id: bar
 
     readonly property int barHeight: 32
     readonly property bool menuOpen: panel.activeMenu >= 0
+    // "quickSettings", "calendar" or "": the panel open on the right.
+    property string panelOpen: ""
+    readonly property bool expanded: menuOpen || panelOpen !== ""
+
+    function togglePanel(name) {
+        panel.activeMenu = -1
+        panelOpen = panelOpen === name ? "" : name
+        if (panelOpen === "quickSettings")
+            System.refresh()
+        else if (panelOpen === "calendar")
+            calendar.reset()
+    }
+
+    function closeAll() {
+        panel.activeMenu = -1
+        panelOpen = ""
+    }
+
+    onMenuOpenChanged: if (menuOpen) panelOpen = ""
 
     readonly property string appId: Windows.activeAppId
     readonly property int windowId: Windows.activeId
 
     visible: false
-    height: menuOpen ? Screen.height : barHeight
+    height: expanded ? Screen.height : barHeight
     color: "transparent"
     title: qsTr("Freesbee top bar")
     flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.WindowDoesNotAcceptFocus
@@ -56,11 +76,17 @@ Window {
                     : own.concat([windowMenu])
     }
 
-    // Behind the bar: while a menu is open, a click outside it closes it.
+    // Behind everything: while something is open, a click outside it closes it.
     MouseArea {
         anchors.fill: parent
-        enabled: bar.menuOpen
-        onPressed: panel.activeMenu = -1
+        enabled: bar.expanded
+        onPressed: bar.closeAll()
+    }
+
+    Shortcut {
+        sequence: "Escape"
+        enabled: bar.expanded
+        onActivated: bar.closeAll()
     }
 
     TopPanel {
@@ -76,6 +102,41 @@ Window {
             return app.name !== bar.appId ? app.name : (Windows.activeTitle || bar.appId)
         }
         menus: bar.buildMenus(bar.appId, bar.windowId, Windows.activeMaximized, ShellMenus.revision)
-        // TODO: open QuickSettings below the status icons (roadmap item 4).
+        quickSettingsOpen: bar.panelOpen === "quickSettings"
+        calendarOpen: bar.panelOpen === "calendar"
+        onQuickSettingsRequested: bar.togglePanel("quickSettings")
+        onCalendarRequested: bar.togglePanel("calendar")
+    }
+
+    QuickSettings {
+        visible: bar.panelOpen === "quickSettings"
+        anchors.top: panel.bottom
+        anchors.topMargin: 8
+        anchors.right: parent.right
+        anchors.rightMargin: 12
+
+        wifi: System.wifiNetwork !== ""
+        wifiNetwork: System.wifiNetwork
+        brightness: System.brightness
+        volume: System.volume
+        battery: System.battery
+        charging: System.charging
+        userName: System.userName
+        showBluetooth: false
+        showDoNotDisturb: false
+        showSession: false
+        wifiToggleable: false
+
+        onBrightnessMoved: value => System.setBrightness(Math.round(value))
+        onVolumeMoved: value => System.setVolume(Math.round(value))
+    }
+
+    CalendarPanel {
+        id: calendar
+        visible: bar.panelOpen === "calendar"
+        anchors.top: panel.bottom
+        anchors.topMargin: 8
+        anchors.right: parent.right
+        anchors.rightMargin: 12
     }
 }

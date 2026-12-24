@@ -11,13 +11,15 @@ Rectangle {
     property string onText: qsTr("On")
     property string offText: qsTr("Off")
     property bool checked: false
+    // False shows the state without letting it be changed here.
+    property bool interactive: true
 
     signal toggled()
 
     implicitHeight: 60
     radius: 12
     color: checked ? Theme.primary
-         : hover.hovered ? Theme.hover
+         : hover.hovered && interactive ? Theme.hover
          : Theme.surfaceVariant
 
     Accessible.role: Accessible.Button
@@ -64,6 +66,7 @@ Rectangle {
 
     HoverHandler { id: hover }
     TapHandler {
+        enabled: root.interactive
         onTapped: {
             root.checked = !root.checked
             root.toggled()

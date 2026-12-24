@@ -19,7 +19,10 @@ Rectangle {
     property var menus: []
     property alias activeMenu: menuBar.activeMenu
 
+    property bool calendarOpen: false
+
     signal quickSettingsRequested()
+    signal calendarRequested()
 
     implicitHeight: 32
     color: Theme.panel
@@ -76,7 +79,7 @@ Rectangle {
 
     Row {
         anchors.right: parent.right
-        anchors.rightMargin: 14
+        anchors.rightMargin: 6
         anchors.verticalCenter: parent.verticalCenter
         spacing: 14
 
@@ -142,14 +145,30 @@ Rectangle {
             TapHandler { onTapped: root.quickSettingsRequested() }
         }
 
-        Text {
-            // Day and month names follow the system locale.
-            text: root.now.toLocaleString(Qt.locale(), "ddd MMM d  HH:mm")
+        // The clock: opens the calendar.
+        Rectangle {
             anchors.verticalCenter: parent.verticalCenter
-            font.family: Theme.fontFamily
-            font.pixelSize: Theme.textSm
-            font.weight: Font.Medium
-            color: Theme.textPrimary
+            width: clock.implicitWidth + 16
+            height: 26
+            radius: 6
+            color: root.calendarOpen || clockHover.hovered ? Theme.hover : "transparent"
+
+            Accessible.role: Accessible.Button
+            Accessible.name: clock.text
+
+            Text {
+                id: clock
+                anchors.centerIn: parent
+                // Day and month names follow the system locale.
+                text: root.now.toLocaleString(Qt.locale(), "ddd MMM d  HH:mm")
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.textSm
+                font.weight: Font.Medium
+                color: Theme.textPrimary
+            }
+
+            HoverHandler { id: clockHover }
+            TapHandler { onTapped: root.calendarRequested() }
         }
     }
 }

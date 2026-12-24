@@ -99,9 +99,15 @@ int main(int argc, char *argv[])
     topBar->show();
     bottomBar->show();
 
-    // --app-grid opens the app grid at start, for screenshots and the smoke test.
-    if (app.arguments().contains(QStringLiteral("--app-grid")))
+    // For screenshots and the smoke test: --app-grid opens the app grid at
+    // start, --quick-settings and --calendar the top bar's panels.
+    const QStringList args = app.arguments();
+    if (args.contains(QStringLiteral("--app-grid")))
         engine.singletonInstance<QObject *>("Freesbee.Shell", "ShellState")->setProperty("appGridOpen", true);
+    if (args.contains(QStringLiteral("--quick-settings")))
+        QMetaObject::invokeMethod(topBar, "togglePanel", QVariant(QStringLiteral("quickSettings")));
+    else if (args.contains(QStringLiteral("--calendar")))
+        QMetaObject::invokeMethod(topBar, "togglePanel", QVariant(QStringLiteral("calendar")));
 
     return app.exec();
 }

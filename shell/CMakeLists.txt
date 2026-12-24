@@ -26,6 +26,7 @@ qt_add_qml_module(FreesbeeShell
         Tagline.qml
         QuickToggle.qml
         QuickSettings.qml
+        CalendarPanel.qml
         TopBar.qml
         BottomBar.qml
     SOURCES

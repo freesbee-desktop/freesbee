@@ -56,4 +56,7 @@ run shell-app-grid env XDG_DATA_HOME="$data/none" XDG_DATA_DIRS="$data" \
     "$build/shell/freesbee-shell" --app-grid
 rm -rf "$data"
 
+run shell-quick-settings "$build/shell/freesbee-shell" --quick-settings
+run shell-calendar       "$build/shell/freesbee-shell" --calendar
+
 exit $failed

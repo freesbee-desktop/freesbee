@@ -47,7 +47,7 @@ freesbee/
 │   └── Logo.qml              # Freesbee logo: the bee
 ├── shell/                    # Freesbee.Shell (desktop, bars, app grid) and freesbee-shell
 │   ├── main.cpp              # loads the desktop and the bars and puts them on layer-shell layers
-│   ├── system.h/.cpp         # bridge to FreeBSD (battery via sysctl, launching apps)
+│   ├── system.h/.cpp         # bridge to FreeBSD: battery, volume, brightness, Wi-Fi, launching apps
 │   ├── desktopentries.h/.cpp # the installed apps, read from their .desktop files
 │   ├── windows.h/.cpp        # open windows from labwc (foreign-toplevel): focus, minimize, Show Desktop
 │   ├── workspaces.h/.cpp     # labwc's workspaces (ext-workspace)
@@ -66,6 +66,7 @@ freesbee/
 │   ├── Wallpaper.qml         # the desktop background: the bee and the tagline, or an image
 │   ├── Tagline.qml           # the wallpaper's art: the bee and the tagline, centered
 │   ├── QuickSettings.qml     # the panel under the top bar's status icons
+│   ├── CalendarPanel.qml     # the month calendar under the clock
 │   ├── QuickToggle.qml       # one toggle tile in quick settings
 │   ├── Apps.qml              # the app catalog: installed apps, or a fixed sample in the preview
 │   ├── TopBar.qml            # layer-shell window for the top panel
@@ -157,7 +158,9 @@ focus it, or to minimize it when it has focus), Show Desktop minimizes every
 window and a second click brings them back, and the workspace tiles follow
 labwc's workspaces (Super+1..4 too). The top bar shows the focused app's name
 and menus: the ones a FreesbeeUI app sends, then a Window menu (Minimize,
-Zoom, Close) that every app gets. These come from labwc over Wayland
+Zoom, Close) that every app gets. The status icons open quick settings (volume
+through the sound(4) mixer, brightness through backlight(9), the Wi-Fi network,
+battery, dark mode) and the clock opens a month calendar. These come from labwc over Wayland
 protocols (foreign-toplevel, ext-workspace), so they need a build with Qt's
 Wayland client (`qt6-wayland`).
 

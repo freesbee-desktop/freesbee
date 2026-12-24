@@ -3,8 +3,12 @@ import QtQuick.Layouts
 import Freesbee.UI
 
 // Quick settings: opens under the status icons of the top bar.
-// TODO: wire the toggles and sliders to the system (network, bluetooth,
-// backlight via backlight(8), mixer(8) volume) and open it in a layer-shell popup.
+// The owner sets the values and acts on the signals; in freesbee-shell they
+// come from FreeBSD (System). A slider at -1 and a tile whose show* is false
+// are hidden, so nothing here pretends to work.
+// TODO: Wi-Fi on/off and network choice, Bluetooth, Do Not Disturb (once
+// there are notifications), and the session buttons; most need privileges
+// the shell does not have yet (notes: control API security).
 Rectangle {
     id: root
 
@@ -12,13 +16,19 @@ Rectangle {
     property string wifiNetwork: ""
     property bool bluetooth: false
     property bool doNotDisturb: false
-    property real brightness: 70
-    property real volume: 45
+    property real brightness: 70      // percent; -1 hides the slider
+    property real volume: 45          // percent; -1 hides the slider
+    property bool showBluetooth: true
+    property bool showDoNotDisturb: true
+    property bool showSession: true   // Settings, Lock and Power off
+    property bool wifiToggleable: true
     property int battery: -1          // percent; -1 hides the battery row
     property bool charging: false
     property int updates: 0           // pending updates; 0 hides the card
     property string userName: ""
 
+    signal brightnessMoved(real value)
+    signal volumeMoved(real value)
     signal openSettings()
     signal openUpdates()
     signal lock()
@@ -53,11 +63,14 @@ Rectangle {
                 icon: Icons.wifiHigh
                 name: qsTr("Wi-Fi")
                 onText: root.wifiNetwork !== "" ? root.wifiNetwork : qsTr("On")
+                offText: root.wifiToggleable ? qsTr("Off") : qsTr("Not connected")
+                interactive: root.wifiToggleable
                 checked: root.wifi
                 onToggled: root.wifi = checked
             }
 
             QuickToggle {
+                visible: root.showBluetooth
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 icon: Icons.bluetooth
@@ -67,6 +80,7 @@ Rectangle {
             }
 
             QuickToggle {
+                visible: root.showDoNotDisturb
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 icon: Icons.bellSlash
@@ -87,20 +101,22 @@ Rectangle {
 
         Slider {
             Layout.fillWidth: true
+            visible: root.brightness >= 0
             label: qsTr("Brightness")
             from: 0
             to: 100
-            value: root.brightness
-            onValueChanged: root.brightness = value
+            value: Math.max(0, root.brightness)
+            onMoved: root.brightnessMoved(value)
         }
 
         Slider {
             Layout.fillWidth: true
+            visible: root.volume >= 0
             label: qsTr("Volume")
             from: 0
             to: 100
-            value: root.volume
-            onValueChanged: root.volume = value
+            value: Math.max(0, root.volume)
+            onMoved: root.volumeMoved(value)
         }
 
         ProgressBar {
@@ -165,10 +181,11 @@ Rectangle {
         }
 
         // User and session
-        Divider { Layout.fillWidth: true }
+        Divider { Layout.fillWidth: true; visible: root.showSession }
 
         RowLayout {
             Layout.fillWidth: true
+            visible: root.showSession
             spacing: 8
 
             Avatar {
