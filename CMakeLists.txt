@@ -47,11 +47,11 @@ endif()
 
 # ---------------------------------------------------------------- Mahina
 option(FREESBEE_USE_SYSTEM_MAHINA "Use an installed Mahina (find_package) instead of fetching it" OFF)
-# Mahina main after #64 (MAHINA_SHARED, Mahina::All in the build tree).
-# Switch to the next release tag once it is out.
+# Mahina 0.45.28: MAHINA_SHARED, Mahina::All in the build tree, and the
+# model-fed FileManager the Files app builds on.
 # Not a cache variable: a cached pin would stay in existing build directories
 # when it changes here. FREESBEE_MAHINA_TAG overrides it.
-set(_freesbee_mahina_pin "4631839d0ffa0bd6f1c3486e2530feb829ab71d3")
+set(_freesbee_mahina_pin "v0.45.28")
 set(FREESBEE_MAHINA_TAG "" CACHE STRING "Mahina tag or commit to fetch instead of the pinned one")
 if(FREESBEE_MAHINA_TAG)
     set(_freesbee_mahina_tag ${FREESBEE_MAHINA_TAG})
