@@ -7,6 +7,20 @@ include(GNUInstallDirs)
 set(FREESBEE_LABWC_CONFIG_DIR "${CMAKE_INSTALL_FULL_DATADIR}/freesbee/labwc")
 
 configure_file(freesbee-session.in freesbee-session @ONLY)
+
+# freesbee-labwc-config: labwc's configuration from freesbee's files and
+# settings.ini (labwcconfig.h). The shell links the same code, to regenerate
+# it when settings change.
+find_package(Qt6 REQUIRED COMPONENTS Xml)
+add_library(FreesbeeLabwcConfig STATIC labwcconfig.h labwcconfig.cpp)
+target_include_directories(FreesbeeLabwcConfig PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_definitions(FreesbeeLabwcConfig PRIVATE
+    FREESBEE_LABWC_CONFIG_DIR="${FREESBEE_LABWC_CONFIG_DIR}")
+target_link_libraries(FreesbeeLabwcConfig PUBLIC Qt6::Core PRIVATE Qt6::Xml FreesbeeUI)
+
+qt_add_executable(freesbee-labwc-config labwc-config-main.cpp)
+target_link_libraries(freesbee-labwc-config PRIVATE FreesbeeLabwcConfig)
+install(TARGETS freesbee-labwc-config RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 configure_file(freesbee.desktop.in freesbee.desktop @ONLY)
 
 install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/freesbee-session

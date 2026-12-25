@@ -8,8 +8,10 @@
 #
 # Arguments are passed to labwc, for example freesbee-session -d for debug logs.
 #
-# To change the labwc configuration, copy the files from
-# @FREESBEE_LABWC_CONFIG_DIR@ to ~/.config/freesbee/labwc/ and edit them there.
+# labwc's configuration is generated (freesbee-labwc-config) from freesbee's
+# files plus the choices made in Settings. To change more, copy the files from
+# @FREESBEE_LABWC_CONFIG_DIR@ to ~/.config/freesbee/labwc/ and edit them
+# there; Settings' choices still apply on top.
 set -u
 
 bindir="@CMAKE_INSTALL_FULL_BINDIR@"
@@ -75,8 +77,16 @@ if [ -z "${XCURSOR_THEME:-}" ]; then
 fi
 export XCURSOR_SIZE="${XCURSOR_SIZE:-24}"
 
-config="${XDG_CONFIG_HOME:-$HOME/.config}/freesbee/labwc"
-[ -f "$config/rc.xml" ] || config="@FREESBEE_LABWC_CONFIG_DIR@"
+# labwc's configuration, written by freesbee-labwc-config from freesbee's
+# files (or your copy in ~/.config/freesbee/labwc/) and the choices made in
+# Settings, to ~/.local/state/freesbee/labwc/. If that fails, labwc gets the
+# files as they are.
+config=""
+command -v freesbee-labwc-config >/dev/null 2>&1 && config=$(freesbee-labwc-config)
+if [ -z "$config" ] || [ ! -f "$config/rc.xml" ]; then
+    config="${XDG_CONFIG_HOME:-$HOME/.config}/freesbee/labwc"
+    [ -f "$config/rc.xml" ] || config="@FREESBEE_LABWC_CONFIG_DIR@"
+fi
 
 # A session bus, for apps that need D-Bus (notifications, portals).
 if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && command -v dbus-run-session >/dev/null 2>&1; then

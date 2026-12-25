@@ -85,7 +85,7 @@ freesbee/
 ├── tools/perf/               # performance measurements (perf.py, DTrace scripts)
 ├── docs/                     # architecture rules and screenshots
 ├── examples/hello-freesbee/  # the smallest Freesbee app: copy it to start one
-├── session/                  # freesbee-session, freesbee-terminal and the entry for display managers
+├── session/                  # freesbee-session, freesbee-labwc-config, freesbee-terminal, display manager entry
 ├── config/labwc/             # compositor configuration (labwc), installed for freesbee-session
 ├── config/labwc-theme/       # labwc theme: window frames, menus, window switcher
 └── config/mime/              # the session's default apps (file manager) for xdg-open
@@ -157,10 +157,15 @@ display manager (the entry goes to `share/wayland-sessions/`).
 `freesbee-session` sets up the session's environment (a private
 `XDG_RUNTIME_DIR` when PAM did not set one, `XDG_CURRENT_DESKTOP`, Qt on
 Wayland, a D-Bus session bus when `dbus-run-session` is installed) and runs
-labwc with freesbee's configuration from `share/freesbee/labwc/`; labwc then
-starts `freesbee-shell`. To change the labwc configuration, copy that directory
-to `~/.config/freesbee/labwc/` and edit the copy. Your own `~/.config/labwc/`
-is left alone, so labwc on its own keeps working as before. Arguments go to
+labwc with freesbee's configuration; labwc then starts `freesbee-shell`. That
+configuration is generated: `freesbee-labwc-config` takes freesbee's labwc
+files from `share/freesbee/labwc/`, applies the keyboard and pointer choices
+from `~/.config/freesbee/settings.ini` and writes the result to
+`~/.local/state/freesbee/labwc/`, which labwc reads. The shell writes it again
+when those settings change and has labwc reload it. To change more, copy
+`share/freesbee/labwc/` to `~/.config/freesbee/labwc/` and edit the copy;
+settings still apply on top of it. Your own `~/.config/labwc/` is left alone,
+so labwc on its own keeps working as before. Arguments go to
 labwc: `freesbee-session -d` logs debug output.
 
 **Inside another desktop (development):** if LayerShellQt is not found at build

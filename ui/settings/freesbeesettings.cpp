@@ -89,6 +89,15 @@ void Settings::reload()
 {
     QSettings file(m_path, QSettings::IniFormat);
 
+    QVariantMap values;
+    for (const QString &key : file.allKeys())
+        values.insert(key, file.value(key));
+    if (values != m_values) {
+        m_values = values;
+        ++m_revision;
+        Q_EMIT changed();
+    }
+
     const bool dark = file.value(darkKey, false).toBool();
     const QString wallpaper = file.value(wallpaperKey).toString();
     QString terminal = file.value(terminalKey).toString().trimmed();
@@ -118,7 +127,32 @@ void Settings::reload()
 
 bool Settings::contains(const QString &key) const
 {
-    return QSettings(m_path, QSettings::IniFormat).contains(key);
+    return m_values.contains(key);
+}
+
+QVariant Settings::value(const QString &key, const QVariant &fallback) const
+{
+    const auto it = m_values.constFind(key);
+    if (it == m_values.constEnd())
+        return fallback;
+    QVariant v = *it;
+    if (!fallback.isValid())
+        return v;
+    // A list read back from "br, us" stays text for a text fallback.
+    if (v.metaType().id() == QMetaType::QStringList && fallback.metaType().id() == QMetaType::QString)
+        return v.toStringList().join(u',');
+    if (v.convert(fallback.metaType()))
+        return v;
+    return fallback;
+}
+
+void Settings::setValue(const QString &key, const QVariant &value, const QVariant &fallback)
+{
+    if (key.isEmpty())
+        return;
+    write(key, value, fallback);
+    // Read back, so typed properties and change signals stay right.
+    reload();
 }
 
 void Settings::setShowHomeOnDesktop(bool shown)
@@ -151,6 +185,13 @@ void Settings::write(const QString &key, const QVariant &value, const QVariant &
     file.sync();
     if (file.status() != QSettings::NoError)
         qWarning("freesbee: could not save %s", qPrintable(m_path));
+    // Keep the snapshot in step (reload() would otherwise see our own write).
+    if (value == fallback)
+        m_values.remove(key);
+    else
+        m_values.insert(key, QSettings(m_path, QSettings::IniFormat).value(key));
+    ++m_revision;
+    Q_EMIT changed();
 }
 
 void Settings::setDarkMode(bool dark)

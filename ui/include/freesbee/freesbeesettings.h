@@ -5,6 +5,7 @@
 #include <QStringList>
 #include <QTimer>
 #include <QUrl>
+#include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
 #include <freesbee/export.h>
@@ -46,6 +47,9 @@ class FREESBEE_UI_EXPORT Settings : public QObject
     // Desktop: show Home and Trash on it (both by default).
     Q_PROPERTY(bool showHomeOnDesktop READ showHomeOnDesktop WRITE setShowHomeOnDesktop NOTIFY desktopChanged)
     Q_PROPERTY(bool showTrashOnDesktop READ showTrashOnDesktop WRITE setShowTrashOnDesktop NOTIFY desktopChanged)
+    // Goes up by one whenever any key changes, for QML bindings on value():
+    //     checked: FreesbeeSettings.revision, FreesbeeSettings.value("touchpad/tap", true)
+    Q_PROPERTY(int revision READ revision NOTIFY changed)
     // The file, for messages and tests.
     Q_PROPERTY(QString path READ path CONSTANT)
 
@@ -73,8 +77,15 @@ public:
     void setShowHomeOnDesktop(bool shown);
     bool showTrashOnDesktop() const { return m_showTrash; }
     void setShowTrashOnDesktop(bool shown);
-    // Whether the file sets the key ("desktop/showHome"), for migrations.
-    bool contains(const QString &key) const;
+    // Any key ("touchpad/tap"), for settings without a property of their
+    // own. The value comes back as the fallback's type (INI files hold text),
+    // or as stored when there is no fallback; unset keys give the fallback.
+    Q_INVOKABLE QVariant value(const QString &key, const QVariant &fallback = {}) const;
+    // Writes a key; the fallback (the default) removes it instead.
+    Q_INVOKABLE void setValue(const QString &key, const QVariant &value, const QVariant &fallback = {});
+    // Whether the file sets the key ("desktop/showHome").
+    Q_INVOKABLE bool contains(const QString &key) const;
+    int revision() const { return m_revision; }
 
     QString path() const { return m_path; }
 
@@ -85,6 +96,8 @@ Q_SIGNALS:
     void wallpaperChanged();
     void terminalChanged();
     void desktopChanged();
+    // Any key changed, here or in the file.
+    void changed();
 
 private:
     explicit Settings(QObject *parent = nullptr);
@@ -101,6 +114,8 @@ private:
     QString m_wallpaper;
     QString m_terminal = QString::fromLatin1(defaultTerminal);
     bool m_showHome = true;
+    QVariantMap m_values;  // every key, as last read
+    int m_revision = 0;
     bool m_showTrash = true;
 };
 

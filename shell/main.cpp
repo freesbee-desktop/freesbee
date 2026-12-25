@@ -2,10 +2,13 @@
 #include <QQmlApplicationEngine>
 #include <QQuickWindow>
 #include <QScreen>
+#include <QTimer>
 
 #include <freesbee/application.h>
+#include <freesbee/freesbeesettings.h>
 
 #include "desktopentries.h"
+#include "labwcconfig.h"
 #include "desktopfolder.h"
 #include "windows.h"
 #include "workspaces.h"
@@ -129,6 +132,31 @@ int main(int argc, char *argv[])
         QMetaObject::invokeMethod(state, "togglePanel", QVariant(QStringLiteral("quickSettings")));
     else if (args.contains(QStringLiteral("--calendar")))
         QMetaObject::invokeMethod(state, "togglePanel", QVariant(QStringLiteral("calendar")));
+
+    // Under labwc: when settings change (Settings → Keyboard, say), write
+    // labwc's configuration again and have labwc reload it. Settings changes
+    // come in bursts (a slider), so wait for them to settle.
+    QTimer labwcConfig;
+    if (!qEnvironmentVariableIsEmpty("LABWC_PID")) {
+        labwcConfig.setSingleShot(true);
+        labwcConfig.setInterval(300);
+        QObject::connect(&labwcConfig, &QTimer::timeout, [] {
+            QString error;
+            switch (Freesbee::LabwcConfig::write(Freesbee::LabwcConfig::templateDir(),
+                                                 Freesbee::LabwcConfig::outputDir(), &error)) {
+            case Freesbee::LabwcConfig::Result::Written:
+                Freesbee::LabwcConfig::reconfigure();
+                break;
+            case Freesbee::LabwcConfig::Result::Failed:
+                qWarning("freesbee: labwc configuration: %s", qPrintable(error));
+                break;
+            case Freesbee::LabwcConfig::Result::Unchanged:
+                break;
+            }
+        });
+        QObject::connect(Freesbee::Settings::instance(), &Freesbee::Settings::changed, &labwcConfig,
+                         qOverload<>(&QTimer::start));
+    }
 
     return app.exec();
 }
