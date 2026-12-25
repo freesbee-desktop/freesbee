@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 928.0,
+  "commit": "3c61349277b1c8ae842b14d2225c549194552be8",
+  "date": "2026-12-25T18:44:18Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 149020,
+    "resident": 153580
+  },
+  "objects": {
+    "items": 1801,
+    "qobjects": 4739
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2050,
+    "freesbee-shell": 1409,
+    "libFreesbeeUI.so": 670,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.18,
+    "engine": 9.73,
+    "first_frame": 247.39,
+    "qml": 221.61
+  },
+  "subject": "fix(settings): say when the system helper is older than Settings on Updates"
+}
