@@ -80,7 +80,7 @@ freesbee/
 ├── apps/calculator/          # freesbee-calculator
 ├── apps/filemanager/         # freesbee-filemanager, shown as Files
 ├── apps/settings/            # freesbee-settings, shown as Settings
-├── apps/text-editor/         # the text editor's view (no executable until it opens and saves files)
+├── apps/text-editor/         # freesbee-text-editor, shown as Text Editor
 ├── tools/desktop-preview/    # freesbee-preview: the whole desktop in one window, for reviews
 ├── tools/ci/                 # smoke test run by CI
 ├── tools/perf/               # performance measurements (perf.py, DTrace scripts)
@@ -141,7 +141,8 @@ cmake --build build
 ```
 
 This builds `freesbee-shell`, `freesbee-calculator`, `freesbee-filemanager`,
-`freesbee-settings`, `freesbee-preview` and the `hello-freesbee` example.
+`freesbee-settings`, `freesbee-text-editor`, `freesbee-preview` and the
+`hello-freesbee` example.
 
 ## Running
 
@@ -257,15 +258,27 @@ Desktop, Documents, Downloads…) and places in the sidebar, back and forward,
 icon and list views, a path bar with the folder's free space. Double-click or
 Enter opens a folder in place and a file in its default app; F2 renames,
 Delete moves to the Trash, Ctrl+H shows hidden files, Ctrl+N opens another
-window. The folder updates as files come and go. **Trash** in the sidebar (or
+window. **New Folder** (Ctrl+Shift+N) and **New Text File**, in the File menu
+and on a right-click on blank space, make the item and start renaming it. The folder updates as files come and go. **Trash** in the sidebar (or
 `freesbee-filemanager trash:///`, which is what the desktop's Trash opens)
 lists the freedesktop Trash, shared with the desktop and other file managers,
 including other file systems' trash folders: right-click to put items back
 where they came from (the folder is made again if it is gone) or delete them
 for good, and **Empty Trash** in the toolbar; both ask first. Built on Mahina's
-`FileManager` with a C++ folder model (`apps/filemanager/foldermodel.cpp`).
+`FileManager` with a C++ folder model (`ui/files/foldermodel.cpp`, in
+Freesbee.UI, which also has the `FileChooser` the apps open and save with).
 The desktop preview shows sample items; `--desktop-folder` shows the real
-folder.
+folder. On the desktop, a right-click on blank space offers **New Folder…** and
+**New Text File…**, which ask for a name and put the item where you clicked.
+
+**Text Editor:** `freesbee-text-editor [file…]` edits plain text, each file in
+a tab: New, Open… and Save As… (with Freesbee's own file chooser), Save, Undo
+and Redo, Find and Replace, line numbers, word wrap (Alt+Z) and zoom, and code
+coloring picked from the file (or from **Syntax** in the toolbar). It keeps a
+file's encoding (UTF-8, or Latin-1 when that is what it was), line endings and
+byte-order mark, reloads a file changed by another program unless you have
+unsaved changes (then it asks), and asks before closing a tab or the window
+with unsaved changes. Plain text files open in it by default.
 
 **Desktop preview:** `build/tools/desktop-preview/freesbee-preview` shows the
 whole desktop (wallpaper, bars, an app window) in one 1440×900 window, built

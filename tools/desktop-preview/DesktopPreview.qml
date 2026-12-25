@@ -95,6 +95,7 @@ FreesbeeWindow {
         TextEditorView {
             id: textEditor
             anchors.fill: parent
+            sample: true
         }
     }
 

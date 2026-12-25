@@ -36,7 +36,7 @@ QtObject {
         { id: "mail",       name: qsTr("Mail"),              category: "internet",    icon: Icons.envelopeSimple, tint: tints.teal,   command: "thunderbird" },
         { id: "terminal",   name: qsTr("Terminal"),          category: "development", icon: Icons.terminalWindow, tint: tints.slate,  command: "foot" },
         { id: "code",       name: qsTr("Code Editor"),       category: "development", icon: Icons.code,           tint: tints.violet, command: "code-oss" },
-        { id: "text",       name: qsTr("Text Editor"),       category: "office",      icon: Icons.fileText,       tint: tints.amber,  command: "freesbee-text" },
+        { id: "text",       name: qsTr("Text Editor"),       category: "office",      icon: Icons.fileText,       tint: tints.amber,  command: "freesbee-text-editor" },
         { id: "calendar",   name: qsTr("Calendar"),          category: "office",      icon: Icons.calendarBlank,  tint: tints.coral,  command: "freesbee-calendar" },
         { id: "calculator", name: qsTr("Calculator"),        category: "office",      icon: Icons.calculator,     tint: tints.slate,  command: "freesbee-calculator" },
         { id: "music",      name: qsTr("Music"),             category: "multimedia",  icon: Icons.musicNotes,     tint: tints.pink,   command: "freesbee-music" },

@@ -3,7 +3,9 @@
 # starts with "freesbee"; the user's own ~/.config/mimeapps.list still wins.
 #
 # Folders and the Trash open in Files (freesbee-filemanager), or pcmanfm-qt
-# when Files is not installed.
+# when Files is not installed; plain text in the Text Editor.
 [Default Applications]
 inode/directory=freesbee-filemanager.desktop;pcmanfm-qt.desktop;
 x-scheme-handler/trash=freesbee-filemanager.desktop;pcmanfm-qt.desktop;
+text/plain=freesbee-text-editor.desktop;
+text/markdown=freesbee-text-editor.desktop;
