@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 425.0,
+  "commit": "e7059d6acd7ab0a524b2cd2942230e3877b57651",
+  "date": "2026-12-25T20:58:37Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 154488,
+    "resident": 154624
+  },
+  "objects": {
+    "items": 1889,
+    "qobjects": 4897
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2310,
+    "freesbee-shell": 1660,
+    "libFreesbeeUI.so": 683,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 0.91,
+    "engine": 6.17,
+    "first_frame": 135.46,
+    "qml": 121.18
+  },
+  "subject": "feat(packages): Packages app to find, install and remove software, with helper operations and a shared password sheet"
+}
