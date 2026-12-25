@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 501.0,
+  "commit": "2a71192e1182943d9bf962dc4d683c0fc0f6dfa1",
+  "date": "2026-12-25T21:53:34Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 154748,
+    "resident": 155012
+  },
+  "objects": {
+    "items": 1889,
+    "qobjects": 4897
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2315,
+    "freesbee-shell": 1665,
+    "libFreesbeeUI.so": 699,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.05,
+    "engine": 8.17,
+    "first_frame": 173.62,
+    "qml": 156.27
+  },
+  "subject": "feat(ui,shell): Help, Packages and Settings open a single window"
+}
