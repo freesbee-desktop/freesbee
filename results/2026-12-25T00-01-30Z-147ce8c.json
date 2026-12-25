@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 388.0,
+  "commit": "147ce8cb383dc06c520db80d93c43a62f8725e07",
+  "date": "2026-12-25T00:01:30Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 143700,
+    "resident": 145504
+  },
+  "objects": {
+    "items": 1423,
+    "qobjects": 3525
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 1197,
+    "freesbee-shell": 972,
+    "libFreesbeeUI.so": 180,
+    "libMahina.so": 32238
+  },
+  "startup_ms": {
+    "app": 1.08,
+    "engine": 8.25,
+    "first_frame": 130.22,
+    "qml": 117.77
+  },
+  "subject": "feat(session): make pcmanfm-qt the default file manager"
+}
