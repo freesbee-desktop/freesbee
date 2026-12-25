@@ -1,0 +1,37 @@
+[
+{ type: install
+  message: <<EOM
+To start Freesbee from a console login, set up the graphics driver and seatd
+once, as root:
+
+  pkg install drm-kmod
+  sysrc kld_list+=amdgpu         # or i915kms (Intel), radeonkms (older AMD)
+  sysrc seatd_enable=YES dbus_enable=YES
+  service seatd start
+  pw groupmod video -m <user>
+  pw groupmod operator -m <user> # sleep, restart and shut down from the menu
+
+System settings, updates and Packages go through freesbee-helperd, for
+members of the wheel group with their own password (as with sudo):
+
+  sysrc freesbee_helperd_enable=YES
+  service freesbee_helperd start
+
+Log out and back in (reboot, for the driver), then run freesbee-session.
+
+To get a graphical login at boot, install a display manager that lists
+Wayland sessions, such as x11/ly, and pick Freesbee there.
+
+For Brazilian Portuguese, set :lang=pt_BR.UTF-8: in ~/.login_conf.
+EOM
+}
+{ type: upgrade
+  message: <<EOM
+Restart the system helper so it matches the new apps:
+
+  service freesbee_helperd restart
+
+and log out and back in for the new shell.
+EOM
+}
+]

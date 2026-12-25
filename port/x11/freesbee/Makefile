@@ -1,0 +1,35 @@
+PORTNAME=	freesbee
+DISTVERSION=	0.1.0
+CATEGORIES=	x11 wayland
+
+MAINTAINER=	maintainer@freesbee.dev
+COMMENT=	Desktop environment made for FreeBSD
+WWW=		https://freesbee.dev/
+
+LICENSE=	BSD2CLAUSE
+LICENSE_FILE=	${WRKSRC}/LICENSE
+
+LIB_DEPENDS=	libLayerShellQtInterface.so:x11/plasma6-layer-shell-qt \
+		libMahina.so:x11-toolkits/mahina \
+		libwayland-client.so:graphics/wayland
+RUN_DEPENDS=	foot:x11/foot \
+		labwc:x11-wm/labwc \
+		seatd:sysutils/seatd \
+		xdg-open:devel/xdg-utils \
+		${LOCALBASE}/libexec/unix-selfauth-helper:security/unix-selfauth-helper \
+		${LOCALBASE}/share/fonts/dejavu/DejaVuSans.ttf:x11-fonts/dejavu \
+		${LOCALBASE}/share/icons/Bibata-Modern-Classic/index.theme:x11-themes/bibata-cursor-theme
+
+USES=		cmake compiler:c++17-lang gl qt:6
+USE_GITHUB=	yes
+GH_ACCOUNT=	freesbee-desktop
+USE_GL=		gl opengl
+USE_QT=		base declarative tools:build wayland
+
+CMAKE_ON=	FREESBEE_USE_SYSTEM_MAHINA
+CMAKE_OFF=	FREESBEE_BUILD_EXAMPLES
+
+PLIST_SUB=	SOVERSION=${DISTVERSION:R} \
+		VERSION=${DISTVERSION}
+
+.include <bsd.port.mk>

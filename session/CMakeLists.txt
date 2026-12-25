@@ -49,6 +49,7 @@ install(FILES ${PROJECT_SOURCE_DIR}/config/mime/freesbee-mimeapps.list
 # Inter, for labwc's window titles, menus and window switcher (rc.xml). The
 # apps load it from Mahina's resources, but labwc only sees installed fonts,
 # and a fresh FreeBSD install has none. fontconfig finds it under share/fonts.
+# An installed Mahina (FREESBEE_USE_SYSTEM_MAHINA) puts it in share/fonts/Mahina.
 if(TARGET Mahina)
     get_target_property(_mahina_dir Mahina SOURCE_DIR)
     set(_inter "${_mahina_dir}/assets/fonts/InterVariable.ttf")

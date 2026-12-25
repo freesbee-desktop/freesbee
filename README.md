@@ -99,12 +99,17 @@ freesbee/
 ├── helper/                   # freesbee-helperd, the privileged helper for system settings
 ├── config/labwc/             # compositor configuration (labwc), installed for freesbee-session
 ├── config/labwc-theme/       # labwc theme: window frames, menus, window switcher
-└── config/mime/              # the session's default apps (file manager) for xdg-open
+├── config/mime/              # the session's default apps (file manager) for xdg-open
+└── port/                     # FreeBSD ports for Freesbee and Mahina (an overlay, for now)
 ```
 
 The rules that keep this layout working are in [docs/architecture.md](docs/architecture.md).
 
 ## Dependencies (FreeBSD)
+
+To install rather than develop, use the ports in [`port/`](port/README.md),
+which bring every dependency, the system helper and the session entry. To
+build from the sources:
 
 ```sh
 pkg install cmake ninja git qt6-base qt6-declarative qt6-tools labwc seatd foot dejavu xdg-utils pcmanfm-qt bibata-cursor-theme

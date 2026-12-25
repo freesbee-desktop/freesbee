@@ -1,0 +1,18 @@
+include/MahinaExtras/syntaxhighlighter.h
+lib/cmake/Mahina/MahinaConfig.cmake
+lib/cmake/Mahina/MahinaConfigVersion.cmake
+lib/libMahina.so
+lib/libMahina.so.%%SOVERSION%%
+lib/libMahina.so.%%VERSION%%
+lib/libMahinaExtras.a
+lib/libMahinaExtrasplugin.a
+%%QT_QMLDIR%%/Mahina/Mahina.qmltypes
+%%QT_QMLDIR%%/Mahina/libMahinaplugin.so
+%%QT_QMLDIR%%/Mahina/qmldir
+%%QT_QMLDIR%%/MahinaExtras/MahinaExtras.qmltypes
+%%QT_QMLDIR%%/MahinaExtras/qmldir
+share/Mahina/MahinaExtrasplugin_init.cpp
+share/Mahina/Mahina_link_anchor.cpp
+share/fonts/Mahina/Inter-OFL.txt
+share/fonts/Mahina/InterVariable.ttf
+@fc share/fonts/Mahina

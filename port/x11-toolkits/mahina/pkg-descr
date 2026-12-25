@@ -1,0 +1,8 @@
+Mahina is a library of QML components for Qt 6 desktop applications:
+buttons, fields, lists, tables, menus, dialogs, a code editor, a file
+manager view and more, with light and dark themes and the Inter, JetBrains
+Mono and Phosphor fonts built in.
+
+This package installs Mahina as a shared library with its QML module and a
+CMake package (find_package(Mahina)), plus MahinaExtras, a static companion
+library with a syntax highlighter.

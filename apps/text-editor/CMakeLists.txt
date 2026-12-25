@@ -22,10 +22,16 @@ qt_add_qml_module(FreesbeeTextEditor
 target_link_libraries(FreesbeeTextEditor PUBLIC Qt6::Quick FreesbeeUI::FreesbeeUI)
 
 # Code is colored by MahinaExtras' SyntaxHighlighter when Mahina was built
-# with it (a fetched Mahina is); otherwise a stand-in leaves it plain.
+# with it (a fetched Mahina is; an installed one has Mahina::ExtrasLibrary
+# when installed with MAHINA_EXTRAS); otherwise a stand-in leaves it plain.
 if(TARGET MahinaExtras)
     target_link_libraries(FreesbeeTextEditor PUBLIC MahinaExtras)
     target_compile_definitions(FreesbeeTextEditor PUBLIC FREESBEE_HAVE_HIGHLIGHTER=1)
+elseif(TARGET Mahina::ExtrasLibrary)
+    target_link_libraries(FreesbeeTextEditor PUBLIC Mahina::ExtrasLibrary)
+    target_compile_definitions(FreesbeeTextEditor PUBLIC FREESBEE_HAVE_HIGHLIGHTER=1)
+else()
+    message(STATUS "freesbee: MahinaExtras NOT found, the text editor will not color code")
 endif()
 
 add_library(FreesbeeTextEditor_All INTERFACE)

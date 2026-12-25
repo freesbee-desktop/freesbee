@@ -1,0 +1,8 @@
+Freesbee is a desktop environment made for FreeBSD, on the labwc Wayland
+compositor and Qt 6: a top bar with the focused app's menus, a bottom bar
+with the open apps and workspaces, notifications, a lock screen, and its own
+apps (Files, Text Editor, Calculator, Packages, Settings and Help).
+
+Settings and Packages change the system through freesbee-helperd, a small
+privileged service, and every update or removal first keeps a ZFS boot
+environment, so it can be undone.
