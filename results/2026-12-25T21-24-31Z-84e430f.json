@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 649.0,
+  "commit": "84e430f5a9eb9f31446f7cec8588a541283967f9",
+  "date": "2026-12-25T21:24:31Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 154456,
+    "resident": 154568
+  },
+  "objects": {
+    "items": 1889,
+    "qobjects": 4897
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2310,
+    "freesbee-shell": 1660,
+    "libFreesbeeUI.so": 686,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.01,
+    "engine": 8.11,
+    "first_frame": 186.58,
+    "qml": 168.66
+  },
+  "subject": "feat(i18n): Brazilian Portuguese translation of the apps, shell, help pages and desktop files"
+}
