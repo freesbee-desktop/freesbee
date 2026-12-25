@@ -115,6 +115,16 @@ Item {
         confirm.open()
     }
 
+    // New Folder / New Text File: made with a free name, then renamed in
+    // place.
+    function createNew(folderKind) {
+        if (root.inTrash)
+            return
+        const name = folder.create(folderKind ? qsTr("New Folder") : qsTr("New Text File.txt"), folderKind)
+        if (name !== "")
+            Qt.callLater(() => browser.startRename(name))
+    }
+
     readonly property var selection: browser.selectedFiles
     readonly property bool iconView: browser.viewMode === FileManager.ViewMode.Icons
 
@@ -134,6 +144,8 @@ Item {
             { label: qsTr("Close Window"), shortcut: "Ctrl+W", action: () => root.closeRequested() }
         ]} : { label: qsTr("File"), items: [
             { label: qsTr("New Window"), shortcut: "Ctrl+N", action: () => Files.newWindow(root.path) },
+            { label: qsTr("New Folder"), shortcut: "Ctrl+Shift+N", action: () => root.createNew(true) },
+            { label: qsTr("New Text File"), action: () => root.createNew(false) },
             { separator: true },
             { label: qsTr("Open"), shortcut: "Enter",
               action: () => root.openNames(root.selection) },
@@ -168,6 +180,7 @@ Item {
 
     Shortcut { sequence: "Ctrl+N"; onActivated: Files.newWindow(root.folderPath) }
     Shortcut { sequence: "Ctrl+W"; onActivated: root.closeRequested() }
+    Shortcut { sequence: "Ctrl+Shift+N"; onActivated: root.createNew(true) }
     Shortcut { sequence: "Ctrl+1"; onActivated: browser.viewMode = FileManager.ViewMode.Icons }
     Shortcut { sequence: "Ctrl+2"; onActivated: browser.viewMode = FileManager.ViewMode.List }
     Shortcut { sequence: "Ctrl+H"; onActivated: root.showHidden = !root.showHidden }
@@ -438,6 +451,9 @@ Item {
                 null,
                 { label: qsTr("Move to Trash"), icon: Icons.trash, danger: true, action: () => root.trash(names) }
             ] : [
+                { label: qsTr("New Folder"), icon: Icons.folderPlus, action: () => root.createNew(true) },
+                { label: qsTr("New Text File"), icon: Icons.filePlus, action: () => root.createNew(false) },
+                null,
                 { label: root.showHidden ? qsTr("Hide Hidden Files") : qsTr("Show Hidden Files"),
                   action: () => root.showHidden = !root.showHidden },
                 { label: qsTr("Refresh"), action: () => folder.refresh() },

@@ -41,7 +41,7 @@ bool removeAll(const QString &path)
     return QFile::remove(path);
 }
 
-// "name 2.txt", "name 3.txt"… for a place that is taken.
+// "name (2).txt", "name (3).txt"… for a place that is taken.
 QString freeName(const QString &path)
 {
     const QFileInfo info(path);
@@ -49,7 +49,7 @@ QString freeName(const QString &path)
     const QString base = info.isDir() ? info.fileName() : info.completeBaseName();
     const QString suffix = info.isDir() || info.suffix().isEmpty() ? QString() : u'.' + info.suffix();
     for (int n = 2;; ++n) {
-        const QString candidate = dir + u'/' + base + u' ' + QString::number(n) + suffix;
+        const QString candidate = QStringLiteral("%1/%2 (%3)%4").arg(dir, base).arg(n).arg(suffix);
         if (!QFileInfo::exists(candidate) && !QFileInfo(candidate).isSymLink())
             return candidate;
     }

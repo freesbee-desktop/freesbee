@@ -104,20 +104,44 @@ Item {
 
         anchors.fill: parent
 
+        // The cell under the right-click, for New Folder / New Text File.
+        property point cell: Qt.point(-1, -1)
+
         ContextMenu {
             anchor: DesktopFolder.active ? background : null
-            model: [{ label: qsTr("Change Wallpaper…"), key: "wallpaper" }].concat(
-                background.hidden.map(key => ({
+            model: [
+                { label: qsTr("New Folder…"), icon: Icons.folderPlus, key: "folder" },
+                { label: qsTr("New Text File…"), icon: Icons.filePlus, key: "file" },
+                null,
+                { label: qsTr("Change Wallpaper…"), key: "wallpaper" }
+            ].concat(background.hidden.map(key => ({
                     label: key === ":home" ? qsTr("Show Home") : qsTr("Show Trash"),
                     key: key
                 })))
+            onOpening: (x, y) => background.cell = Qt.point(Math.floor((x - root.margin) / root.cellWidth),
+                                                            Math.floor((y - root.margin) / root.cellHeight))
             onTriggered: (index, item) => {
-                if (item.key === "wallpaper")
+                if (item.key === "folder") {
+                    nameWindow.folder = true
+                    nameWindow.ask(qsTr("New Folder"), qsTr("New Folder"))
+                } else if (item.key === "file") {
+                    nameWindow.folder = false
+                    nameWindow.ask(qsTr("New Text File"), qsTr("New Text File.txt"))
+                } else if (item.key === "wallpaper") {
                     System.run(["freesbee-settings", "wallpaper"])
-                else
+                } else {
                     DesktopFolder.setSystemShown(item.key, true)
+                }
             }
         }
+    }
+
+    NameWindow {
+        id: nameWindow
+
+        property bool folder: true
+
+        onAccepted: name => DesktopFolder.create(name, folder, background.cell.x, background.cell.y)
     }
 
     Repeater {

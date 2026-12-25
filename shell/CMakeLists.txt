@@ -29,6 +29,7 @@ qt_add_qml_module(FreesbeeShell
         TopBarPanel.qml
         TopMenus.qml
         BottomBar.qml
+        NameWindow.qml
     SOURCES
         system.h
         system.cpp

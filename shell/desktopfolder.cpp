@@ -1,5 +1,7 @@
 #include "desktopfolder.h"
 
+#include <algorithm>
+
 #include <freesbee/freesbeesettings.h>
 
 #include "desktopentries.h"
@@ -437,6 +439,32 @@ bool DesktopFolder::undoTrash()
     scan();
     emit changed();
     return true;
+}
+
+QString DesktopFolder::create(const QString &name, bool folder, int column, int row)
+{
+    if (name.isEmpty() || name.contains(u'/') || name == QLatin1String(".") || name == QLatin1String("..")
+        || !QDir().mkpath(m_path))
+        return {};
+    const QDir dir(m_path);
+    const QString chosen = freeName(dir, name);
+    bool ok = false;
+    if (folder) {
+        ok = dir.mkdir(chosen);
+    } else {
+        QFile file(dir.filePath(chosen));
+        ok = file.open(QIODevice::NewOnly | QIODevice::WriteOnly);
+    }
+    if (!ok)
+        return {};
+    // Where it was asked for, when that cell is free and on the screen.
+    const QPoint cell(column, row);
+    const bool free = column >= 0 && row >= 0 && row < m_rows
+        && std::none_of(m_cells.cbegin(), m_cells.cend(), [&](const QPoint &p) { return p == cell; });
+    if (free)
+        m_cells.insert(chosen, cell);
+    scan();
+    return chosen;
 }
 
 void DesktopFolder::setSystemShown(const QString &key, bool shown)

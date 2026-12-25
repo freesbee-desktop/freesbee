@@ -51,7 +51,7 @@ public:
     Q_INVOKABLE bool isDir(const QString &name) const;
     Q_INVOKABLE void refresh();
     // Puts items back where they were deleted from, making the folder again
-    // if it is gone. An item whose place is taken comes back as "name 2".
+    // if it is gone. An item whose place is taken comes back as "name (2)".
     // Returns how many came back; failed() says why others did not.
     Q_INVOKABLE int restore(const QStringList &names);
     // Deletes items for good. Returns how many went.

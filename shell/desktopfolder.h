@@ -67,6 +67,9 @@ public:
     Q_INVOKABLE bool removeLink(const QString &key);
     Q_INVOKABLE bool moveToTrash(const QString &key);
     Q_INVOKABLE bool undoTrash();
+    // Makes an empty folder (folder true) or file named name (or "name (2)"
+    // when taken) in the cell given, if free. Returns its key, or "".
+    Q_INVOKABLE QString create(const QString &name, bool folder, int column, int row);
     // Shows or hides Home (":home") or Trash (":trash").
     Q_INVOKABLE void setSystemShown(const QString &key, bool shown);
 
