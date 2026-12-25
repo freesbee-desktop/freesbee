@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 529.0,
+  "commit": "4c161b37ae6041c1c3d6fd2a3daedfeafdb521a3",
+  "date": "2026-12-25T02:33:50Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 145420,
+    "resident": 145488
+  },
+  "objects": {
+    "items": 1423,
+    "qobjects": 3539
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 1152,
+    "freesbee-shell": 927,
+    "libFreesbeeUI.so": 317,
+    "libMahina.so": 32478
+  },
+  "startup_ms": {
+    "app": 0.94,
+    "engine": 7.89,
+    "first_frame": 131.91,
+    "qml": 119.83
+  },
+  "subject": "feat(settings): Default Apps, saved in mimeapps.list"
+}
