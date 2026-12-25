@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 588.0,
+  "commit": "48f1a118f836ea2515562c99663f0bb5bd02c4d5",
+  "date": "2026-12-25T07:42:27Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 153176,
+    "resident": 153340
+  },
+  "objects": {
+    "items": 1779,
+    "qobjects": 4706
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 1928,
+    "freesbee-shell": 1288,
+    "libFreesbeeUI.so": 670,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 0.98,
+    "engine": 7.99,
+    "first_frame": 181.51,
+    "qml": 163.28
+  },
+  "subject": "feat(settings): Wi-Fi page and computer rename, through the system helper"
+}
