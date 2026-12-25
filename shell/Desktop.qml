@@ -22,6 +22,7 @@ Window {
     Wallpaper {
         id: wallpaper
         anchors.fill: parent
+        source: FreesbeeSettings.wallpaperUrl
     }
 
     DesktopIcons {

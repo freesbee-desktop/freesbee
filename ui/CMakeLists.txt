@@ -13,9 +13,11 @@ if(FREESBEE_SHARED)
         include/freesbee/application.h
         include/freesbee/export.h
         include/freesbee/probes.h
+        include/freesbee/freesbeesettings.h
         application.cpp
         probes/probes.cpp
         probes/probes_qml.h
+        settings/freesbeesettings.cpp
     )
     set_target_properties(FreesbeeUI PROPERTIES
         VERSION   ${PROJECT_VERSION}
@@ -27,9 +29,11 @@ else()
         include/freesbee/application.h
         include/freesbee/export.h
         include/freesbee/probes.h
+        include/freesbee/freesbeesettings.h
         application.cpp
         probes/probes.cpp
         probes/probes_qml.h
+        settings/freesbeesettings.cpp
     )
 endif()
 
@@ -53,7 +57,9 @@ set_target_properties(FreesbeeUI PROPERTIES
     VISIBILITY_INLINES_HIDDEN ON)
 
 target_include_directories(FreesbeeUI PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include
-    PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/probes ${CMAKE_CURRENT_SOURCE_DIR}/menus)
+    PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/probes ${CMAKE_CURRENT_SOURCE_DIR}/menus
+            # The QML type registrar includes headers by file name.
+            ${CMAKE_CURRENT_SOURCE_DIR}/include/freesbee)
 
 # ---------------------------------------------------------------- DTrace
 # The probe sites (probes/sites.cpp) are an object library of their own,

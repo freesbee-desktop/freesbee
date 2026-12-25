@@ -79,6 +79,28 @@ QtObject {
 
     property bool applied: false
 
+    // Dark mode follows FreesbeeSettings (quick settings, later Settings →
+    // Appearance), in the shell and in every app, as it changes. The desktop
+    // preview turns this off to choose the mode itself and leave the user's
+    // file alone.
+    property bool followSettings: true
+
+    // Switches dark mode: saved for everyone, or only here when not following.
+    function setDark(dark) {
+        if (followSettings)
+            FreesbeeSettings.darkMode = dark
+        else
+            Theme.dark = dark
+    }
+
+    property Connections _settingsWatcher: Connections {
+        target: FreesbeeSettings
+        enabled: followSettings
+        function onDarkModeChanged() {
+            Theme.dark = FreesbeeSettings.darkMode
+        }
+    }
+
     property Connections _modeWatcher: Connections {
         target: Theme
         function onDarkChanged() {
@@ -87,12 +109,14 @@ QtObject {
     }
 
     // Light mode is freesbee's default (Mahina starts with Theme.dark false);
-    // dark mode is opt-in from quick settings or, later, Settings → Appearance.
+    // dark mode is opt-in, saved in FreesbeeSettings.
     // Safe to call more than once; only the first call loads the theme.
     function apply() {
         if (applied)
             return
         Theme.load(tokens)
+        if (followSettings)
+            Theme.dark = FreesbeeSettings.darkMode
         Theme.load(Theme.dark ? accentDark : accentLight)
         applied = true
     }

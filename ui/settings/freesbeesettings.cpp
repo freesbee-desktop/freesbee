@@ -1,0 +1,155 @@
+#include <freesbee/freesbeesettings.h>
+
+#include <QCoreApplication>
+#include <QDir>
+#include <QFileInfo>
+#include <QFileSystemWatcher>
+#include <QJSEngine>
+#include <QProcess>
+#include <QSettings>
+#include <QStandardPaths>
+
+namespace Freesbee {
+
+namespace {
+
+const QString darkKey = QStringLiteral("appearance/dark");
+const QString wallpaperKey = QStringLiteral("wallpaper/source");
+const QString terminalKey = QStringLiteral("apps/terminal");
+
+} // namespace
+
+Settings *Settings::instance()
+{
+    static Settings *settings = new Settings(QCoreApplication::instance());
+    return settings;
+}
+
+Settings *Settings::create(QQmlEngine *, QJSEngine *engine)
+{
+    Settings *settings = instance();
+    // The engine must not delete it: C++ code holds it too.
+    engine->setObjectOwnership(settings, QJSEngine::CppOwnership);
+    return settings;
+}
+
+Settings::Settings(QObject *parent)
+    : QObject(parent)
+    , m_path(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation)
+             + QStringLiteral("/freesbee/settings.ini"))
+    , m_watcher(new QFileSystemWatcher(this))
+{
+    // Writers replace the file (QSettings saves to a new file and renames
+    // it), and an editor may write it in several steps: read once things
+    // settle.
+    m_reload.setSingleShot(true);
+    m_reload.setInterval(100);
+    connect(&m_reload, &QTimer::timeout, this, [this] {
+        reload();
+        watch();
+    });
+    connect(m_watcher, &QFileSystemWatcher::fileChanged, &m_reload, qOverload<>(&QTimer::start));
+    connect(m_watcher, &QFileSystemWatcher::directoryChanged, &m_reload, qOverload<>(&QTimer::start));
+
+    reload();
+    watch();
+}
+
+// Watches the file, and its folder for when it is created or replaced (a
+// replaced file drops out of the watch). The folder is made if missing, so
+// a file written later is seen.
+void Settings::watch()
+{
+    const QString dir = QFileInfo(m_path).absolutePath();
+    QDir().mkpath(dir);
+    if (!m_watcher->directories().contains(dir))
+        m_watcher->addPath(dir);
+    if (QFileInfo::exists(m_path) && !m_watcher->files().contains(m_path))
+        m_watcher->addPath(m_path);
+}
+
+void Settings::reload()
+{
+    QSettings file(m_path, QSettings::IniFormat);
+
+    const bool dark = file.value(darkKey, false).toBool();
+    const QString wallpaper = file.value(wallpaperKey).toString();
+    QString terminal = file.value(terminalKey).toString().trimmed();
+    if (terminal.isEmpty())
+        terminal = QString::fromLatin1(defaultTerminal);
+
+    if (dark != m_darkMode) {
+        m_darkMode = dark;
+        Q_EMIT darkModeChanged();
+    }
+    if (wallpaper != m_wallpaper) {
+        m_wallpaper = wallpaper;
+        Q_EMIT wallpaperChanged();
+    }
+    if (terminal != m_terminal) {
+        m_terminal = terminal;
+        Q_EMIT terminalChanged();
+    }
+}
+
+// Writes one key; a value equal to the default removes it instead, so the
+// file keeps only what the user changed.
+void Settings::write(const QString &key, const QVariant &value, const QVariant &fallback)
+{
+    QSettings file(m_path, QSettings::IniFormat);
+    if (value == fallback)
+        file.remove(key);
+    else
+        file.setValue(key, value);
+    file.sync();
+    if (file.status() != QSettings::NoError)
+        qWarning("freesbee: could not save %s", qPrintable(m_path));
+}
+
+void Settings::setDarkMode(bool dark)
+{
+    if (dark == m_darkMode)
+        return;
+    m_darkMode = dark;
+    write(darkKey, dark, false);
+    Q_EMIT darkModeChanged();
+}
+
+void Settings::setWallpaper(const QString &path)
+{
+    // Accept a file:// URL too, as QML file dialogs give.
+    QString local = path.startsWith(QLatin1String("file:")) ? QUrl(path).toLocalFile() : path;
+    if (local == m_wallpaper)
+        return;
+    m_wallpaper = local;
+    write(wallpaperKey, local, QString());
+    Q_EMIT wallpaperChanged();
+}
+
+QUrl Settings::wallpaperUrl() const
+{
+    return m_wallpaper.isEmpty() ? QUrl() : QUrl::fromLocalFile(m_wallpaper);
+}
+
+void Settings::setTerminal(const QString &command)
+{
+    QString value = command.trimmed();
+    if (value.isEmpty())
+        value = QString::fromLatin1(defaultTerminal);
+    if (value == m_terminal)
+        return;
+    m_terminal = value;
+    write(terminalKey, value, QString::fromLatin1(defaultTerminal));
+    Q_EMIT terminalChanged();
+}
+
+QStringList Settings::terminalCommand() const
+{
+    QStringList argv = QProcess::splitCommand(m_terminal);
+    if (argv.isEmpty())
+        argv = QStringList{QString::fromLatin1(defaultTerminal)};
+    argv << QStringLiteral("-e");
+    return argv;
+}
+
+} // namespace Freesbee

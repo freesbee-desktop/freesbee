@@ -35,11 +35,11 @@ FreesbeeWindow {
         return i >= 0 && i + 1 < args.length ? args[i + 1] : ""
     }
 
-    // --dark starts in dark mode (the theme is applied by FreesbeeWindow first).
+    // --dark starts in dark mode (the theme is applied by FreesbeeWindow
+    // first). The preview never follows nor writes the user's settings.
     Component.onCompleted: {
-        const args = Qt.application.arguments
-        if (args.indexOf("--dark") >= 0)
-            Theme.dark = true
+        FreesbeeTheme.followSettings = false
+        Theme.dark = Qt.application.arguments.indexOf("--dark") >= 0
     }
 
     // ------------------------------------------------------------ Wallpaper

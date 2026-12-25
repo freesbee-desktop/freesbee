@@ -1,5 +1,7 @@
 #include "desktopentries.h"
 
+#include <freesbee/freesbeesettings.h>
+
 #include <QCollator>
 #include <QDir>
 #include <QDirIterator>
@@ -268,9 +270,9 @@ QVariantMap appMap(const Group &entry, const QString &id, const QString &path, c
     QStringList argv = parseExec(entry.value(QStringLiteral("Exec")));
     if (argv.isEmpty() || !hasProgram(argv.first()))
         return {};
-    // TODO: use the terminal chosen in Settings.
+    // In the terminal chosen in settings.
     if (isTrue(entry, QStringLiteral("Terminal")))
-        argv = QStringList{QStringLiteral("foot"), QStringLiteral("-e")} + argv;
+        argv = Freesbee::Settings::instance()->terminalCommand() + argv;
 
     const QString name = localized(entry, QStringLiteral("Name"));
     if (name.isEmpty())
@@ -319,6 +321,12 @@ DesktopEntries::DesktopEntries(QObject *parent)
     connect(&m_rescan, &QTimer::timeout, this, &DesktopEntries::scan);
     connect(&m_watcher, &QFileSystemWatcher::directoryChanged, &m_rescan,
             qOverload<>(&QTimer::start));
+    // Terminal apps run in the terminal from settings: rebuild their commands
+    // when it changes (once scan() ran, so never in the preview).
+    connect(Freesbee::Settings::instance(), &Freesbee::Settings::terminalChanged, this, [this] {
+        if (!m_watcher.directories().isEmpty())
+            m_rescan.start();
+    });
 }
 
 void DesktopEntries::scan()

@@ -1,0 +1,92 @@
+#pragma once
+
+#include <QObject>
+#include <QString>
+#include <QStringList>
+#include <QTimer>
+#include <QUrl>
+#include <QtQml/qqmlregistration.h>
+
+#include <freesbee/export.h>
+
+class QFileSystemWatcher;
+class QJSEngine;
+class QQmlEngine;
+
+namespace Freesbee {
+
+// freesbee's own settings, shared by the shell and every freesbee app:
+// ~/.config/freesbee/settings.ini (XDG_CONFIG_HOME), an INI file QSettings
+// reads and writes. Settings (the app) writes it; everyone else reads it here
+// and follows changes at once, since the file is watched. Other programs'
+// settings (mimeapps.list, labwc) live in those programs' own files.
+//
+// In QML (singleton of Freesbee.UI):
+//     color: FreesbeeSettings.darkMode ? "black" : "white"
+//     onToggled: FreesbeeSettings.darkMode = checked
+//
+// Unset keys read as freesbee's defaults and are not written, so a changed
+// default reaches everyone who never touched the setting.
+class FREESBEE_UI_EXPORT Settings : public QObject
+{
+    Q_OBJECT
+    QML_NAMED_ELEMENT(FreesbeeSettings)
+    QML_SINGLETON
+
+    // Appearance: dark mode (light is the default).
+    Q_PROPERTY(bool darkMode READ darkMode WRITE setDarkMode NOTIFY darkModeChanged)
+    // Wallpaper: a picture's local path; "" is freesbee's own (the tagline).
+    Q_PROPERTY(QString wallpaper READ wallpaper WRITE setWallpaper NOTIFY wallpaperChanged)
+    // The same as a URL for Image (empty for freesbee's own).
+    Q_PROPERTY(QUrl wallpaperUrl READ wallpaperUrl NOTIFY wallpaperChanged)
+    // Default apps: the terminal, as a command line ("foot"; double quotes
+    // group words with spaces). It must take `-e program args…` to run a
+    // program, as foot, xterm and alacritty do.
+    Q_PROPERTY(QString terminal READ terminal WRITE setTerminal NOTIFY terminalChanged)
+    // The file, for messages and tests.
+    Q_PROPERTY(QString path READ path CONSTANT)
+
+public:
+    // The one instance per process (the QML singleton is the same object).
+    static Settings *instance();
+    static Settings *create(QQmlEngine *, QJSEngine *engine);
+
+    bool darkMode() const { return m_darkMode; }
+    void setDarkMode(bool dark);
+
+    QString wallpaper() const { return m_wallpaper; }
+    void setWallpaper(const QString &path);
+    QUrl wallpaperUrl() const;
+
+    QString terminal() const { return m_terminal; }
+    void setTerminal(const QString &command);
+    // The terminal's command line split into program and arguments, followed
+    // by what runs a program in it: prepend it to that program's argv.
+    QStringList terminalCommand() const;
+
+    QString path() const { return m_path; }
+
+    static constexpr auto defaultTerminal = "foot";
+
+Q_SIGNALS:
+    void darkModeChanged();
+    void wallpaperChanged();
+    void terminalChanged();
+
+private:
+    explicit Settings(QObject *parent = nullptr);
+
+    void reload();
+    void write(const QString &key, const QVariant &value, const QVariant &fallback);
+    void watch();
+
+    QString m_path;
+    QFileSystemWatcher *m_watcher = nullptr;
+    QTimer m_reload;
+
+    bool m_darkMode = false;
+    QString m_wallpaper;
+    QString m_terminal = QString::fromLatin1(defaultTerminal);
+};
+
+} // namespace Freesbee

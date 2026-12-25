@@ -5,7 +5,6 @@ import Freesbee.UI
 // the tagline in the center (Tagline). With a `source` it shows that image
 // instead, cropped to fill.
 // freesbee-shell shows it in the desktop window (Desktop.qml).
-// TODO: read `source` from the user's settings (Settings → Appearance).
 Rectangle {
     id: root
 

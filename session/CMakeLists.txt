@@ -1,6 +1,6 @@
 # The freesbee session: freesbee-session (starts labwc with freesbee's
-# configuration), its entry for display managers, the labwc configuration, the
-# labwc theme, the default apps and the Inter font.
+# configuration), freesbee-terminal, its entry for display managers, the labwc
+# configuration, the labwc theme, the default apps and the Inter font.
 
 include(GNUInstallDirs)
 
@@ -10,6 +10,9 @@ configure_file(freesbee-session.in freesbee-session @ONLY)
 configure_file(freesbee.desktop.in freesbee.desktop @ONLY)
 
 install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/freesbee-session
+    DESTINATION ${CMAKE_INSTALL_BINDIR})
+# The terminal chosen in settings, for labwc's Super+Return.
+install(PROGRAMS freesbee-terminal
     DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/freesbee.desktop
     DESTINATION ${CMAKE_INSTALL_DATADIR}/wayland-sessions)

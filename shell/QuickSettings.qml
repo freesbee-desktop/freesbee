@@ -95,7 +95,7 @@ Rectangle {
                 icon: Icons.moon
                 name: qsTr("Dark Mode")
                 checked: Theme.dark
-                onToggled: Theme.dark = checked
+                onToggled: FreesbeeTheme.setDark(checked)
             }
         }
 

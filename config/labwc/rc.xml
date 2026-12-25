@@ -59,8 +59,9 @@
   <keyboard>
     <default />
 
+    <!-- The terminal chosen in settings (foot by default). -->
     <keybind key="W-Return">
-      <action name="Execute" command="foot" />
+      <action name="Execute" command="freesbee-terminal" />
     </keybind>
 
     <!-- Windows -->

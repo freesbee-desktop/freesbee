@@ -41,7 +41,8 @@ freesbee/
 ├── ui/                       # FreesbeeUI: theme and components on top of Mahina
 │   ├── include/freesbee/     # C++ API for apps (prepareEngine)
 │   ├── application.cpp       # prepareEngine: fonts, QML import path, FREESBEE_SCREENSHOT
-│   ├── FreesbeeTheme.qml     # Freesbee colors, applied with Theme.load()
+│   ├── settings/             # FreesbeeSettings: ~/.config/freesbee/settings.ini, watched
+│   ├── FreesbeeTheme.qml     # Freesbee colors, applied with Theme.load(); dark mode from settings
 │   ├── FreesbeeWindow.qml    # base window for apps
 │   ├── LogoMark.qml          # the top bar's mark: the bee's striped body
 │   └── Logo.qml              # Freesbee logo: the bee
@@ -82,7 +83,7 @@ freesbee/
 ├── tools/perf/               # performance measurements (perf.py, DTrace scripts)
 ├── docs/                     # architecture rules and screenshots
 ├── examples/hello-freesbee/  # the smallest Freesbee app: copy it to start one
-├── session/                  # freesbee-session and its entry for display managers
+├── session/                  # freesbee-session, freesbee-terminal and the entry for display managers
 ├── config/labwc/             # compositor configuration (labwc), installed for freesbee-session
 ├── config/labwc-theme/       # labwc theme: window frames, menus, window switcher
 └── config/mime/              # the session's default apps (file manager) for xdg-open
@@ -170,6 +171,28 @@ protocols (foreign-toplevel, ext-workspace), so they need a build with Qt's
 Wayland client (`qt6-wayland`). The status icons open quick settings (volume
 through the sound(4) mixer, brightness through backlight(9), the Wi-Fi network,
 battery, dark mode) and the clock opens a month calendar.
+
+**Settings:** freesbee keeps its own settings in `~/.config/freesbee/settings.ini`
+(FreesbeeUI's `FreesbeeSettings`, `ui/settings/`), which the shell and every
+freesbee app read and follow as it changes. For now it holds dark mode (saved
+from quick settings, so it survives a restart and reaches every freesbee
+app), the wallpaper and the terminal:
+
+```ini
+[appearance]
+dark=true
+
+[wallpaper]
+source=/home/me/Pictures/beach.jpg
+
+[apps]
+terminal=alacritty
+```
+
+The terminal must take `-e program args…`; foot is the default. Super+Return
+(`freesbee-terminal`) and apps marked `Terminal=true` open in it. Only the
+keys you change are written; the rest follow freesbee's defaults. A Settings
+app to edit them comes next.
 
 **App grid:** the Apps button opens every installed app, read from the
 `.desktop` files in `$XDG_DATA_HOME/applications` and each
