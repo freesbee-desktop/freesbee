@@ -187,10 +187,12 @@ battery, dark mode) and the clock opens a month calendar.
 **Settings:** freesbee keeps its own settings in `~/.config/freesbee/settings.ini`
 (FreesbeeUI's `FreesbeeSettings`, `ui/settings/`), which the shell and every
 freesbee app read and follow as it changes. **Settings** (`freesbee-settings
-[appearance|wallpaper|desktop|apps|about]`) edits it: light or dark mode,
-the wallpaper (freesbee's own or any picture; right-click the desktop →
-Change Wallpaper…), Home and Trash on the desktop, default apps, and an
-About page with the computer's processor, memory, graphics, storage and
+[appearance|wallpaper|desktop|keyboard|mouse|apps|about]`) edits it: light
+or dark mode, the wallpaper (freesbee's own or any picture; right-click the
+desktop → Change Wallpaper…), Home and Trash on the desktop, keyboard layouts
+(and the shortcut that switches them), Caps Lock and key repeat, mouse and
+touchpad (speed, natural scrolling, tap to click, secondary click), default
+apps, and an About page with the computer's processor, memory, graphics, storage and
 FreeBSD version. Changes apply at once; there is no Apply button.
 
 Default apps (web browser, mail, terminal, files, text editor, pictures,

@@ -20,6 +20,10 @@ Item {
           keywords: qsTr("background picture photo desktop") },
         { id: "desktop", label: qsTr("Desktop"), glyph: Icons.desktop,
           keywords: qsTr("home trash icons folder") },
+        { id: "keyboard", label: qsTr("Keyboard"), glyph: Icons.keyboard,
+          keywords: qsTr("layout language input source caps lock repeat typing shortcut") },
+        { id: "mouse", label: qsTr("Mouse & Touchpad"), glyph: Icons.mouse,
+          keywords: qsTr("pointer cursor speed scroll natural tap click trackpad left-handed") },
         { id: "apps", label: qsTr("Default Apps"), glyph: Icons.squaresFour,
           keywords: qsTr("browser web mail terminal files text editor pictures images photos video music pdf open with") },
         { id: "about", label: qsTr("About"), glyph: Icons.info,
@@ -176,6 +180,8 @@ Item {
     Component { id: appearancePage; AppearancePage {} }
     Component { id: wallpaperPage; WallpaperPage {} }
     Component { id: desktopPage; DesktopPage {} }
+    Component { id: keyboardPage; KeyboardPage {} }
+    Component { id: mousePage; PointerPage {} }
     Component { id: appsPage; DefaultAppsPage {} }
     Component { id: aboutPage; AboutPage {} }
 
@@ -183,6 +189,7 @@ Item {
         id: page
         anchors { left: sidebar.right; right: parent.right; top: parent.top; bottom: parent.bottom }
         sourceComponent: ({ appearance: appearancePage, wallpaper: wallpaperPage,
-                            desktop: desktopPage, apps: appsPage, about: aboutPage })[root.currentSection.id]
+                            desktop: desktopPage, keyboard: keyboardPage,
+                            mouse: mousePage, apps: appsPage, about: aboutPage })[root.currentSection.id]
     }
 }

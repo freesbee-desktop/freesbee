@@ -21,11 +21,15 @@ qt_add_qml_module(FreesbeeSettingsApp
         DesktopPage.qml
         AboutPage.qml
         DefaultAppsPage.qml
+        KeyboardPage.qml
+        PointerPage.qml
     SOURCES
         system.h
         system.cpp
         defaultapps.h
         defaultapps.cpp
+        keyboardlayouts.h
+        keyboardlayouts.cpp
 )
 
 target_compile_definitions(FreesbeeSettingsApp PRIVATE FREESBEE_VERSION="${PROJECT_VERSION}")
