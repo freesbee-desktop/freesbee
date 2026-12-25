@@ -9,6 +9,9 @@ TopPanel {
     height: implicitHeight
     battery: System.battery
     onAC: System.onAC
+    wifiDevice: System.wifiDevice
+    wifiOn: System.wifiOn
+    wifiConnected: System.wifiNetwork !== ""
     appName: ShellState.appName
     menus: ShellState.menus
     quickSettingsOpen: ShellState.topPanel === "quickSettings"

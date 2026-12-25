@@ -77,6 +77,8 @@ freesbee/
 │   ├── TopMenus.qml          # overlay window for the top bar's open menu or panel
 │   └── BottomBar.qml         # layer-shell window for the bottom panel
 ├── common/displays/          # the screens over wlr-output-management, for Settings and the shell
+├── common/helperclient/      # the client side of freesbee-helperd, for Settings and the shell
+├── common/power/             # battery, brightness and idle defaults, for Settings and the shell
 ├── apps/calculator/          # freesbee-calculator
 ├── apps/filemanager/         # freesbee-filemanager, shown as Files
 ├── apps/settings/            # freesbee-settings, shown as Settings
@@ -173,6 +175,9 @@ sysrc freesbee_helperd_enable=YES   # freesbee_helperd_group=<group> for another
 service freesbee_helperd start
 ```
 
+After installing a new build, restart it (`service freesbee_helperd restart`)
+so Settings and the helper speak the same operations.
+
 Then start `freesbee-session` from a console login, or pick **Freesbee** in a
 display manager (the entry goes to `share/wayland-sessions/`).
 `freesbee-session` sets up the session's environment (a private
@@ -202,7 +207,8 @@ and menus: the ones a FreesbeeUI app sends, then a Window menu (Minimize,
 Zoom, Close) that every app gets. These come from labwc over Wayland
 protocols (foreign-toplevel, ext-workspace), so they need a build with Qt's
 Wayland client (`qt6-wayland`). The status icons open quick settings (volume
-through the sound(4) mixer, brightness through backlight(9), the Wi-Fi network,
+through the sound(4) mixer, brightness through backlight(9), Wi-Fi on and off
+through the system helper, with its arrow opening the networks in Settings,
 battery, dark mode) and the clock opens a month calendar.
 
 **Session:** freesbee's mark in the top bar opens the system menu: About This
@@ -214,14 +220,20 @@ for your password through PAM (the `freesbee-lock` service, installed in
 `etc/pam.d`, which uses `unix-selfauth-helper` so the locker needs no setuid).
 Sleep locks first, then suspends. If the lock screen crashes, it starts again
 by itself; the session stays locked meanwhile. Running on battery, a warning
-shows at 10% and another at 5%.
+shows at 10% and another at 5%. Left alone, the computer locks and turns the
+screens off (after 5 minutes on battery, 10 plugged in) and, if chosen in
+Settings → Energy, suspends later; a playing video keeps it awake. labwc tells
+the shell when the user is away (ext-idle-notify-v1) and turns the screens off
+(wlr-output-power-management).
 
 **Settings:** freesbee keeps its own settings in `~/.config/freesbee/settings.ini`
 (FreesbeeUI's `FreesbeeSettings`, `ui/settings/`), which the shell and every
 freesbee app read and follow as it changes. **Settings** (`freesbee-settings
-[wifi|appearance|wallpaper|desktop|displays|keyboard|mouse|apps|datetime|about]`) edits it: light
+[wifi|appearance|wallpaper|desktop|displays|energy|keyboard|mouse|apps|datetime|about]`) edits it: light
 or dark mode, the wallpaper (freesbee's own or any picture; right-click the
-desktop → Change Wallpaper…), Home and Trash on the desktop, displays, keyboard layouts
+desktop → Change Wallpaper…), Home and Trash on the desktop, displays, energy (battery charge and
+capacity, brightness, when the screen turns off and the computer suspends,
+locking), keyboard layouts
 (and the shortcut that switches them), Caps Lock and key repeat, mouse and
 touchpad (speed, natural scrolling, tap to click, secondary click), default
 apps, Wi-Fi (join, forget, turn off), the time zone and automatic time (Date &

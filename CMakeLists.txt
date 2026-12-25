@@ -87,6 +87,8 @@ endif()
 
 add_subdirectory(ui)
 add_subdirectory(common/displays)
+add_subdirectory(common/helperclient)
+add_subdirectory(common/power)
 
 # ---------------------------------------------------------------- Apps
 if(FREESBEE_BUILD_APPS)

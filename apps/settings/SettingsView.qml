@@ -24,6 +24,8 @@ Item {
           keywords: qsTr("home trash icons folder") },
         { id: "displays", label: qsTr("Displays"), glyph: Icons.monitor,
           keywords: qsTr("screen monitor resolution scale size zoom refresh rate hz rotation arrangement external") },
+        { id: "energy", label: qsTr("Energy"), glyph: Icons.batteryHigh,
+          keywords: qsTr("battery power brightness screen off sleep suspend idle inactive lock charge capacity") },
         { id: "keyboard", label: qsTr("Keyboard"), glyph: Icons.keyboard,
           keywords: qsTr("layout language input source caps lock repeat typing shortcut") },
         { id: "mouse", label: qsTr("Mouse & Touchpad"), glyph: Icons.mouse,
@@ -177,6 +179,7 @@ Item {
     Component { id: appsPage; DefaultAppsPage {} }
     Component { id: wifiPage; WifiPage {} }
     Component { id: dateTimePage; DateTimePage {} }
+    Component { id: energyPage; EnergyPage {} }
     Component { id: aboutPage; AboutPage {} }
 
     Loader {
@@ -184,6 +187,6 @@ Item {
         anchors { left: sidebar.right; right: parent.right; top: parent.top; bottom: parent.bottom }
         sourceComponent: ({ appearance: appearancePage, wallpaper: wallpaperPage,
                             desktop: desktopPage, displays: displaysPage, keyboard: keyboardPage,
-                            mouse: mousePage, apps: appsPage, datetime: dateTimePage, wifi: wifiPage, about: aboutPage })[root.currentSection.id]
+                            mouse: mousePage, apps: appsPage, datetime: dateTimePage, wifi: wifiPage, energy: energyPage, about: aboutPage })[root.currentSection.id]
     }
 }

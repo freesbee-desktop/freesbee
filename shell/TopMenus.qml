@@ -40,7 +40,8 @@ Window {
         anchors.right: parent.right
         anchors.rightMargin: 12
 
-        wifi: System.wifiNetwork !== ""
+        showWifi: System.wifiDevice
+        wifi: System.wifiOn
         wifiNetwork: System.wifiNetwork
         brightness: System.brightness
         volume: System.volume
@@ -50,11 +51,16 @@ Window {
         showBluetooth: false
         showDoNotDisturb: false
         showSession: true
-        wifiToggleable: false
+        wifiToggleable: true
 
         onBrightnessMoved: value => System.setBrightness(Math.round(value))
         onVolumeMoved: value => System.setVolume(Math.round(value))
         onOpenSettings: menus.session("settings")
+        onWifiToggled: on => System.setWifi(on)
+        onOpenWifiSettings: {
+            ShellState.closeTop()
+            System.run(["freesbee-settings", "wifi"])
+        }
         onLock: menus.session("lock")
         onPowerOff: menus.session("shutDown")
     }

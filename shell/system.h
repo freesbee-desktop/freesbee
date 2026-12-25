@@ -4,6 +4,8 @@
 #include <QTimer>
 #include <QtQml/qqmlregistration.h>
 
+class SystemHelper;
+
 // Bridge between the QML shell and FreeBSD: system status, the controls in
 // quick settings, and launching apps. Outside FreeBSD every value reads as
 // unavailable (-1 or empty), and quick settings hides what it cannot show.
@@ -23,7 +25,11 @@ class System : public QObject
     // Screen brightness in percent (backlight(9)), or -1 without a backlight
     // the user may change (the device needs the video group).
     Q_PROPERTY(int brightness READ brightness NOTIFY changed)
-    // The Wi-Fi network a wlan(4) interface is associated with, or "".
+    // Wi-Fi: there is a wlan(4) interface, it is up, and the network it is
+    // associated with (or ""). setWifi() turns it on and off through
+    // freesbee-helperd.
+    Q_PROPERTY(bool wifiDevice READ wifiDevice NOTIFY changed)
+    Q_PROPERTY(bool wifiOn READ wifiOn NOTIFY changed)
     Q_PROPERTY(QString wifiNetwork READ wifiNetwork NOTIFY changed)
     Q_PROPERTY(QString userName READ userName CONSTANT)
     // Whether this user may shut down and restart (shutdown(8): root and the
@@ -40,6 +46,8 @@ public:
     bool charging() const { return m_charging; }
     int volume() const { return m_volume; }
     int brightness() const { return m_brightness; }
+    bool wifiDevice() const { return m_wifiDevice; }
+    bool wifiOn() const { return m_wifiOn; }
     QString wifiNetwork() const { return m_wifiNetwork; }
     QString userName() const;
 
@@ -47,6 +55,7 @@ public:
     Q_INVOKABLE void refresh();
     Q_INVOKABLE void setVolume(int percent);
     Q_INVOKABLE void setBrightness(int percent);
+    Q_INVOKABLE void setWifi(bool on);
 
     // Starts a program from a command line ("foot", "firefox --new-window").
     Q_INVOKABLE bool launch(const QString &command);
@@ -66,8 +75,19 @@ public:
     Q_INVOKABLE bool shutDown();
     Q_INVOKABLE bool logOut();
 
+    // What ifconfig(8) says about the first wlan interface (public for tests).
+    struct WifiState
+    {
+        bool device = false;
+        bool on = false;
+        QString network;
+    };
+    static WifiState parseWifi(const QString &ifconfigOutput);
+
 signals:
     void changed();
+    // The helper could not turn Wi-Fi on or off: why.
+    void wifiFailed(const QString &error);
 
 private:
     void readWifi();
@@ -78,7 +98,11 @@ private:
     bool m_charging = false;
     int m_volume = -1;
     int m_brightness = -1;
+    bool m_wifiDevice = false;
+    bool m_wifiOn = false;
     QString m_wifiNetwork;
+    int m_wifiPending = -1;   // on (1) or off (0) asked for and not seen yet
+    SystemHelper *m_helper = nullptr;
     QTimer m_timer;
     QTimer m_powerTimer;
 };

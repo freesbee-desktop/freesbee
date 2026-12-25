@@ -5,9 +5,8 @@
 #include <QObject>
 #include <QQueue>
 #include <QVariantMap>
-#include <QtQml/qqmlregistration.h>
 
-// Settings' side of freesbee-helperd, the privileged helper (helper/): asks it
+// The client side of freesbee-helperd, the privileged helper (helper/): asks it
 // for system changes. A change the helper wants a password for is kept until
 // authenticate() (the page shows the password sheet on authNeeded) or
 // cancelAuth(). One connection, opened on the first request; the helper's
@@ -19,8 +18,6 @@
 class SystemHelper : public QObject
 {
     Q_OBJECT
-    QML_ELEMENT
-    QML_SINGLETON
 
     // The helper is installed and running (its socket answers).
     Q_PROPERTY(bool available READ available NOTIFY availableChanged)

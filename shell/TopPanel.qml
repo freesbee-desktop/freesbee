@@ -10,6 +10,10 @@ Rectangle {
     property string appName: qsTr("Freesbee")
     property int battery: -1              // percent; -1 hides it
     property bool onAC: false             // plugged in: the charging icon
+    // Wi-Fi: no device hides the icon; off, on and not connected, connected.
+    property bool wifiDevice: true
+    property bool wifiOn: true
+    property bool wifiConnected: true
     property date now: new Date()
     property bool live: true              // false keeps `now` fixed (previews)
     property bool quickSettingsOpen: false
@@ -125,10 +129,15 @@ Rectangle {
                 spacing: 14
 
                 Icon {
-                    name: Icons.wifiHigh
+                    visible: root.wifiDevice
+                    name: !root.wifiOn ? Icons.wifiSlash
+                        : root.wifiConnected ? Icons.wifiHigh
+                        : Icons.wifiNone
                     size: 17
                     anchors.verticalCenter: parent.verticalCenter
-                    Accessible.name: qsTr("Wi-Fi")
+                    Accessible.name: !root.wifiOn ? qsTr("Wi-Fi: off")
+                                   : root.wifiConnected ? qsTr("Wi-Fi: connected")
+                                   : qsTr("Wi-Fi: not connected")
                 }
 
                 Icon {

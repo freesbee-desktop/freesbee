@@ -47,18 +47,24 @@ qt_add_qml_module(FreesbeeShell
         workspaces.cpp
         shellmenus.h
         shellmenus.cpp
+        idle.h
+        idle.cpp
 )
 
-target_link_libraries(FreesbeeShell PUBLIC Qt6::Gui Qt6::Quick FreesbeeUI::FreesbeeUI)
+target_link_libraries(FreesbeeShell PUBLIC Qt6::Gui Qt6::Quick FreesbeeUI::FreesbeeUI
+    FreesbeeHelperClient FreesbeePower)
 
 # Windows and workspaces come from the compositor over Wayland protocols
-# (protocols/, copied from wlr-protocols and wayland-protocols). Without Qt's
+# (protocols/, copied from wlr-protocols and wayland-protocols), and so do
+# idle times and turning screens off (Idle). Without Qt's
 # Wayland client the lists stay empty, as in the desktop preview.
 if(Qt6WaylandClient_FOUND)
     enable_language(C)  # wayland-scanner writes the protocol code in C
     qt6_generate_wayland_protocol_client_sources(FreesbeeShell FILES
         ${CMAKE_CURRENT_SOURCE_DIR}/protocols/wlr-foreign-toplevel-management-unstable-v1.xml
-        ${CMAKE_CURRENT_SOURCE_DIR}/protocols/ext-workspace-v1.xml)
+        ${CMAKE_CURRENT_SOURCE_DIR}/protocols/ext-workspace-v1.xml
+        ${CMAKE_CURRENT_SOURCE_DIR}/protocols/ext-idle-notify-v1.xml
+        ${CMAKE_CURRENT_SOURCE_DIR}/protocols/wlr-output-power-management-unstable-v1.xml)
     target_link_libraries(FreesbeeShell PUBLIC Qt6::WaylandClient)
     target_compile_definitions(FreesbeeShell PRIVATE FREESBEE_HAVE_WAYLAND)
 else()
@@ -73,6 +79,13 @@ endif()
 
 add_library(FreesbeeShell_All INTERFACE)
 target_link_libraries(FreesbeeShell_All INTERFACE FreesbeeShell FreesbeeShellplugin FreesbeeShellplugin_init)
+
+find_package(Qt6 QUIET COMPONENTS Test)
+if(TARGET Qt6::Test)
+    qt_add_executable(tst_shell_system tests/tst_system.cpp)
+    target_include_directories(tst_shell_system PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    target_link_libraries(tst_shell_system PRIVATE FreesbeeShell Qt6::Test)
+endif()
 
 # ---------------------------------------------------------------- freesbee-shell
 qt_add_executable(freesbee-shell main.cpp)

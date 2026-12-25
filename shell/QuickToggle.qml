@@ -13,8 +13,12 @@ Rectangle {
     property bool checked: false
     // False shows the state without letting it be changed here.
     property bool interactive: true
+    // A chevron on the right that opens more (the Wi-Fi page in Settings).
+    property bool hasDetail: false
+    property string detailName: ""
 
     signal toggled()
+    signal detailRequested()
 
     implicitHeight: 60
     radius: 12
@@ -30,10 +34,11 @@ Rectangle {
     Row {
         anchors.left: parent.left
         anchors.leftMargin: 12
-        anchors.right: parent.right
+        anchors.right: detail.visible ? detail.left : parent.right
         anchors.rightMargin: 8
         anchors.verticalCenter: parent.verticalCenter
         spacing: 10
+        clip: true
 
         Icon {
             name: root.icon
@@ -66,10 +71,42 @@ Rectangle {
 
     HoverHandler { id: hover }
     TapHandler {
-        enabled: root.interactive
-        onTapped: {
+        enabled: root.interactive || root.hasDetail
+        onTapped: eventPoint => {
+            // The chevron opens more; the rest of the tile switches.
+            if (detail.visible && detail.contains(detail.mapFromItem(root, eventPoint.position))) {
+                root.detailRequested()
+                return
+            }
+            if (!root.interactive)
+                return
             root.checked = !root.checked
             root.toggled()
         }
+    }
+
+    Rectangle {
+        id: detail
+
+        visible: root.hasDetail
+        anchors.right: parent.right
+        anchors.rightMargin: 6
+        anchors.verticalCenter: parent.verticalCenter
+        width: 26
+        height: 26
+        radius: 13
+        color: detailHover.hovered ? (root.checked ? Qt.rgba(1, 1, 1, 0.2) : Theme.hover) : "transparent"
+
+        Accessible.role: Accessible.Button
+        Accessible.name: root.detailName
+
+        Icon {
+            anchors.centerIn: parent
+            name: Icons.caretRight
+            size: 14
+            color: root.checked ? Theme.textOnPrimary : Theme.textSecondary
+        }
+
+        HoverHandler { id: detailHover }
     }
 }

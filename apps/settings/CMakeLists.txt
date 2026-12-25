@@ -33,6 +33,7 @@ qt_add_qml_module(FreesbeeSettingsApp
         NetworkRow.qml
         JoinSheet.qml
         RenameSheet.qml
+        EnergyPage.qml
     SOURCES
         system.h
         system.cpp
@@ -41,15 +42,16 @@ qt_add_qml_module(FreesbeeSettingsApp
         keyboardlayouts.h
         keyboardlayouts.cpp
         displaysforeign.h
-        systemhelper.h
-        systemhelper.cpp
+        systemhelperforeign.h
         datetime.h
         datetime.cpp
+        energy.h
+        energy.cpp
 )
 
 target_compile_definitions(FreesbeeSettingsApp PRIVATE FREESBEE_VERSION="${PROJECT_VERSION}")
-find_package(Qt6 REQUIRED COMPONENTS Network)
-target_link_libraries(FreesbeeSettingsApp PUBLIC Qt6::Quick Qt6::Network FreesbeeUI::FreesbeeUI FreesbeeDisplays)
+target_link_libraries(FreesbeeSettingsApp PUBLIC Qt6::Quick FreesbeeUI::FreesbeeUI FreesbeeDisplays
+    FreesbeeHelperClient FreesbeePower)
 
 add_library(FreesbeeSettingsApp_All INTERFACE)
 target_link_libraries(FreesbeeSettingsApp_All INTERFACE

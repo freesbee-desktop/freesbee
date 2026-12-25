@@ -1,5 +1,8 @@
 #include "system.h"
 
+#include <power.h>
+#include <systemhelper.h>
+
 #include <QDir>
 #include <QFile>
 #include <QProcess>
@@ -7,10 +10,8 @@
 
 #ifdef __FreeBSD__
 #include <sys/types.h>
-#include <sys/backlight.h>
 #include <sys/ioctl.h>
 #include <sys/soundcard.h>
-#include <sys/sysctl.h>
 #include <fcntl.h>
 #include <unistd.h>
 #endif
@@ -18,22 +19,6 @@
 namespace {
 
 #ifdef __FreeBSD__
-int sysctlInt(const char *name, int fallback)
-{
-    int value = fallback;
-    size_t size = sizeof(value);
-    if (sysctlbyname(name, &value, &size, nullptr, 0) != 0)
-        return fallback;
-    return value;
-}
-
-// The first backlight(9) device, or "".
-QString backlightDevice()
-{
-    const QStringList devices = QDir(QStringLiteral("/dev/backlight")).entryList(QDir::System | QDir::Files);
-    return devices.isEmpty() ? QString() : QStringLiteral("/dev/backlight/") + devices.first();
-}
-
 // OSS mixer ioctls on /dev/mixer: left and right in 0..100, one byte each.
 int readVolume()
 {
@@ -44,20 +29,6 @@ int readVolume()
     const bool ok = ioctl(fd, SOUND_MIXER_READ_VOLUME, &value) == 0;
     close(fd);
     return ok ? qMax(value & 0x7f, (value >> 8) & 0x7f) : -1;
-}
-
-int readBrightness()
-{
-    const QString device = backlightDevice();
-    if (device.isEmpty())
-        return -1;
-    const int fd = open(QFile::encodeName(device).constData(), O_RDWR | O_CLOEXEC);
-    if (fd < 0)
-        return -1;  // no permission: hide the slider rather than show one that does nothing
-    struct backlight_props props = {};
-    const bool ok = ioctl(fd, BACKLIGHTGETSTATUS, &props) == 0;
-    close(fd);
-    return ok ? int(props.brightness) : -1;
 }
 #endif
 
@@ -87,7 +58,7 @@ void System::refresh()
 #ifdef __FreeBSD__
     readPower();
     const int volume = readVolume();
-    const int brightness = readBrightness();
+    const int brightness = Freesbee::Power::brightness();
     if (volume != m_volume || brightness != m_brightness) {
         m_volume = volume;
         m_brightness = brightness;
@@ -99,17 +70,13 @@ void System::refresh()
 
 void System::readPower()
 {
-#ifdef __FreeBSD__
-    const int battery = sysctlInt("hw.acpi.battery.life", -1);
-    const bool onAC = battery >= 0 && sysctlInt("hw.acpi.acline", 0) == 1;
-    const bool charging = onAC && battery < 100;
-    if (battery != m_battery || onAC != m_onAC || charging != m_charging) {
-        m_battery = battery;
-        m_onAC = onAC;
-        m_charging = charging;
+    const Freesbee::Power::Battery b = Freesbee::Power::battery();
+    if (b.percent != m_battery || b.onAC != m_onAC || b.charging != m_charging) {
+        m_battery = b.percent;
+        m_onAC = b.onAC;
+        m_charging = b.charging;
         emit changed();
     }
-#endif
 }
 
 void System::setVolume(int percent)
@@ -133,59 +100,95 @@ void System::setVolume(int percent)
 
 void System::setBrightness(int percent)
 {
-#ifdef __FreeBSD__
-    // Not all the way to 0: a black screen is hard to bring back by touch.
-    percent = qBound(5, percent, 100);
-    const QString device = backlightDevice();
-    if (device.isEmpty())
-        return;
-    const int fd = open(QFile::encodeName(device).constData(), O_RDWR | O_CLOEXEC);
-    if (fd < 0)
-        return;
-    struct backlight_props props = {};
-    props.brightness = uint32_t(percent);
-    const bool ok = ioctl(fd, BACKLIGHTUPDATESTATUS, &props) == 0;
-    close(fd);
-    if (ok && percent != m_brightness) {
-        m_brightness = percent;
-        emit changed();
+    if (Freesbee::Power::setBrightness(percent)) {
+        percent = qBound(5, percent, 100);
+        if (percent != m_brightness) {
+            m_brightness = percent;
+            emit changed();
+        }
     }
-#else
-    Q_UNUSED(percent);
-#endif
 }
 
-// ifconfig(8) prints "ssid <name> channel ..." and "status: associated" for a
-// connected wlan interface. Read without blocking the shell.
+// ifconfig(8) prints a block per interface: "wlan0: flags=8843<UP,…>" and
+// indented lines, among them "ssid <name> channel …" and "status: associated"
+// once connected. Read without blocking the shell.
 void System::readWifi()
 {
     auto *process = new QProcess(this);
     connect(process, &QProcess::finished, this, [this, process] {
         process->deleteLater();
-        const QString output = QString::fromLocal8Bit(process->readAllStandardOutput());
-        QString network;
-        // One block per interface: a line starting at column 0, then indented lines.
-        static const QRegularExpression blockStart(QStringLiteral("^(?=\\S)"),
-                                                   QRegularExpression::MultilineOption);
-        static const QRegularExpression ssid(QStringLiteral("\\bssid (\"[^\"]*\"|\\S+) channel"));
-        for (const QString &block : output.split(blockStart, Qt::SkipEmptyParts)) {
-            if (!block.startsWith(QLatin1String("wlan")) || !block.contains(QLatin1String("status: associated")))
-                continue;
-            const QRegularExpressionMatch match = ssid.match(block);
-            if (match.hasMatch()) {
-                network = match.captured(1);
-                if (network.startsWith(u'"'))
-                    network = network.mid(1, network.size() - 2);
-                break;
-            }
-        }
-        if (network != m_wifiNetwork) {
-            m_wifiNetwork = network;
+        const WifiState state = parseWifi(QString::fromLocal8Bit(process->readAllStandardOutput()));
+        // A change on its way: keep showing it until the system agrees, or
+        // the helper said no (wifiPowerFinished).
+        if (m_wifiPending >= 0 && state.on != bool(m_wifiPending))
+            return;
+        m_wifiPending = -1;
+        if (state.device != m_wifiDevice || state.on != m_wifiOn || state.network != m_wifiNetwork) {
+            m_wifiDevice = state.device;
+            m_wifiOn = state.on;
+            m_wifiNetwork = state.network;
             emit changed();
         }
     });
     connect(process, &QProcess::errorOccurred, process, &QObject::deleteLater);
     process->start(QStringLiteral("ifconfig"), {});
+}
+
+System::WifiState System::parseWifi(const QString &ifconfigOutput)
+{
+    WifiState state;
+    static const QRegularExpression blockStart(QStringLiteral("^(?=\\S)"), QRegularExpression::MultilineOption);
+    static const QRegularExpression flags(QStringLiteral("^\\S+: flags=[0-9a-fA-F]+<([^>]*)>"));
+    static const QRegularExpression ssid(QStringLiteral("\\bssid (\"[^\"]*\"|\\S+) channel"));
+    for (const QString &block : ifconfigOutput.split(blockStart, Qt::SkipEmptyParts)) {
+        if (!block.startsWith(QLatin1String("wlan")))
+            continue;
+        // The first wlan interface, as the helper picks.
+        state.device = true;
+        const QRegularExpressionMatch f = flags.match(block);
+        state.on = f.hasMatch() && f.captured(1).split(u',').contains(QLatin1String("UP"));
+        if (block.contains(QLatin1String("status: associated"))) {
+            const QRegularExpressionMatch match = ssid.match(block);
+            if (match.hasMatch()) {
+                state.network = match.captured(1);
+                if (state.network.startsWith(u'"'))
+                    state.network = state.network.mid(1, state.network.size() - 2);
+            }
+        }
+        if (!state.on)
+            state.network.clear();
+        break;
+    }
+    return state;
+}
+
+void System::setWifi(bool on)
+{
+    if (!m_wifiDevice || on == m_wifiOn)
+        return;
+    if (!m_helper) {
+        m_helper = new SystemHelper(this);
+        connect(m_helper, &SystemHelper::finished, this,
+                [this](const QString &op, bool ok, const QString &error, const QVariantMap &) {
+            if (op != QLatin1String("wifi.power"))
+                return;
+            // Done either way: what ifconfig says now is the truth.
+            m_wifiPending = -1;
+            if (!ok) {
+                qWarning("freesbee: Wi-Fi: %s", qPrintable(error));
+                emit wifiFailed(error);
+            }
+            readWifi();
+        });
+    }
+    // Show it at once; the next read confirms it (or the helper's answer
+    // puts it back).
+    m_wifiPending = on ? 1 : 0;
+    m_wifiOn = on;
+    if (!on)
+        m_wifiNetwork.clear();
+    emit changed();
+    m_helper->run(QStringLiteral("wifi.power"), {{QStringLiteral("enabled"), on}});
 }
 
 bool System::canPowerOff() const
@@ -199,11 +202,7 @@ bool System::canPowerOff() const
 
 bool System::canSuspend() const
 {
-#if defined(__FreeBSD__)
-    return access("/dev/acpi", W_OK) == 0;
-#else
-    return false;
-#endif
+    return Freesbee::Power::canSuspend();
 }
 
 bool System::lock()

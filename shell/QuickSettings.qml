@@ -6,9 +6,8 @@ import Freesbee.UI
 // The owner sets the values and acts on the signals; in freesbee-shell they
 // come from FreeBSD (System). A slider at -1 and a tile whose show* is false
 // are hidden, so nothing here pretends to work.
-// TODO: Wi-Fi on/off and network choice, Bluetooth, Do Not Disturb (once
-// there are notifications), and the session buttons; most need privileges
-// the shell does not have yet (notes: control API security).
+// Wi-Fi switches through freesbee-helperd; its chevron opens the networks in
+// Settings. TODO: Bluetooth, Do Not Disturb (once there are notifications).
 Rectangle {
     id: root
 
@@ -22,6 +21,7 @@ Rectangle {
     property bool showDoNotDisturb: true
     property bool showSession: true   // Settings, Lock and Power off
     property bool wifiToggleable: true
+    property bool showWifi: true
     property int battery: -1          // percent; -1 hides the battery row
     property bool charging: false
     property int updates: 0           // pending updates; 0 hides the card
@@ -30,6 +30,8 @@ Rectangle {
     signal brightnessMoved(real value)
     signal volumeMoved(real value)
     signal openSettings()
+    signal wifiToggled(bool on)
+    signal openWifiSettings()
     signal openUpdates()
     signal lock()
     signal powerOff()
@@ -58,15 +60,24 @@ Rectangle {
             columnSpacing: 10
 
             QuickToggle {
+                id: wifiTile
+                visible: root.showWifi
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
-                icon: Icons.wifiHigh
+                icon: root.wifi ? Icons.wifiHigh : Icons.wifiSlash
                 name: qsTr("Wi-Fi")
-                onText: root.wifiNetwork !== "" ? root.wifiNetwork : qsTr("On")
-                offText: root.wifiToggleable ? qsTr("Off") : qsTr("Not connected")
+                onText: root.wifiNetwork !== "" ? root.wifiNetwork : qsTr("Not connected")
+                offText: qsTr("Off")
                 interactive: root.wifiToggleable
+                hasDetail: true
+                detailName: qsTr("Wi-Fi Settings")
                 checked: root.wifi
-                onToggled: root.wifi = checked
+                onToggled: {
+                    root.wifiToggled(checked)
+                    // The owner sets root.wifi; keep following it.
+                    checked = Qt.binding(() => root.wifi)
+                }
+                onDetailRequested: root.openWifiSettings()
             }
 
             QuickToggle {

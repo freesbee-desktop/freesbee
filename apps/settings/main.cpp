@@ -3,9 +3,10 @@
 
 #include <freesbee/application.h>
 
-// freesbee-settings [page]: Settings, at the page given (appearance,
-// wallpaper, desktop, displays, keyboard, mouse, apps, datetime, about, wifi), so other parts of
-// freesbee can open the right one ("Change Wallpaper…" on the desktop).
+// freesbee-settings [page]: Settings, at the page given (wifi, appearance,
+// wallpaper, desktop, displays, energy, keyboard, mouse, apps, datetime,
+// about), so other parts of freesbee can open the right one ("Change
+// Wallpaper…" on the desktop, Wi-Fi in quick settings).
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);

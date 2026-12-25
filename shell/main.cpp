@@ -11,6 +11,8 @@
 #include "displays.h"
 #include "labwcconfig.h"
 #include "desktopfolder.h"
+#include "idle.h"
+#include "system.h"
 #include "windows.h"
 #include "workspaces.h"
 
@@ -173,6 +175,9 @@ int main(int argc, char *argv[])
     QObject::connect(&displays, &Freesbee::Displays::screensChanged, &displays, [&displays] {
         displays.restore();
     });
+
+    // Screens off, lock and suspend after a while without input (Settings → Energy).
+    Idle idle(engine.singletonInstance<System *>("Freesbee.Shell", "System"));
 
     return app.exec();
 }
