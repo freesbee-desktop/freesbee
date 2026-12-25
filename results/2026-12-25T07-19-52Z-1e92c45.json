@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 601.0,
+  "commit": "1e92c45e1aef3be0d8774eadab3db63ba1941b62",
+  "date": "2026-12-25T07:19:52Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 151196,
+    "resident": 153296
+  },
+  "objects": {
+    "items": 1779,
+    "qobjects": 4706
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 1928,
+    "freesbee-shell": 1288,
+    "libFreesbeeUI.so": 670,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.08,
+    "engine": 8.31,
+    "first_frame": 199.0,
+    "qml": 178.13
+  },
+  "subject": "feat(helper): freesbee-helperd, the privileged helper, with Date & Time in Settings"
+}
