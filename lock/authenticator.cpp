@@ -59,9 +59,10 @@ bool pamCheck(const QByteArray &service, const QByteArray &user, QByteArray pass
         result = pam_authenticate(handle, 0);
     if (result == PAM_SUCCESS)
         result = pam_acct_mgmt(handle, 0);
-    // Refresh credentials (Kerberos tickets and the like), as screen lockers do.
-    if (result == PAM_SUCCESS)
-        pam_setcred(handle, PAM_REFRESH_CRED);
+    // No pam_setcred(PAM_REFRESH_CRED), which other lockers call for Kerberos
+    // tickets: through unix-selfauth it reaches pam_exec, which has no
+    // password at that point and logs "authentication token not available"
+    // on every unlock, and that stack has no credentials to refresh anyway.
     if (handle)
         pam_end(handle, result);
     // Do not leave the password in this copy.
