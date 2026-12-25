@@ -67,6 +67,15 @@ Item {
     }
 
     Component.onCompleted: show(Help.startPage)
+    // Opened again (F1 in another app): that page, in this window.
+    Connections {
+        target: AppInstance
+        function onOpened(request) {
+            // With no page (from Apps), the window only comes forward.
+            if ((request[0] ?? "") !== "")
+                root.go(Help.pageFor(request[0]))
+        }
+    }
     // Colors follow the theme (dark mode).
     Connections {
         target: Theme

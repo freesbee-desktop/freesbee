@@ -278,6 +278,24 @@ bool Windows::activateApp(const QString &appId)
     return true;
 }
 
+bool Windows::focusApp(const QString &appId)
+{
+    int target = -1;
+    for (const auto &w : d->windows) {
+        if (w.handle->appId == appId && target < 0)
+            target = w.id;
+    }
+    if (target < 0)
+        return false;
+    for (int id : std::as_const(d->recent)) {
+        const Toplevel *t = d->find(id);
+        if (t && t->appId == appId)
+            target = id;
+    }
+    activate(target);
+    return true;
+}
+
 void Windows::toggleShowDesktop()
 {
     if (m_desktopShown) {
@@ -381,6 +399,7 @@ void Windows::minimize(int) {}
 void Windows::toggleMaximize(int) {}
 void Windows::close(int) {}
 bool Windows::activateApp(const QString &) { return false; }
+bool Windows::focusApp(const QString &) { return false; }
 void Windows::toggleShowDesktop() {}
 void Windows::update() {}
 void Windows::setCurrentWorkspace(int index) { m_workspace = index; }

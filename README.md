@@ -449,6 +449,7 @@ Start from [`examples/hello-freesbee`](examples/hello-freesbee). In short:
 3. **Menus:** set `menus` on `FreesbeeWindow` (Mahina `MenuBar` format, with an `action` function per item). While the window has focus, freesbee-shell shows them in the top bar, over D-Bus.
 4. **CMake:** link `FreesbeeUI::FreesbeeUI`. Outside the freesbee tree, the example's CMakeLists fetches freesbee with FetchContent.
 5. **Desktop integration:** install a `.desktop` file and an SVG icon (hicolor theme) so the app shows up in the app grid.
+6. **One window, if it fits the app:** call `Freesbee::openedElsewhere(arguments)` after `setDesktopFileName()` and exit when it returns true. Opening the app again then brings its window forward (the shell switches workspace and unminimizes it) and hands the arguments to `AppInstance.opened(request)` in QML, as Help, Packages and Settings do. `FREESBEE_NEW_INSTANCE=1` starts a copy of its own anyway, for testing beside an installed one.
 
 Freesbee's own apps share Mahina and FreesbeeUI as shared libraries, installed privately in `lib/freesbee/` (`FREESBEE_SHARED`, on by default). An app that fetches freesbee into its own build gets both as static libraries instead, so it is self-contained and needs nothing installed beside it. Installing FreesbeeUI system-wide (`find_package(FreesbeeUI)`) will come later, following Mahina's `Mahina::All` recipe.
 

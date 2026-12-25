@@ -69,6 +69,9 @@ public:
     // forward. Returns false when the app has no window here (the caller
     // launches it then).
     Q_INVOKABLE bool activateApp(const QString &appId);
+    // Brings the app's most recently used window forward, on any workspace
+    // (labwc switches to it) and minimized or not. False when it has none.
+    Q_INVOKABLE bool focusApp(const QString &appId);
 
     // Show Desktop: minimizes every window on this workspace; a second call
     // brings back the ones it minimized. Focusing or opening a window, or

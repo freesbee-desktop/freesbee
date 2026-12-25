@@ -62,6 +62,17 @@ Item {
         if (sections.some(s => s.id === id))
             current = id
     }
+    // Opened again ("Change Wallpaper…", Wi-Fi in quick settings): that page.
+    Connections {
+        target: AppInstance
+        function onOpened(request) {
+            const page = request.map(a => a.toLowerCase()).find(a => root.sections.some(s => s.id === a))
+            if (page !== undefined) {
+                search.text = ""
+                root.show(page)
+            }
+        }
+    }
 
     readonly property var menus: [
         { label: qsTr("File"), items: [

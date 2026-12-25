@@ -88,6 +88,18 @@ run shell-app-grid env XDG_DATA_HOME="$data/none" XDG_DATA_DIRS="$data" \
     "$build/shell/freesbee-shell" --app-grid
 rm -rf "$data"
 
+# One Help window: a second launch hands its page to the first and exits
+# (it would stay open, and time out, if it opened a window of its own).
+"$build/apps/help/freesbee-help" >/dev/null 2>&1 &
+first=$!
+sleep 2
+if timeout 10 "$build/apps/help/freesbee-help" calculator && kill -0 "$first" 2>/dev/null; then
+    echo "ok   single-window"
+else
+    echo "FAIL single-window: a second Help did not hand over to the first"; failed=1
+fi
+kill "$first" 2>/dev/null || true
+
 run shell-quick-settings "$build/shell/freesbee-shell" --quick-settings
 run shell-calendar       "$build/shell/freesbee-shell" --calendar
 

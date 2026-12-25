@@ -17,6 +17,8 @@ int main(int argc, char *argv[])
     parser.addHelpOption();
     parser.addPositionalArgument(QStringLiteral("page"), QStringLiteral("discover, installed, or a package name."));
     parser.process(app);
+    if (Freesbee::openedElsewhere(parser.positionalArguments()))
+        return 0;
 
     QQmlApplicationEngine engine;
     Freesbee::prepareEngine(engine);

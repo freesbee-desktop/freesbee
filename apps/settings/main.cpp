@@ -12,6 +12,9 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("freesbee-settings"));
     app.setDesktopFileName(QStringLiteral("freesbee-settings"));
+    // One Settings window: a running one shows the page instead.
+    if (Freesbee::openedElsewhere(QCoreApplication::arguments().mid(1)))
+        return 0;
 
     QQmlApplicationEngine engine;
     Freesbee::prepareEngine(engine);

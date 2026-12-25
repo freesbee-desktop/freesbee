@@ -18,10 +18,13 @@ int main(int argc, char *argv[])
     parser.addHelpOption();
     parser.addPositionalArgument(QStringLiteral("page"), QStringLiteral("A help page or an app id."));
     parser.process(app);
+    const QStringList args = parser.positionalArguments();
+    // One Help window: a running one shows the page instead.
+    if (Freesbee::openedElsewhere(args))
+        return 0;
 
     QQmlApplicationEngine engine;
     Freesbee::prepareEngine(engine);
-    const QStringList args = parser.positionalArguments();
     engine.singletonInstance<HelpLibrary *>("Freesbee.Help", "Help")->setStart(args.value(0));
 
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app,

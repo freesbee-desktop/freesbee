@@ -17,6 +17,16 @@ QtObject {
 
     property bool appGridOpen: false
 
+    // A single-window app (Help, Packages, Settings) opened again asks, over
+    // D-Bus, for its window to come forward.
+    readonly property Connections appRaiser: Connections {
+        target: ShellApps
+        function onRaiseRequested(appId) {
+            state.appGridOpen = false
+            Windows.focusApp(appId)
+        }
+    }
+
     // The open menu of the focused app (-1: none), and the panel open on the
     // right ("quickSettings", "calendar" or "").
     property int topMenu: -1

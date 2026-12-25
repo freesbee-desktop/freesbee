@@ -49,6 +49,8 @@ qt_add_qml_module(FreesbeeShell
         workspaces.cpp
         shellmenus.h
         shellmenus.cpp
+        shellapps.h
+        shellapps.cpp
         idle.h
         idle.cpp
         updatechecker.h

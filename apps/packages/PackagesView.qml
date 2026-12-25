@@ -107,6 +107,19 @@ Item {
             }
         }
     }
+    // Opened again: the section or package asked for, in this window.
+    Connections {
+        target: AppInstance
+        function onOpened(request) {
+            const page = request[0] ?? ""
+            if (page === "discover" || page === "installed")
+                root.showSection(page)
+            else if (page !== "" && Packages.loading)
+                root.pendingPackage = page
+            else if (page !== "")
+                root.showPackage(page)
+        }
+    }
     // After a reload the page shows the package as it is now.
     Connections {
         target: Packages
