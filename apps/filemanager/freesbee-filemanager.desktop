@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Files
+GenericName=File Manager
+Comment=Browse and open your files and folders
+Exec=freesbee-filemanager %U
+Icon=freesbee-filemanager
+Categories=System;FileManager;Utility;
+Keywords=folder;explorer;browse;directory;
+MimeType=inode/directory;
+StartupWMClass=freesbee-filemanager

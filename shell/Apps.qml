@@ -42,7 +42,7 @@ QtObject {
         { id: "music",      name: qsTr("Music"),             category: "multimedia",  icon: Icons.musicNotes,     tint: tints.pink,   command: "freesbee-music" },
         { id: "photos",     name: qsTr("Photos"),            category: "multimedia",  icon: Icons.image,          tint: tints.green,  command: "freesbee-photos" },
         { id: "screenshot", name: qsTr("Screenshot"),        category: "multimedia",  icon: Icons.camera,         tint: tints.teal,   command: "freesbee-screenshot" },
-        { id: "files",      name: qsTr("Files"),             category: "system",      icon: Icons.folder,         tint: tints.blue,   command: "pcmanfm-qt" },
+        { id: "files",      name: qsTr("Files"),             category: "system",      icon: Icons.folder,         tint: tints.blue,   command: "freesbee-filemanager" },
         { id: "settings",   name: qsTr("Settings"),          category: "system",      icon: Icons.gear,           tint: tints.gray,   command: "freesbee-settings" },
         { id: "packages",   name: qsTr("Packages"),          category: "system",      icon: Icons.cube,           tint: tints.amber,  command: "freesbee-packages" },
         { id: "bootenvs",   name: qsTr("Boot Environments"), category: "system",      icon: Icons.stack,          tint: tints.violet, command: "freesbee-bootenvs" },

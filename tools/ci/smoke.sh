@@ -42,6 +42,14 @@ run quick-settings   "$preview" --quick-settings --dark
 run text-editor-menu "$preview" --text-editor --menu File
 run show-desktop     "$preview" --show-desktop
 run calculator       "$build/apps/calculator/freesbee-calculator"
+
+# Files on a folder of its own, so the screenshot is the same everywhere.
+folder=$(mktemp -d)
+mkdir -p "$folder/Projects"
+printf 'notes\n' > "$folder/notes.txt"
+printf '%%PDF-1.4\n' > "$folder/paper.pdf"
+run files            env HOME="$folder" "$build/apps/filemanager/freesbee-filemanager" "$folder"
+rm -rf "$folder"
 run hello            "$build/examples/hello-freesbee/hello-freesbee"
 
 # The real shell with its app grid open, reading .desktop files: the ones of

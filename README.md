@@ -73,6 +73,7 @@ freesbee/
 │   ├── TopBar.qml            # layer-shell window for the top panel
 │   └── BottomBar.qml         # layer-shell window for the bottom panel
 ├── apps/calculator/          # freesbee-calculator
+├── apps/filemanager/         # freesbee-filemanager, shown as Files
 ├── apps/text-editor/         # the text editor's view (no executable until it opens and saves files)
 ├── tools/desktop-preview/    # freesbee-preview: the whole desktop in one window, for reviews
 ├── tools/ci/                 # smoke test run by CI
@@ -128,8 +129,8 @@ cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build build
 ```
 
-This builds `freesbee-shell`, `freesbee-calculator`, `freesbee-preview` and the
-`hello-freesbee` example.
+This builds `freesbee-shell`, `freesbee-calculator`, `freesbee-filemanager`,
+`freesbee-preview` and the `hello-freesbee` example.
 
 ## Running
 
@@ -179,8 +180,8 @@ on the machine.
 **Desktop:** shows the files in your desktop folder (`XDG_DESKTOP_DIR`,
 usually `~/Desktop`) plus Home and Trash. Double-click opens an item: apps
 start, folders and files open in their default app through `xdg-open`
-(`xdg-utils`). Until freesbee has its own file manager, the session makes
-`pcmanfm-qt` the default for folders and the Trash
+(`xdg-utils`). The session makes Files the default for folders, and
+`pcmanfm-qt` the default for the Trash until Files has a Trash view
 (`share/applications/freesbee-mimeapps.list`); your own
 `~/.config/mimeapps.list` still wins. Right-click an app in the app grid and pick **Add to Desktop**
 to put a shortcut there (a link to its `.desktop` file); right-click an item on
@@ -188,6 +189,14 @@ the desktop to remove a shortcut, move a file to the Trash (with Undo), or hide
 Home or Trash. Icon positions are kept in `~/.local/state/freesbee/desktop.json`,
 never in the folder. A `.desktop` file that freesbee did not create (a
 download, say) does not run until you confirm, which marks it executable.
+
+**Files:** `freesbee-filemanager [folder]` browses folders: favorites (Home,
+Desktop, Documents, Downloads…) and places in the sidebar, back and forward,
+icon and list views, a path bar with the folder's free space. Double-click or
+Enter opens a folder in place and a file in its default app; F2 renames,
+Delete moves to the Trash, Ctrl+H shows hidden files, Ctrl+N opens another
+window. The folder updates as files come and go. Built on Mahina's
+`FileManager` with a C++ folder model (`apps/filemanager/foldermodel.cpp`).
 The desktop preview shows sample items; `--desktop-folder` shows the real
 folder.
 
