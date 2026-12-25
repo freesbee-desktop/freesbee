@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 540.0,
+  "commit": "0e6bd12647cf0c2ab915c48d7e9cc25389c36917",
+  "date": "2026-12-25T03:17:19Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 139136,
+    "resident": 145576
+  },
+  "objects": {
+    "items": 1423,
+    "qobjects": 3539
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 1152,
+    "freesbee-shell": 957,
+    "libFreesbeeUI.so": 323,
+    "libMahina.so": 32478
+  },
+  "startup_ms": {
+    "app": 0.97,
+    "engine": 7.95,
+    "first_frame": 131.49,
+    "qml": 119.93
+  },
+  "subject": "feat(settings): Keyboard and Mouse & Touchpad pages"
+}
