@@ -6,7 +6,10 @@
 #include <QLocalServer>
 #include <QPointer>
 #include <QQueue>
+#include <QHash>
 #include <QStringList>
+
+#include <memory>
 
 #include "operations.h"
 
@@ -29,6 +32,23 @@ struct Options
     QString fakeRoot;
 };
 
+// What the server keeps across connections: password tries per user, so
+// reconnecting does not reset the wait between wrong passwords, and whether
+// a change to the system (pkg, bectl) is under way, so two never overlap.
+struct UserState
+{
+    int connections = 0;
+    int failures = 0;
+    QDateTime nextAttempt;
+    bool checking = false;          // a password check is running
+};
+
+struct SharedState
+{
+    QHash<uid_t, std::shared_ptr<UserState>> users;
+    bool changing = false;
+};
+
 // One client: who it is, whether it typed its password, and its requests,
 // handled one at a time in order.
 class Connection : public QObject
@@ -36,7 +56,8 @@ class Connection : public QObject
     Q_OBJECT
 
 public:
-    Connection(QLocalSocket *socket, uid_t uid, const QString &user, const Options &options, QObject *parent);
+    Connection(QLocalSocket *socket, uid_t uid, const QString &user, const Options &options,
+               SharedState &shared, QObject *parent);
     ~Connection() override;
 
 private:
@@ -57,14 +78,14 @@ private:
     uid_t m_uid;
     QString m_user;
     const Options &m_options;
+    SharedState &m_shared;
+    std::shared_ptr<UserState> m_state;
 
     QByteArray m_buffer;
     QQueue<QByteArray> m_pending;
     bool m_busy = false;
 
     QDateTime m_authorizedUntil;
-    int m_failures = 0;
-    QDateTime m_nextAttempt;
 
     // The operation being run.
     QJsonValue m_id;
@@ -76,6 +97,7 @@ private:
     std::function<QJsonObject(const QStringList &)> m_result;
     QPointer<QProcess> m_process;
     bool m_keepRunning = false;     // m_process goes on if the client leaves
+    bool m_changing = false;        // this operation holds m_shared.changing
 };
 
 class Server : public QObject
@@ -92,6 +114,7 @@ private:
     void accept();
 
     Options m_options;
+    SharedState m_shared;
     QLocalServer m_server;
 };
 

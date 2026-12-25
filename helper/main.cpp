@@ -50,6 +50,12 @@ int main(int argc, char *argv[])
         std::fprintf(stderr, "freesbee-helperd: must run as root (or with --dry-run)\n");
         return 1;
     }
+    // A dry run still edits files (wpa_supplicant.conf) and lets anyone who
+    // can reach the socket in: only for tests, never as root.
+    if (options.dryRun && geteuid() == 0) {
+        std::fprintf(stderr, "freesbee-helperd: --dry-run is for tests and does not run as root\n");
+        return 1;
+    }
 
     openlog("freesbee-helperd", LOG_PID | (options.dryRun ? LOG_PERROR : 0), LOG_AUTH);
     // A client that goes away mid-write must not kill the helper.

@@ -34,6 +34,15 @@ namespace {
 constexpr qsizetype maxLine = 64 * 1024;
 constexpr int maxPending = 16;
 constexpr int authorizedMinutes = 15;
+constexpr int maxConnections = 8;   // per user
+
+// Operations that change installed software or boot environments: one at a
+// time for the whole system, as pkg and bectl expect.
+bool exclusive(const QString &op)
+{
+    return op == QLatin1String("updates.install") || op == QLatin1String("packages.install")
+           || op == QLatin1String("packages.remove") || op == QLatin1String("be.activate");
+}
 
 void log(int priority, const QString &message)
 {
@@ -142,13 +151,20 @@ QString describe(const QJsonObject &args)
 
 // ------------------------------------------------------------ Connection
 
-Connection::Connection(QLocalSocket *socket, uid_t uid, const QString &user, const Options &options, QObject *parent)
+Connection::Connection(QLocalSocket *socket, uid_t uid, const QString &user, const Options &options,
+                       SharedState &shared, QObject *parent)
     : QObject(parent)
     , m_socket(socket)
     , m_uid(uid)
     , m_user(user)
     , m_options(options)
+    , m_shared(shared)
 {
+    std::shared_ptr<UserState> &state = m_shared.users[uid];
+    if (!state)
+        state = std::make_shared<UserState>();
+    m_state = state;
+    m_state->connections += 1;
     m_socket->setParent(this);
     connect(m_socket, &QLocalSocket::readyRead, this, &Connection::readLines);
     connect(m_socket, &QLocalSocket::disconnected, this, &QObject::deleteLater);
@@ -156,22 +172,30 @@ Connection::Connection(QLocalSocket *socket, uid_t uid, const QString &user, con
 
 Connection::~Connection()
 {
-    if (!m_process)
-        return;
-    if (!m_keepRunning) {
-        m_process->kill();
+    m_state->connections -= 1;
+    if (!m_process || !m_keepRunning) {
+        if (m_process)
+            m_process->kill();
+        if (m_changing)
+            m_shared.changing = false;
         return;
     }
-    // The client went away halfway through an update: let pkg finish, alone.
+    // The client went away halfway through an update: let pkg finish, alone,
+    // still holding the system until it is done.
     QProcess *process = m_process;
     const QString user = m_user, op = m_op;
+    const bool changing = m_changing;
+    SharedState *shared = &m_shared;
     process->disconnect(this);
     process->setParent(QCoreApplication::instance());
     log(LOG_NOTICE, QStringLiteral("%1: %2 goes on without the client").arg(user, op));
-    connect(process, &QProcess::finished, process, [process, user, op](int code, QProcess::ExitStatus status) {
+    connect(process, &QProcess::finished, process,
+            [process, user, op, changing, shared](int code, QProcess::ExitStatus status) {
         const bool ok = status == QProcess::NormalExit && code == 0;
         log(ok ? LOG_NOTICE : LOG_WARNING,
             QStringLiteral("%1: %2 %3").arg(user, op, ok ? QStringLiteral("done") : QStringLiteral("failed (exit %1)").arg(code)));
+        if (changing)
+            shared->changing = false;
         process->deleteLater();
     });
 }
@@ -253,9 +277,15 @@ void Connection::handle(const QByteArray &line)
 
 void Connection::authenticate(const QJsonValue &id, const QString &password)
 {
+    // The wait after wrong passwords, and one check at a time, are per user:
+    // another connection gets no more tries.
     const QDateTime now = QDateTime::currentDateTimeUtc();
-    if (m_nextAttempt.isValid() && now < m_nextAttempt) {
-        replyError(id, QStringLiteral("wait %1 s before trying again").arg(now.secsTo(m_nextAttempt) + 1));
+    if (m_state->nextAttempt.isValid() && now < m_state->nextAttempt) {
+        replyError(id, QStringLiteral("wait %1 s before trying again").arg(now.secsTo(m_state->nextAttempt) + 1));
+        return;
+    }
+    if (m_state->checking) {
+        replyError(id, QStringLiteral("a password check is already running"));
         return;
     }
     if (password.isEmpty()) {
@@ -264,28 +294,36 @@ void Connection::authenticate(const QJsonValue &id, const QString &password)
     }
 
     m_busy = true;
+    m_state->checking = true;
+    const std::shared_ptr<UserState> state = m_state;
     const QByteArray service = m_options.pamService.toLocal8Bit();
     const QByteArray user = m_user.toLocal8Bit();
     QByteArray secret = password.toUtf8();
     QPointer<Connection> self(this);
-    QThread *thread = QThread::create([self, service, user, secret, id]() mutable {
+    const QString name = m_user;
+    QThread *thread = QThread::create([self, state, name, service, user, secret, id]() mutable {
         const bool ok = pamCheck(service, user, std::move(secret));
-        QMetaObject::invokeMethod(QCoreApplication::instance(), [self, ok, id] {
+        QMetaObject::invokeMethod(QCoreApplication::instance(), [self, state, name, ok, id] {
+            // Counted even when the client left before the answer.
+            state->checking = false;
+            if (ok) {
+                state->failures = 0;
+                state->nextAttempt = QDateTime();
+            } else {
+                // 1, 2, 4… up to 30 seconds before the next try.
+                state->failures += 1;
+                const int wait = qMin(30, 1 << qMin(state->failures - 1, 5));
+                state->nextAttempt = QDateTime::currentDateTimeUtc().addSecs(wait);
+                log(LOG_WARNING, QStringLiteral("%1: wrong password (%2 in a row)").arg(name).arg(state->failures));
+            }
             if (!self)
                 return;
             self->m_busy = false;
             if (ok) {
-                self->m_failures = 0;
-                self->m_nextAttempt = QDateTime();
                 self->m_authorizedUntil = QDateTime::currentDateTimeUtc().addSecs(authorizedMinutes * 60);
                 log(LOG_NOTICE, QStringLiteral("%1: authorized").arg(self->m_user));
                 self->reply({{QStringLiteral("id"), id}, {QStringLiteral("ok"), true}});
             } else {
-                // 1, 2, 4… up to 30 seconds before the next try.
-                self->m_failures += 1;
-                const int wait = qMin(30, 1 << qMin(self->m_failures - 1, 5));
-                self->m_nextAttempt = QDateTime::currentDateTimeUtc().addSecs(wait);
-                log(LOG_WARNING, QStringLiteral("%1: wrong password (%2 in a row)").arg(self->m_user).arg(self->m_failures));
                 self->replyError(id, QStringLiteral("incorrect password"));
             }
             self->next();
@@ -338,10 +376,22 @@ void Connection::run(const QJsonValue &id, const QString &op, const QJsonObject 
                {QStringLiteral("error"), QStringLiteral("not authorized")}, {QStringLiteral("auth"), true}});
         return;
     }
+    if (exclusive(op)) {
+        if (m_shared.changing) {
+            replyError(id, QStringLiteral("another change to the system is under way; try again when it is done"));
+            return;
+        }
+        m_shared.changing = true;
+        m_changing = true;
+    }
     if (p.apply) {
         const QString error = p.apply();
         if (!error.isEmpty()) {
             log(LOG_WARNING, QStringLiteral("%1: %2 %3 failed: %4").arg(m_user, op, describe(args), error));
+            if (m_changing) {
+                m_changing = false;
+                m_shared.changing = false;
+            }
             replyError(id, error);
             return;
         }
@@ -372,6 +422,10 @@ void Connection::finish(bool ok, const QString &error)
         replyError(m_id, error);
     }
     m_busy = false;
+    if (m_changing) {
+        m_changing = false;
+        m_shared.changing = false;
+    }
     m_commands.clear();
     m_outputs.clear();
     m_result = nullptr;
@@ -564,7 +618,14 @@ void Server::accept()
                 continue;
             }
         }
-        new Connection(socket, uid, user, m_options, this);
+        if (const auto it = m_shared.users.constFind(uid);
+            it != m_shared.users.constEnd() && (*it)->connections >= maxConnections) {
+            log(LOG_WARNING, QStringLiteral("%1: too many connections, refused").arg(user));
+            socket->abort();
+            socket->deleteLater();
+            continue;
+        }
+        new Connection(socket, uid, user, m_options, m_shared, this);
     }
 }
 

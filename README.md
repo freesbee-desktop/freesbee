@@ -167,10 +167,13 @@ cmake --build build
 sudo cmake --install build
 ```
 
-System settings (Wi-Fi, time zone, automatic time, computer name, updates) go through
-`freesbee-helperd`, a small root service with a fixed list of operations; it
-lets in members of `wheel` and asks for your password (through PAM) before
-changing the system. Wi-Fi networks are saved in `/etc/wpa_supplicant.conf`
+System settings (Wi-Fi, time zone, automatic time, computer name, updates,
+packages) go through `freesbee-helperd`, a small root service with a fixed
+list of operations; it lets in members of `wheel` and asks for your password
+(through PAM) before changing the system. Members of the helper's group can
+do what root can, with their own password, as with sudo: keep it for the
+computer's administrators. Wi-Fi itself needs no password, as on macOS. See
+[SECURITY.md](SECURITY.md) for what the helper and the lock screen protect. Wi-Fi networks are saved in `/etc/wpa_supplicant.conf`
 (the key derived from the password, not the password; the first original is
 kept as `wpa_supplicant.conf.freesbee-backup`), so the Wi-Fi interface must be
 set up as the FreeBSD installer does (`wlans_<card>="wlan0"`,
@@ -474,7 +477,7 @@ Every contribution must:
 > [!IMPORTANT]
 > Do not report security problems in public issues: please report them directly
 > to security@freesbee.dev, so we can work together to solve them without
-> putting anyone at risk.
+> putting anyone at risk. See [SECURITY.md](SECURITY.md).
 
 By contributing, you agree that your work is licensed under the BSD-2-Clause
 license, like the rest of Freesbee.

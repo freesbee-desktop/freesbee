@@ -56,7 +56,7 @@ bool pamCheck(const QByteArray &service, const QByteArray &user, QByteArray pass
     pam_handle_t *handle = nullptr;
     int result = pam_start(service.constData(), user.constData(), &pamConv, &handle);
     if (result == PAM_SUCCESS)
-        result = pam_authenticate(handle, 0);
+        result = pam_authenticate(handle, PAM_DISALLOW_NULL_AUTHTOK);
     if (result == PAM_SUCCESS)
         result = pam_acct_mgmt(handle, 0);
     // No pam_setcred(PAM_REFRESH_CRED), which other lockers call for Kerberos
@@ -87,7 +87,8 @@ Authenticator::Authenticator(QObject *parent)
 
 void Authenticator::check(const QString &password)
 {
-    if (m_busy)
+    // An empty password never unlocks, even for an account without one.
+    if (m_busy || (password.isEmpty() && !m_fake))
         return;
     m_busy = true;
     emit busyChanged();
