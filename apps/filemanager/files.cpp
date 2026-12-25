@@ -26,6 +26,8 @@ QString Files::startPath() const
         if (arg.startsWith(u'-'))
             continue;
         const QUrl url(arg);
+        if (url.scheme() == QLatin1String("trash"))
+            return trashPath();
         QString path = url.isLocalFile() ? url.toLocalFile() : arg;
         QFileInfo info(QDir::current().absoluteFilePath(path));
         // A file opens its folder.
@@ -72,12 +74,6 @@ bool Files::open(const QString &path)
     return QProcess::startDetached(QStringLiteral("xdg-open"), {path}, QFileInfo(path).absolutePath());
 }
 
-bool Files::openTrash()
-{
-    return QProcess::startDetached(QStringLiteral("xdg-open"), {QStringLiteral("trash:///")},
-                                   QDir::homePath());
-}
-
 bool Files::newWindow(const QString &path)
 {
     return QProcess::startDetached(QCoreApplication::applicationFilePath(), {path}, QDir::homePath());
@@ -85,6 +81,8 @@ bool Files::newWindow(const QString &path)
 
 QString Files::displayName(const QString &path) const
 {
+    if (path == trashPath())
+        return tr("Trash");
     const QString clean = QDir::cleanPath(path);
     if (clean == QDir::homePath())
         return tr("Home");

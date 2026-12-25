@@ -7,5 +7,5 @@ Exec=freesbee-filemanager %U
 Icon=freesbee-filemanager
 Categories=System;FileManager;Utility;
 Keywords=folder;explorer;browse;directory;
-MimeType=inode/directory;
+MimeType=inode/directory;x-scheme-handler/trash;
 StartupWMClass=freesbee-filemanager

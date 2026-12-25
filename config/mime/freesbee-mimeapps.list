@@ -2,9 +2,8 @@
 # types and applications"). xdg-open reads it because XDG_CURRENT_DESKTOP
 # starts with "freesbee"; the user's own ~/.config/mimeapps.list still wins.
 #
-# Folders open in Files (freesbee-filemanager), or pcmanfm-qt when Files is
-# not installed. The trash stays with pcmanfm-qt until Files has a Trash view
-# (notes: files).
+# Folders and the Trash open in Files (freesbee-filemanager), or pcmanfm-qt
+# when Files is not installed.
 [Default Applications]
 inode/directory=freesbee-filemanager.desktop;pcmanfm-qt.desktop;
-x-scheme-handler/trash=pcmanfm-qt.desktop;
+x-scheme-handler/trash=freesbee-filemanager.desktop;pcmanfm-qt.desktop;

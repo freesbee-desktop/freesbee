@@ -6,10 +6,16 @@ import Freesbee.UI
 // folder's name, view buttons), the folder itself (Mahina's FileManager over
 // a FolderModel) and a path bar with the folder's status. The app's menus go
 // to freesbee's top bar (`menus`).
+//
+// The Trash is a place in the same window (path "trash:///", a TrashModel):
+// items can be put back or deleted for good, and the toolbar empties it.
 Item {
     id: root
 
     property string path: Files.startPath
+    readonly property bool inTrash: root.path === Files.trashPath
+    // The last real folder (FolderModel's path while the Trash is shown).
+    property string folderPath: Files.startPath === Files.trashPath ? Files.homePath : Files.startPath
     property bool showHidden: false
     property var backStack: []
     property var forwardStack: []
@@ -51,6 +57,8 @@ Item {
     }
 
     function show(target) {
+        if (target !== Files.trashPath)
+            root.folderPath = target
         root.path = target
         browser.currentPath = target
         browser.forceActiveFocus()
@@ -70,10 +78,41 @@ Item {
     function trash(names) {
         if (names.length === 0)
             return
+        if (root.inTrash) {
+            root.askDelete(names)
+            return
+        }
         const moved = folder.moveToTrash(names)
         if (moved > 0)
             toaster.show(moved === 1 ? qsTr("Moved “%1” to the Trash").arg(names[0])
                                      : qsTr("Moved %1 items to the Trash").arg(moved))
+    }
+
+    // ---------------------------------------------------------------- Trash
+    function putBack(names) {
+        if (names.length === 0)
+            return
+        const back = trashModel.restore(names)
+        if (back > 0)
+            toaster.show(back === 1 ? qsTr("Put back “%1”").arg(names[0])
+                                    : qsTr("Put back %1 items").arg(back))
+    }
+
+    // Deleting for good asks first: there is no undo.
+    function askDelete(names) {
+        if (names.length === 0)
+            return
+        confirm.names = names
+        confirm.emptying = false
+        confirm.open()
+    }
+
+    function askEmpty() {
+        if (trashModel.count === 0)
+            return
+        confirm.names = []
+        confirm.emptying = true
+        confirm.open()
     }
 
     readonly property var selection: browser.selectedFiles
@@ -84,7 +123,16 @@ Item {
     // FileManager handles itself (Enter, F2, Delete, Ctrl+A, Backspace,
     // Alt+Up) only show their shortcut here.
     readonly property var menus: [
-        { label: qsTr("File"), items: [
+        root.inTrash ? { label: qsTr("File"), items: [
+            { label: qsTr("New Window"), shortcut: "Ctrl+N", action: () => Files.newWindow(root.folderPath) },
+            { separator: true },
+            { label: qsTr("Put Back"), action: () => root.putBack(root.selection) },
+            { label: qsTr("Delete Immediately…"), shortcut: "Delete",
+              action: () => root.askDelete(root.selection) },
+            { label: qsTr("Empty Trash…"), action: () => root.askEmpty() },
+            { separator: true },
+            { label: qsTr("Close Window"), shortcut: "Ctrl+W", action: () => root.closeRequested() }
+        ]} : { label: qsTr("File"), items: [
             { label: qsTr("New Window"), shortcut: "Ctrl+N", action: () => Files.newWindow(root.path) },
             { separator: true },
             { label: qsTr("Open"), shortcut: "Enter",
@@ -114,24 +162,32 @@ Item {
             { separator: true },
             { label: qsTr("Home"), shortcut: "Alt+Home", action: () => root.go(Files.homePath) },
             { label: qsTr("Computer"), action: () => root.go("/") },
-            { label: qsTr("Trash"), action: () => Files.openTrash() }
+            { label: qsTr("Trash"), action: () => root.go(Files.trashPath) }
         ]}
     ]
 
-    Shortcut { sequence: "Ctrl+N"; onActivated: Files.newWindow(root.path) }
+    Shortcut { sequence: "Ctrl+N"; onActivated: Files.newWindow(root.folderPath) }
     Shortcut { sequence: "Ctrl+W"; onActivated: root.closeRequested() }
     Shortcut { sequence: "Ctrl+1"; onActivated: browser.viewMode = FileManager.ViewMode.Icons }
     Shortcut { sequence: "Ctrl+2"; onActivated: browser.viewMode = FileManager.ViewMode.List }
     Shortcut { sequence: "Ctrl+H"; onActivated: root.showHidden = !root.showHidden }
-    Shortcut { sequence: "F5"; onActivated: folder.refresh() }
+    Shortcut { sequence: "F5"; onActivated: root.inTrash ? trashModel.refresh() : folder.refresh() }
     Shortcut { sequence: "Alt+Left"; onActivated: root.back() }
     Shortcut { sequence: "Alt+Right"; onActivated: root.forward() }
     Shortcut { sequence: "Alt+Home"; onActivated: root.go(Files.homePath) }
 
     FolderModel {
         id: folder
-        path: root.path
+        path: root.folderPath
         showHidden: root.showHidden
+        sortField: browser.sortField
+        sortAscending: browser.sortAscending
+        onFailed: message => toaster.show(message, Toaster.Type.Error)
+    }
+
+    TrashModel {
+        id: trashModel
+        active: root.inTrash
         sortField: browser.sortField
         sortAscending: browser.sortAscending
         onFailed: message => toaster.show(message, Toaster.Type.Error)
@@ -230,7 +286,8 @@ Item {
             SidebarItem {
                 label: qsTr("Trash")
                 glyph: Icons.trash
-                onClicked: Files.openTrash()
+                selected: root.inTrash
+                onClicked: root.go(Files.trashPath)
             }
         }
     }
@@ -295,6 +352,17 @@ Item {
             anchors { right: parent.right; rightMargin: Theme.sp2; verticalCenter: parent.verticalCenter }
             spacing: 2
 
+            Button {
+                visible: root.inTrash
+                anchors.verticalCenter: parent.verticalCenter
+                text: qsTr("Empty Trash")
+                variant: Button.Variant.Outlined
+                size: Button.Size.Sm
+                enabled: trashModel.count > 0
+                onClicked: root.askEmpty()
+            }
+            Item { visible: root.inTrash; width: Theme.sp2; height: 1 }
+
             ToolButton {
                 glyph: Icons.squaresFour; tip: qsTr("as Icons"); checked: root.iconView
                 onClicked: browser.viewMode = FileManager.ViewMode.Icons
@@ -320,7 +388,7 @@ Item {
 
         // It fills the window: no rounded box.
         framed: false
-        model: folder
+        model: root.inTrash ? trashModel : folder
         currentPath: Files.startPath
         viewMode: FileManager.ViewMode.Icons
         showToolbar: false
@@ -328,15 +396,40 @@ Item {
         focus: true
 
         onDirectoryChanged: target => {
+            if (root.inTrash) {
+                // Trashed folders are not browsed (put them back first), and
+                // "up" from the Trash goes nowhere.
+                if (target.startsWith(Files.trashPath))
+                    toaster.show(qsTr("Put the folder back to open it."))
+                browser.currentPath = Files.trashPath
+                return
+            }
             if (target === root.path)
                 folder.refresh()
             else
                 root.go(target)
         }
-        onFileActivated: name => Files.open(folder.filePath(name))
-        onRenameRequested: (from, to) => folder.rename(from, to)
+        onFileActivated: name => {
+            if (root.inTrash)
+                toaster.show(qsTr("Put “%1” back to open it.").arg(name))
+            else
+                Files.open(folder.filePath(name))
+        }
+        onRenameRequested: (from, to) => { if (!root.inTrash) folder.rename(from, to) }
         onDeleteRequested: names => root.trash(names)
         onContextMenuRequested: (names, x, y) => {
+            if (root.inTrash) {
+                itemMenu.model = names.length > 0 ? [
+                    { label: qsTr("Put Back"), icon: Icons.arrowCounterClockwise, action: () => root.putBack(names) },
+                    null,
+                    { label: qsTr("Delete Immediately…"), icon: Icons.trash, danger: true, action: () => root.askDelete(names) }
+                ] : [
+                    { label: qsTr("Empty Trash…"), icon: Icons.trash, danger: true,
+                      disabled: trashModel.count === 0, action: () => root.askEmpty() }
+                ]
+                itemMenu.popup(x, y)
+                return
+            }
             itemMenu.model = names.length > 0 ? [
                 { label: qsTr("Open"), action: () => root.openNames(names) },
                 null,
@@ -359,12 +452,12 @@ Item {
     Column {
         anchors.centerIn: folderArea
         spacing: Theme.sp2
-        visible: folder.count === 0
+        visible: root.inTrash ? trashModel.count === 0 : folder.count === 0
         width: Math.min(360, folderArea.width - 40)
 
         Icon {
             anchors.horizontalCenter: parent.horizontalCenter
-            name: folder.error !== "" ? Icons.warning : Icons.folderOpen
+            name: root.inTrash ? Icons.trash : folder.error !== "" ? Icons.warning : Icons.folderOpen
             size: 40
             color: Theme.textDisabled
         }
@@ -372,7 +465,8 @@ Item {
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
-            text: folder.error !== "" ? folder.error : qsTr("This folder is empty")
+            text: root.inTrash ? qsTr("The Trash is empty")
+                : folder.error !== "" ? folder.error : qsTr("This folder is empty")
             color: Theme.textSecondary
             font.family: Theme.fontFamily
             font.pixelSize: Theme.textSm
@@ -399,6 +493,8 @@ Item {
 
             Repeater {
                 model: {
+                    if (root.inTrash)
+                        return [Files.trashPath]
                     const parts = root.path.split("/").filter(p => p !== "")
                     const out = ["/"]
                     let built = ""
@@ -446,8 +542,11 @@ Item {
             font.family: Theme.fontFamily
             font.pixelSize: 12
             text: {
-                const items = folder.count === 1 ? qsTr("1 item") : qsTr("%1 items").arg(folder.count)
+                const count = root.inTrash ? trashModel.count : folder.count
+                const items = count === 1 ? qsTr("1 item") : qsTr("%1 items").arg(count)
                 const selected = root.selection.length > 0 ? qsTr(", %1 selected").arg(root.selection.length) : ""
+                if (root.inTrash)
+                    return items + selected + (count > 0 ? qsTr(" · %1").arg(Files.formatSize(trashModel.totalSize)) : "")
                 const free = folder.freeSpace >= 0 ? qsTr(" · %1 available").arg(Files.formatSize(folder.freeSpace)) : ""
                 return items + selected + free
             }
@@ -461,6 +560,31 @@ Item {
         anchor: browser
         openOnRightClick: false
         onTriggered: (index, item) => item.action()
+    }
+
+    // Delete Immediately and Empty Trash: asked, since there is no undo.
+    AlertDialog {
+        id: confirm
+
+        property var names: []
+        property bool emptying: false
+
+        anchors.fill: parent
+        title: emptying ? qsTr("Empty the Trash?")
+             : names.length === 1 ? qsTr("Delete “%1” immediately?").arg(names[0] ?? "")
+             : qsTr("Delete %1 items immediately?").arg(names.length)
+        message: !emptying ? qsTr("You can't undo this.")
+               : trashModel.count === 1 ? qsTr("The item in the Trash will be deleted. You can't undo this.")
+               : qsTr("All %1 items in the Trash will be deleted. You can't undo this.").arg(trashModel.count)
+        confirmText: emptying ? qsTr("Empty Trash") : qsTr("Delete")
+        danger: true
+        cancelText: qsTr("Cancel")
+        onConfirmed: {
+            if (emptying)
+                trashModel.empty()
+            else
+                trashModel.remove(names)
+        }
     }
 
     Toaster {

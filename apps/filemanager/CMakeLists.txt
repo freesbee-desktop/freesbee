@@ -17,6 +17,8 @@ qt_add_qml_module(FreesbeeFileManager
         foldermodel.cpp
         files.h
         files.cpp
+        trashmodel.h
+        trashmodel.cpp
 )
 
 target_link_libraries(FreesbeeFileManager PUBLIC Qt6::Quick FreesbeeUI::FreesbeeUI)

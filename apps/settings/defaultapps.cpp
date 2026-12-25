@@ -34,7 +34,7 @@ const QList<Category> &categoryList()
          {"x-scheme-handler/http", "x-scheme-handler/https", "text/html", "application/xhtml+xml"}},
         {"mail", QT_TRANSLATE_NOOP("DefaultApps", "Mail"), {"x-scheme-handler/mailto"}},
         {"terminal", QT_TRANSLATE_NOOP("DefaultApps", "Terminal"), {}},
-        {"files", QT_TRANSLATE_NOOP("DefaultApps", "Files"), {"inode/directory"}},
+        {"files", QT_TRANSLATE_NOOP("DefaultApps", "Files"), {"inode/directory", "x-scheme-handler/trash"}},
         {"text", QT_TRANSLATE_NOOP("DefaultApps", "Text editor"), {"text/plain"}},
         {"images", QT_TRANSLATE_NOOP("DefaultApps", "Pictures"),
          {"image/png", "image/jpeg", "image/gif", "image/webp", "image/bmp", "image/tiff"}},
@@ -263,7 +263,15 @@ bool DefaultApps::setDefault(const QString &category, const QString &appId)
     while (!lines.isEmpty() && lines.last().trimmed().isEmpty())
         lines.removeLast();
 
-    QStringList pending = it->types;
+    // The category's main type always; the others only when the app says it
+    // opens them (Files' second type, the Trash, is not every file
+    // manager's).
+    const QStringList declared = splitList(app->group.value(QStringLiteral("MimeType")));
+    QStringList pending;
+    for (const QString &type : it->types) {
+        if (pending.isEmpty() || declared.contains(type))
+            pending << type;
+    }
     const QString value = appId + QStringLiteral(".desktop;");
     qsizetype groupStart = -1, groupEnd = lines.size();
     for (qsizetype i = 0; i < lines.size(); ++i) {

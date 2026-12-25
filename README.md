@@ -242,8 +242,8 @@ on the machine.
 **Desktop:** shows the files in your desktop folder (`XDG_DESKTOP_DIR`,
 usually `~/Desktop`) plus Home and Trash. Double-click opens an item: apps
 start, folders and files open in their default app through `xdg-open`
-(`xdg-utils`). The session makes Files the default for folders, and
-`pcmanfm-qt` the default for the Trash until Files has a Trash view
+(`xdg-utils`). The session makes Files the default for folders and the
+Trash, with `pcmanfm-qt` as the fallback
 (`share/applications/freesbee-mimeapps.list`); your own
 `~/.config/mimeapps.list` still wins. Right-click an app in the app grid and pick **Add to Desktop**
 to put a shortcut there (a link to its `.desktop` file); right-click an item on
@@ -257,7 +257,12 @@ Desktop, Documents, Downloads…) and places in the sidebar, back and forward,
 icon and list views, a path bar with the folder's free space. Double-click or
 Enter opens a folder in place and a file in its default app; F2 renames,
 Delete moves to the Trash, Ctrl+H shows hidden files, Ctrl+N opens another
-window. The folder updates as files come and go. Built on Mahina's
+window. The folder updates as files come and go. **Trash** in the sidebar (or
+`freesbee-filemanager trash:///`, which is what the desktop's Trash opens)
+lists the freedesktop Trash, shared with the desktop and other file managers,
+including other file systems' trash folders: right-click to put items back
+where they came from (the folder is made again if it is gone) or delete them
+for good, and **Empty Trash** in the toolbar; both ask first. Built on Mahina's
 `FileManager` with a C++ folder model (`apps/filemanager/foldermodel.cpp`).
 The desktop preview shows sample items; `--desktop-folder` shows the real
 folder.
