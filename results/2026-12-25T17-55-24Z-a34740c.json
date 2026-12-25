@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 378.0,
+  "commit": "a34740c56435e396028dc4b4b696cb8cc60ac71e",
+  "date": "2026-12-25T17:55:24Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 153416,
+    "resident": 153528
+  },
+  "objects": {
+    "items": 1795,
+    "qobjects": 4730
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2013,
+    "freesbee-shell": 1372,
+    "libFreesbeeUI.so": 670,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 0.86,
+    "engine": 6.05,
+    "first_frame": 123.46,
+    "qml": 111.55
+  },
+  "subject": "feat(settings,shell): Energy page, screen off and lock when idle, Wi-Fi switch in quick settings"
+}
