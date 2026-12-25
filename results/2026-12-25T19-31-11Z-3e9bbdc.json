@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 621.0,
+  "commit": "3e9bbdcab583096bf1fbfe050126f609b58f014f",
+  "date": "2026-12-25T19:31:11Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 154456,
+    "resident": 154540
+  },
+  "objects": {
+    "items": 1889,
+    "qobjects": 4896
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2309,
+    "freesbee-shell": 1659,
+    "libFreesbeeUI.so": 670,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.03,
+    "engine": 8.22,
+    "first_frame": 183.59,
+    "qml": 164.95
+  },
+  "subject": "feat(shell): notification server with banners, notification center and Do Not Disturb"
+}
