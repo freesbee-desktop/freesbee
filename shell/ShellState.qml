@@ -1,8 +1,79 @@
 pragma Singleton
 import QtQuick
 
-// State shared by the shell's windows: the bottom bar's Apps button opens the
-// app grid, which lives in its own window (AppGridWindow).
+// State shared by the shell's windows.
+//
+// The bottom bar's Apps button opens the app grid, which lives in its own
+// window (AppGridWindow).
+//
+// The top bar's menus and panels are drawn by TopMenus, a full-screen window
+// over the bar shown only while one is open; TopBar itself stays the bar's
+// height. Both show the same bar, so opening a menu looks seamless. (A bar
+// window that grew to the whole screen drew its menus, but on labwc the
+// clicks below the bar never reached it.)
 QtObject {
+    id: state
+
     property bool appGridOpen: false
+
+    // The open menu of the focused app (-1: none), and the panel open on the
+    // right ("quickSettings", "calendar" or "").
+    property int topMenu: -1
+    property string topPanel: ""
+    readonly property bool topExpanded: topMenu >= 0 || topPanel !== ""
+
+    onTopMenuChanged: if (topMenu >= 0) topPanel = ""
+
+    function togglePanel(name) {
+        topMenu = -1
+        topPanel = topPanel === name ? "" : name
+        if (topPanel === "quickSettings")
+            System.refresh()
+    }
+
+    function closeTop() {
+        topMenu = -1
+        topPanel = ""
+    }
+
+    // ------------------------------------------- The focused app, for the bar
+    readonly property string appId: Windows.activeAppId
+    readonly property int windowId: Windows.activeId
+
+    readonly property string appName: {
+        if (windowId < 0)
+            return qsTr("Freesbee")
+        const app = Apps.forWindow(appId)
+        return app.name !== appId ? app.name : (Windows.activeTitle || appId)
+    }
+
+    // Its menus: the ones the app sent (ShellMenus, for FreesbeeUI apps),
+    // then a Window menu every app gets, before Help as on macOS.
+    readonly property var menus: buildMenus(appId, windowId, Windows.activeMaximized, ShellMenus.revision)
+
+    function buildMenus(appId, windowId, maximized, revision) {
+        if (windowId < 0)
+            return []
+        const own = ShellMenus.menus(appId).map((menu, i) => ({
+            label: menu.label,
+            items: menu.items.map((item, j) => item.separator ? { separator: true } : {
+                label: item.label,
+                shortcut: item.shortcut ?? "",
+                action: function() { ShellMenus.activate(appId, i, j) }
+            })
+        }))
+        const windowMenu = {
+            label: qsTr("Window"),
+            items: [
+                { label: qsTr("Minimize"), action: function() { Windows.minimize(windowId) } },
+                { label: maximized ? qsTr("Restore") : qsTr("Zoom"),
+                  action: function() { Windows.toggleMaximize(windowId) } },
+                { separator: true },
+                { label: qsTr("Close"), action: function() { Windows.close(windowId) } }
+            ]
+        }
+        const help = own.length > 0 && own[own.length - 1].label === qsTr("Help")
+        return help ? own.slice(0, -1).concat([windowMenu, own[own.length - 1]])
+                    : own.concat([windowMenu])
+    }
 }

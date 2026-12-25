@@ -28,6 +28,8 @@ qt_add_qml_module(FreesbeeShell
         QuickSettings.qml
         CalendarPanel.qml
         TopBar.qml
+        TopBarPanel.qml
+        TopMenus.qml
         BottomBar.qml
     SOURCES
         system.h

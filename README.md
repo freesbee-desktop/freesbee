@@ -59,7 +59,7 @@ freesbee/
 │   ├── WorkspaceSwitcher.qml # workspace buttons at the right of the bottom bar
 │   ├── AppGrid.qml           # full-screen grid of installed apps: search, categories
 │   ├── AppGridWindow.qml     # layer-shell window for the app grid, opened by the Apps button
-│   ├── ShellState.qml        # state shared by the shell's windows (app grid open)
+│   ├── ShellState.qml        # state shared by the shell's windows: app grid, top bar menus and panels
 │   ├── AppIcon.qml           # an app's rounded icon, used in the grid and bars
 │   ├── Desktop.qml           # background-layer window: wallpaper and desktop items
 │   ├── DesktopIcons.qml      # the grid of desktop items, its menus and questions
@@ -71,6 +71,8 @@ freesbee/
 │   ├── QuickToggle.qml       # one toggle tile in quick settings
 │   ├── Apps.qml              # the app catalog: installed apps, or a fixed sample in the preview
 │   ├── TopBar.qml            # layer-shell window for the top panel
+│   ├── TopBarPanel.qml       # the top panel bound to ShellState, for TopBar and TopMenus
+│   ├── TopMenus.qml          # overlay window for the top bar's open menu or panel
 │   └── BottomBar.qml         # layer-shell window for the bottom panel
 ├── apps/calculator/          # freesbee-calculator
 ├── apps/filemanager/         # freesbee-filemanager, shown as Files

@@ -72,7 +72,9 @@ int main(int argc, char *argv[])
     QQuickWindow *bottomBar = load(engine, "BottomBar");
     // Hidden until the Apps button opens it (ShellState.appGridOpen).
     QQuickWindow *appGrid = load(engine, "AppGridWindow");
-    if (!topBar || !bottomBar || !appGrid)
+    // Hidden until a top bar menu or panel opens (ShellState.topExpanded).
+    QQuickWindow *topMenus = load(engine, "TopMenus");
+    if (!topBar || !bottomBar || !appGrid || !topMenus)
         return 1;
 
     const QRect screen = app.primaryScreen()->geometry();
@@ -88,6 +90,11 @@ int main(int argc, char *argv[])
     appGrid->setGeometry(screen);
     pin(appGrid, Layer::LayerTop, Layer::Anchors(top | Layer::AnchorBottom), 0,
         QStringLiteral("freesbee-app-grid"), Layer::KeyboardInteractivityExclusive);
+    // Over everything, bars included, without the keyboard: taking it would
+    // take focus from the app whose menus are open.
+    topMenus->setGeometry(screen);
+    pin(topMenus, Layer::LayerOverlay, Layer::Anchors(top | Layer::AnchorBottom), -1,
+        QStringLiteral("freesbee-top-menus"));
 
     // The desktop (wallpaper and shortcuts) behind every window. Only with
     // layer-shell: inside another desktop it would cover everything.
@@ -106,6 +113,7 @@ int main(int argc, char *argv[])
     bottomBar->setPosition(screen.left(), screen.bottom() - bottomBar->height() + 1);
     appGrid->setGeometry(screen.left(), screen.top() + topBar->height(), screen.width(),
                          screen.height() - topBar->height() - bottomBar->height());
+    topMenus->setGeometry(screen);
 #endif
 
     topBar->show();
@@ -114,12 +122,13 @@ int main(int argc, char *argv[])
     // For screenshots and the smoke test: --app-grid opens the app grid at
     // start, --quick-settings and --calendar the top bar's panels.
     const QStringList args = app.arguments();
+    QObject *state = engine.singletonInstance<QObject *>("Freesbee.Shell", "ShellState");
     if (args.contains(QStringLiteral("--app-grid")))
-        engine.singletonInstance<QObject *>("Freesbee.Shell", "ShellState")->setProperty("appGridOpen", true);
+        state->setProperty("appGridOpen", true);
     if (args.contains(QStringLiteral("--quick-settings")))
-        QMetaObject::invokeMethod(topBar, "togglePanel", QVariant(QStringLiteral("quickSettings")));
+        QMetaObject::invokeMethod(state, "togglePanel", QVariant(QStringLiteral("quickSettings")));
     else if (args.contains(QStringLiteral("--calendar")))
-        QMetaObject::invokeMethod(topBar, "togglePanel", QVariant(QStringLiteral("calendar")));
+        QMetaObject::invokeMethod(state, "togglePanel", QVariant(QStringLiteral("calendar")));
 
     return app.exec();
 }
