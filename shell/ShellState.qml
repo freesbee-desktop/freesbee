@@ -1,5 +1,6 @@
 pragma Singleton
 import QtQuick
+import Freesbee.UI
 
 // State shared by the shell's windows.
 //
@@ -51,12 +52,15 @@ QtObject {
     // then a Window menu every app gets, before Help as on macOS.
     readonly property var menus: buildMenus(appId, windowId, Windows.activeMaximized, ShellMenus.revision)
 
+    // The desktop itself, with no window focused: a Help menu, as Finder has
+    // on macOS.
+    readonly property var desktopMenus: [{ label: qsTr("Help"), items: [
+        { label: qsTr("Freesbee Help"), action: function() { AppHelp.open("") } }
+    ]}]
+
     function buildMenus(appId, windowId, maximized, revision) {
-        // TODO: a Help menu for the desktop itself (Freesbee Help), as Finder
-        // has, once Mahina's MenuBar sizes dropdown items without parent.width
-        // (it warns as each one is made).
         if (windowId < 0)
-            return []
+            return desktopMenus
         const own = ShellMenus.menus(appId).map((menu, i) => ({
             label: menu.label,
             items: menu.items.map((item, j) => item.separator ? { separator: true } : {
