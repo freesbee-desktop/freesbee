@@ -2,6 +2,7 @@
 Type=Application
 Name=Freesbee
 Comment=A FreeBSD desktop, made for FreeBSD
+Comment[pt_BR]=Um desktop FreeBSD, feito para o FreeBSD
 Exec=@CMAKE_INSTALL_FULL_BINDIR@/freesbee-session
 TryExec=@CMAKE_INSTALL_FULL_BINDIR@/freesbee-session
 DesktopNames=freesbee;wlroots

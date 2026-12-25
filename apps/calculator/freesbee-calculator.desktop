@@ -1,8 +1,11 @@
 [Desktop Entry]
 Type=Application
 Name=Calculator
+Name[pt_BR]=Calculadora
 Comment=Add, subtract, multiply and divide
+Comment[pt_BR]=Some, subtraia, multiplique e divida
 Exec=freesbee-calculator
 Icon=freesbee-calculator
 Categories=Utility;Calculator;
 Keywords=math;arithmetic;
+Keywords[pt_BR]=matemática;aritmética;conta;

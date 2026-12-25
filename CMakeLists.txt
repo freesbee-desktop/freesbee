@@ -129,3 +129,6 @@ endif()
 if(FREESBEE_BUILD_EXAMPLES)
     add_subdirectory(examples/hello-freesbee)
 endif()
+
+# Last: it reads the sources of the targets above.
+add_subdirectory(translations)

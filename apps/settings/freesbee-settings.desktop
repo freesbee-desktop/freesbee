@@ -1,10 +1,14 @@
 [Desktop Entry]
 Type=Application
 Name=Settings
+Name[pt_BR]=Configurações
 GenericName=System Settings
+GenericName[pt_BR]=Configurações do Sistema
 Comment=Change the appearance, wallpaper and desktop, and see what this computer has
+Comment[pt_BR]=Mude a aparência, o papel de parede e a área de trabalho, e veja o que este computador tem
 Exec=freesbee-settings
 Icon=freesbee-settings
 Categories=Settings;DesktopSettings;System;
 Keywords=preferences;configuration;appearance;dark;wallpaper;background;about;
+Keywords[pt_BR]=preferências;configuração;ajustes;aparência;escuro;papel de parede;fundo;sobre;
 StartupWMClass=freesbee-settings

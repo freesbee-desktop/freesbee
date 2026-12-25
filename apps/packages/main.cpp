@@ -11,7 +11,6 @@ int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("freesbee-packages"));
-    app.setApplicationDisplayName(QStringLiteral("Packages"));
     app.setDesktopFileName(QStringLiteral("freesbee-packages"));
 
     QCommandLineParser parser;
@@ -21,6 +20,8 @@ int main(int argc, char *argv[])
 
     QQmlApplicationEngine engine;
     Freesbee::prepareEngine(engine);
+    // After prepareEngine, which loads the translation.
+    app.setApplicationDisplayName(QObject::tr("Packages"));
     if (const QString page = parser.positionalArguments().value(0); !page.isEmpty())
         engine.singletonInstance<PackageCatalog *>("Freesbee.Packages", "Packages")->setStartPage(page);
 

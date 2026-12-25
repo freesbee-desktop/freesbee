@@ -59,6 +59,9 @@ else()
     message(STATUS "freesbee: Qt D-Bus NOT found, app menus stay out of the top bar")
 endif()
 
+# Run from the build tree, programs find the translations there.
+target_compile_definitions(FreesbeeUI PRIVATE FREESBEE_BUILD_TRANSLATIONS="${CMAKE_BINARY_DIR}/translations")
+
 # Only FREESBEE_UI_EXPORT functions and the QML registration are exported, as in
 # Mahina: the QML compiled to C++ would otherwise export thousands of symbols
 # the dynamic loader has to read at every start.

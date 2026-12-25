@@ -70,14 +70,14 @@ HelpLibrary::HelpLibrary(QObject *parent)
     for (const QString &dir : QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation))
         roots << dir + QStringLiteral("/freesbee/help");
     roots << QCoreApplication::applicationDirPath() + QStringLiteral("/../share/freesbee/help");
+    // Last, for a run from the build tree: the sources (docs/user/<language>).
+#ifdef FREESBEE_HELP_SOURCE_ROOT
+    roots << QStringLiteral(FREESBEE_HELP_SOURCE_ROOT);
+#endif
     QStringList folders = foldersFor(roots, languagesFor(QLocale::system().name()));
-    // Pages being written (FREESBEE_HELP_DIR=docs/user) come first; the
-    // sources last, for a run from the build tree.
+    // Pages being written (FREESBEE_HELP_DIR=docs/user/en) come first.
     if (const QString own = qEnvironmentVariable("FREESBEE_HELP_DIR"); !own.isEmpty())
         folders.prepend(QDir::cleanPath(own));
-#ifdef FREESBEE_HELP_SOURCE_DIR
-    folders << QStringLiteral(FREESBEE_HELP_SOURCE_DIR);
-#endif
     load(folders);
 }
 

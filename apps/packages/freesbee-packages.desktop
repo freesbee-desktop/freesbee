@@ -1,8 +1,11 @@
 [Desktop Entry]
 Type=Application
 Name=Packages
+Name[pt_BR]=Pacotes
 Comment=Find, install and remove software
+Comment[pt_BR]=Encontre, instale e remova programas
 Exec=freesbee-packages
 Icon=freesbee-packages
 Categories=System;PackageManager;
 Keywords=software;install;remove;uninstall;pkg;apps;store;
+Keywords[pt_BR]=programas;software;instalar;remover;desinstalar;pkg;apps;loja;

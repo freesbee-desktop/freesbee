@@ -9,11 +9,12 @@ int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("freesbee-filemanager"));
-    app.setApplicationDisplayName(QObject::tr("Files"));
     app.setDesktopFileName(QStringLiteral("freesbee-filemanager"));
 
     QQmlApplicationEngine engine;
     Freesbee::prepareEngine(engine);
+    // After prepareEngine, which loads the translation.
+    app.setApplicationDisplayName(QObject::tr("Files"));
 
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app,
                      [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);

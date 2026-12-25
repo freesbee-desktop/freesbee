@@ -42,7 +42,7 @@ jobs:
           release: ${{ matrix.release }}
           usesh: true
           prepare: |
-            pkg install -y cmake ninja git python3 qt6-base qt6-declarative qt6-wayland plasma6-layer-shell-qt
+            pkg install -y cmake ninja git python3 qt6-base qt6-declarative qt6-tools qt6-wayland plasma6-layer-shell-qt
           run: |
             set -e
             freebsd-version

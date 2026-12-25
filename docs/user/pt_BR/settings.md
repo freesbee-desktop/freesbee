@@ -1,0 +1,33 @@
+# Configurações
+
+As Configurações mudam a aparência e o funcionamento do computador. Abra pelo
+menu do sistema (a marca do Freesbee na barra superior) ou por Apps. As
+mudanças valem na hora; não há botão Aplicar. Digite no campo de busca para
+encontrar um ajuste.
+
+- **Wi-Fi**: entrar em redes e esquecê-las, desligar o Wi-Fi. Veja
+  [Wi-Fi](topics/wifi.md).
+- **Aparência**: modo claro ou escuro.
+- **Papel de Parede**: o do Freesbee ou qualquer imagem.
+- **Área de Trabalho**: se a Pasta Pessoal e a Lixeira aparecem na área de
+  trabalho.
+- **Telas**: resolução, tamanho das coisas na tela (escala), rotação e onde
+  cada tela fica quando há várias. Uma mudança que pode deixar uma tela em
+  branco pede para ser mantida e volta sozinha depois de 15 segundos.
+- **Energia**: brilho, a bateria e quando a tela apaga e o computador entra
+  em repouso. Veja [Bateria, repouso e bloqueio](topics/energy.md).
+- **Teclado**: layouts, o atalho que alterna entre eles, Caps Lock e
+  repetição de teclas.
+- **Mouse e Touchpad**: velocidade, rolagem natural, tocar para clicar, clique
+  secundário.
+- **Apps Padrão**: qual app abre páginas web, e-mail, imagens, músicas, PDFs e
+  mais, e qual terminal usar.
+- **Data e Hora**: o fuso horário e o ajuste automático da hora.
+- **Atualizações**: veja [Atualizações e ambientes de boot](topics/updates.md).
+- **Sobre**: o nome do computador (clique em **Renomear** para mudá-lo),
+  processador, memória, gráficos, armazenamento e versão do FreeBSD.
+- **FreeBSD**: a versão do FreeBSD, onde aprender mais e como apoiar a FreeBSD
+  Foundation.
+
+Alguns ajustes, como o Wi-Fi e as atualizações, mudam o sistema todo; para
+eles, as Configurações pedem sua senha.

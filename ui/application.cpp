@@ -5,11 +5,15 @@
 #include <QFontDatabase>
 #include <QGuiApplication>
 #include <QImage>
+#include <QLibraryInfo>
+#include <QLocale>
 #include <QQmlApplicationEngine>
 #include <QQmlEngine>
 #include <QQuickWindow>
 #include <QRegularExpression>
+#include <QStandardPaths>
 #include <QTimer>
+#include <QTranslator>
 
 namespace Freesbee {
 
@@ -40,6 +44,35 @@ void scheduleScreenshots(const QString &dir)
     });
 }
 
+// Freesbee's strings in the user's language (LANG, LC_MESSAGES or LANGUAGE:
+// QLocale's UI languages), plus Qt's own (standard buttons, dialogs). The
+// first freesbee_<lang>.qm found wins: FREESBEE_TRANSLATIONS, the install
+// (<bindir>/../share/freesbee/translations), the data directories, then the
+// build tree. English needs none.
+void loadTranslations()
+{
+    const QLocale locale;
+    QStringList dirs;
+    if (const QString own = qEnvironmentVariable("FREESBEE_TRANSLATIONS"); !own.isEmpty())
+        dirs << own;
+    dirs << QCoreApplication::applicationDirPath() + QStringLiteral("/../share/freesbee/translations");
+    for (const QString &data : QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation))
+        dirs << data + QStringLiteral("/freesbee/translations");
+#ifdef FREESBEE_BUILD_TRANSLATIONS
+    dirs << QStringLiteral(FREESBEE_BUILD_TRANSLATIONS);
+#endif
+    auto *freesbee = new QTranslator(qGuiApp);
+    for (const QString &dir : std::as_const(dirs)) {
+        if (freesbee->load(locale, QStringLiteral("freesbee"), QStringLiteral("_"), dir)) {
+            QCoreApplication::installTranslator(freesbee);
+            break;
+        }
+    }
+    auto *qt = new QTranslator(qGuiApp);
+    if (qt->load(locale, QStringLiteral("qtbase"), QStringLiteral("_"), QLibraryInfo::path(QLibraryInfo::TranslationsPath)))
+        QCoreApplication::installTranslator(qt);
+}
+
 } // namespace
 
 void prepareEngine(QQmlEngine &engine)
@@ -53,6 +86,8 @@ void prepareEngine(QQmlEngine &engine)
         };
         for (const char *font : fonts)
             QFontDatabase::addApplicationFont(QStringLiteral(":/qt/qml/Mahina/assets/fonts/%1.ttf").arg(QLatin1String(font)));
+
+        loadTranslations();
 
         const QString dir = qEnvironmentVariable("FREESBEE_SCREENSHOT");
         if (!dir.isEmpty())

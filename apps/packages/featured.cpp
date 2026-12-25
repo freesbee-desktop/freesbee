@@ -1,0 +1,30 @@
+#include "featured.h"
+
+#include <QtGlobal>
+
+// The apps on Discover, in order: package name, title (the app's own name,
+// not translated), what it is, its category, and a Phosphor glyph for its
+// icon until it is installed. Apps the repository lacks are left out at run
+// time, so a name that changes in the ports tree only hides its card.
+// Summaries and categories are translated (context "Featured").
+const QList<FeaturedApp> featuredApps = {
+    {"firefox", "Firefox", QT_TRANSLATE_NOOP("Featured", "Web browser from Mozilla"), QT_TRANSLATE_NOOP("Featured", "Internet"), "globe"},
+    {"chromium", "Chromium", QT_TRANSLATE_NOOP("Featured", "Web browser, the open source base of Chrome"), QT_TRANSLATE_NOOP("Featured", "Internet"), "globe"},
+    {"thunderbird", "Thunderbird", QT_TRANSLATE_NOOP("Featured", "Mail, calendar and contacts"), QT_TRANSLATE_NOOP("Featured", "Internet"), "envelope"},
+    {"qbittorrent", "qBittorrent", QT_TRANSLATE_NOOP("Featured", "Download torrents"), QT_TRANSLATE_NOOP("Featured", "Internet"), "downloadSimple"},
+    {"filezilla", "FileZilla", QT_TRANSLATE_NOOP("Featured", "Transfer files with FTP and SFTP"), QT_TRANSLATE_NOOP("Featured", "Internet"), "swap"},
+    {"libreoffice", "LibreOffice", QT_TRANSLATE_NOOP("Featured", "Documents, spreadsheets and presentations"), QT_TRANSLATE_NOOP("Featured", "Office"), "fileText"},
+    {"keepassxc", "KeePassXC", QT_TRANSLATE_NOOP("Featured", "Keep your passwords safe"), QT_TRANSLATE_NOOP("Featured", "Office"), "key"},
+    {"gimp", "GIMP", QT_TRANSLATE_NOOP("Featured", "Edit photos and images"), QT_TRANSLATE_NOOP("Featured", "Graphics"), "paintBrush"},
+    {"inkscape", "Inkscape", QT_TRANSLATE_NOOP("Featured", "Vector drawing"), QT_TRANSLATE_NOOP("Featured", "Graphics"), "penNib"},
+    {"krita", "Krita", QT_TRANSLATE_NOOP("Featured", "Digital painting"), QT_TRANSLATE_NOOP("Featured", "Graphics"), "palette"},
+    {"darktable", "darktable", QT_TRANSLATE_NOOP("Featured", "Develop and organize raw photos"), QT_TRANSLATE_NOOP("Featured", "Graphics"), "camera"},
+    {"vlc", "VLC", QT_TRANSLATE_NOOP("Featured", "Plays almost any video or music"), QT_TRANSLATE_NOOP("Featured", "Audio & Video"), "filmStrip"},
+    {"mpv", "mpv", QT_TRANSLATE_NOOP("Featured", "A minimal video player"), QT_TRANSLATE_NOOP("Featured", "Audio & Video"), "play"},
+    {"strawberry", "Strawberry", QT_TRANSLATE_NOOP("Featured", "Music player and collection"), QT_TRANSLATE_NOOP("Featured", "Audio & Video"), "musicNotes"},
+    {"audacity", "Audacity", QT_TRANSLATE_NOOP("Featured", "Record and edit audio"), QT_TRANSLATE_NOOP("Featured", "Audio & Video"), "waveform"},
+    {"obs-studio", "OBS Studio", QT_TRANSLATE_NOOP("Featured", "Record and stream your screen"), QT_TRANSLATE_NOOP("Featured", "Audio & Video"), "videoCamera"},
+    {"vscode", "Visual Studio Code", QT_TRANSLATE_NOOP("Featured", "Code editor"), QT_TRANSLATE_NOOP("Featured", "Development"), "code"},
+    {"foot", "foot", QT_TRANSLATE_NOOP("Featured", "Fast, light terminal (Freesbee's default)"), QT_TRANSLATE_NOOP("Featured", "Utilities"), "terminalWindow"},
+    {"alacritty", "Alacritty", QT_TRANSLATE_NOOP("Featured", "Terminal drawn on the graphics card"), QT_TRANSLATE_NOOP("Featured", "Utilities"), "terminalWindow"},
+};

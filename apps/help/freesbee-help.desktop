@@ -1,8 +1,11 @@
 [Desktop Entry]
 Type=Application
 Name=Help
+Name[pt_BR]=Ajuda
 Comment=Learn how to use Freesbee and its apps
+Comment[pt_BR]=Aprenda a usar o Freesbee e seus apps
 Exec=freesbee-help
 Icon=freesbee-help
 Categories=Utility;Documentation;
 Keywords=manual;guide;documentation;how to;
+Keywords[pt_BR]=manual;guia;documentação;como fazer;

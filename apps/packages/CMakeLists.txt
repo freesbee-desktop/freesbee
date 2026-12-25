@@ -20,8 +20,8 @@ qt_add_qml_module(FreesbeePackages
     SOURCES
         packagecatalog.h
         packagecatalog.cpp
-    RESOURCES
-        featured.json
+        featured.h
+        featured.cpp
 )
 
 target_include_directories(FreesbeePackages PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})

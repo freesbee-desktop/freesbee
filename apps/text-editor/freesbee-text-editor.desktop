@@ -1,11 +1,15 @@
 [Desktop Entry]
 Type=Application
 Name=Text Editor
+Name[pt_BR]=Editor de Texto
 GenericName=Text Editor
+GenericName[pt_BR]=Editor de Texto
 Comment=Write and edit plain text files
+Comment[pt_BR]=Escreva e edite arquivos de texto simples
 Exec=freesbee-text-editor %U
 Icon=freesbee-text-editor
 Categories=Utility;TextEditor;
 Keywords=text;editor;notes;plain;code;
+Keywords[pt_BR]=texto;editor;notas;código;
 MimeType=text/plain;text/markdown;text/x-csrc;text/x-chdr;text/x-c++src;text/x-c++hdr;text/x-python;text/x-shellscript;application/x-shellscript;text/x-makefile;text/x-cmake;application/json;application/xml;text/xml;text/html;text/css;text/csv;application/x-yaml;application/toml;text/x-log;application/x-desktop;
 StartupWMClass=freesbee-text-editor

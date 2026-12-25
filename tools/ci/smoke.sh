@@ -91,4 +91,15 @@ rm -rf "$data"
 run shell-quick-settings "$build/shell/freesbee-shell" --quick-settings
 run shell-calendar       "$build/shell/freesbee-shell" --calendar
 
+# In Brazilian Portuguese, when the translations were built (qt6-tools): the
+# desktop, Settings and a help page (from docs/user/pt_BR).
+if [ -f "$build/translations/freesbee_pt_BR.qm" ]; then
+    home=$(mktemp -d)
+    run pt_BR-desktop  env LANG=pt_BR.UTF-8 "$preview" --app-grid
+    run pt_BR-settings env LANG=pt_BR.UTF-8 HOME="$home" XDG_CONFIG_HOME="$home/.config" \
+        "$build/apps/settings/freesbee-settings" about
+    run pt_BR-help     env LANG=pt_BR.UTF-8 "$build/apps/help/freesbee-help" topics/shortcuts.md
+    rm -rf "$home"
+fi
+
 exit $failed

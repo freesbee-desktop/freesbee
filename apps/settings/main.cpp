@@ -11,11 +11,12 @@ int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("freesbee-settings"));
-    app.setApplicationDisplayName(QObject::tr("Settings"));
     app.setDesktopFileName(QStringLiteral("freesbee-settings"));
 
     QQmlApplicationEngine engine;
     Freesbee::prepareEngine(engine);
+    // After prepareEngine, which loads the translation.
+    app.setApplicationDisplayName(QObject::tr("Settings"));
 
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app,
                      [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);

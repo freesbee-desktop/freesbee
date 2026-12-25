@@ -83,7 +83,7 @@ freesbee/
 ├── common/power/             # battery, brightness and idle defaults, for Settings and the shell
 ├── apps/calculator/          # freesbee-calculator
 ├── apps/filemanager/         # freesbee-filemanager, shown as Files
-├── apps/help/                # freesbee-help, shown as Help: the pages in docs/user
+├── apps/help/                # freesbee-help, shown as Help: the pages in docs/user/<language>
 ├── apps/packages/            # freesbee-packages, shown as Packages
 ├── apps/settings/            # freesbee-settings, shown as Settings
 ├── apps/text-editor/         # freesbee-text-editor, shown as Text Editor
@@ -91,7 +91,8 @@ freesbee/
 ├── tools/ci/                 # smoke test run by CI
 ├── tools/perf/               # performance measurements (perf.py, DTrace scripts)
 ├── docs/                     # architecture rules and screenshots
-│   └── user/                 # the user documentation (Markdown), shown in Help
+│   └── user/<language>/      # the user documentation (Markdown), shown in Help
+├── translations/             # the apps' translations (Qt Linguist .ts files)
 ├── examples/hello-freesbee/  # the smallest Freesbee app: copy it to start one
 ├── session/                  # freesbee-session, freesbee-labwc-config, freesbee-terminal, display manager entry
 ├── lock/                     # freesbee-lock, the lock screen (ext-session-lock-v1, PAM)
@@ -106,7 +107,7 @@ The rules that keep this layout working are in [docs/architecture.md](docs/archi
 ## Dependencies (FreeBSD)
 
 ```sh
-pkg install cmake ninja git qt6-base qt6-declarative labwc seatd foot dejavu xdg-utils pcmanfm-qt bibata-cursor-theme
+pkg install cmake ninja git qt6-base qt6-declarative qt6-tools labwc seatd foot dejavu xdg-utils pcmanfm-qt bibata-cursor-theme
 pkg install qt6-wayland plasma6-layer-shell-qt unix-selfauth-helper
 ```
 
@@ -351,7 +352,7 @@ with unsaved changes. Plain text files open in it by default.
 
 **Packages:** `freesbee-packages [discover|installed|<package>]` finds,
 installs and removes software from the FreeBSD repository. Discover shows a
-list of popular desktop apps Freesbee keeps (`apps/packages/featured.json`;
+list of popular desktop apps Freesbee keeps (`apps/packages/featured.cpp`;
 apps the repository lacks are left out), search covers the whole catalog by
 name and description, and Installed lists the apps on the computer (packages
 that installed a `.desktop` file) or every package installed on purpose. It
@@ -364,9 +365,9 @@ itself, pkg or Freesbee along. Updates stay in Settings → Updates.
 used by the smoke test).
 
 **Help:** `freesbee-help [page or app id]` shows the user documentation,
-written in Markdown in `docs/user` and installed to
-`share/freesbee/help/<language>` (English for now; a translation falls back to
-the English page where it has none). Topics in a sidebar built from
+written in Markdown in `docs/user/<language>` and installed to
+`share/freesbee/help/<language>` (English and Brazilian Portuguese; a
+translation falls back to the English page where it has none). Topics in a sidebar built from
 `index.md`, search across the pages, back and forward, links between pages
 opening inside Help and web links in the browser. Pages render with Qt's own
 Markdown support, without HTML and without remote images, and work offline.
@@ -374,7 +375,7 @@ F1 in a Freesbee app opens its page (`freesbee-help calculator`), as does the
 first item of its Help menu; a FreesbeeUI app gets both by setting
 `helpPage` on its `FreesbeeWindow`. Other apps can install
 `share/freesbee/help/en/<app-id>.md`, which shows under More Apps. Run from
-the build tree, it reads the pages from the sources; `FREESBEE_HELP_DIR=docs/user`
+the build tree, it reads the pages from the sources; `FREESBEE_HELP_DIR=docs/user/en`
 shows them while writing.
 
 **Desktop preview:** `build/tools/desktop-preview/freesbee-preview` shows the
@@ -407,6 +408,35 @@ saves its windows as PNG and quits when `FREESBEE_SCREENSHOT` is set:
 QT_QPA_PLATFORM=offscreen FREESBEE_SCREENSHOT=shots ./build/examples/hello-freesbee/hello-freesbee
 ```
 
+## Translations
+
+Freesbee follows the language of the session's locale. Brazilian Portuguese is
+the first translation: the apps, the shell, the lock screen, the help pages
+and the `.desktop` files. To use it, set the language for your login class or
+user, for example in `~/.login_conf`:
+
+```
+me:\
+	:charset=UTF-8:\
+	:lang=pt_BR.UTF-8:
+```
+
+(or `LANG=pt_BR.UTF-8` before `freesbee-session`). Without a translation for
+the language, everything stays in English.
+
+The texts are in `translations/freesbee_<language>.ts`, one file per language
+for all of Freesbee, edited with Qt Linguist (`qt6-tools`) or any text
+editor. After changing texts in the code, `cmake --build build --target
+update_translations` brings the `.ts` files up to date; the build turns them
+into `.qm` files, installed to `share/freesbee/translations`.
+`FREESBEE_TRANSLATIONS=<folder>` loads them from elsewhere. Help pages are
+translated by copying `docs/user/en` to `docs/user/<language>`; a page left
+out shows in English. Messages from the system helper and from `pkg` stay in
+English, and so do a few texts drawn by Mahina.
+
+To start a new language, add `freesbee_<language>.ts` to `freesbee_ts_files` in
+`translations/CMakeLists.txt` and run `update_translations`.
+
 ## Writing an app
 
 Start from [`examples/hello-freesbee`](examples/hello-freesbee). In short:
@@ -426,7 +456,7 @@ Freesbee's own apps share Mahina and FreesbeeUI as shared libraries, installed p
 - System updates in Settings, with automatic boot environments.
 - A control API for Settings and scripts, designed for security first.
 - Help with offline documentation, opened with F1.
-- Translations, starting with Brazilian Portuguese.
+- Translations: Brazilian Portuguese done; more languages welcome.
 
 ## Contributing
 

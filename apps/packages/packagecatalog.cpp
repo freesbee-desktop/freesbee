@@ -1,14 +1,11 @@
 #include "packagecatalog.h"
+#include "featured.h"
 
 #include <freesbee/desktopfile.h>
 
 #include <QCoreApplication>
 #include <QDir>
 #include <QFileInfo>
-#include <QFile>
-#include <QJsonArray>
-#include <QJsonDocument>
-#include <QJsonObject>
 #include <QRegularExpression>
 #include <QStandardPaths>
 #include <QUrl>
@@ -44,12 +41,14 @@ QString PackageCatalog::pkgProgram()
 
 void PackageCatalog::loadFeatured()
 {
-    QFile file(QStringLiteral(":/qt/qml/Freesbee/Packages/featured.json"));
-    if (!file.open(QIODevice::ReadOnly))
-        return;
-    const QJsonArray list = QJsonDocument::fromJson(file.readAll()).array();
-    for (const QJsonValue &value : list)
-        m_featured << value.toObject().toVariantMap();
+    for (const FeaturedApp &app : featuredApps) {
+        m_featured << QVariantMap{
+            {QStringLiteral("name"), QString::fromLatin1(app.name)},
+            {QStringLiteral("title"), QString::fromUtf8(app.title)},
+            {QStringLiteral("summary"), QCoreApplication::translate("Featured", app.summary)},
+            {QStringLiteral("category"), QCoreApplication::translate("Featured", app.category)},
+            {QStringLiteral("glyph"), QString::fromLatin1(app.glyph)}};
+    }
 }
 
 QList<PackageCatalog::Package> PackageCatalog::parsePackages(const QString &output)

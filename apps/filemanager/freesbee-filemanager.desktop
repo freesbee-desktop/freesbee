@@ -1,11 +1,15 @@
 [Desktop Entry]
 Type=Application
 Name=Files
+Name[pt_BR]=Arquivos
 GenericName=File Manager
+GenericName[pt_BR]=Gerenciador de Arquivos
 Comment=Browse and open your files and folders
+Comment[pt_BR]=Navegue e abra seus arquivos e pastas
 Exec=freesbee-filemanager %U
 Icon=freesbee-filemanager
 Categories=System;FileManager;Utility;
 Keywords=folder;explorer;browse;directory;
+Keywords[pt_BR]=pasta;explorador;navegar;diretório;
 MimeType=inode/directory;x-scheme-handler/trash;
 StartupWMClass=freesbee-filemanager
