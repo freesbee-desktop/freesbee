@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 944.0,
+  "commit": "409c0f50ac7a4c764d043c77e1ab5242fe1b3805",
+  "date": "2026-12-25T20:47:09Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 154280,
+    "resident": 154600
+  },
+  "objects": {
+    "items": 1889,
+    "qobjects": 4897
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2310,
+    "freesbee-shell": 1660,
+    "libFreesbeeUI.so": 683,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.15,
+    "engine": 9.57,
+    "first_frame": 237.33,
+    "qml": 214.79
+  },
+  "subject": "feat(help): Help app with the user documentation, F1 and Help menus in Freesbee and on the desktop"
+}
