@@ -22,7 +22,7 @@
 namespace {
 
 const QStringList pageIds{QStringLiteral("appearance"), QStringLiteral("wallpaper"),
-                          QStringLiteral("desktop"), QStringLiteral("about")};
+                          QStringLiteral("desktop"), QStringLiteral("apps"), QStringLiteral("about")};
 
 QString formatBytes(qint64 bytes)
 {

@@ -42,6 +42,7 @@ freesbee/
 │   ├── include/freesbee/     # C++ API for apps (prepareEngine)
 │   ├── application.cpp       # prepareEngine: fonts, QML import path, FREESBEE_SCREENSHOT
 │   ├── settings/             # FreesbeeSettings: ~/.config/freesbee/settings.ini, watched
+│   ├── desktop/              # .desktop file reading, for the app grid and default apps
 │   ├── FreesbeeTheme.qml     # Freesbee colors, applied with Theme.load(); dark mode from settings
 │   ├── FreesbeeWindow.qml    # base window for apps
 │   ├── LogoMark.qml          # the top bar's mark: the bee's striped body
@@ -181,11 +182,18 @@ battery, dark mode) and the clock opens a month calendar.
 **Settings:** freesbee keeps its own settings in `~/.config/freesbee/settings.ini`
 (FreesbeeUI's `FreesbeeSettings`, `ui/settings/`), which the shell and every
 freesbee app read and follow as it changes. **Settings** (`freesbee-settings
-[appearance|wallpaper|desktop|about]`) edits it: light or dark mode, the
-wallpaper (freesbee's own or any picture; right-click the desktop →
-Change Wallpaper…), Home and Trash on the desktop, and an About page with
-the computer's processor, memory, graphics, storage and FreeBSD version.
-Changes apply at once; there is no Apply button. The file itself:
+[appearance|wallpaper|desktop|apps|about]`) edits it: light or dark mode,
+the wallpaper (freesbee's own or any picture; right-click the desktop →
+Change Wallpaper…), Home and Trash on the desktop, default apps, and an
+About page with the computer's processor, memory, graphics, storage and
+FreeBSD version. Changes apply at once; there is no Apply button.
+
+Default apps (web browser, mail, terminal, files, text editor, pictures,
+video, music, PDF) offer the installed apps that open each kind of file and
+are saved where every desktop and `xdg-open` look:
+`[Default Applications]` in `~/.config/mimeapps.list`, the rest of the file
+kept as it was. The terminal is freesbee's own setting. freesbee's settings
+file itself:
 
 ```ini
 [appearance]
@@ -201,8 +209,10 @@ showHome=false
 terminal=alacritty
 ```
 
-The terminal must take `-e program args…`; foot is the default. Super+Return
-(`freesbee-terminal`) and apps marked `Terminal=true` open in it. Only the
+foot is the default terminal. Super+Return (`freesbee-terminal`) and apps
+marked `Terminal=true` open in it, running a program with `-e program args…`
+(`--` for gnome-terminal, kgx and ptyxis, `-x` for xfce4-terminal,
+`start --` for wezterm). Only the
 keys you change are written; the rest follow freesbee's defaults.
 
 **App grid:** the Apps button opens every installed app, read from the

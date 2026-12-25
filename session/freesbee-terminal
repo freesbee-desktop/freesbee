@@ -4,7 +4,8 @@
 # Opens the terminal chosen in freesbee's settings (apps/terminal in
 # ~/.config/freesbee/settings.ini, written by Settings; foot when unset),
 # running the program if one is given. labwc's Super+Return uses it.
-# The terminal must take `-e program args...`, as foot, xterm and alacritty do.
+# Programs run in it with `-e program args...`, or the option the terminals
+# below take instead (kept in step with FreesbeeSettings::runOption).
 
 settings="${XDG_CONFIG_HOME:-$HOME/.config}/freesbee/settings.ini"
 
@@ -32,6 +33,13 @@ fi
 # The setting is a command line, quotes included ("alacritty --title \"My
 # term\""): the user's own file, read as the user, so eval is no escalation.
 if [ $# -gt 0 ]; then
-    eval "exec $terminal -e \"\$@\""
+    program=$(eval "set -- $terminal; printf '%s' \"\$1\"")
+    case "${program##*/}" in
+        gnome-terminal|kgx|ptyxis) run="--" ;;
+        xfce4-terminal) run="-x" ;;
+        wezterm) run="start --" ;;
+        *) run="-e" ;;
+    esac
+    eval "exec $terminal $run \"\$@\""
 fi
 eval "exec $terminal"

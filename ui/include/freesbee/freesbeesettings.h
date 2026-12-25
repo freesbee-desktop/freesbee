@@ -40,8 +40,8 @@ class FREESBEE_UI_EXPORT Settings : public QObject
     // The same as a URL for Image (empty for freesbee's own).
     Q_PROPERTY(QUrl wallpaperUrl READ wallpaperUrl NOTIFY wallpaperChanged)
     // Default apps: the terminal, as a command line ("foot"; double quotes
-    // group words with spaces). It must take `-e program args…` to run a
-    // program, as foot, xterm and alacritty do.
+    // group words with spaces). Programs run in it with `-e program args…`,
+    // or the option runOption() knows for terminals that differ.
     Q_PROPERTY(QString terminal READ terminal WRITE setTerminal NOTIFY terminalChanged)
     // Desktop: show Home and Trash on it (both by default).
     Q_PROPERTY(bool showHomeOnDesktop READ showHomeOnDesktop WRITE setShowHomeOnDesktop NOTIFY desktopChanged)
@@ -66,6 +66,8 @@ public:
     // The terminal's command line split into program and arguments, followed
     // by what runs a program in it: prepend it to that program's argv.
     QStringList terminalCommand() const;
+    // What comes between a terminal and the program it runs ("-e").
+    static QStringList runOption(const QString &terminalProgram);
 
     bool showHomeOnDesktop() const { return m_showHome; }
     void setShowHomeOnDesktop(bool shown);

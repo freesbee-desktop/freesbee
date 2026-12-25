@@ -14,10 +14,12 @@ if(FREESBEE_SHARED)
         include/freesbee/export.h
         include/freesbee/probes.h
         include/freesbee/freesbeesettings.h
+        include/freesbee/desktopfile.h
         application.cpp
         probes/probes.cpp
         probes/probes_qml.h
         settings/freesbeesettings.cpp
+        desktop/desktopfile.cpp
     )
     set_target_properties(FreesbeeUI PROPERTIES
         VERSION   ${PROJECT_VERSION}
@@ -30,10 +32,12 @@ else()
         include/freesbee/export.h
         include/freesbee/probes.h
         include/freesbee/freesbeesettings.h
+        include/freesbee/desktopfile.h
         application.cpp
         probes/probes.cpp
         probes/probes_qml.h
         settings/freesbeesettings.cpp
+        desktop/desktopfile.cpp
     )
 endif()
 

@@ -20,6 +20,8 @@ Item {
           keywords: qsTr("background picture photo desktop") },
         { id: "desktop", label: qsTr("Desktop"), glyph: Icons.desktop,
           keywords: qsTr("home trash icons folder") },
+        { id: "apps", label: qsTr("Default Apps"), glyph: Icons.squaresFour,
+          keywords: qsTr("browser web mail terminal files text editor pictures images photos video music pdf open with") },
         { id: "about", label: qsTr("About"), glyph: Icons.info,
           keywords: qsTr("version freebsd computer name processor memory graphics storage disk") }
     ]
@@ -174,12 +176,13 @@ Item {
     Component { id: appearancePage; AppearancePage {} }
     Component { id: wallpaperPage; WallpaperPage {} }
     Component { id: desktopPage; DesktopPage {} }
+    Component { id: appsPage; DefaultAppsPage {} }
     Component { id: aboutPage; AboutPage {} }
 
     Loader {
         id: page
         anchors { left: sidebar.right; right: parent.right; top: parent.top; bottom: parent.bottom }
         sourceComponent: ({ appearance: appearancePage, wallpaper: wallpaperPage,
-                            desktop: desktopPage, about: aboutPage })[root.currentSection.id]
+                            desktop: desktopPage, apps: appsPage, about: aboutPage })[root.currentSection.id]
     }
 }

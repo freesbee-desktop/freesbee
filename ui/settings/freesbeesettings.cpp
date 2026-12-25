@@ -21,6 +21,21 @@ const QString showTrashKey = QStringLiteral("desktop/showTrash");
 
 } // namespace
 
+QStringList Settings::runOption(const QString &program)
+{
+    // Most terminals take `-e program args…`; these differ. Keep in step with
+    // session/freesbee-terminal.
+    const QString name = QFileInfo(program).fileName();
+    if (name == QLatin1String("gnome-terminal") || name == QLatin1String("kgx")
+        || name == QLatin1String("ptyxis"))
+        return {QStringLiteral("--")};
+    if (name == QLatin1String("xfce4-terminal"))
+        return {QStringLiteral("-x")};
+    if (name == QLatin1String("wezterm"))
+        return {QStringLiteral("start"), QStringLiteral("--")};
+    return {QStringLiteral("-e")};
+}
+
 Settings *Settings::instance()
 {
     static Settings *settings = new Settings(QCoreApplication::instance());
@@ -180,7 +195,7 @@ QStringList Settings::terminalCommand() const
     QStringList argv = QProcess::splitCommand(m_terminal);
     if (argv.isEmpty())
         argv = QStringList{QString::fromLatin1(defaultTerminal)};
-    argv << QStringLiteral("-e");
+    argv << runOption(argv.first());
     return argv;
 }
 
