@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 392.0,
+  "commit": "66c2b550140c065d1ab25c09a6c4168309d65a78",
+  "date": "2026-12-25T00:56:18Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 139472,
+    "resident": 145744
+  },
+  "objects": {
+    "items": 1423,
+    "qobjects": 3525
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 1197,
+    "freesbee-shell": 972,
+    "libFreesbeeUI.so": 180,
+    "libMahina.so": 32478
+  },
+  "startup_ms": {
+    "app": 1.05,
+    "engine": 8.16,
+    "first_frame": 129.35,
+    "qml": 116.9
+  },
+  "subject": "feat(filemanager): Files, a first file manager window"
+}
