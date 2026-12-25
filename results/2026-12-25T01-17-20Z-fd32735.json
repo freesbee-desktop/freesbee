@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 534.0,
+  "commit": "fd3273541b6e3c6284d57f9db5b6121d6996c75d",
+  "date": "2026-12-25T01:17:20Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 145272,
+    "resident": 145376
+  },
+  "objects": {
+    "items": 1423,
+    "qobjects": 3525
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 1227,
+    "freesbee-shell": 1002,
+    "libFreesbeeUI.so": 180,
+    "libMahina.so": 32478
+  },
+  "startup_ms": {
+    "app": 1.02,
+    "engine": 8.51,
+    "first_frame": 143.54,
+    "qml": 130.91
+  },
+  "subject": "fix(shell): open the top bar's menus and panels in an overlay window"
+}
