@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 512.0,
+  "commit": "6dcc5d8416e8cabd8f876466f310aa2a83e6c19b",
+  "date": "2026-12-25T02:48:50Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 140656,
+    "resident": 145936
+  },
+  "objects": {
+    "items": 1423,
+    "qobjects": 3539
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 1152,
+    "freesbee-shell": 957,
+    "libFreesbeeUI.so": 323,
+    "libMahina.so": 32478
+  },
+  "startup_ms": {
+    "app": 1.29,
+    "engine": 9.87,
+    "first_frame": 152.87,
+    "qml": 138.29
+  },
+  "subject": "feat(session): generate labwc's configuration from freesbee's settings"
+}
