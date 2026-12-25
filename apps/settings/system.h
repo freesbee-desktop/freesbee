@@ -28,6 +28,8 @@ class SettingsSystem : public QObject
     Q_PROPERTY(double storageUsed READ storageUsed CONSTANT)  // 0..1
     Q_PROPERTY(QString storageName READ storageName CONSTANT) // "zroot/home/me (zfs)"
     Q_PROPERTY(QString freesbeeVersion READ freesbeeVersion CONSTANT)
+    // The source repository (CMake's HOMEPAGE_URL), for About.
+    Q_PROPERTY(QString homepage READ homepage CONSTANT)
     Q_PROPERTY(QString qtVersion READ qtVersion CONSTANT)
 
     // Wallpapers shipped with freesbee (share/freesbee/wallpapers), as local paths.
@@ -49,6 +51,7 @@ public:
     double storageUsed() const { return m_storageUsed; }
     QString storageName() const { return m_storageName; }
     QString freesbeeVersion() const;
+    QString homepage() const { return QStringLiteral(FREESBEE_HOMEPAGE); }
     QString qtVersion() const;
     QStringList wallpapers() const;
     QString picturesFolder() const;

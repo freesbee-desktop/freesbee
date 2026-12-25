@@ -35,6 +35,7 @@ qt_add_qml_module(FreesbeeSettingsApp
         RenameSheet.qml
         EnergyPage.qml
         UpdatesPage.qml
+        FreeBSDPage.qml
     SOURCES
         system.h
         system.cpp
@@ -50,7 +51,8 @@ qt_add_qml_module(FreesbeeSettingsApp
         energy.cpp
 )
 
-target_compile_definitions(FreesbeeSettingsApp PRIVATE FREESBEE_VERSION="${PROJECT_VERSION}")
+target_compile_definitions(FreesbeeSettingsApp PRIVATE FREESBEE_VERSION="${PROJECT_VERSION}"
+    FREESBEE_HOMEPAGE="${PROJECT_HOMEPAGE_URL}")
 target_link_libraries(FreesbeeSettingsApp PUBLIC Qt6::Quick FreesbeeUI::FreesbeeUI FreesbeeDisplays
     FreesbeeHelperClient FreesbeePower)
 

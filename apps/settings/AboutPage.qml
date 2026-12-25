@@ -103,6 +103,49 @@ SettingsPage {
         SettingRow { label: qsTr("Qt"); value: SettingsSystem.qtVersion }
     }
 
+    // Copyright, license and where the code lives.
+    Column {
+        width: parent.width
+        spacing: Theme.sp1
+
+        Text {
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            text: qsTr("Copyright © 2026 Adjamilton Junior and contributors.")
+            color: Theme.textSecondary
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.textXs
+        }
+        Text {
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+            textFormat: Text.StyledText
+            linkColor: Theme.primary
+            text: qsTr("Freesbee is free software under the <a href=\"%1\">BSD 2-Clause License</a>. Source code: <a href=\"%2\">%3</a>")
+                  .arg(SettingsSystem.homepage + "/blob/main/LICENSE")
+                  .arg(SettingsSystem.homepage)
+                  .arg(SettingsSystem.homepage.replace(/^https?:\/\//, ""))
+            color: Theme.textSecondary
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.textXs
+            onLinkActivated: link => Qt.openUrlExternally(link)
+
+            HoverHandler {
+                cursorShape: parent.hoveredLink !== "" ? Qt.PointingHandCursor : Qt.ArrowCursor
+            }
+        }
+        Text {
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+            text: qsTr("Built with Qt (LGPL-3.0) and Mahina (MIT). Freesbee is an independent project, not an official project of the FreeBSD Project or the FreeBSD Foundation.")
+            color: Theme.textSecondary
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.textXs
+        }
+    }
+
     RenameSheet { id: renameSheet }
     AuthSheet {}
 }

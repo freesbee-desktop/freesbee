@@ -37,7 +37,9 @@ Item {
         { id: "updates", label: qsTr("Updates"), glyph: Icons.arrowsClockwise,
           keywords: qsTr("update upgrade pkg packages freebsd version boot environment bectl rollback restore") },
         { id: "about", label: qsTr("About"), glyph: Icons.info,
-          keywords: qsTr("version freebsd computer name rename host processor memory graphics storage disk") }
+          keywords: qsTr("version freebsd computer name rename host processor memory graphics storage disk") },
+        { id: "freebsd", label: qsTr("FreeBSD"), glyph: Icons.heart,
+          keywords: qsTr("freebsd foundation donate donation support handbook forums help community") }
     ]
 
     property string current: SettingsSystem.startPage || sections[0].id
@@ -183,6 +185,7 @@ Item {
     Component { id: dateTimePage; DateTimePage {} }
     Component { id: energyPage; EnergyPage {} }
     Component { id: updatesPage; UpdatesPage {} }
+    Component { id: freebsdPage; FreeBSDPage {} }
     Component { id: aboutPage; AboutPage {} }
 
     Loader {
@@ -190,6 +193,6 @@ Item {
         anchors { left: sidebar.right; right: parent.right; top: parent.top; bottom: parent.bottom }
         sourceComponent: ({ appearance: appearancePage, wallpaper: wallpaperPage,
                             desktop: desktopPage, displays: displaysPage, keyboard: keyboardPage,
-                            mouse: mousePage, apps: appsPage, datetime: dateTimePage, wifi: wifiPage, energy: energyPage, updates: updatesPage, about: aboutPage })[root.currentSection.id]
+                            mouse: mousePage, apps: appsPage, datetime: dateTimePage, wifi: wifiPage, energy: energyPage, updates: updatesPage, freebsd: freebsdPage, about: aboutPage })[root.currentSection.id]
     }
 }
