@@ -17,6 +17,7 @@ Rectangle {
     // Running from a boot environment other than the default one (picked in
     // the loader menu): its name, shown as a reminder; "" hides it.
     property string otherBootEnvironment: ""
+    property bool doNotDisturb: false     // a bell with a slash among the status icons
     property date now: new Date()
     property bool live: true              // false keeps `now` fixed (previews)
     property bool quickSettingsOpen: false
@@ -167,6 +168,14 @@ Rectangle {
 
                 anchors.centerIn: parent
                 spacing: 14
+
+                Icon {
+                    visible: root.doNotDisturb
+                    name: Icons.bellSlash
+                    size: 16
+                    anchors.verticalCenter: parent.verticalCenter
+                    Accessible.name: qsTr("Do Not Disturb")
+                }
 
                 Icon {
                     visible: root.wifiDevice

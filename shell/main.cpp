@@ -12,6 +12,7 @@
 #include "labwcconfig.h"
 #include "desktopfolder.h"
 #include "idle.h"
+#include "notifications.h"
 #include "updatechecker.h"
 #include "system.h"
 #include "windows.h"
@@ -81,9 +82,9 @@ int main(int argc, char *argv[])
     QQuickWindow *appGrid = load(engine, "AppGridWindow");
     // Hidden until a top bar menu or panel opens (ShellState.topExpanded).
     QQuickWindow *topMenus = load(engine, "TopMenus");
-    // Hidden until the battery runs low on battery power.
-    QQuickWindow *batteryWarning = load(engine, "BatteryWarning");
-    if (!topBar || !bottomBar || !appGrid || !topMenus || !batteryWarning)
+    // Hidden until a notification comes or the battery runs low.
+    QQuickWindow *banners = load(engine, "NotificationBanners");
+    if (!topBar || !bottomBar || !appGrid || !topMenus || !banners)
         return 1;
 
     const QRect screen = app.primaryScreen()->geometry();
@@ -105,9 +106,9 @@ int main(int argc, char *argv[])
     pin(topMenus, Layer::LayerOverlay, Layer::Anchors(top | Layer::AnchorBottom), -1,
         QStringLiteral("freesbee-top-menus"));
     // In the top right corner under the top bar, over windows, no keyboard.
-    pin(batteryWarning, Layer::LayerOverlay, Layer::Anchors(Layer::AnchorTop | Layer::AnchorRight), 0,
-        QStringLiteral("freesbee-battery-warning"));
-    Layer::get(batteryWarning)->setMargins(QMargins(0, 8, 12, 0));
+    pin(banners, Layer::LayerOverlay, Layer::Anchors(Layer::AnchorTop | Layer::AnchorRight), 0,
+        QStringLiteral("freesbee-notifications"));
+    Layer::get(banners)->setMargins(QMargins(0, 8, 12, 0));
 
     // The desktop (wallpaper and shortcuts) behind every window. Only with
     // layer-shell: inside another desktop it would cover everything.
@@ -127,7 +128,7 @@ int main(int argc, char *argv[])
     appGrid->setGeometry(screen.left(), screen.top() + topBar->height(), screen.width(),
                          screen.height() - topBar->height() - bottomBar->height());
     topMenus->setGeometry(screen);
-    batteryWarning->setPosition(screen.right() - batteryWarning->width() - 12,
+    banners->setPosition(screen.right() - banners->width() - 12,
                                 screen.top() + topBar->height() + 8);
 #endif
 
@@ -177,10 +178,22 @@ int main(int argc, char *argv[])
         displays.restore();
     });
 
+    // org.freedesktop.Notifications on the session bus: apps' notifications
+    // show as banners (NotificationBanners) and in the center under the clock.
+    auto *notifications = engine.singletonInstance<Notifications *>("Freesbee.Shell", "Notifications");
+    notifications->start();
+
     // Screens off, lock and suspend after a while without input (Settings → Energy).
     Idle idle(engine.singletonInstance<System *>("Freesbee.Shell", "System"));
     // A look for updates a day, and which boot environment is running.
-    engine.singletonInstance<UpdateChecker *>("Freesbee.Shell", "Updates")->start();
+    auto *updates = engine.singletonInstance<UpdateChecker *>("Freesbee.Shell", "Updates");
+    QObject::connect(updates, &UpdateChecker::found, notifications, [notifications](int count) {
+        notifications->post(QObject::tr("Updates"),
+                            count == 1 ? QObject::tr("1 update available") : QObject::tr("%1 updates available").arg(count),
+                            QObject::tr("Open Settings to see and install them."), QStringLiteral("freesbee-settings"),
+                            {QStringLiteral("freesbee-settings"), QStringLiteral("updates")});
+    });
+    updates->start();
 
     return app.exec();
 }

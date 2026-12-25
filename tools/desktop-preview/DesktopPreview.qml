@@ -12,7 +12,8 @@ import Freesbee.Lock
 // --menu <name> opens one of the focused app's menus in the top bar.
 // --system-menu opens the menu under freesbee's mark, --power-dialog the
 // shut down question, --lock-screen shows the lock screen over everything,
-// --battery-warning the warning shown at 5% battery.
+// --battery-warning the warning shown at 5% battery, --notifications two
+// notification banners.
 // What labwc would draw (window frames) is mocked.
 //
 // Screenshot it with:
@@ -25,6 +26,7 @@ FreesbeeWindow {
     visible: true
     title: lockScreenShown ? "lock screen"
          : batteryWarningShown ? "desktop battery warning"
+         : notificationsShown ? "desktop notifications"
          : powerDialogShown ? "desktop power dialog"
          : systemMenuOpen ? "desktop system menu"
          : appGridOpen ? "desktop app grid"
@@ -40,6 +42,7 @@ FreesbeeWindow {
     readonly property bool powerDialogShown: Qt.application.arguments.indexOf("--power-dialog") >= 0
     readonly property bool lockScreenShown: Qt.application.arguments.indexOf("--lock-screen") >= 0
     readonly property bool batteryWarningShown: Qt.application.arguments.indexOf("--battery-warning") >= 0
+    readonly property bool notificationsShown: Qt.application.arguments.indexOf("--notifications") >= 0
     readonly property bool desktopShown: bottomPanel.desktopShown
     readonly property string openMenu: {
         const args = Qt.application.arguments
@@ -185,6 +188,31 @@ FreesbeeWindow {
         level: "critical"
         percent: 5
         canSuspend: true
+    }
+
+    Column {
+        visible: desktop.notificationsShown
+        anchors.top: topPanel.bottom
+        anchors.topMargin: 8
+        anchors.right: parent.right
+        anchors.rightMargin: 12
+        spacing: 8
+
+        NotificationCard {
+            appName: "Mail"
+            summary: "Ana Souza"
+            body: "Can we move Thursday's meeting to 3 PM? The room is taken before that."
+            actions: [{ key: "reply", label: "Reply" }, { key: "archive", label: "Archive" }]
+            hasDefault: true
+            time: new Date(2026, 11, 6, 14, 31)
+        }
+        NotificationCard {
+            appName: "Updates"
+            summary: "12 updates available"
+            body: "Open Settings to see and install them."
+            hasDefault: true
+            time: new Date(2026, 11, 6, 14, 25)
+        }
     }
 
     PowerDialog {

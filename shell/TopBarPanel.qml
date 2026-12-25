@@ -13,6 +13,7 @@ TopPanel {
     wifiOn: System.wifiOn
     wifiConnected: System.wifiNetwork !== ""
     otherBootEnvironment: Updates.otherBootEnvironment
+    doNotDisturb: Notifications.doNotDisturb
     onBootEnvironmentRequested: {
         ShellState.closeTop()
         System.run(["freesbee-settings", "updates"])

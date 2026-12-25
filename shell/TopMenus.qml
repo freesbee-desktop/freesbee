@@ -51,7 +51,9 @@ Window {
         // Reading revision makes it follow the file (Settings → Updates, the daily look).
         updates: FreesbeeSettings.revision >= 0 ? FreesbeeSettings.value("updates/available", 0) : 0
         showBluetooth: false
-        showDoNotDisturb: false
+        showDoNotDisturb: true
+        doNotDisturb: Notifications.doNotDisturb
+        onDoNotDisturbToggled: on => Notifications.doNotDisturb = on
         showSession: true
         wifiToggleable: true
 
@@ -146,5 +148,19 @@ Window {
             target: ShellState
             function onTopPanelChanged() { if (ShellState.topPanel === "calendar") calendar.reset() }
         }
+    }
+
+    NotificationList {
+        visible: calendar.visible
+        anchors.top: calendar.bottom
+        anchors.topMargin: 8
+        anchors.right: calendar.right
+        width: calendar.width
+        maxHeight: Math.max(120, menus.height - calendar.y - calendar.height - 120)
+        model: Notifications.history
+        onActivated: id => { ShellState.closeTop(); Notifications.invoke(id, "default") }
+        onActionClicked: (id, key) => Notifications.invoke(id, key)
+        onDismissed: id => Notifications.dismiss(id)
+        onCleared: Notifications.clearHistory()
     }
 }

@@ -44,7 +44,11 @@ SystemHelper *UpdateChecker::helper()
                 qInfo("freesbee: looking for updates: %s", qPrintable(error));
                 return;
             }
-            settings->setValue(availableKey, int(data.value(QStringLiteral("packages")).toList().size()), 0);
+            const int count = int(data.value(QStringLiteral("packages")).toList().size());
+            const int before = settings->value(availableKey, 0).toInt();
+            settings->setValue(availableKey, count, 0);
+            if (count > before)
+                emit found(count);
             settings->setValue(lastCheckKey, QDateTime::currentDateTimeUtc().toString(Qt::ISODate), QString());
         } else if (op == QLatin1String("be.list") && ok) {
             QString running;

@@ -32,7 +32,9 @@ qt_add_qml_module(FreesbeeShell
         NameWindow.qml
         SystemMenu.qml
         PowerDialog.qml
-        BatteryWarning.qml
+        NotificationBanners.qml
+        NotificationCard.qml
+        NotificationList.qml
         BatteryWarningCard.qml
     SOURCES
         system.h
@@ -51,10 +53,13 @@ qt_add_qml_module(FreesbeeShell
         idle.cpp
         updatechecker.h
         updatechecker.cpp
+        notifications.h
+        notifications.cpp
 )
 
 target_link_libraries(FreesbeeShell PUBLIC Qt6::Gui Qt6::Quick FreesbeeUI::FreesbeeUI
     FreesbeeHelperClient FreesbeePower)
+target_compile_definitions(FreesbeeShell PRIVATE FREESBEE_VERSION="${PROJECT_VERSION}")
 
 # Windows and workspaces come from the compositor over Wayland protocols
 # (protocols/, copied from wlr-protocols and wayland-protocols), and so do
@@ -87,6 +92,9 @@ if(TARGET Qt6::Test)
     qt_add_executable(tst_shell_system tests/tst_system.cpp)
     target_include_directories(tst_shell_system PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
     target_link_libraries(tst_shell_system PRIVATE FreesbeeShell Qt6::Test)
+    qt_add_executable(tst_notifications tests/tst_notifications.cpp)
+    target_include_directories(tst_notifications PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    target_link_libraries(tst_notifications PRIVATE FreesbeeShell Qt6::Test)
 endif()
 
 # ---------------------------------------------------------------- freesbee-shell

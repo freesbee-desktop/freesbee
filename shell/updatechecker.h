@@ -39,6 +39,8 @@ public:
 
 signals:
     void otherBootEnvironmentChanged();
+    // A look found more updates than the last one knew of (for a notification).
+    void found(int count);
 
 private:
     void checkIfDue();

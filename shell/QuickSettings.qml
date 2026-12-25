@@ -7,7 +7,7 @@ import Freesbee.UI
 // come from FreeBSD (System). A slider at -1 and a tile whose show* is false
 // are hidden, so nothing here pretends to work.
 // Wi-Fi switches through freesbee-helperd; its chevron opens the networks in
-// Settings. TODO: Bluetooth, Do Not Disturb (once there are notifications).
+// Settings; Do Not Disturb holds back notification banners. TODO: Bluetooth.
 Rectangle {
     id: root
 
@@ -31,6 +31,7 @@ Rectangle {
     signal volumeMoved(real value)
     signal openSettings()
     signal wifiToggled(bool on)
+    signal doNotDisturbToggled(bool on)
     signal openWifiSettings()
     signal openUpdates()
     signal lock()
@@ -97,7 +98,10 @@ Rectangle {
                 icon: Icons.bellSlash
                 name: qsTr("Do Not Disturb")
                 checked: root.doNotDisturb
-                onToggled: root.doNotDisturb = checked
+                onToggled: {
+                    root.doNotDisturbToggled(checked)
+                    checked = Qt.binding(() => root.doNotDisturb)
+                }
             }
 
             QuickToggle {

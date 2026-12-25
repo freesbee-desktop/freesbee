@@ -44,6 +44,7 @@ run show-desktop     "$preview" --show-desktop
 run system-menu      "$preview" --system-menu
 run power-dialog     "$preview" --power-dialog
 run lock-screen      "$preview" --lock-screen
+run notifications    "$preview" --notifications --dark
 run battery-warning  "$preview" --battery-warning
 run calculator       "$build/apps/calculator/freesbee-calculator"
 

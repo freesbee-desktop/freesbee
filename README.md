@@ -71,6 +71,8 @@ freesbee/
 │   ├── QuickSettings.qml     # the panel under the top bar's status icons
 │   ├── CalendarPanel.qml     # the month calendar under the clock
 │   ├── QuickToggle.qml       # one toggle tile in quick settings
+│   ├── NotificationBanners.qml # banners in the top right corner (and the battery warning)
+│   ├── NotificationList.qml  # the notification center under the calendar
 │   ├── Apps.qml              # the app catalog: installed apps, or a fixed sample in the preview
 │   ├── TopBar.qml            # layer-shell window for the top panel
 │   ├── TopBarPanel.qml       # the top panel bound to ShellState, for TopBar and TopMenus
@@ -219,7 +221,18 @@ protocols (foreign-toplevel, ext-workspace), so they need a build with Qt's
 Wayland client (`qt6-wayland`). The status icons open quick settings (volume
 through the sound(4) mixer, brightness through backlight(9), Wi-Fi on and off
 through the system helper, with its arrow opening the networks in Settings,
-battery, dark mode, available updates) and the clock opens a month calendar.
+battery, dark mode, Do Not Disturb, available updates) and the clock opens a
+month calendar with the notification center under it.
+
+**Notifications:** the shell is the session's notification server
+(`org.freedesktop.Notifications`, Desktop Notifications spec 1.2), so
+notifications from any app (and `notify-send`) show as banners in the top
+right corner, under the battery warning when there is one. They go away
+after five seconds (critical ones stay), wait in the notification center
+until dismissed, and can carry action buttons; Do Not Disturb holds back all
+but critical ones. Text is shown as plain text: no markup, no images loaded
+from a notification. If another notification daemon (mako, dunst) already
+runs, it keeps the job.
 
 **Session:** freesbee's mark in the top bar opens the system menu: About This
 Computer, Settings, Sleep, Restart…, Shut Down…, Lock Screen and Log Out….
