@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 689.0,
+  "commit": "480ee97ec3b3292aed8f2477b14d6a3f84fabd99",
+  "date": "2026-12-25T06:59:13Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 153672,
+    "resident": 153756
+  },
+  "objects": {
+    "items": 1779,
+    "qobjects": 4706
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 1928,
+    "freesbee-shell": 1288,
+    "libFreesbeeUI.so": 670,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.21,
+    "engine": 10.24,
+    "first_frame": 222.91,
+    "qml": 200.96
+  },
+  "subject": "feat(session): system menu, own lock screen and low battery warning"
+}
