@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 550.0,
+  "commit": "c99a08e38715ddc76a6c9dbb2dd8f3978ad86de0",
+  "date": "2026-12-25T18:57:44Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 153892,
+    "resident": 153984
+  },
+  "objects": {
+    "items": 1801,
+    "qobjects": 4739
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2050,
+    "freesbee-shell": 1409,
+    "libFreesbeeUI.so": 670,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.19,
+    "engine": 9.09,
+    "first_frame": 192.71,
+    "qml": 173.51
+  },
+  "subject": "feat(settings): FreeBSD page with a donation link to the Foundation, copyright and license in About"
+}
