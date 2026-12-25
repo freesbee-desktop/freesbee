@@ -34,6 +34,7 @@ qt_add_qml_module(FreesbeeSettingsApp
         JoinSheet.qml
         RenameSheet.qml
         EnergyPage.qml
+        UpdatesPage.qml
     SOURCES
         system.h
         system.cpp

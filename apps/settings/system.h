@@ -61,6 +61,10 @@ public:
     Q_INVOKABLE bool open(const QString &path) const;
     // "~/Desktop" for paths in home.
     Q_INVOKABLE QString displayPath(const QString &path) const;
+    // Restarts the computer (shutdown(8): root and the operator group), after
+    // an update of FreeBSD itself.
+    Q_INVOKABLE bool canRestart() const;
+    Q_INVOKABLE bool restart() const;
     // After the computer was renamed.
     Q_INVOKABLE void refreshHostName() { emit hostNameChanged(); }
 

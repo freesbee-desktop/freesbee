@@ -49,6 +49,8 @@ qt_add_qml_module(FreesbeeShell
         shellmenus.cpp
         idle.h
         idle.cpp
+        updatechecker.h
+        updatechecker.cpp
 )
 
 target_link_libraries(FreesbeeShell PUBLIC Qt6::Gui Qt6::Quick FreesbeeUI::FreesbeeUI

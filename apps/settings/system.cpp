@@ -17,6 +17,7 @@
 #ifdef __FreeBSD__
 #include <sys/types.h>
 #include <sys/sysctl.h>
+#include <unistd.h>
 #endif
 
 namespace {
@@ -24,7 +25,7 @@ namespace {
 const QStringList pageIds{QStringLiteral("appearance"), QStringLiteral("wallpaper"),
                           QStringLiteral("desktop"), QStringLiteral("displays"), QStringLiteral("keyboard"), QStringLiteral("mouse"),
                           QStringLiteral("apps"), QStringLiteral("datetime"), QStringLiteral("about"), QStringLiteral("wifi"),
-                          QStringLiteral("energy")};
+                          QStringLiteral("energy"), QStringLiteral("updates")};
 
 QString formatBytes(qint64 bytes)
 {
@@ -209,4 +210,20 @@ QString SettingsSystem::displayPath(const QString &path) const
     if (path.startsWith(home + u'/'))
         return u'~' + path.mid(home.size());
     return path;
+}
+
+bool SettingsSystem::canRestart() const
+{
+#ifdef __FreeBSD__
+    return access("/sbin/shutdown", X_OK) == 0;
+#else
+    return false;
+#endif
+}
+
+bool SettingsSystem::restart() const
+{
+    if (!canRestart())
+        return false;
+    return QProcess::startDetached(QStringLiteral("/sbin/shutdown"), {QStringLiteral("-r"), QStringLiteral("now")});
 }

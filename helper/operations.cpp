@@ -1,7 +1,9 @@
 #include "operations.h"
 
+#include "updates.h"
 #include "wificonf.h"
 
+#include <QDateTime>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -9,6 +11,8 @@
 #include <QJsonValue>
 #include <QRegularExpression>
 #include <QSaveFile>
+
+#include <memory>
 
 namespace Freesbee::Helper {
 
@@ -20,6 +24,8 @@ const QString service = QStringLiteral("/usr/sbin/service");
 const QString hostname = QStringLiteral("/bin/hostname");
 const QString wpaCli = QStringLiteral("/usr/sbin/wpa_cli");
 const QString ifconfig = QStringLiteral("/sbin/ifconfig");
+const QString pkg = QStringLiteral("/usr/sbin/pkg");   // hands over to /usr/local/sbin/pkg
+const QString bectl = QStringLiteral("/sbin/bectl");
 
 Plan fail(const QString &error)
 {
@@ -213,10 +219,84 @@ Plan wifiForget(const QJsonObject &args, const Context &context)
     return p;
 }
 
+// ---------------------------------------------------------------- Updates
+//
+// pkg(8) updates the packages and, with pkgbase, FreeBSD itself, in one go.
+// Looking needs no password (the shell does it once a day); installing does,
+// and first keeps a boot environment of the system as it was, so a bad
+// update can be undone from Settings or the loader menu.
+
+Plan updatesCheck()
+{
+    // pkg upgrade -n exits with 1 when there is something to upgrade.
+    Plan p = run({{{pkg, QStringLiteral("update"), QStringLiteral("-q")}, false, {}, {}, 5},
+                  {{pkg, QStringLiteral("upgrade"), QStringLiteral("-n")}, false, {}, {1}, 5}},
+                 false);
+    p.result = [](const QStringList &outputs) { return Updates::parseUpgradePlan(outputs.value(1)); };
+    return p;
+}
+
+Plan updatesInstall(const QDateTime &now)
+{
+    const QString name = Updates::newName(now);
+    auto kept = std::make_shared<QString>();
+    Command upgrade{{pkg, QStringLiteral("upgrade"), QStringLiteral("-y")}};
+    upgrade.timeoutMinutes = 3 * 60;
+    upgrade.streams = true;
+    upgrade.keepRunning = true;
+    // Without ZFS boot environments (bectl check fails) the update goes on
+    // without a copy; Settings said so before asking.
+    Command check{{bectl, QStringLiteral("check")}, true};
+    check.then = [name, kept](bool ok, const QString &) -> QList<Command> {
+        if (!ok)
+            return {};
+        Command list{{bectl, QStringLiteral("list"), QStringLiteral("-H")}};
+        list.then = [name, kept](bool, const QString &output) {
+            QList<Command> steps;
+            const QStringList prune = Updates::toPrune(Updates::parseBootEnvironments(output));
+            for (const QString &old : prune)
+                steps.append({{bectl, QStringLiteral("destroy"), QStringLiteral("-o"), old}, true});
+            steps.append({{bectl, QStringLiteral("create"), name}});
+            *kept = name;
+            return steps;
+        };
+        return {list};
+    };
+    Plan p = run({check, upgrade});
+    p.result = [kept](const QStringList &outputs) {
+        return QJsonObject{{QStringLiteral("bootEnvironment"), *kept},
+                           {QStringLiteral("restart"), Updates::upgradedBase(outputs.value(outputs.size() - 1))}};
+    };
+    return p;
+}
+
+Plan bootEnvironments()
+{
+    // Fails without ZFS boot environments: an empty list and available false.
+    Plan p = run({{{bectl, QStringLiteral("list"), QStringLiteral("-H")}, true}}, false);
+    p.result = [](const QStringList &outputs) {
+        const QJsonArray list = Updates::parseBootEnvironments(outputs.value(0));
+        return QJsonObject{{QStringLiteral("available"), !list.isEmpty()},
+                           {QStringLiteral("bootEnvironments"), list},
+                           {QStringLiteral("keep"), Updates::keep}};
+    };
+    return p;
+}
+
+Plan bootEnvironmentActivate(const QJsonObject &args)
+{
+    const QString name = args.value(QStringLiteral("name")).toString();
+    if (!Updates::validName(name))
+        return fail(QStringLiteral("not a valid boot environment name"));
+    return run({{{bectl, QStringLiteral("activate"), name}}});
+}
+
 const QStringList operations = {
     QStringLiteral("timezone.set"), QStringLiteral("ntp.set"), QStringLiteral("hostname.set"),
     QStringLiteral("wifi.status"), QStringLiteral("wifi.scan"), QStringLiteral("wifi.networks"),
     QStringLiteral("wifi.power"), QStringLiteral("wifi.join"), QStringLiteral("wifi.forget"),
+    QStringLiteral("updates.check"), QStringLiteral("updates.install"),
+    QStringLiteral("be.list"), QStringLiteral("be.activate"),
 };
 
 } // namespace
@@ -290,6 +370,14 @@ Plan plan(const QString &op, const QJsonObject &args, const Context &context)
         return wifiJoin(args, context);
     if (op == QLatin1String("wifi.forget"))
         return wifiForget(args, context);
+    if (op == QLatin1String("updates.check"))
+        return updatesCheck();
+    if (op == QLatin1String("updates.install"))
+        return updatesInstall(QDateTime::currentDateTime());
+    if (op == QLatin1String("be.list"))
+        return bootEnvironments();
+    if (op == QLatin1String("be.activate"))
+        return bootEnvironmentActivate(args);
     return fail(QStringLiteral("unknown operation"));
 }
 

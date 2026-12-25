@@ -12,7 +12,8 @@ Item {
     property string value: ""
     default property alias control: trailing.data
 
-    readonly property bool first: parent ? parent.children[0] === row : true
+    // The first one shown (a Repeater, or hidden rows, may come before it).
+    readonly property bool first: y <= 0
 
     width: parent ? parent.width : 0
     implicitHeight: Math.max(44, texts.implicitHeight + Theme.sp3 * 2, trailing.implicitHeight + Theme.sp2 * 2)

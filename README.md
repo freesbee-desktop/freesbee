@@ -161,7 +161,7 @@ cmake --build build
 sudo cmake --install build
 ```
 
-System settings (Wi-Fi, time zone, automatic time, computer name) go through
+System settings (Wi-Fi, time zone, automatic time, computer name, updates) go through
 `freesbee-helperd`, a small root service with a fixed list of operations; it
 lets in members of `wheel` and asks for your password (through PAM) before
 changing the system. Wi-Fi networks are saved in `/etc/wpa_supplicant.conf`
@@ -174,6 +174,16 @@ set up as the FreeBSD installer does (`wlans_<card>="wlan0"`,
 sysrc freesbee_helperd_enable=YES   # freesbee_helperd_group=<group> for another group
 service freesbee_helperd start
 ```
+
+Updates run `pkg upgrade`, which with pkgbase updates FreeBSD itself along
+with the packages. Before installing, the helper keeps the system as it was
+in a ZFS boot environment (`bectl create freesbee-<date>`; the last three of
+these are kept, your own are never touched), and Settings → Updates can
+make an older one start at the next boot. If Settings closes halfway, pkg
+finishes anyway. The shell looks for updates once a day (a few minutes after
+login, then a day after the last look), installs nothing, and shows the
+number in quick settings; the top bar marks a session running from a boot
+environment other than the default one (picked in the loader menu).
 
 After installing a new build, restart it (`service freesbee_helperd restart`)
 so Settings and the helper speak the same operations.
@@ -209,7 +219,7 @@ protocols (foreign-toplevel, ext-workspace), so they need a build with Qt's
 Wayland client (`qt6-wayland`). The status icons open quick settings (volume
 through the sound(4) mixer, brightness through backlight(9), Wi-Fi on and off
 through the system helper, with its arrow opening the networks in Settings,
-battery, dark mode) and the clock opens a month calendar.
+battery, dark mode, available updates) and the clock opens a month calendar.
 
 **Session:** freesbee's mark in the top bar opens the system menu: About This
 Computer, Settings, Sleep, Restart…, Shut Down…, Lock Screen and Log Out….
@@ -229,7 +239,7 @@ the shell when the user is away (ext-idle-notify-v1) and turns the screens off
 **Settings:** freesbee keeps its own settings in `~/.config/freesbee/settings.ini`
 (FreesbeeUI's `FreesbeeSettings`, `ui/settings/`), which the shell and every
 freesbee app read and follow as it changes. **Settings** (`freesbee-settings
-[wifi|appearance|wallpaper|desktop|displays|energy|keyboard|mouse|apps|datetime|about]`) edits it: light
+[wifi|appearance|wallpaper|desktop|displays|energy|keyboard|mouse|apps|datetime|updates|about]`) edits it: light
 or dark mode, the wallpaper (freesbee's own or any picture; right-click the
 desktop → Change Wallpaper…), Home and Trash on the desktop, displays, energy (battery charge and
 capacity, brightness, when the screen turns off and the computer suspends,
@@ -237,7 +247,7 @@ locking), keyboard layouts
 (and the shortcut that switches them), Caps Lock and key repeat, mouse and
 touchpad (speed, natural scrolling, tap to click, secondary click), default
 apps, Wi-Fi (join, forget, turn off), the time zone and automatic time (Date &
-Time), and an About page (where the computer can be renamed) with the computer's processor, memory, graphics, storage and
+Time), updates and boot environments, and an About page (where the computer can be renamed) with the computer's processor, memory, graphics, storage and
 FreeBSD version. Changes apply at once; there is no Apply button.
 
 Displays (resolution, refresh rate, scale, rotation, turning a screen off,

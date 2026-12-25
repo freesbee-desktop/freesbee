@@ -48,6 +48,8 @@ Window {
         battery: System.battery
         charging: System.charging
         userName: System.userName
+        // Reading revision makes it follow the file (Settings → Updates, the daily look).
+        updates: FreesbeeSettings.revision >= 0 ? FreesbeeSettings.value("updates/available", 0) : 0
         showBluetooth: false
         showDoNotDisturb: false
         showSession: true
@@ -57,6 +59,7 @@ Window {
         onVolumeMoved: value => System.setVolume(Math.round(value))
         onOpenSettings: menus.session("settings")
         onWifiToggled: on => System.setWifi(on)
+        onOpenUpdates: menus.session("updates")
         onOpenWifiSettings: {
             ShellState.closeTop()
             System.run(["freesbee-settings", "wifi"])
@@ -75,6 +78,10 @@ Window {
         case "settings":
             ShellState.closeTop()
             System.run(["freesbee-settings"])
+            break
+        case "updates":
+            ShellState.closeTop()
+            System.run(["freesbee-settings", "updates"])
             break
         case "lock":
             ShellState.closeTop()

@@ -14,9 +14,9 @@ SettingsPage {
 
     readonly property bool hasBattery: Energy.battery >= 0
 
+    // Reading revision makes a binding that calls this follow the file.
     function minutes(key, fallback) {
-        void FreesbeeSettings.revision
-        return FreesbeeSettings.value(key, fallback)
+        return FreesbeeSettings.revision >= 0 ? FreesbeeSettings.value(key, fallback) : fallback
     }
 
     function duration(total) {
@@ -104,7 +104,7 @@ SettingsPage {
         SettingToggle {
             label: qsTr("Lock when the screen turns off")
             description: qsTr("Asks for your password to come back")
-            checked: { void FreesbeeSettings.revision; return FreesbeeSettings.value("power/lockOnDisplayOff", Energy.lockOnDisplayOff) }
+            checked: FreesbeeSettings.revision >= 0 && FreesbeeSettings.value("power/lockOnDisplayOff", Energy.lockOnDisplayOff)
             onToggled: checked => FreesbeeSettings.setValue("power/lockOnDisplayOff", checked, Energy.lockOnDisplayOff)
         }
     }

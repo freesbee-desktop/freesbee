@@ -75,6 +75,7 @@ private:
     QStringList m_outputs;
     std::function<QJsonObject(const QStringList &)> m_result;
     QPointer<QProcess> m_process;
+    bool m_keepRunning = false;     // m_process goes on if the client leaves
 };
 
 class Server : public QObject

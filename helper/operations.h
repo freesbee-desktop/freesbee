@@ -18,12 +18,23 @@ struct Context
     QString wifiAddress;             // its IPv4 address, "" when it has none
 };
 
+struct Command;
+// More commands, decided from how one went: run right after it.
+using Then = std::function<QList<Command>(bool ok, const QString &output)>;
+
 // One program to run, by absolute path, with checked arguments.
 struct Command
 {
     QStringList argv;
     bool mayFail = false;            // its failure does not stop the operation
     QStringList fallback;            // run instead when it fails
+    QList<int> okCodes = {};         // exit codes that also mean success (0 always does)
+    int timeoutMinutes = 10;
+    bool streams = false;            // its output goes to the client line by line, as it comes
+    // Goes on when the client goes away: stopping pkg halfway would leave the
+    // system half updated.
+    bool keepRunning = false;
+    Then then = {};
 };
 
 // What an operation does. Empty `error` means the request is valid.

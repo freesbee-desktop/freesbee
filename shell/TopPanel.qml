@@ -14,6 +14,9 @@ Rectangle {
     property bool wifiDevice: true
     property bool wifiOn: true
     property bool wifiConnected: true
+    // Running from a boot environment other than the default one (picked in
+    // the loader menu): its name, shown as a reminder; "" hides it.
+    property string otherBootEnvironment: ""
     property date now: new Date()
     property bool live: true              // false keeps `now` fixed (previews)
     property bool quickSettingsOpen: false
@@ -29,6 +32,7 @@ Rectangle {
 
     signal quickSettingsRequested()
     signal calendarRequested()
+    signal bootEnvironmentRequested()
     // freesbee's mark: the system menu (sleep, restart, shut down, lock…).
     signal systemMenuRequested()
 
@@ -106,6 +110,42 @@ Rectangle {
         anchors.rightMargin: 6
         anchors.verticalCenter: parent.verticalCenter
         spacing: 14
+
+        // Not the default boot environment: a reminder that opens Updates.
+        Rectangle {
+            visible: root.otherBootEnvironment !== ""
+            anchors.verticalCenter: parent.verticalCenter
+            width: beRow.implicitWidth + 16
+            height: 26
+            radius: 6
+            color: beHover.hovered ? Theme.hover : "transparent"
+
+            Accessible.role: Accessible.Button
+            Accessible.name: qsTr("Running from boot environment %1").arg(root.otherBootEnvironment)
+
+            Row {
+                id: beRow
+                anchors.centerIn: parent
+                spacing: 5
+
+                Icon {
+                    name: Icons.clockCounterClockwise
+                    size: 16
+                    color: "#B86E08"
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+                Text {
+                    text: root.otherBootEnvironment
+                    anchors.verticalCenter: parent.verticalCenter
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.textXs
+                    color: Theme.textPrimary
+                }
+            }
+
+            HoverHandler { id: beHover }
+            TapHandler { onTapped: root.bootEnvironmentRequested() }
+        }
 
         // Status icons: one target that opens quick settings.
         Rectangle {

@@ -12,7 +12,7 @@ endif()
 find_package(Qt6 REQUIRED COMPONENTS Network)
 
 # The checks, apart, so the tests can use them without the server.
-add_library(FreesbeeHelperOps STATIC operations.h operations.cpp wificonf.h wificonf.cpp)
+add_library(FreesbeeHelperOps STATIC operations.h operations.cpp wificonf.h wificonf.cpp updates.h updates.cpp)
 target_link_libraries(FreesbeeHelperOps PUBLIC Qt6::Core Qt6::Network)
 target_include_directories(FreesbeeHelperOps PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 

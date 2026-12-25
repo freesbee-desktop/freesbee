@@ -116,6 +116,17 @@ void SystemHelper::readReplies()
 void SystemHelper::handle(const QJsonObject &reply)
 {
     const int id = reply.value(QStringLiteral("id")).toInt();
+    // A line of a long operation's output (updates.install): the request
+    // goes on.
+    if (reply.contains(QStringLiteral("progress"))) {
+        for (const Request &request : std::as_const(m_sent)) {
+            if (request.id == id) {
+                emit progress(request.op, reply.value(QStringLiteral("progress")).toString());
+                break;
+            }
+        }
+        return;
+    }
     const bool ok = reply.value(QStringLiteral("ok")).toBool();
     const QString error = reply.value(QStringLiteral("error")).toString();
 
@@ -127,6 +138,7 @@ void SystemHelper::handle(const QJsonObject &reply)
             const QList<Request> again = std::exchange(m_waitingAuth, {});
             for (const Request &request : again)
                 send(request);
+            notify = [this] { emit authorized(); };
         } else {
             const QString why = error == QLatin1String("incorrect password") ? tr("Incorrect password.") : error;
             notify = [this, why] { emit authFailed(why); };

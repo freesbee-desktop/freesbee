@@ -12,6 +12,11 @@ TopPanel {
     wifiDevice: System.wifiDevice
     wifiOn: System.wifiOn
     wifiConnected: System.wifiNetwork !== ""
+    otherBootEnvironment: Updates.otherBootEnvironment
+    onBootEnvironmentRequested: {
+        ShellState.closeTop()
+        System.run(["freesbee-settings", "updates"])
+    }
     appName: ShellState.appName
     menus: ShellState.menus
     quickSettingsOpen: ShellState.topPanel === "quickSettings"

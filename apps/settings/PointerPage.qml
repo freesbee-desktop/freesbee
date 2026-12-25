@@ -11,9 +11,10 @@ SettingsPage {
 
     title: qsTr("Mouse & Touchpad")
 
+    // Reading revision makes a binding that calls this follow the file
+    // ("void revision" alone is compiled away and follows nothing).
     function flag(key, fallback) {
-        void FreesbeeSettings.revision
-        return FreesbeeSettings.value(key, fallback)
+        return FreesbeeSettings.revision >= 0 ? FreesbeeSettings.value(key, fallback) : fallback
     }
 
     component SpeedRow: SettingRow {

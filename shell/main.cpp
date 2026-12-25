@@ -12,6 +12,7 @@
 #include "labwcconfig.h"
 #include "desktopfolder.h"
 #include "idle.h"
+#include "updatechecker.h"
 #include "system.h"
 #include "windows.h"
 #include "workspaces.h"
@@ -178,6 +179,8 @@ int main(int argc, char *argv[])
 
     // Screens off, lock and suspend after a while without input (Settings → Energy).
     Idle idle(engine.singletonInstance<System *>("Freesbee.Shell", "System"));
+    // A look for updates a day, and which boot environment is running.
+    engine.singletonInstance<UpdateChecker *>("Freesbee.Shell", "Updates")->start();
 
     return app.exec();
 }

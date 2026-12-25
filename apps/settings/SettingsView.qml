@@ -34,6 +34,8 @@ Item {
           keywords: qsTr("browser web mail terminal files text editor pictures images photos video music pdf open with") },
         { id: "datetime", label: qsTr("Date & Time"), glyph: Icons.clock,
           keywords: qsTr("time zone clock ntp automatic date city") },
+        { id: "updates", label: qsTr("Updates"), glyph: Icons.arrowsClockwise,
+          keywords: qsTr("update upgrade pkg packages freebsd version boot environment bectl rollback restore") },
         { id: "about", label: qsTr("About"), glyph: Icons.info,
           keywords: qsTr("version freebsd computer name rename host processor memory graphics storage disk") }
     ]
@@ -180,6 +182,7 @@ Item {
     Component { id: wifiPage; WifiPage {} }
     Component { id: dateTimePage; DateTimePage {} }
     Component { id: energyPage; EnergyPage {} }
+    Component { id: updatesPage; UpdatesPage {} }
     Component { id: aboutPage; AboutPage {} }
 
     Loader {
@@ -187,6 +190,6 @@ Item {
         anchors { left: sidebar.right; right: parent.right; top: parent.top; bottom: parent.bottom }
         sourceComponent: ({ appearance: appearancePage, wallpaper: wallpaperPage,
                             desktop: desktopPage, displays: displaysPage, keyboard: keyboardPage,
-                            mouse: mousePage, apps: appsPage, datetime: dateTimePage, wifi: wifiPage, energy: energyPage, about: aboutPage })[root.currentSection.id]
+                            mouse: mousePage, apps: appsPage, datetime: dateTimePage, wifi: wifiPage, energy: energyPage, updates: updatesPage, about: aboutPage })[root.currentSection.id]
     }
 }

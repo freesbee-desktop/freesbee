@@ -48,7 +48,9 @@ class FREESBEE_UI_EXPORT Settings : public QObject
     Q_PROPERTY(bool showHomeOnDesktop READ showHomeOnDesktop WRITE setShowHomeOnDesktop NOTIFY desktopChanged)
     Q_PROPERTY(bool showTrashOnDesktop READ showTrashOnDesktop WRITE setShowTrashOnDesktop NOTIFY desktopChanged)
     // Goes up by one whenever any key changes, for QML bindings on value():
-    //     checked: FreesbeeSettings.revision, FreesbeeSettings.value("touchpad/tap", true)
+    //     checked: FreesbeeSettings.revision >= 0 && FreesbeeSettings.value("touchpad/tap", true)
+    // (the read must be used: "void revision" or "revision, value()" is
+    // compiled away, and the binding then never updates)
     Q_PROPERTY(int revision READ revision NOTIFY changed)
     // The file, for messages and tests.
     Q_PROPERTY(QString path READ path CONSTANT)

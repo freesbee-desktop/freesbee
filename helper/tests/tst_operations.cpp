@@ -6,6 +6,7 @@
 #include <QTest>
 
 #include "operations.h"
+#include "updates.h"
 #include "wificonf.h"
 
 using namespace Freesbee::Helper;
@@ -210,6 +211,133 @@ private slots:
         p = plan(QStringLiteral("wifi.status"), {}, context);
         QVERIFY(p.error.isEmpty());
         QCOMPARE(p.result({})[QStringLiteral("interface")].toString(), QString());
+    }
+
+    void updatesParse()
+    {
+        // pkg 2.x, pkgbase system with a ports package.
+        const QString plan = QStringLiteral(
+            "Updating FreeBSD repository catalogue...\n"
+            "FreeBSD repository is up to date.\n"
+            "Updating FreeBSD-base repository catalogue...\n"
+            "FreeBSD-base repository is up to date.\n"
+            "All repositories are up to date.\n"
+            "Checking for upgrades (12 candidates): 100%\n"
+            "Processing candidates (12 candidates): 100%\n"
+            "The following 5 package(s) will be affected (of 0 checked):\n"
+            "\n"
+            "New packages to be INSTALLED:\n"
+            "\tlibnew: 2.1 [FreeBSD]\n"
+            "\n"
+            "Installed packages to be UPGRADED:\n"
+            "\tcurl: 8.5.0 -> 8.6.0 [FreeBSD]\n"
+            "\tFreeBSD-kernel-generic: 15.2p1 -> 15.2p2 [FreeBSD-base]\n"
+            "\n"
+            "Installed packages to be REINSTALLED:\n"
+            "\tqt6-base-6.10.1 [FreeBSD] (options changed)\n"
+            "\n"
+            "Installed packages to be REMOVED:\n"
+            "\toldlib: 1.0\n"
+            "\n"
+            "Number of packages to be installed: 1\n"
+            "Number of packages to be upgraded: 2\n"
+            "Number of packages to be reinstalled: 1\n"
+            "\n"
+            "The process will require 3 MiB more space.\n"
+            "120 MiB to be downloaded.\n");
+        const QJsonObject parsed = Updates::parseUpgradePlan(plan);
+        const QJsonArray packages = parsed[QStringLiteral("packages")].toArray();
+        QCOMPARE(packages.size(), 5);
+        auto at = [&](int i, const char *key) -> QJsonValue { return packages[i].toObject().value(QLatin1String(key)); };
+        QCOMPARE(at(0, "name").toString(), QStringLiteral("libnew"));
+        QCOMPARE(at(0, "action").toString(), QStringLiteral("install"));
+        QCOMPARE(at(0, "to").toString(), QStringLiteral("2.1"));
+        QCOMPARE(at(1, "from").toString(), QStringLiteral("8.5.0"));
+        QCOMPARE(at(1, "to").toString(), QStringLiteral("8.6.0"));
+        QVERIFY(!at(1, "base").toBool());
+        QCOMPARE(at(2, "name").toString(), QStringLiteral("FreeBSD-kernel-generic"));
+        QVERIFY(at(2, "base").toBool());
+        QCOMPARE(at(3, "name").toString(), QStringLiteral("qt6-base"));
+        QCOMPARE(at(3, "action").toString(), QStringLiteral("reinstall"));
+        QCOMPARE(at(4, "action").toString(), QStringLiteral("remove"));
+        QCOMPARE(at(4, "from").toString(), QStringLiteral("1.0"));
+        QCOMPARE(parsed[QStringLiteral("download")].toString(), QStringLiteral("120 MiB"));
+        QVERIFY(parsed[QStringLiteral("restart")].toBool());
+
+        const QJsonObject none = Updates::parseUpgradePlan(QStringLiteral(
+            "Updating FreeBSD repository catalogue...\nFreeBSD repository is up to date.\n"
+            "All repositories are up to date.\nChecking for upgrades (0 candidates): 100%\n"
+            "Your packages are up to date.\n"));
+        QVERIFY(none[QStringLiteral("packages")].toArray().isEmpty());
+        QVERIFY(!none[QStringLiteral("restart")].toBool());
+
+        QVERIFY(Updates::upgradedBase(QStringLiteral("[1/3] Fetching curl-8.6.0.pkg: done\n"
+                                                     "[2/3] Upgrading FreeBSD-kernel-generic from 15.2p1 to 15.2p2...\n")));
+        QVERIFY(!Updates::upgradedBase(QStringLiteral("[1/1] Upgrading curl from 8.5.0 to 8.6.0...\n")));
+    }
+
+    void bootEnvironments()
+    {
+        const QString list = QStringLiteral(
+            "default\tNR\t/\t12.1G\t2026-12-20 09:10\n"
+            "freesbee-2026-12-21-1000\t-\t-\t40.2M\t2026-12-21 10:00\n"
+            "freesbee-2026-12-22-1000\t-\t-\t41.0M\t2026-12-22 10:00\n"
+            "freesbee-2026-12-23-1000\t-\t-\t39.9M\t2026-12-23 10:00\n"
+            "mine\t-\t-\t1.0G\t2026-12-01 08:00\n"
+            "bad name\t-\t-\t1K\t2026-12-01 08:00\n");
+        const QJsonArray bes = Updates::parseBootEnvironments(list);
+        QCOMPARE(bes.size(), 5);
+        QVERIFY(bes[0].toObject()[QStringLiteral("now")].toBool());
+        QVERIFY(bes[0].toObject()[QStringLiteral("next")].toBool());
+        QCOMPARE(bes[1].toObject()[QStringLiteral("created")].toString(), QStringLiteral("2026-12-21 10:00"));
+        // Three of ours: the oldest goes, so with the new one three remain. Never "mine".
+        QCOMPARE(Updates::toPrune(bes), QStringList({QStringLiteral("freesbee-2026-12-21-1000")}));
+
+        // Booted into an old copy: it stays, the next oldest makes room.
+        const QJsonArray rolledBack = Updates::parseBootEnvironments(QStringLiteral(
+            "default\t-\t/\t12.1G\t2026-12-20 09:10\n"
+            "freesbee-2026-12-21-1000\tNR\t-\t40.2M\t2026-12-21 10:00\n"
+            "freesbee-2026-12-22-1000\t-\t-\t41.0M\t2026-12-22 10:00\n"
+            "freesbee-2026-12-23-1000\t-\t-\t39.9M\t2026-12-23 10:00\n"));
+        QCOMPARE(Updates::toPrune(rolledBack), QStringList({QStringLiteral("freesbee-2026-12-22-1000")}));
+        QVERIFY(Updates::toPrune(Updates::parseBootEnvironments(QStringLiteral("default\tNR\t/\t1G\t2026-12-20 09:10\n"))).isEmpty());
+
+        QCOMPARE(Updates::newName(QDateTime(QDate(2026, 12, 26), QTime(14, 30))), QStringLiteral("freesbee-2026-12-26-1430"));
+        QVERIFY(Updates::validName(QStringLiteral("freesbee-2026-12-26-1430")));
+        QVERIFY(!Updates::validName(QStringLiteral("-o")));
+        QVERIFY(!Updates::validName(QStringLiteral("a/b")));
+        QVERIFY(!Updates::validName(QStringLiteral("a b")));
+    }
+
+    void updatesPlans()
+    {
+        QVERIFY(!plan(QStringLiteral("updates.check"), {}).needsAuth);
+        QVERIFY(!plan(QStringLiteral("be.list"), {}).needsAuth);
+        Plan p = plan(QStringLiteral("updates.install"), {});
+        QVERIFY(p.error.isEmpty());
+        QVERIFY(p.needsAuth);
+        QCOMPARE(p.commands.size(), 2);
+        QVERIFY(p.commands[1].keepRunning);
+        QVERIFY(p.commands[1].streams);
+        // No ZFS: straight to pkg.
+        QVERIFY(p.commands[0].then(false, QString()).isEmpty());
+        // ZFS: list, then make room and keep a copy.
+        const QList<Command> list = p.commands[0].then(true, QString());
+        QCOMPARE(list.size(), 1);
+        const QList<Command> steps = list[0].then(true, QStringLiteral(
+            "default\tNR\t/\t12.1G\t2026-12-20 09:10\n"
+            "freesbee-2026-12-21-1000\t-\t-\t40.2M\t2026-12-21 10:00\n"
+            "freesbee-2026-12-22-1000\t-\t-\t41.0M\t2026-12-22 10:00\n"
+            "freesbee-2026-12-23-1000\t-\t-\t39.9M\t2026-12-23 10:00\n"));
+        QCOMPARE(steps.size(), 2);
+        QCOMPARE(steps[0].argv.mid(1), QStringList({QStringLiteral("destroy"), QStringLiteral("-o"), QStringLiteral("freesbee-2026-12-21-1000")}));
+        QCOMPARE(steps[1].argv.value(1), QStringLiteral("create"));
+        QVERIFY(steps[1].argv.value(2).startsWith(QLatin1String("freesbee-")));
+        QCOMPARE(p.result({QString(), QString(), QStringLiteral("[1/1] Upgrading FreeBSD-runtime from 1 to 2...\n")})
+                     [QStringLiteral("bootEnvironment")].toString(), steps[1].argv.value(2));
+
+        QVERIFY(plan(QStringLiteral("be.activate"), {{QStringLiteral("name"), QStringLiteral("default")}}).needsAuth);
+        QVERIFY(!plan(QStringLiteral("be.activate"), {{QStringLiteral("name"), QStringLiteral("-x")}}).error.isEmpty());
     }
 };
 

@@ -44,9 +44,13 @@ signals:
     void busyChanged();
     // The helper wants the user's password for the change waiting.
     void authNeeded();
+    // The password was right: the change waiting goes ahead.
+    void authorized();
     // The password was wrong (or the helper asks to wait): why, for the sheet.
     void authFailed(const QString &error);
     void finished(const QString &op, bool ok, const QString &error, const QVariantMap &data);
+    // A line of output from a long operation still running (updates.install).
+    void progress(const QString &op, const QString &line);
 
 private:
     struct Request {

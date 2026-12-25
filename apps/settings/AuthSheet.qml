@@ -37,6 +37,12 @@ QQC.Popup {
             sheet.error = error
             password.forceActiveFocus()
         }
+        // Closes once the password is taken, not when the change is done:
+        // an update can take many minutes.
+        function onAuthorized() {
+            if (sheet.opened)
+                sheet.close()
+        }
         function onFinished() {
             if (sheet.opened && !SystemHelper.busy)
                 sheet.close()

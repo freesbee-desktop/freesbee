@@ -13,6 +13,7 @@
 #include <QTimer>
 
 #include <cerrno>
+#include <memory>
 #include <cstdlib>
 #include <cstring>
 #include <grp.h>
@@ -33,7 +34,6 @@ namespace {
 constexpr qsizetype maxLine = 64 * 1024;
 constexpr int maxPending = 16;
 constexpr int authorizedMinutes = 15;
-constexpr int commandTimeoutMs = 10 * 60 * 1000;
 
 void log(int priority, const QString &message)
 {
@@ -156,8 +156,24 @@ Connection::Connection(QLocalSocket *socket, uid_t uid, const QString &user, con
 
 Connection::~Connection()
 {
-    if (m_process)
+    if (!m_process)
+        return;
+    if (!m_keepRunning) {
         m_process->kill();
+        return;
+    }
+    // The client went away halfway through an update: let pkg finish, alone.
+    QProcess *process = m_process;
+    const QString user = m_user, op = m_op;
+    process->disconnect(this);
+    process->setParent(QCoreApplication::instance());
+    log(LOG_NOTICE, QStringLiteral("%1: %2 goes on without the client").arg(user, op));
+    connect(process, &QProcess::finished, process, [process, user, op](int code, QProcess::ExitStatus status) {
+        const bool ok = status == QProcess::NormalExit && code == 0;
+        log(ok ? LOG_NOTICE : LOG_WARNING,
+            QStringLiteral("%1: %2 %3").arg(user, op, ok ? QStringLiteral("done") : QStringLiteral("failed (exit %1)").arg(code)));
+        process->deleteLater();
+    });
 }
 
 void Connection::readLines()
@@ -387,6 +403,8 @@ void Connection::start(const Command &command, const QStringList &argv)
         }
         log(LOG_INFO, QStringLiteral("%1: would run %2").arg(m_user, argv.join(u' ')));
         m_outputs.append(QString());
+        if (command.then)
+            m_commands = command.then(true, QString()) + m_commands;
         QMetaObject::invokeMethod(this, &Connection::runCommand, Qt::QueuedConnection);
         return;
     }
@@ -397,8 +415,9 @@ void Connection::launch(const Command &command, const QStringList &argv)
 {
     auto *process = new QProcess(this);
     m_process = process;
+    m_keepRunning = command.keepRunning;
     QProcessEnvironment environment;
-    environment.insert(QStringLiteral("PATH"), QStringLiteral("/sbin:/bin:/usr/sbin:/usr/bin"));
+    environment.insert(QStringLiteral("PATH"), QStringLiteral("/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin"));
     environment.insert(QStringLiteral("LANG"), QStringLiteral("C"));
     process->setProcessEnvironment(environment);
     process->setWorkingDirectory(QStringLiteral("/"));
@@ -407,42 +426,70 @@ void Connection::launch(const Command &command, const QStringList &argv)
     auto *timeout = new QTimer(process);
     timeout->setSingleShot(true);
     connect(timeout, &QTimer::timeout, process, &QProcess::kill);
-    timeout->start(commandTimeoutMs);
+    timeout->start(command.timeoutMinutes * 60 * 1000);
+
+    // Its standard output, kept whole and, for a streaming command, sent to
+    // the client a line at a time.
+    auto output = std::make_shared<QByteArray>();
+    auto sent = std::make_shared<qsizetype>(0);
+    auto take = [this, process, output, sent, streams = command.streams](bool all) {
+        *output += process->readAllStandardOutput();
+        if (!streams)
+            return;
+        qsizetype newline;
+        while ((newline = output->indexOf('\n', *sent)) >= 0 || (all && *sent < output->size())) {
+            const qsizetype end = newline >= 0 ? newline : output->size();
+            const QString line = QString::fromLocal8Bit(output->mid(*sent, end - *sent)).trimmed();
+            *sent = end + 1;
+            if (!line.isEmpty())
+                reply({{QStringLiteral("id"), m_id}, {QStringLiteral("progress"), line.left(500)}});
+        }
+    };
+    connect(process, &QProcess::readyReadStandardOutput, this, [take] { take(false); });
 
     // Failed: the fallback when there is one, else go on (mayFail) or stop.
-    auto failed = [this, command, argv](const QString &why) {
+    auto failed = [this, command, argv](const QString &why, const QString &output) {
         if (!command.fallback.isEmpty() && argv != command.fallback) {
             launch(command, command.fallback);
             return;
         }
         if (command.mayFail) {
             m_outputs.append(QString());
+            if (command.then)
+                m_commands = command.then(false, output) + m_commands;
             runCommand();
             return;
         }
         finish(false, why);
     };
 
-    connect(process, &QProcess::finished, this, [this, process, argv, failed](int code, QProcess::ExitStatus status) {
-        const QString output = QString::fromLocal8Bit(process->readAllStandardOutput());
+    connect(process, &QProcess::finished, this,
+            [this, process, command, argv, failed, take, output](int code, QProcess::ExitStatus status) {
+        take(true);
+        const QString text = QString::fromLocal8Bit(*output);
         const QString errors = QString::fromLocal8Bit(process->readAllStandardError()).trimmed();
         process->deleteLater();
+        m_keepRunning = false;
         // wpa_cli answers "FAIL…" with a zero status.
-        const bool refused = argv.first().endsWith(QLatin1String("/wpa_cli")) && output.startsWith(QLatin1String("FAIL"));
-        if (status != QProcess::NormalExit || code != 0 || refused) {
-            QString why = (errors.isEmpty() ? output.trimmed() : errors).section(u'\n', -3).left(500);
+        const bool refused = argv.first().endsWith(QLatin1String("/wpa_cli")) && text.startsWith(QLatin1String("FAIL"));
+        const bool success = status == QProcess::NormalExit && (code == 0 || command.okCodes.contains(code));
+        if (!success || refused) {
+            QString why = (errors.isEmpty() ? text.trimmed() : errors).section(u'\n', -3).left(500);
             if (why.isEmpty())
                 why = QStringLiteral("%1 failed").arg(argv.first());
-            failed(why);
+            failed(why, text);
             return;
         }
-        m_outputs.append(output);
+        m_outputs.append(text);
+        if (command.then)
+            m_commands = command.then(true, text) + m_commands;
         runCommand();
     });
-    connect(process, &QProcess::errorOccurred, this, [process, argv, failed](QProcess::ProcessError error) {
+    connect(process, &QProcess::errorOccurred, this, [this, process, argv, failed](QProcess::ProcessError error) {
         if (error == QProcess::FailedToStart) {
             process->deleteLater();
-            failed(QStringLiteral("%1 could not be started").arg(argv.first()));
+            m_keepRunning = false;
+            failed(QStringLiteral("%1 could not be started").arg(argv.first()), QString());
         }
     });
     process->start(argv.first(), argv.mid(1));

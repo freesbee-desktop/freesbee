@@ -18,7 +18,8 @@ SettingsPage {
     // The layouts as [{ layout, variant }], in order. None set: XKB's default
     // (US English).
     readonly property var layouts: {
-        void FreesbeeSettings.revision
+        if (FreesbeeSettings.revision < 0)  // read: the binding follows the file
+            return []
         const ls = text("keyboard/layouts").split(",").map(s => s.trim())
         const vs = text("keyboard/variants").split(",").map(s => s.trim())
         return ls.filter(l => l !== "").map((l, i) => ({ layout: l, variant: vs[i] ?? "" }))
@@ -59,7 +60,8 @@ SettingsPage {
     // XKB options: one "grp:" (switching shortcut) and one "caps:" (Caps
     // Lock) entry are managed here; others in the file are kept.
     readonly property var options: {
-        void FreesbeeSettings.revision
+        if (FreesbeeSettings.revision < 0)  // read: the binding follows the file
+            return []
         return text("keyboard/options").split(",").map(s => s.trim()).filter(s => s !== "")
     }
     function option(prefix) {
@@ -108,7 +110,7 @@ SettingsPage {
             id: slider
             width: 180
             anchors.verticalCenter: parent.verticalCenter
-            value: { void FreesbeeSettings.revision; return FreesbeeSettings.value(row.key, row.fallback) }
+            value: FreesbeeSettings.revision >= 0 ? FreesbeeSettings.value(row.key, row.fallback) : row.fallback
             onMoved: save.restart()
             Accessible.name: row.label
         }
