@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 390.0,
+  "commit": "1cf16c9b7e5c2d55f3105d5d97830294b8cbb9ac",
+  "date": "2026-12-25T06:18:22Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 149360,
+    "resident": 150728
+  },
+  "objects": {
+    "items": 1613,
+    "qobjects": 4421
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 1554,
+    "freesbee-shell": 1075,
+    "libFreesbeeUI.so": 670,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.08,
+    "engine": 6.93,
+    "first_frame": 146.07,
+    "qml": 130.99
+  },
+  "subject": "feat(text-editor): open, save and edit files, with syntax coloring"
+}
