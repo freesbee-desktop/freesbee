@@ -78,7 +78,9 @@ int main(int argc, char *argv[])
     QQuickWindow *appGrid = load(engine, "AppGridWindow");
     // Hidden until a top bar menu or panel opens (ShellState.topExpanded).
     QQuickWindow *topMenus = load(engine, "TopMenus");
-    if (!topBar || !bottomBar || !appGrid || !topMenus)
+    // Hidden until the battery runs low on battery power.
+    QQuickWindow *batteryWarning = load(engine, "BatteryWarning");
+    if (!topBar || !bottomBar || !appGrid || !topMenus || !batteryWarning)
         return 1;
 
     const QRect screen = app.primaryScreen()->geometry();
@@ -99,6 +101,10 @@ int main(int argc, char *argv[])
     topMenus->setGeometry(screen);
     pin(topMenus, Layer::LayerOverlay, Layer::Anchors(top | Layer::AnchorBottom), -1,
         QStringLiteral("freesbee-top-menus"));
+    // In the top right corner under the top bar, over windows, no keyboard.
+    pin(batteryWarning, Layer::LayerOverlay, Layer::Anchors(Layer::AnchorTop | Layer::AnchorRight), 0,
+        QStringLiteral("freesbee-battery-warning"));
+    Layer::get(batteryWarning)->setMargins(QMargins(0, 8, 12, 0));
 
     // The desktop (wallpaper and shortcuts) behind every window. Only with
     // layer-shell: inside another desktop it would cover everything.
@@ -118,6 +124,8 @@ int main(int argc, char *argv[])
     appGrid->setGeometry(screen.left(), screen.top() + topBar->height(), screen.width(),
                          screen.height() - topBar->height() - bottomBar->height());
     topMenus->setGeometry(screen);
+    batteryWarning->setPosition(screen.right() - batteryWarning->width() - 12,
+                                screen.top() + topBar->height() + 8);
 #endif
 
     topBar->show();

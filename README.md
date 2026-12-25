@@ -87,6 +87,7 @@ freesbee/
 ├── docs/                     # architecture rules and screenshots
 ├── examples/hello-freesbee/  # the smallest Freesbee app: copy it to start one
 ├── session/                  # freesbee-session, freesbee-labwc-config, freesbee-terminal, display manager entry
+├── lock/                     # freesbee-lock, the lock screen (ext-session-lock-v1, PAM)
 ├── config/labwc/             # compositor configuration (labwc), installed for freesbee-session
 ├── config/labwc-theme/       # labwc theme: window frames, menus, window switcher
 └── config/mime/              # the session's default apps (file manager) for xdg-open
@@ -98,7 +99,7 @@ The rules that keep this layout working are in [docs/architecture.md](docs/archi
 
 ```sh
 pkg install cmake ninja git qt6-base qt6-declarative labwc seatd foot dejavu xdg-utils pcmanfm-qt bibata-cursor-theme
-pkg install qt6-wayland plasma6-layer-shell-qt
+pkg install qt6-wayland plasma6-layer-shell-qt unix-selfauth-helper
 ```
 
 To run the session on real hardware, set up the graphics driver and seatd
@@ -110,12 +111,15 @@ sysrc kld_list+=i915kms        # Intel; amdgpu for AMD, radeonkms for older AMD
 sysrc seatd_enable=YES dbus_enable=YES
 service seatd start
 pw groupmod video -m <your user>
+pw groupmod operator -m <your user>
 ```
 
 seatd gives labwc the screen and input devices without running as root; the
 `video` group lets your user use the GPU. `sysrc` only takes effect from the
 next boot, which is why seatd is also started by hand: without it labwc fails
-with "no backend was able to open a seat". Log out and back in (or reboot, for
+with "no backend was able to open a seat". The `operator` group lets your user
+shut down, restart and sleep from the system menu (shutdown(8) and
+`/dev/acpi` allow it). Log out and back in (or reboot, for
 the driver) before the first `freesbee-session`.
 
 A fresh FreeBSD install has no fonts. freesbee installs Inter for labwc's
@@ -185,6 +189,17 @@ protocols (foreign-toplevel, ext-workspace), so they need a build with Qt's
 Wayland client (`qt6-wayland`). The status icons open quick settings (volume
 through the sound(4) mixer, brightness through backlight(9), the Wi-Fi network,
 battery, dark mode) and the clock opens a month calendar.
+
+**Session:** freesbee's mark in the top bar opens the system menu: About This
+Computer, Settings, Sleep, Restart…, Shut Down…, Lock Screen and Log Out….
+Restart, Shut Down and Log Out ask first, and go ahead by themselves after a
+minute. Super+L (or the lock in quick settings) locks the screen:
+`freesbee-lock` covers every screen over labwc's ext-session-lock-v1 and asks
+for your password through PAM (the `freesbee-lock` service, installed in
+`etc/pam.d`, which uses `unix-selfauth-helper` so the locker needs no setuid).
+Sleep locks first, then suspends. If the lock screen crashes, it starts again
+by itself; the session stays locked meanwhile. Running on battery, a warning
+shows at 10% and another at 5%.
 
 **Settings:** freesbee keeps its own settings in `~/.config/freesbee/settings.ini`
 (FreesbeeUI's `FreesbeeSettings`, `ui/settings/`), which the shell and every
@@ -286,7 +301,8 @@ from the real QML. Add `--app-grid` to open the app grid, `--quick-settings`
 to open quick settings, `--dark` for dark mode, `--text-editor` to show the
 text editor maximized, `--show-desktop` to press Show Desktop, `--menu <name>`
 (for example `--menu File`) to open one of the focused app's menus in the top
-bar, or `--wallpaper <image>` to try an image as wallpaper. Window frames are
+bar, `--system-menu`, `--power-dialog`, `--lock-screen` or `--battery-warning`
+to show those, or `--wallpaper <image>` to try an image as wallpaper. Window frames are
 mocked, since labwc draws them.
 
 **Performance:** `freesbee-preview --measure <file>` writes startup time by

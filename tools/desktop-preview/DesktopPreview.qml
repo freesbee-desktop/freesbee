@@ -3,12 +3,16 @@ import Freesbee.UI
 import Freesbee.Shell
 import Freesbee.Calculator
 import Freesbee.TextEditor
+import Freesbee.Lock
 
 // The whole desktop in one window, built from the real shell and app QML:
 // wallpaper, desktop icons, an app window, both bars and (with --app-grid)
 // the app grid or (with --quick-settings) quick settings; --dark for dark mode.
 // --text-editor shows the text editor maximized instead of the calculator, and
 // --menu <name> opens one of the focused app's menus in the top bar.
+// --system-menu opens the menu under freesbee's mark, --power-dialog the
+// shut down question, --lock-screen shows the lock screen over everything,
+// --battery-warning the warning shown at 5% battery.
 // What labwc would draw (window frames) is mocked.
 //
 // Screenshot it with:
@@ -19,7 +23,11 @@ FreesbeeWindow {
     width: 1440
     height: 900
     visible: true
-    title: appGridOpen ? "desktop app grid"
+    title: lockScreenShown ? "lock screen"
+         : batteryWarningShown ? "desktop battery warning"
+         : powerDialogShown ? "desktop power dialog"
+         : systemMenuOpen ? "desktop system menu"
+         : appGridOpen ? "desktop app grid"
          : quickSettingsOpen ? "desktop quick settings"
          : textEditorOpen ? (openMenu !== "" ? "desktop text editor menu" : "desktop text editor")
          : desktopShown ? "desktop shown"
@@ -28,6 +36,10 @@ FreesbeeWindow {
     readonly property bool appGridOpen: Qt.application.arguments.indexOf("--app-grid") >= 0
     property bool quickSettingsOpen: Qt.application.arguments.indexOf("--quick-settings") >= 0
     readonly property bool textEditorOpen: Qt.application.arguments.indexOf("--text-editor") >= 0
+    property bool systemMenuOpen: Qt.application.arguments.indexOf("--system-menu") >= 0
+    readonly property bool powerDialogShown: Qt.application.arguments.indexOf("--power-dialog") >= 0
+    readonly property bool lockScreenShown: Qt.application.arguments.indexOf("--lock-screen") >= 0
+    readonly property bool batteryWarningShown: Qt.application.arguments.indexOf("--battery-warning") >= 0
     readonly property bool desktopShown: bottomPanel.desktopShown
     readonly property string openMenu: {
         const args = Qt.application.arguments
@@ -125,6 +137,19 @@ FreesbeeWindow {
         now: new Date(2026, 11, 6, 14, 32)
         quickSettingsOpen: desktop.quickSettingsOpen
         onQuickSettingsRequested: desktop.quickSettingsOpen = !desktop.quickSettingsOpen
+        systemMenuOpen: desktop.systemMenuOpen
+        onSystemMenuRequested: desktop.systemMenuOpen = !desktop.systemMenuOpen
+    }
+
+    SystemMenu {
+        visible: desktop.systemMenuOpen
+        anchors.top: topPanel.bottom
+        anchors.topMargin: 4
+        anchors.left: parent.left
+        anchors.leftMargin: 8
+        canPowerOff: true
+        canSuspend: true
+        userName: "jr"
     }
 
     QuickSettings {
@@ -149,5 +174,27 @@ FreesbeeWindow {
         desktopShown: Qt.application.arguments.indexOf("--show-desktop") >= 0
         onShowDesktopClicked: desktopShown = !desktopShown
         onWorkspaceClicked: index => workspace = index
+    }
+
+    BatteryWarningCard {
+        visible: desktop.batteryWarningShown
+        anchors.top: topPanel.bottom
+        anchors.topMargin: 8
+        anchors.right: parent.right
+        anchors.rightMargin: 12
+        level: "critical"
+        percent: 5
+        canSuspend: true
+    }
+
+    PowerDialog {
+        anchors.fill: parent
+        action: desktop.powerDialogShown ? "shutDown" : ""
+    }
+
+    LockScreen {
+        anchors.fill: parent
+        visible: desktop.lockScreenShown
+        sample: true
     }
 }

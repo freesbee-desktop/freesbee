@@ -1,0 +1,10 @@
+#
+# PAM configuration for freesbee-lock, the Freesbee lock screen.
+#
+# freesbee-lock runs as the user, not setuid, so pam_unix cannot read the
+# password database by itself: unix-selfauth (security/unix-selfauth-helper)
+# lets a user check their own password through a small setuid helper.
+#
+
+auth		include		unix-selfauth
+account		required	pam_unix.so

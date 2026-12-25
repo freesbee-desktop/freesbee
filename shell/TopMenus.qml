@@ -49,11 +49,76 @@ Window {
         userName: System.userName
         showBluetooth: false
         showDoNotDisturb: false
-        showSession: false
+        showSession: true
         wifiToggleable: false
 
         onBrightnessMoved: value => System.setBrightness(Math.round(value))
         onVolumeMoved: value => System.setVolume(Math.round(value))
+        onOpenSettings: menus.session("settings")
+        onLock: menus.session("lock")
+        onPowerOff: menus.session("shutDown")
+    }
+
+    // What the system menu and quick settings' session row ask for.
+    function session(action) {
+        switch (action) {
+        case "about":
+            ShellState.closeTop()
+            System.run(["freesbee-settings", "about"])
+            break
+        case "settings":
+            ShellState.closeTop()
+            System.run(["freesbee-settings"])
+            break
+        case "lock":
+            ShellState.closeTop()
+            System.lock()
+            break
+        case "suspend":
+            ShellState.closeTop()
+            System.suspend()
+            break
+        case "restart":
+        case "shutDown":
+            if (!System.canPowerOff) {
+                ShellState.togglePanel("system")   // says why it cannot
+                break
+            }
+            ShellState.topPanel = "power:" + action
+            break
+        case "logOut":
+            ShellState.topPanel = "power:logOut"
+            break
+        }
+    }
+
+    SystemMenu {
+        visible: ShellState.topPanel === "system"
+        anchors.top: panel.bottom
+        anchors.topMargin: 4
+        anchors.left: parent.left
+        anchors.leftMargin: 8
+
+        canPowerOff: System.canPowerOff
+        canSuspend: System.canSuspend
+        userName: System.userName
+        onPicked: action => menus.session(action)
+    }
+
+    // Restart, shut down, log out: ask first, go ahead after a minute.
+    PowerDialog {
+        anchors.fill: parent
+        action: ShellState.topPanel.startsWith("power:") ? ShellState.topPanel.slice(6) : ""
+        onCancelled: ShellState.closeTop()
+        onConfirmed: action => {
+            ShellState.closeTop()
+            if (action === "restart")
+                System.restart()
+            else if (action === "shutDown")
+                System.shutDown()
+            else
+                System.logOut()
+        }
     }
 
     CalendarPanel {

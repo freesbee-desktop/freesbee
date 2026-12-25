@@ -26,6 +26,11 @@ class System : public QObject
     // The Wi-Fi network a wlan(4) interface is associated with, or "".
     Q_PROPERTY(QString wifiNetwork READ wifiNetwork NOTIFY changed)
     Q_PROPERTY(QString userName READ userName CONSTANT)
+    // Whether this user may shut down and restart (shutdown(8): root and the
+    // operator group) and suspend (/dev/acpi: the operator group). Always
+    // false outside FreeBSD, where the actions below do nothing.
+    Q_PROPERTY(bool canPowerOff READ canPowerOff CONSTANT)
+    Q_PROPERTY(bool canSuspend READ canSuspend CONSTANT)
 
 public:
     explicit System(QObject *parent = nullptr);
@@ -48,6 +53,18 @@ public:
     // Starts a program from its argument list (program first), as read from a
     // .desktop file: no splitting, so arguments with spaces stay whole.
     Q_INVOKABLE bool run(const QStringList &argv);
+
+    bool canPowerOff() const;
+    bool canSuspend() const;
+
+    // The session: lock the screen (freesbee-lock), suspend (locked first),
+    // restart, shut down, log out (ends labwc, and so the session). Each
+    // returns false when it could not start.
+    Q_INVOKABLE bool lock();
+    Q_INVOKABLE bool suspend();
+    Q_INVOKABLE bool restart();
+    Q_INVOKABLE bool shutDown();
+    Q_INVOKABLE bool logOut();
 
 signals:
     void changed();

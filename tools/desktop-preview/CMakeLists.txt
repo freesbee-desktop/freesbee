@@ -12,4 +12,4 @@ qt_add_qml_module(freesbee-preview
         WindowDecoration.qml
 )
 
-target_link_libraries(freesbee-preview PRIVATE FreesbeeShell_All FreesbeeCalculator_All FreesbeeTextEditor_All)
+target_link_libraries(freesbee-preview PRIVATE FreesbeeShell_All FreesbeeCalculator_All FreesbeeTextEditor_All FreesbeeLock_All)

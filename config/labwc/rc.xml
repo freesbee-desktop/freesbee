@@ -64,6 +64,11 @@
       <action name="Execute" command="freesbee-terminal" />
     </keybind>
 
+    <!-- Lock the screen. -->
+    <keybind key="W-l">
+      <action name="Execute" command="freesbee-lock" />
+    </keybind>
+
     <!-- Windows -->
     <keybind key="W-Up">
       <action name="Maximize" />

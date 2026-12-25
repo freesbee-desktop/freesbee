@@ -30,6 +30,10 @@ qt_add_qml_module(FreesbeeShell
         TopMenus.qml
         BottomBar.qml
         NameWindow.qml
+        SystemMenu.qml
+        PowerDialog.qml
+        BatteryWarning.qml
+        BatteryWarningCard.qml
     SOURCES
         system.h
         system.cpp

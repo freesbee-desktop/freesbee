@@ -21,9 +21,12 @@ Rectangle {
     property alias activeMenu: menuBar.activeMenu
 
     property bool calendarOpen: false
+    property bool systemMenuOpen: false
 
     signal quickSettingsRequested()
     signal calendarRequested()
+    // freesbee's mark: the system menu (sleep, restart, shut down, lock…).
+    signal systemMenuRequested()
 
     implicitHeight: 32
     color: Theme.panel
@@ -48,9 +51,25 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 12
 
-        LogoMark {
-            size: 14
+        Rectangle {
             anchors.verticalCenter: parent.verticalCenter
+            width: 26
+            height: 22
+            radius: 6
+            color: root.systemMenuOpen || markHover.hovered ? Theme.hover : "transparent"
+
+            Accessible.role: Accessible.Button
+            Accessible.name: qsTr("System menu")
+
+            LogoMark {
+                size: 14
+                anchors.centerIn: parent
+            }
+            HoverHandler { id: markHover }
+            MouseArea {
+                anchors.fill: parent
+                onClicked: root.systemMenuRequested()
+            }
         }
 
         Text {

@@ -41,6 +41,10 @@ run app-grid         "$preview" --app-grid
 run quick-settings   "$preview" --quick-settings --dark
 run text-editor-menu "$preview" --text-editor --menu File
 run show-desktop     "$preview" --show-desktop
+run system-menu      "$preview" --system-menu
+run power-dialog     "$preview" --power-dialog
+run lock-screen      "$preview" --lock-screen
+run battery-warning  "$preview" --battery-warning
 run calculator       "$build/apps/calculator/freesbee-calculator"
 
 # Files on a folder of its own, so the screenshot is the same everywhere.

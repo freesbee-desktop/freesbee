@@ -13,6 +13,8 @@ TopPanel {
     menus: ShellState.menus
     quickSettingsOpen: ShellState.topPanel === "quickSettings"
     calendarOpen: ShellState.topPanel === "calendar"
+    systemMenuOpen: ShellState.topPanel === "system"
+    onSystemMenuRequested: ShellState.togglePanel("system")
     onQuickSettingsRequested: ShellState.togglePanel("quickSettings")
     onCalendarRequested: ShellState.togglePanel("calendar")
 

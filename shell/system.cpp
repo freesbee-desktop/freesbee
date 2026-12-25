@@ -188,6 +188,64 @@ void System::readWifi()
     process->start(QStringLiteral("ifconfig"), {});
 }
 
+bool System::canPowerOff() const
+{
+#if defined(__FreeBSD__)
+    return access("/sbin/shutdown", X_OK) == 0;
+#else
+    return false;
+#endif
+}
+
+bool System::canSuspend() const
+{
+#if defined(__FreeBSD__)
+    return access("/dev/acpi", W_OK) == 0;
+#else
+    return false;
+#endif
+}
+
+bool System::lock()
+{
+    // freesbee-lock watches itself (it starts again if it crashes) and gives
+    // up at once when the screen is already locked.
+    return QProcess::startDetached(QStringLiteral("freesbee-lock"), {});
+}
+
+bool System::suspend()
+{
+    // Locks first and suspends once the screens are covered, so nothing shows
+    // for a moment on waking. Already locked: it just suspends.
+    if (!canSuspend())
+        return false;
+    return QProcess::startDetached(QStringLiteral("freesbee-lock"), {QStringLiteral("--suspend")});
+}
+
+bool System::restart()
+{
+    if (!canPowerOff())
+        return false;
+    return QProcess::startDetached(QStringLiteral("/sbin/shutdown"), {QStringLiteral("-r"), QStringLiteral("now")});
+}
+
+bool System::shutDown()
+{
+    if (!canPowerOff())
+        return false;
+    return QProcess::startDetached(QStringLiteral("/sbin/shutdown"), {QStringLiteral("-p"), QStringLiteral("now")});
+}
+
+bool System::logOut()
+{
+#if defined(__FreeBSD__)
+    // labwc --exit ends the labwc in LABWC_PID: ours, which started the shell.
+    return QProcess::startDetached(QStringLiteral("labwc"), {QStringLiteral("--exit")});
+#else
+    return false;
+#endif
+}
+
 bool System::launch(const QString &command)
 {
     return run(QProcess::splitCommand(command));
