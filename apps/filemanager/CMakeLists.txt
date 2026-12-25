@@ -13,8 +13,6 @@ qt_add_qml_module(FreesbeeFileManager
         FilesView.qml
         Main.qml
     SOURCES
-        foldermodel.h
-        foldermodel.cpp
         files.h
         files.cpp
         trashmodel.h

@@ -4,10 +4,11 @@
 #include <QDateTime>
 #include <QFileSystemWatcher>
 #include <QList>
+#include <QVariantList>
 #include <QTimer>
 #include <QtQml/qqmlregistration.h>
 
-// One folder's entries, for Mahina's FileManager (roles name, type, size,
+// One folder's entries, for Mahina's FileManager (Files, FileChooser) (roles name, type, size,
 // modified). Folders first, then by the sort field; names compare the way
 // people read them ("file 2" before "file 10"). Watches the folder and
 // updates in place, row by row, so the view keeps its scroll position and
@@ -51,7 +52,13 @@ public:
 
     // Full path of an entry, or "" when there is no such name here.
     Q_INVOKABLE QString filePath(const QString &name) const;
+    // Whether `name` is in the folder (a file, a folder or a dangling link).
+    Q_INVOKABLE bool exists(const QString &name) const;
     Q_INVOKABLE bool isDir(const QString &name) const;
+    // The usual places for a sidebar: one map per existing folder, {key,
+    // name, path}; key is "home", "desktop", "documents", "downloads",
+    // "music", "pictures" or "videos". Shown once when one is home itself.
+    Q_INVOKABLE static QVariantList places();
     // Reads the folder again now (the view's refresh button).
     Q_INVOKABLE void refresh();
     // Renames an entry in this folder; false (and failed() says why) when it
@@ -60,6 +67,10 @@ public:
     // Moves entries to the freedesktop trash; returns how many went.
     // TODO: undo, shared with the desktop's (notes: files).
     Q_INVOKABLE int moveToTrash(const QStringList &names);
+    // Makes an empty folder (folder true) or an empty file here, named name
+    // or, when that is taken, "name (2)" ("New Text File (2).txt"). Returns the
+    // name it got, already in the model, or "" (and failed()).
+    Q_INVOKABLE QString create(const QString &name, bool folder);
 
 signals:
     void pathChanged();

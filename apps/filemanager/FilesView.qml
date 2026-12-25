@@ -266,7 +266,7 @@ Item {
 
             SidebarHeader { text: qsTr("Favorites") }
             Repeater {
-                model: Files.favorites
+                model: folder.places()
                 delegate: SidebarItem {
                     required property var modelData
                     label: modelData.name

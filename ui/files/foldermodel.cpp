@@ -24,6 +24,22 @@ bool existsOrLink(const QString &path)
     return info.exists() || info.isSymLink();
 }
 
+// name, or "name (2)", "name (3)"… (before the extension) when it is taken,
+// as on the desktop.
+QString freeName(const QDir &dir, const QString &name, bool folder)
+{
+    if (!existsOrLink(dir.filePath(name)))
+        return name;
+    const qsizetype dot = folder ? -1 : name.lastIndexOf(u'.');
+    const QString base = dot > 0 ? name.left(dot) : name;
+    const QString ext = dot > 0 ? name.mid(dot) : QString();
+    for (int n = 2;; ++n) {
+        const QString candidate = QStringLiteral("%1 (%2)%3").arg(base).arg(n).arg(ext);
+        if (!existsOrLink(dir.filePath(candidate)))
+            return candidate;
+    }
+}
+
 } // namespace
 
 FolderModel::FolderModel(QObject *parent)
@@ -130,6 +146,14 @@ qint64 FolderModel::freeSpace() const
 QString FolderModel::filePath(const QString &name) const
 {
     return isPlainName(name) ? QDir(m_path).filePath(name) : QString();
+}
+
+bool FolderModel::exists(const QString &name) const
+{
+    if (!isPlainName(name))
+        return false;
+    const QFileInfo info(QDir(m_path).filePath(name));
+    return info.exists() || info.isSymLink();
 }
 
 bool FolderModel::isDir(const QString &name) const
@@ -260,4 +284,54 @@ void FolderModel::apply(const QList<Entry> &next)
     }
     if (m_entries.size() != before)
         emit countChanged();
+}
+
+QString FolderModel::create(const QString &name, bool folder)
+{
+    if (!isPlainName(name)) {
+        emit failed(tr("“%1” is not a valid name.").arg(name));
+        return {};
+    }
+    const QDir dir(m_path);
+    const QString chosen = freeName(dir, name, folder);
+    bool ok = false;
+    if (folder) {
+        ok = dir.mkdir(chosen);
+    } else {
+        QFile file(dir.filePath(chosen));
+        ok = file.open(QIODevice::NewOnly | QIODevice::WriteOnly);
+    }
+    if (!ok) {
+        emit failed(folder ? tr("Could not make a folder here.") : tr("Could not make a file here."));
+        return {};
+    }
+    apply(list());  // in the model now, so the view can rename it at once
+    return chosen;
+}
+
+QVariantList FolderModel::places()
+{
+    const QList<QPair<const char *, QStandardPaths::StandardLocation>> list = {
+        {"home", QStandardPaths::HomeLocation},
+        {"desktop", QStandardPaths::DesktopLocation},
+        {"documents", QStandardPaths::DocumentsLocation},
+        {"downloads", QStandardPaths::DownloadLocation},
+        {"music", QStandardPaths::MusicLocation},
+        {"pictures", QStandardPaths::PicturesLocation},
+        {"videos", QStandardPaths::MoviesLocation},
+    };
+    QVariantList out;
+    QStringList seen;
+    for (const auto &[key, location] : list) {
+        const QString path = QStandardPaths::writableLocation(location);
+        if (path.isEmpty() || seen.contains(path) || !QFileInfo(path).isDir())
+            continue;
+        seen << path;
+        out << QVariantMap{
+            {QStringLiteral("key"), QLatin1String(key)},
+            {QStringLiteral("name"), path == QDir::homePath() ? tr("Home") : QFileInfo(path).fileName()},
+            {QStringLiteral("path"), path},
+        };
+    }
+    return out;
 }

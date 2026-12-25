@@ -39,34 +39,6 @@ QString Files::startPath() const
     return QDir::homePath();
 }
 
-QVariantList Files::favorites() const
-{
-    const QList<QPair<const char *, QStandardPaths::StandardLocation>> places = {
-        {"home", QStandardPaths::HomeLocation},
-        {"desktop", QStandardPaths::DesktopLocation},
-        {"documents", QStandardPaths::DocumentsLocation},
-        {"downloads", QStandardPaths::DownloadLocation},
-        {"music", QStandardPaths::MusicLocation},
-        {"pictures", QStandardPaths::PicturesLocation},
-        {"videos", QStandardPaths::MoviesLocation},
-    };
-    QVariantList list;
-    QStringList seen;
-    for (const auto &[key, location] : places) {
-        const QString path = QStandardPaths::writableLocation(location);
-        // Without xdg-user-dirs some of these are home itself: show it once.
-        if (path.isEmpty() || seen.contains(path) || !QFileInfo(path).isDir())
-            continue;
-        seen << path;
-        list << QVariantMap{
-            {QStringLiteral("key"), QLatin1String(key)},
-            {QStringLiteral("name"), displayName(path)},
-            {QStringLiteral("path"), path},
-        };
-    }
-    return list;
-}
-
 bool Files::open(const QString &path)
 {
     if (!QFileInfo::exists(path))

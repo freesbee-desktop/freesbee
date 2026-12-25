@@ -4,8 +4,8 @@
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
-// What Files needs from the system besides listing a folder: the places in
-// the sidebar, opening files with their default app, a new window.
+// What Files needs from the system besides listing a folder: the start
+// folder, opening files with their default app, a new window.
 class Files : public QObject
 {
     Q_OBJECT
@@ -16,10 +16,6 @@ class Files : public QObject
     // The folder to show first: the command line's (a path or a file:// URL,
     // as xdg-open passes it, or trash:/// for the Trash), else home.
     Q_PROPERTY(QString startPath READ startPath CONSTANT)
-    // Sidebar favorites: one map per existing folder, {key, name, path};
-    // key is "home", "desktop", "documents", "downloads", "music",
-    // "pictures" or "videos", for the icon.
-    Q_PROPERTY(QVariantList favorites READ favorites CONSTANT)
     // The Trash's place in the view's history: "trash:///".
     Q_PROPERTY(QString trashPath READ trashPath CONSTANT)
 
@@ -28,7 +24,6 @@ public:
 
     QString homePath() const;
     QString startPath() const;
-    QVariantList favorites() const;
     static QString trashPath() { return QStringLiteral("trash:///"); }
 
     // Opens a file with its default app (xdg-open, mimeapps.list).
