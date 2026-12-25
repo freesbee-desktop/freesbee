@@ -94,7 +94,7 @@ The rules that keep this layout working are in [docs/architecture.md](docs/archi
 ## Dependencies (FreeBSD)
 
 ```sh
-pkg install cmake ninja git qt6-base qt6-declarative labwc seatd foot dejavu xdg-utils pcmanfm-qt
+pkg install cmake ninja git qt6-base qt6-declarative labwc seatd foot dejavu xdg-utils pcmanfm-qt bibata-cursor-theme
 pkg install qt6-wayland plasma6-layer-shell-qt
 ```
 
@@ -118,6 +118,11 @@ the driver) before the first `freesbee-session`.
 A fresh FreeBSD install has no fonts. freesbee installs Inter for labwc's
 window titles and menus; `dejavu` (in the package list above) covers foot and
 other programs.
+
+`bibata-cursor-theme` gives the mouse pointer its look (Bibata Modern Classic,
+24 px); without it `freesbee-session` uses Adwaita's cursors if installed, and
+otherwise labwc's small built-in ones. Set `XCURSOR_THEME` and `XCURSOR_SIZE`
+before `freesbee-session` to pick another.
 
 CMake fetches Mahina automatically (FetchContent). To use an installed Mahina,
 pass `-DFREESBEE_USE_SYSTEM_MAHINA=ON`. To build against a Mahina checkout you

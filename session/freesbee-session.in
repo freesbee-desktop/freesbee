@@ -54,6 +54,27 @@ case ":$data_dirs:" in
 esac
 export XDG_DATA_DIRS="$data_dirs"
 
+# Mouse pointer: labwc and the apps read XCURSOR_THEME and XCURSOR_SIZE.
+# Without a theme labwc falls back to its own small cursors, and a pointing
+# hand over buttons comes out as an arrow facing right. Bibata Modern Classic
+# (pkg install bibata-cursor-theme) is close to macOS: black with a white
+# outline. Adwaita's cursors are the fallback. A theme already set wins.
+if [ -z "${XCURSOR_THEME:-}" ]; then
+    for theme in Bibata-Modern-Classic Adwaita; do
+        found=""
+        IFS=:
+        for dir in ${XDG_DATA_HOME:-$HOME/.local/share} $XDG_DATA_DIRS; do
+            [ -d "$dir/icons/$theme/cursors" ] && found=yes && break
+        done
+        unset IFS
+        if [ -n "$found" ]; then
+            export XCURSOR_THEME="$theme"
+            break
+        fi
+    done
+fi
+export XCURSOR_SIZE="${XCURSOR_SIZE:-24}"
+
 config="${XDG_CONFIG_HOME:-$HOME/.config}/freesbee/labwc"
 [ -f "$config/rc.xml" ] || config="@FREESBEE_LABWC_CONFIG_DIR@"
 
