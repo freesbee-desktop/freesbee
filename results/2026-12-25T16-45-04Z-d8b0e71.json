@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 465.0,
+  "commit": "d8b0e7125ae630177ac60996eeadc65101bfb54c",
+  "date": "2026-12-25T16:45:04Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 147996,
+    "resident": 153712
+  },
+  "objects": {
+    "items": 1779,
+    "qobjects": 4706
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 1928,
+    "freesbee-shell": 1288,
+    "libFreesbeeUI.so": 670,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.08,
+    "engine": 8.13,
+    "first_frame": 172.8,
+    "qml": 155.3
+  },
+  "subject": "fix(settings): show why the Wi-Fi state could not be read"
+}
