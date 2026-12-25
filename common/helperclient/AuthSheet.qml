@@ -1,15 +1,17 @@
 import QtQuick
 import QtQuick.Controls.Basic as QQC
 import Freesbee.UI
-import Freesbee.Settings
 
 // Asks for the user's password when the system helper wants it for a change
-// (SystemHelper.authNeeded). Settings draws it; the helper checks the
-// password itself, through PAM, and remembers it for 15 minutes.
+// (SystemHelper.authNeeded). An app puts one on each page that changes the
+// system; the helper checks the password itself, through PAM, and remembers
+// it for 15 minutes.
 QQC.Popup {
     id: sheet
 
     property string error: ""
+    // Who asks: "Settings wants to change the system".
+    property string appName: Qt.application.displayName
 
     parent: QQC.Overlay.overlay
     anchors.centerIn: parent
@@ -74,7 +76,7 @@ QQC.Popup {
         }
         Text {
             width: parent.width
-            text: qsTr("Settings wants to change the system")
+            text: qsTr("%1 wants to change the system").arg(sheet.appName)
             wrapMode: Text.Wrap
             color: Theme.textPrimary
             font.family: Theme.fontFamily

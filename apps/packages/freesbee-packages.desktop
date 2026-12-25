@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Packages
+Comment=Find, install and remove software
+Exec=freesbee-packages
+Icon=freesbee-packages
+Categories=System;PackageManager;
+Keywords=software;install;remove;uninstall;pkg;apps;store;

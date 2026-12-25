@@ -6,6 +6,7 @@
 #include <QTest>
 
 #include "operations.h"
+#include "packages.h"
 #include "updates.h"
 #include "wificonf.h"
 
@@ -338,6 +339,80 @@ private slots:
 
         QVERIFY(plan(QStringLiteral("be.activate"), {{QStringLiteral("name"), QStringLiteral("default")}}).needsAuth);
         QVERIFY(!plan(QStringLiteral("be.activate"), {{QStringLiteral("name"), QStringLiteral("-x")}}).error.isEmpty());
+    }
+    void packagesPlans()
+    {
+        auto names = [](const QStringList &list) {
+            return QJsonObject{{QStringLiteral("names"), QJsonArray::fromStringList(list)}};
+        };
+        // Names: no options, no paths, no shell.
+        QVERIFY(Packages::validName(QStringLiteral("firefox")));
+        QVERIFY(Packages::validName(QStringLiteral("py311-pip")));
+        QVERIFY(Packages::validName(QStringLiteral("gtk+3")));
+        QVERIFY(!Packages::validName(QStringLiteral("-y")));
+        QVERIFY(!Packages::validName(QStringLiteral("../x")));
+        QVERIFY(!Packages::validName(QStringLiteral("a b")));
+        QVERIFY(!Packages::validName(QStringLiteral("a;rm")));
+        QVERIFY(!plan(QStringLiteral("packages.install"), names({QStringLiteral("-f")})).error.isEmpty());
+        QVERIFY(!plan(QStringLiteral("packages.install"), names({})).error.isEmpty());
+        QVERIFY(!plan(QStringLiteral("packages.plan"), [&] { auto a = names({QStringLiteral("vlc")}); a.insert(QStringLiteral("action"), QStringLiteral("upgrade")); return a; }()).error.isEmpty());
+
+        // The plan: no password, a dry run.
+        QJsonObject args = names({QStringLiteral("vlc")});
+        args.insert(QStringLiteral("action"), QStringLiteral("install"));
+        Plan dry = plan(QStringLiteral("packages.plan"), args);
+        QVERIFY(dry.error.isEmpty());
+        QVERIFY(!dry.needsAuth);
+        QCOMPARE(dry.commands[0].argv.mid(1), QStringList({QStringLiteral("install"), QStringLiteral("-n"), QStringLiteral("vlc")}));
+        QJsonObject result = dry.result({QStringLiteral(
+            "Updating FreeBSD repository catalogue...\n"
+            "The following 2 package(s) will be affected (of 0 checked):\n\n"
+            "New packages to be INSTALLED:\n"
+            "\tvlc: 3.0.21_6,4 [FreeBSD]\n"
+            "\tlibdvdread: 6.1.3 [FreeBSD]\n\n"
+            "Number of packages to be installed: 2\n\n"
+            "The process will require 120 MiB more space.\n"
+            "35 MiB to be downloaded.\n")});
+        QCOMPARE(result[QStringLiteral("packages")].toArray().size(), 2);
+        QCOMPARE(result[QStringLiteral("download")].toString(), QStringLiteral("35 MiB"));
+        QVERIFY(!result.contains(QStringLiteral("refused")));
+        result = dry.result({QStringLiteral("pkg: No packages available to install matching 'vlc' have been found in the repositories\n")});
+        QCOMPARE(result[QStringLiteral("missing")].toArray(), QJsonArray({QStringLiteral("vlc")}));
+
+        // Removing what would take Freesbee or FreeBSD along is refused.
+        const QString takesQt = QStringLiteral(
+            "Installed packages to be REMOVED:\n"
+            "\tqt6-base: 6.10.1\n"
+            "\tfreesbee: 0.1.0\n\n");
+        args = names({QStringLiteral("qt6-base")});
+        args.insert(QStringLiteral("action"), QStringLiteral("remove"));
+        QVERIFY(plan(QStringLiteral("packages.plan"), args).result({takesQt})[QStringLiteral("refused")].toString().contains(QLatin1String("Freesbee")));
+        QVERIFY(!Packages::refusal(Updates::parseUpgradePlan(QStringLiteral(
+            "Installed packages to be REMOVED:\n\tFreeBSD-runtime: 15.2\n")), QStringLiteral("remove")).isEmpty());
+        QVERIFY(!Packages::refusal(Updates::parseUpgradePlan(QStringLiteral(
+            "Installed packages to be REMOVED:\n\tpkg: 2.1.0\n")), QStringLiteral("remove")).isEmpty());
+
+        // Install: password, keeps going without the app.
+        Plan install = plan(QStringLiteral("packages.install"), names({QStringLiteral("vlc"), QStringLiteral("mpv")}));
+        QVERIFY(install.needsAuth);
+        QCOMPARE(install.commands[0].argv.mid(1), QStringList({QStringLiteral("install"), QStringLiteral("-y"), QStringLiteral("vlc"), QStringLiteral("mpv")}));
+        QVERIFY(install.commands[0].keepRunning);
+
+        // Remove: looks first; refused → nothing runs.
+        Plan remove = plan(QStringLiteral("packages.remove"), names({QStringLiteral("qt6-base")}));
+        QVERIFY(remove.needsAuth);
+        QVERIFY(remove.commands[0].then(true, takesQt).isEmpty());
+        QVERIFY(remove.result({})[QStringLiteral("refused")].toString().contains(QLatin1String("Freesbee")));
+        // Fine → a boot environment, then pkg delete -y.
+        remove = plan(QStringLiteral("packages.remove"), names({QStringLiteral("vlc")}));
+        const QList<Command> steps = remove.commands[0].then(true, QStringLiteral(
+            "Installed packages to be REMOVED:\n\tvlc: 3.0.21\n"));
+        QCOMPARE(steps.size(), 2);
+        QCOMPARE(steps[0].argv.value(1), QStringLiteral("check"));
+        QCOMPARE(steps[1].argv.mid(1), QStringList({QStringLiteral("delete"), QStringLiteral("-y"), QStringLiteral("vlc")}));
+        QVERIFY(!remove.result({}).contains(QStringLiteral("refused")));
+
+        QVERIFY(!plan(QStringLiteral("packages.refresh"), {}).needsAuth);
     }
 };
 

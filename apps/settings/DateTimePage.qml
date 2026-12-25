@@ -1,6 +1,7 @@
 import QtQuick
 import Freesbee.UI
 import Freesbee.Settings
+import Freesbee.Helper
 
 // Date & Time: the time zone and automatic time (ntpd). Both are system
 // settings: they go through the system helper, which asks for the password.

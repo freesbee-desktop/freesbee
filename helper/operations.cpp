@@ -1,5 +1,6 @@
 #include "operations.h"
 
+#include "packages.h"
 #include "updates.h"
 #include "wificonf.h"
 
@@ -236,16 +237,11 @@ Plan updatesCheck()
     return p;
 }
 
-Plan updatesInstall(const QDateTime &now)
+// bectl check, then (with ZFS boot environments) prune our oldest copies and
+// create `name`, noting it in `kept`. Without them (bectl check fails) the
+// change goes on without a copy; the app said so before asking.
+Command bootEnvironmentFirst(const QString &name, const std::shared_ptr<QString> &kept)
 {
-    const QString name = Updates::newName(now);
-    auto kept = std::make_shared<QString>();
-    Command upgrade{{pkg, QStringLiteral("upgrade"), QStringLiteral("-y")}};
-    upgrade.timeoutMinutes = 3 * 60;
-    upgrade.streams = true;
-    upgrade.keepRunning = true;
-    // Without ZFS boot environments (bectl check fails) the update goes on
-    // without a copy; Settings said so before asking.
     Command check{{bectl, QStringLiteral("check")}, true};
     check.then = [name, kept](bool ok, const QString &) -> QList<Command> {
         if (!ok)
@@ -262,7 +258,18 @@ Plan updatesInstall(const QDateTime &now)
         };
         return {list};
     };
-    Plan p = run({check, upgrade});
+    return check;
+}
+
+Plan updatesInstall(const QDateTime &now)
+{
+    const QString name = Updates::newName(now);
+    auto kept = std::make_shared<QString>();
+    Command upgrade{{pkg, QStringLiteral("upgrade"), QStringLiteral("-y")}};
+    upgrade.timeoutMinutes = 3 * 60;
+    upgrade.streams = true;
+    upgrade.keepRunning = true;
+    Plan p = run({bootEnvironmentFirst(name, kept), upgrade});
     p.result = [kept](const QStringList &outputs) {
         return QJsonObject{{QStringLiteral("bootEnvironment"), *kept},
                            {QStringLiteral("restart"), Updates::upgradedBase(outputs.value(outputs.size() - 1))}};
@@ -291,12 +298,122 @@ Plan bootEnvironmentActivate(const QJsonObject &args)
     return run({{{bectl, QStringLiteral("activate"), name}}});
 }
 
+// --------------------------------------------------------------- Packages
+//
+// The Packages app: what installing or removing would change (no password),
+// then doing it (password). Removing first keeps a boot environment, as
+// updates do: pkg delete takes the packages that need the removed one along.
+// FreeBSD itself (pkgbase), pkg and Freesbee are never removed from here.
+
+QStringList packageNames(const QJsonObject &args, QString *error)
+{
+    const QJsonArray list = args.value(QStringLiteral("names")).toArray();
+    QStringList names;
+    for (const QJsonValue &value : list) {
+        const QString name = value.toString();
+        if (!Packages::validName(name)) {
+            *error = QStringLiteral("not a valid package name");
+            return {};
+        }
+        if (!names.contains(name))
+            names << name;
+    }
+    if (names.isEmpty() || names.size() > Packages::maxNames)
+        *error = QStringLiteral("no packages, or too many");
+    return names;
+}
+
+Plan packagesPlan(const QJsonObject &args)
+{
+    QString error;
+    const QStringList names = packageNames(args, &error);
+    if (!error.isEmpty())
+        return fail(error);
+    const QString action = args.value(QStringLiteral("action")).toString();
+    QStringList argv;
+    if (action == QLatin1String("install"))
+        argv = QStringList{pkg, QStringLiteral("install"), QStringLiteral("-n")} + names;
+    else if (action == QLatin1String("remove"))
+        argv = QStringList{pkg, QStringLiteral("delete"), QStringLiteral("-n")} + names;
+    else
+        return fail(QStringLiteral("action is install or remove"));
+    // -n: nothing changes; pkg exits with 1 when there would be changes or
+    // when a package is unknown, which the output tells apart.
+    Command dry{argv, false, {}, {1}, 5};
+    Plan p = run({dry}, false);
+    p.result = [names, action](const QStringList &outputs) {
+        QJsonObject plan = Updates::parseUpgradePlan(outputs.value(0));
+        const QString refused = Packages::refusal(plan, action);
+        if (!refused.isEmpty())
+            plan.insert(QStringLiteral("refused"), refused);
+        if (plan.value(QStringLiteral("packages")).toArray().isEmpty())
+            plan.insert(QStringLiteral("missing"), Packages::missing(outputs.value(0), names));
+        return plan;
+    };
+    return p;
+}
+
+Plan packagesInstall(const QJsonObject &args)
+{
+    QString error;
+    const QStringList names = packageNames(args, &error);
+    if (!error.isEmpty())
+        return fail(error);
+    Command install{QStringList{pkg, QStringLiteral("install"), QStringLiteral("-y")} + names};
+    install.timeoutMinutes = 2 * 60;
+    install.streams = true;
+    install.keepRunning = true;
+    return run({install});
+}
+
+Plan packagesRemove(const QJsonObject &args, const QDateTime &now)
+{
+    QString error;
+    const QStringList names = packageNames(args, &error);
+    if (!error.isEmpty())
+        return fail(error);
+    // Looks first: if pkg would take FreeBSD, pkg or Freesbee along, nothing
+    // happens (the app checked too, but the helper decides).
+    const QString name = Updates::newName(now);
+    auto kept = std::make_shared<QString>();
+    auto refused = std::make_shared<QString>();
+    Command dry{QStringList{pkg, QStringLiteral("delete"), QStringLiteral("-n")} + names, false, {}, {1}, 5};
+    dry.then = [names, name, kept, refused](bool ok, const QString &output) -> QList<Command> {
+        *refused = ok ? Packages::refusal(Updates::parseUpgradePlan(output), QStringLiteral("remove"))
+                      : QStringLiteral("pkg could not work out the removal");
+        if (!refused->isEmpty())
+            return {};
+        Command remove{QStringList{pkg, QStringLiteral("delete"), QStringLiteral("-y")} + names};
+        remove.timeoutMinutes = 60;
+        remove.streams = true;
+        remove.keepRunning = true;
+        return {bootEnvironmentFirst(name, kept), remove};
+    };
+    Plan p = run({dry});
+    p.result = [kept, refused](const QStringList &) {
+        QJsonObject result{{QStringLiteral("bootEnvironment"), *kept}};
+        if (!refused->isEmpty())
+            result.insert(QStringLiteral("refused"), *refused);
+        return result;
+    };
+    return p;
+}
+
+Plan packagesRefresh()
+{
+    // The catalog the app searches (pkg update): no password, as the shell's
+    // daily look for updates.
+    return run({{{pkg, QStringLiteral("update"), QStringLiteral("-q")}, false, {}, {}, 5}}, false);
+}
+
 const QStringList operations = {
     QStringLiteral("timezone.set"), QStringLiteral("ntp.set"), QStringLiteral("hostname.set"),
     QStringLiteral("wifi.status"), QStringLiteral("wifi.scan"), QStringLiteral("wifi.networks"),
     QStringLiteral("wifi.power"), QStringLiteral("wifi.join"), QStringLiteral("wifi.forget"),
     QStringLiteral("updates.check"), QStringLiteral("updates.install"),
     QStringLiteral("be.list"), QStringLiteral("be.activate"),
+    QStringLiteral("packages.plan"), QStringLiteral("packages.install"), QStringLiteral("packages.remove"),
+    QStringLiteral("packages.refresh"),
 };
 
 } // namespace
@@ -378,6 +495,14 @@ Plan plan(const QString &op, const QJsonObject &args, const Context &context)
         return bootEnvironments();
     if (op == QLatin1String("be.activate"))
         return bootEnvironmentActivate(args);
+    if (op == QLatin1String("packages.plan"))
+        return packagesPlan(args);
+    if (op == QLatin1String("packages.install"))
+        return packagesInstall(args);
+    if (op == QLatin1String("packages.remove"))
+        return packagesRemove(args, QDateTime::currentDateTime());
+    if (op == QLatin1String("packages.refresh"))
+        return packagesRefresh();
     return fail(QStringLiteral("unknown operation"));
 }
 

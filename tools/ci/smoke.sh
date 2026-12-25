@@ -63,6 +63,15 @@ for page in wifi appearance wallpaper desktop displays energy keyboard mouse app
         "$build/apps/settings/freesbee-settings" "$page"
 done
 rm -rf "$home"
+# Packages with a stand-in for pkg(8): a few packages, foot installed.
+data=$(mktemp -d)
+mkdir -p "$data/applications"
+printf '[Desktop Entry]\nType=Application\nName=Foot\nExec=sh\nIcon=foot\n' > "$data/applications/foot.desktop"
+for page in discover installed vlc; do
+    run "packages-$page" env XDG_DATA_HOME="$data/none" XDG_DATA_DIRS="$data" \
+        FREESBEE_PKG="$PWD/apps/packages/tests/fake-pkg" "$build/apps/packages/freesbee-packages" "$page"
+done
+rm -rf "$data"
 run help             "$build/apps/help/freesbee-help"
 run help-page        "$build/apps/help/freesbee-help" topics/shortcuts.md
 run hello            "$build/examples/hello-freesbee/hello-freesbee"

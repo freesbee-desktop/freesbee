@@ -1,6 +1,7 @@
 import QtQuick
 import Freesbee.UI
 import Freesbee.Settings
+import Freesbee.Helper
 
 // About: this computer and the software on it. The computer can be renamed,
 // through the system helper (it asks for the password).

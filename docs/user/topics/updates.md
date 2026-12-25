@@ -1,6 +1,7 @@
 # Updates and boot environments
 
-Updates fix problems and keep FreeBSD and your apps safe. Freesbee looks for
+Updates fix problems and keep FreeBSD and your apps safe. (To install new
+apps, see [Packages](../packages.md).) Freesbee looks for
 them once a day, and the top bar's quick settings show how many there are.
 When it finds new ones, a notification tells you.
 

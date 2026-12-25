@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic as QQC
 import Freesbee.UI
 import Freesbee.Settings
+import Freesbee.Helper
 
 // Renames the computer (its host name), through the system helper.
 QQC.Popup {

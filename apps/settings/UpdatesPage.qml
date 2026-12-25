@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Freesbee.UI
 import Freesbee.Settings
+import Freesbee.Helper
 
 // Updates: FreeBSD itself (pkgbase) and the installed packages, both through
 // pkg, by the system helper. Before installing, the helper keeps a boot

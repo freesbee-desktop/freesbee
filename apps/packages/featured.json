@@ -1,0 +1,21 @@
+[
+  { "name": "firefox", "title": "Firefox", "summary": "Web browser from Mozilla", "category": "Internet", "glyph": "globe" },
+  { "name": "chromium", "title": "Chromium", "summary": "Web browser, the open source base of Chrome", "category": "Internet", "glyph": "globe" },
+  { "name": "thunderbird", "title": "Thunderbird", "summary": "Mail, calendar and contacts", "category": "Internet", "glyph": "envelope" },
+  { "name": "qbittorrent", "title": "qBittorrent", "summary": "Download torrents", "category": "Internet", "glyph": "downloadSimple" },
+  { "name": "filezilla", "title": "FileZilla", "summary": "Transfer files with FTP and SFTP", "category": "Internet", "glyph": "swap" },
+  { "name": "libreoffice", "title": "LibreOffice", "summary": "Documents, spreadsheets and presentations", "category": "Office", "glyph": "fileText" },
+  { "name": "keepassxc", "title": "KeePassXC", "summary": "Keep your passwords safe", "category": "Office", "glyph": "key" },
+  { "name": "gimp", "title": "GIMP", "summary": "Edit photos and images", "category": "Graphics", "glyph": "paintBrush" },
+  { "name": "inkscape", "title": "Inkscape", "summary": "Vector drawing", "category": "Graphics", "glyph": "penNib" },
+  { "name": "krita", "title": "Krita", "summary": "Digital painting", "category": "Graphics", "glyph": "palette" },
+  { "name": "darktable", "title": "darktable", "summary": "Develop and organize raw photos", "category": "Graphics", "glyph": "camera" },
+  { "name": "vlc", "title": "VLC", "summary": "Plays almost any video or music", "category": "Audio & Video", "glyph": "filmStrip" },
+  { "name": "mpv", "title": "mpv", "summary": "A minimal video player", "category": "Audio & Video", "glyph": "play" },
+  { "name": "strawberry", "title": "Strawberry", "summary": "Music player and collection", "category": "Audio & Video", "glyph": "musicNotes" },
+  { "name": "audacity", "title": "Audacity", "summary": "Record and edit audio", "category": "Audio & Video", "glyph": "waveform" },
+  { "name": "obs-studio", "title": "OBS Studio", "summary": "Record and stream your screen", "category": "Audio & Video", "glyph": "videoCamera" },
+  { "name": "vscode", "title": "Visual Studio Code", "summary": "Code editor", "category": "Development", "glyph": "code" },
+  { "name": "foot", "title": "foot", "summary": "Fast, light terminal (Freesbee's default)", "category": "Utilities", "glyph": "terminalWindow" },
+  { "name": "alacritty", "title": "Alacritty", "summary": "Terminal drawn on the graphics card", "category": "Utilities", "glyph": "terminalWindow" }
+]

@@ -23,6 +23,7 @@ To find something, type in the search field at the top of the sidebar.
 - [Files](filemanager.md)
 - [Text Editor](text-editor.md)
 - [Calculator](calculator.md)
+- [Packages](packages.md)
 - [Settings](settings.md)
 
 ## Your computer

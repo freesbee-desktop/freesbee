@@ -1,0 +1,43 @@
+#!/bin/sh
+# A stand-in for pkg(8) for screenshots and tests off FreeBSD
+# (FREESBEE_PKG=apps/packages/tests/fake-pkg): a few packages, two installed.
+t="$(printf '\t')"
+case "$1" in
+rquery)
+    case "$2" in
+    -a) cat <<END
+firefox${t}146.0,2${t}298 MiB${t}www/firefox${t}Web browser based on the browser portion of Mozilla
+chromium${t}143.0.7499.40${t}412 MiB${t}www/chromium${t}Google web browser based on WebKit
+thunderbird${t}140.5.0${t}201 MiB${t}mail/thunderbird${t}Mozilla Thunderbird is standalone mail and news that stands above
+libreoffice${t}25.8.3${t}340 MiB${t}editors/libreoffice${t}Full integrated office productivity suite
+keepassxc${t}2.7.10${t}24.1 MiB${t}security/keepassxc${t}KeePass Cross-platform Community Edition
+gimp${t}3.0.6,2${t}1.00 KiB${t}graphics/gimp${t}Meta-port for the GIMP
+inkscape${t}1.4.2${t}186 MiB${t}graphics/inkscape${t}Full featured open source SVG editor
+krita${t}5.2.13${t}233 MiB${t}graphics/krita${t}Sketching and painting program
+vlc${t}3.0.21_6,4${t}72.3 MiB${t}multimedia/vlc${t}Qt based multimedia player and streaming server
+mpv${t}0.40.0_2,1${t}6.61 MiB${t}multimedia/mpv${t}Free and open-source general-purpose video player
+audacity${t}3.7.5${t}64.0 MiB${t}audio/audacity${t}Audio editor
+vscode${t}1.106.2${t}433 MiB${t}editors/vscode${t}Visual Studio Code - Open Source ("Code - OSS")
+foot${t}1.24.0${t}1.27 MiB${t}x11/foot${t}Fast, lightweight and minimalistic Wayland terminal emulator
+alacritty${t}0.16.1${t}9.47 MiB${t}x11/alacritty${t}GPU-accelerated terminal emulator
+htop${t}3.4.1${t}412 KiB${t}sysutils/htop${t}Better top(1) - interactive process viewer
+END
+        ;;
+    "%w${t}%e") printf 'https://www.videolan.org/vlc/\tVLC is a free and open source cross-platform multimedia player\nand framework that plays most multimedia files.\n' ;;
+    "%L") printf 'GPLv2\n' ;;
+    esac ;;
+query)
+    case "$2" in
+    -a) printf 'foot\t1.24.0\t1.27 MiB\tx11/foot\tFast, lightweight and minimalistic Wayland terminal emulator\t0\nhtop\t3.4.1\t412 KiB\tsysutils/htop\tBetter top(1) - interactive process viewer\t0\nlibxkbcommon\t1.12.0\t1.10 MiB\tx11/libxkbcommon\tKeymap handling library for toolkits and window systems\t1\n' ;;
+    "%w${t}%e") printf 'https://codeberg.org/dnkl/foot\tA fast, lightweight and minimalistic Wayland terminal emulator.\n' ;;
+    "%L") printf 'MIT\n' ;;
+    esac ;;
+which)
+    shift
+    for f in "$@"; do
+        case "$f" in
+        *foot.desktop) echo "$f was installed by package foot-1.24.0" ;;
+        *) echo "$f was not found in the database" ;;
+        esac
+    done ;;
+esac

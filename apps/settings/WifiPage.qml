@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Freesbee.UI
 import Freesbee.Settings
+import Freesbee.Helper
 
 // Wi-Fi: on or off, the network in use, the saved ("known") networks and
 // the others in range. Everything goes through the system helper, which

@@ -7,7 +7,7 @@ qt_add_qml_module(FreesbeeSettingsApp
     URI Freesbee.Settings
     VERSION 1.0
     OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/qml/Freesbee/Settings
-    DEPENDENCIES TARGET FreesbeeUI
+    DEPENDENCIES TARGET FreesbeeUI TARGET FreesbeeHelperQml
     QML_FILES
         Main.qml
         SettingsView.qml
@@ -28,7 +28,6 @@ qt_add_qml_module(FreesbeeSettingsApp
         PointerPage.qml
         DateTimePage.qml
         ZonePicker.qml
-        AuthSheet.qml
         WifiPage.qml
         NetworkRow.qml
         JoinSheet.qml
@@ -44,7 +43,6 @@ qt_add_qml_module(FreesbeeSettingsApp
         keyboardlayouts.h
         keyboardlayouts.cpp
         displaysforeign.h
-        systemhelperforeign.h
         datetime.h
         datetime.cpp
         energy.h
@@ -54,7 +52,7 @@ qt_add_qml_module(FreesbeeSettingsApp
 target_compile_definitions(FreesbeeSettingsApp PRIVATE FREESBEE_VERSION="${PROJECT_VERSION}"
     FREESBEE_HOMEPAGE="${PROJECT_HOMEPAGE_URL}")
 target_link_libraries(FreesbeeSettingsApp PUBLIC Qt6::Quick FreesbeeUI::FreesbeeUI FreesbeeDisplays
-    FreesbeeHelperClient FreesbeePower)
+    FreesbeeHelperClient FreesbeeHelperQml_All FreesbeePower)
 
 add_library(FreesbeeSettingsApp_All INTERFACE)
 target_link_libraries(FreesbeeSettingsApp_All INTERFACE

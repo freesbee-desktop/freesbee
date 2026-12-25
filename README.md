@@ -84,6 +84,7 @@ freesbee/
 ├── apps/calculator/          # freesbee-calculator
 ├── apps/filemanager/         # freesbee-filemanager, shown as Files
 ├── apps/help/                # freesbee-help, shown as Help: the pages in docs/user
+├── apps/packages/            # freesbee-packages, shown as Packages
 ├── apps/settings/            # freesbee-settings, shown as Settings
 ├── apps/text-editor/         # freesbee-text-editor, shown as Text Editor
 ├── tools/desktop-preview/    # freesbee-preview: the whole desktop in one window, for reviews
@@ -347,6 +348,20 @@ file's encoding (UTF-8, or Latin-1 when that is what it was), line endings and
 byte-order mark, reloads a file changed by another program unless you have
 unsaved changes (then it asks), and asks before closing a tab or the window
 with unsaved changes. Plain text files open in it by default.
+
+**Packages:** `freesbee-packages [discover|installed|<package>]` finds,
+installs and removes software from the FreeBSD repository. Discover shows a
+list of popular desktop apps Freesbee keeps (`apps/packages/featured.json`;
+apps the repository lacks are left out), search covers the whole catalog by
+name and description, and Installed lists the apps on the computer (packages
+that installed a `.desktop` file) or every package installed on purpose. It
+reads the catalog as the user (`pkg rquery`, `pkg query`, `pkg which`);
+installing and removing go through the system helper with the user's
+password, after showing what pkg would change. Removing keeps a boot
+environment first, as updates do, and is refused when it would take FreeBSD
+itself, pkg or Freesbee along. Updates stay in Settings → Updates.
+`FREESBEE_PKG` points it at a stand-in for pkg (`apps/packages/tests/fake-pkg`,
+used by the smoke test).
 
 **Help:** `freesbee-help [page or app id]` shows the user documentation,
 written in Markdown in `docs/user` and installed to
