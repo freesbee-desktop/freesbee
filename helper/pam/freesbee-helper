@@ -1,0 +1,7 @@
+#
+# PAM configuration for freesbee-helperd, freesbee's privileged helper: it
+# checks the password of the user asking for a system change. It runs as
+# root, so pam_unix can read the password database itself.
+#
+auth		required	pam_unix.so		no_warn try_first_pass
+account		required	pam_unix.so

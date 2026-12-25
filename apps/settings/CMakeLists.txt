@@ -26,6 +26,9 @@ qt_add_qml_module(FreesbeeSettingsApp
         KeyboardPage.qml
         LayoutPicker.qml
         PointerPage.qml
+        DateTimePage.qml
+        ZonePicker.qml
+        AuthSheet.qml
     SOURCES
         system.h
         system.cpp
@@ -34,10 +37,15 @@ qt_add_qml_module(FreesbeeSettingsApp
         keyboardlayouts.h
         keyboardlayouts.cpp
         displaysforeign.h
+        systemhelper.h
+        systemhelper.cpp
+        datetime.h
+        datetime.cpp
 )
 
 target_compile_definitions(FreesbeeSettingsApp PRIVATE FREESBEE_VERSION="${PROJECT_VERSION}")
-target_link_libraries(FreesbeeSettingsApp PUBLIC Qt6::Quick FreesbeeUI::FreesbeeUI FreesbeeDisplays)
+find_package(Qt6 REQUIRED COMPONENTS Network)
+target_link_libraries(FreesbeeSettingsApp PUBLIC Qt6::Quick Qt6::Network FreesbeeUI::FreesbeeUI FreesbeeDisplays)
 
 add_library(FreesbeeSettingsApp_All INTERFACE)
 target_link_libraries(FreesbeeSettingsApp_All INTERFACE

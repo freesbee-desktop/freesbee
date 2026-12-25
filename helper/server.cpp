@@ -1,0 +1,437 @@
+#include "server.h"
+
+#include "operations.h"
+
+#include <QCoreApplication>
+#include <QFile>
+#include <QJsonDocument>
+#include <QLocalSocket>
+#include <QMetaObject>
+#include <QProcess>
+#include <QThread>
+#include <QTimer>
+
+#include <cerrno>
+#include <cstdlib>
+#include <cstring>
+#include <grp.h>
+#include <pwd.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <sys/un.h>
+#include <syslog.h>
+#include <unistd.h>
+
+#include <security/pam_appl.h>
+
+namespace Freesbee::Helper {
+
+namespace {
+
+constexpr qsizetype maxLine = 64 * 1024;
+constexpr int maxPending = 16;
+constexpr int authorizedMinutes = 15;
+constexpr int commandTimeoutMs = 10 * 60 * 1000;
+
+void log(int priority, const QString &message)
+{
+    syslog(priority, "%s", message.toLocal8Bit().constData());
+}
+
+// ------------------------------------------------------------------ PAM
+
+struct Conversation {
+    const char *password;
+};
+
+int converse(int count, const struct pam_message **messages, struct pam_response **responses, void *data)
+{
+    if (count <= 0 || count > PAM_MAX_NUM_MSG)
+        return PAM_CONV_ERR;
+    auto *replies = static_cast<pam_response *>(calloc(size_t(count), sizeof(pam_response)));
+    if (!replies)
+        return PAM_BUF_ERR;
+    const auto *conv = static_cast<const Conversation *>(data);
+    for (int i = 0; i < count; ++i) {
+        if (messages[i]->msg_style == PAM_PROMPT_ECHO_OFF || messages[i]->msg_style == PAM_PROMPT_ECHO_ON) {
+            replies[i].resp = strdup(conv->password);
+            if (!replies[i].resp) {
+                for (int j = 0; j < i; ++j)
+                    free(replies[j].resp);
+                free(replies);
+                return PAM_BUF_ERR;
+            }
+        }
+    }
+    *responses = replies;
+    return PAM_SUCCESS;
+}
+
+bool pamCheck(const QByteArray &service, const QByteArray &user, QByteArray password)
+{
+    Conversation conv{password.constData()};
+    const struct pam_conv pamConv = {converse, &conv};
+    pam_handle_t *handle = nullptr;
+    int result = pam_start(service.constData(), user.constData(), &pamConv, &handle);
+    if (result == PAM_SUCCESS)
+        result = pam_authenticate(handle, PAM_DISALLOW_NULL_AUTHTOK);
+    if (result == PAM_SUCCESS)
+        result = pam_acct_mgmt(handle, 0);
+    if (handle)
+        pam_end(handle, result);
+    std::memset(password.data(), 0, size_t(password.size()));
+    return result == PAM_SUCCESS;
+}
+
+// ------------------------------------------------------------ Peers
+
+// The uid of the process at the other end of a Unix socket, or -1.
+bool peerUid(int fd, uid_t *uid)
+{
+#if defined(__FreeBSD__)
+    gid_t gid;
+    return getpeereid(fd, uid, &gid) == 0;
+#elif defined(SO_PEERCRED)
+    struct ucred cred = {};
+    socklen_t size = sizeof(cred);
+    if (getsockopt(fd, SOL_SOCKET, SO_PEERCRED, &cred, &size) != 0)
+        return false;
+    *uid = cred.uid;
+    return true;
+#else
+    Q_UNUSED(fd); Q_UNUSED(uid);
+    return false;
+#endif
+}
+
+bool inGroup(const struct passwd *pw, gid_t group)
+{
+    if (pw->pw_gid == group)
+        return true;
+    int count = 64;
+    for (int attempt = 0; attempt < 4; ++attempt) {
+        QList<gid_t> groups(count);
+        int n = count;
+#if defined(__APPLE__)
+        const int ok = getgrouplist(pw->pw_name, int(pw->pw_gid), reinterpret_cast<int *>(groups.data()), &n);
+#else
+        const int ok = getgrouplist(pw->pw_name, pw->pw_gid, groups.data(), &n);
+#endif
+        if (ok >= 0) {
+            for (int i = 0; i < n; ++i) {
+                if (groups[i] == group)
+                    return true;
+            }
+            return false;
+        }
+        count = n > count ? n : count * 2;
+    }
+    return false;
+}
+
+QString describe(const QJsonObject &args)
+{
+    QJsonObject shown = args;
+    shown.remove(QStringLiteral("password"));
+    return QString::fromUtf8(QJsonDocument(shown).toJson(QJsonDocument::Compact));
+}
+
+} // namespace
+
+// ------------------------------------------------------------ Connection
+
+Connection::Connection(QLocalSocket *socket, uid_t uid, const QString &user, const Options &options, QObject *parent)
+    : QObject(parent)
+    , m_socket(socket)
+    , m_uid(uid)
+    , m_user(user)
+    , m_options(options)
+{
+    m_socket->setParent(this);
+    connect(m_socket, &QLocalSocket::readyRead, this, &Connection::readLines);
+    connect(m_socket, &QLocalSocket::disconnected, this, &QObject::deleteLater);
+}
+
+Connection::~Connection()
+{
+    if (m_process)
+        m_process->kill();
+}
+
+void Connection::readLines()
+{
+    m_buffer += m_socket->readAll();
+    qsizetype newline;
+    while ((newline = m_buffer.indexOf('\n')) >= 0) {
+        const QByteArray line = m_buffer.left(newline);
+        m_buffer.remove(0, newline + 1);
+        if (m_pending.size() >= maxPending) {
+            replyError(QJsonValue(), QStringLiteral("too many requests"));
+            continue;
+        }
+        m_pending.enqueue(line);
+    }
+    if (m_buffer.size() > maxLine) {
+        log(LOG_WARNING, QStringLiteral("%1: request too long, disconnected").arg(m_user));
+        m_socket->abort();
+        return;
+    }
+    next();
+}
+
+void Connection::next()
+{
+    while (!m_busy && !m_pending.isEmpty())
+        handle(m_pending.dequeue());
+}
+
+void Connection::reply(const QJsonObject &message)
+{
+    if (m_socket->state() != QLocalSocket::ConnectedState)
+        return;
+    m_socket->write(QJsonDocument(message).toJson(QJsonDocument::Compact) + '\n');
+    m_socket->flush();
+}
+
+void Connection::replyError(const QJsonValue &id, const QString &error)
+{
+    reply({{QStringLiteral("id"), id}, {QStringLiteral("ok"), false}, {QStringLiteral("error"), error}});
+}
+
+void Connection::handle(const QByteArray &line)
+{
+    QJsonParseError parseError;
+    const QJsonDocument document = QJsonDocument::fromJson(line, &parseError);
+    if (!document.isObject()) {
+        replyError(QJsonValue(), QStringLiteral("not a JSON object"));
+        return;
+    }
+    const QJsonObject request = document.object();
+    const QJsonValue id = request.value(QStringLiteral("id"));
+    const QString op = request.value(QStringLiteral("op")).toString();
+    const QJsonObject args = request.value(QStringLiteral("args")).toObject();
+
+    if (op == QLatin1String("status")) {
+        const bool authorized = m_authorizedUntil.isValid() && QDateTime::currentDateTimeUtc() < m_authorizedUntil;
+        reply({{QStringLiteral("id"), id}, {QStringLiteral("ok"), true},
+               {QStringLiteral("user"), m_user}, {QStringLiteral("authorized"), authorized}});
+        return;
+    }
+    if (op == QLatin1String("auth")) {
+        authenticate(id, args.value(QStringLiteral("password")).toString());
+        return;
+    }
+    if (op == QLatin1String("deauth")) {
+        m_authorizedUntil = QDateTime();
+        reply({{QStringLiteral("id"), id}, {QStringLiteral("ok"), true}});
+        return;
+    }
+    if (!known(op)) {
+        replyError(id, QStringLiteral("unknown operation"));
+        return;
+    }
+    if (!m_authorizedUntil.isValid() || QDateTime::currentDateTimeUtc() >= m_authorizedUntil) {
+        reply({{QStringLiteral("id"), id}, {QStringLiteral("ok"), false},
+               {QStringLiteral("error"), QStringLiteral("not authorized")}, {QStringLiteral("auth"), true}});
+        return;
+    }
+    run(id, op, args);
+}
+
+void Connection::authenticate(const QJsonValue &id, const QString &password)
+{
+    const QDateTime now = QDateTime::currentDateTimeUtc();
+    if (m_nextAttempt.isValid() && now < m_nextAttempt) {
+        replyError(id, QStringLiteral("wait %1 s before trying again").arg(now.secsTo(m_nextAttempt) + 1));
+        return;
+    }
+    if (password.isEmpty()) {
+        replyError(id, QStringLiteral("no password"));
+        return;
+    }
+
+    m_busy = true;
+    const QByteArray service = m_options.pamService.toLocal8Bit();
+    const QByteArray user = m_user.toLocal8Bit();
+    QByteArray secret = password.toUtf8();
+    QPointer<Connection> self(this);
+    QThread *thread = QThread::create([self, service, user, secret, id]() mutable {
+        const bool ok = pamCheck(service, user, std::move(secret));
+        QMetaObject::invokeMethod(QCoreApplication::instance(), [self, ok, id] {
+            if (!self)
+                return;
+            self->m_busy = false;
+            if (ok) {
+                self->m_failures = 0;
+                self->m_nextAttempt = QDateTime();
+                self->m_authorizedUntil = QDateTime::currentDateTimeUtc().addSecs(authorizedMinutes * 60);
+                log(LOG_NOTICE, QStringLiteral("%1: authorized").arg(self->m_user));
+                self->reply({{QStringLiteral("id"), id}, {QStringLiteral("ok"), true}});
+            } else {
+                // 1, 2, 4… up to 30 seconds before the next try.
+                self->m_failures += 1;
+                const int wait = qMin(30, 1 << qMin(self->m_failures - 1, 5));
+                self->m_nextAttempt = QDateTime::currentDateTimeUtc().addSecs(wait);
+                log(LOG_WARNING, QStringLiteral("%1: wrong password (%2 in a row)").arg(self->m_user).arg(self->m_failures));
+                self->replyError(id, QStringLiteral("incorrect password"));
+            }
+            self->next();
+        }, Qt::QueuedConnection);
+    });
+    connect(thread, &QThread::finished, thread, &QObject::deleteLater);
+    thread->start();
+}
+
+void Connection::run(const QJsonValue &id, const QString &op, const QJsonObject &args)
+{
+    const Plan p = plan(op, args);
+    if (!p.error.isEmpty()) {
+        log(LOG_WARNING, QStringLiteral("%1: %2 %3 refused: %4").arg(m_user, op, describe(args), p.error));
+        replyError(id, p.error);
+        return;
+    }
+    m_id = id;
+    m_op = op;
+    m_args = describe(args);
+    m_commands = p.commands;
+    m_busy = true;
+    runCommand();
+}
+
+void Connection::runCommand()
+{
+    auto finish = [this](bool ok, const QString &error) {
+        log(ok ? LOG_NOTICE : LOG_WARNING,
+            QStringLiteral("%1: %2 %3 %4").arg(m_user, m_op, m_args, ok ? QStringLiteral("done") : QStringLiteral("failed: ") + error));
+        if (ok)
+            reply({{QStringLiteral("id"), m_id}, {QStringLiteral("ok"), true}});
+        else
+            replyError(m_id, error);
+        m_busy = false;
+        m_commands.clear();
+        next();
+    };
+
+    if (m_commands.isEmpty()) {
+        finish(true, {});
+        return;
+    }
+    const QStringList command = m_commands.takeFirst();
+
+    if (m_options.dryRun) {
+        log(LOG_INFO, QStringLiteral("%1: would run %2").arg(m_user, command.join(u' ')));
+        QMetaObject::invokeMethod(this, &Connection::runCommand, Qt::QueuedConnection);
+        return;
+    }
+
+    auto *process = new QProcess(this);
+    m_process = process;
+    QProcessEnvironment environment;
+    environment.insert(QStringLiteral("PATH"), QStringLiteral("/sbin:/bin:/usr/sbin:/usr/bin"));
+    environment.insert(QStringLiteral("LANG"), QStringLiteral("C"));
+    process->setProcessEnvironment(environment);
+    process->setWorkingDirectory(QStringLiteral("/"));
+    process->setStandardInputFile(QProcess::nullDevice());
+    process->setProcessChannelMode(QProcess::MergedChannels);
+
+    auto *timeout = new QTimer(process);
+    timeout->setSingleShot(true);
+    connect(timeout, &QTimer::timeout, process, &QProcess::kill);
+    timeout->start(commandTimeoutMs);
+
+    connect(process, &QProcess::finished, this, [this, process, command, finish](int code, QProcess::ExitStatus status) {
+        const QString output = QString::fromLocal8Bit(process->readAll()).trimmed();
+        process->deleteLater();
+        if (status != QProcess::NormalExit || code != 0) {
+            QString why = output.section(u'\n', -3).left(500);
+            if (why.isEmpty())
+                why = QStringLiteral("%1 failed").arg(command.first());
+            finish(false, why);
+            return;
+        }
+        runCommand();
+    });
+    connect(process, &QProcess::errorOccurred, this, [process, command, finish](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart) {
+            process->deleteLater();
+            finish(false, QStringLiteral("%1 could not be started").arg(command.first()));
+        }
+    });
+    process->start(command.first(), command.mid(1));
+}
+
+// ------------------------------------------------------------ Server
+
+Server::Server(const Options &options, QObject *parent)
+    : QObject(parent)
+    , m_options(options)
+{
+    connect(&m_server, &QLocalServer::newConnection, this, &Server::accept);
+}
+
+bool Server::start()
+{
+    // Another helper already answering there: do not take its socket.
+    {
+        QLocalSocket probe;
+        probe.connectToServer(m_options.socketPath);
+        if (probe.waitForConnected(500)) {
+            std::fprintf(stderr, "freesbee-helperd: already running on %s\n", qPrintable(m_options.socketPath));
+            return false;
+        }
+    }
+    QLocalServer::removeServer(m_options.socketPath);
+    // The process umask (077, set in main) keeps the socket private until
+    // its owner and mode are set below.
+    if (!m_server.listen(m_options.socketPath)) {
+        std::fprintf(stderr, "freesbee-helperd: cannot listen on %s: %s\n",
+                     qPrintable(m_options.socketPath), qPrintable(m_server.errorString()));
+        return false;
+    }
+    const QByteArray path = QFile::encodeName(m_options.socketPath);
+    if (!m_options.dryRun) {
+        const struct group *gr = getgrnam(m_options.group.toLocal8Bit().constData());
+        if (!gr || chown(path.constData(), 0, gr->gr_gid) != 0 || chmod(path.constData(), 0660) != 0) {
+            std::fprintf(stderr, "freesbee-helperd: cannot give %s to group %s\n",
+                         path.constData(), qPrintable(m_options.group));
+            return false;
+        }
+    }
+    log(LOG_INFO, QStringLiteral("listening on %1%2").arg(m_options.socketPath,
+                                                           m_options.dryRun ? QStringLiteral(" (dry run)") : QString()));
+    return true;
+}
+
+void Server::accept()
+{
+    while (QLocalSocket *socket = m_server.nextPendingConnection()) {
+        uid_t uid = 0;
+        if (!peerUid(int(socket->socketDescriptor()), &uid)) {
+            log(LOG_WARNING, QStringLiteral("connection with no peer credentials refused"));
+            socket->abort();
+            socket->deleteLater();
+            continue;
+        }
+        const struct passwd *pw = getpwuid(uid);
+        if (!pw) {
+            log(LOG_WARNING, QStringLiteral("uid %1 has no account: refused").arg(uid));
+            socket->abort();
+            socket->deleteLater();
+            continue;
+        }
+        const QString user = QString::fromLocal8Bit(pw->pw_name);
+        if (uid != 0 && !m_options.dryRun) {
+            const struct group *gr = getgrnam(m_options.group.toLocal8Bit().constData());
+            if (!gr || !inGroup(pw, gr->gr_gid)) {
+                log(LOG_WARNING, QStringLiteral("%1: not in group %2, refused").arg(user, m_options.group));
+                socket->abort();
+                socket->deleteLater();
+                continue;
+            }
+        }
+        new Connection(socket, uid, user, m_options, this);
+    }
+}
+
+} // namespace Freesbee::Helper

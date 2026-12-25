@@ -1,0 +1,30 @@
+#!/bin/sh
+
+# PROVIDE: freesbee_helperd
+# REQUIRE: LOGIN
+# KEYWORD: shutdown
+#
+# freesbee's privileged helper: system changes for freesbee's Settings
+# (time zone, automatic time, computer name…), for members of one group
+# after they type their password.
+#
+# Add to /etc/rc.conf:
+#   freesbee_helperd_enable="YES"
+#   freesbee_helperd_group="wheel"   # who may ask (default wheel)
+
+. /etc/rc.subr
+
+name=freesbee_helperd
+rcvar=freesbee_helperd_enable
+
+load_rc_config $name
+
+: ${freesbee_helperd_enable:="NO"}
+: ${freesbee_helperd_group:="wheel"}
+
+pidfile="/var/run/${name}.pid"
+procname="@CMAKE_INSTALL_FULL_SBINDIR@/freesbee-helperd"
+command="/usr/sbin/daemon"
+command_args="-f -p ${pidfile} ${procname} --group ${freesbee_helperd_group}"
+
+run_rc_command "$1"

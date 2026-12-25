@@ -88,6 +88,7 @@ freesbee/
 ├── examples/hello-freesbee/  # the smallest Freesbee app: copy it to start one
 ├── session/                  # freesbee-session, freesbee-labwc-config, freesbee-terminal, display manager entry
 ├── lock/                     # freesbee-lock, the lock screen (ext-session-lock-v1, PAM)
+├── helper/                   # freesbee-helperd, the privileged helper for system settings
 ├── config/labwc/             # compositor configuration (labwc), installed for freesbee-session
 ├── config/labwc-theme/       # labwc theme: window frames, menus, window switcher
 └── config/mime/              # the session's default apps (file manager) for xdg-open
@@ -158,6 +159,15 @@ cmake --build build
 sudo cmake --install build
 ```
 
+System settings (time zone, automatic time) go through `freesbee-helperd`, a
+small root service with a fixed list of operations; it asks for your password
+(through PAM) and lets in members of `wheel`. Turn it on once, as root:
+
+```sh
+sysrc freesbee_helperd_enable=YES   # freesbee_helperd_group=<group> for another group
+service freesbee_helperd start
+```
+
 Then start `freesbee-session` from a console login, or pick **Freesbee** in a
 display manager (the entry goes to `share/wayland-sessions/`).
 `freesbee-session` sets up the session's environment (a private
@@ -204,12 +214,12 @@ shows at 10% and another at 5%.
 **Settings:** freesbee keeps its own settings in `~/.config/freesbee/settings.ini`
 (FreesbeeUI's `FreesbeeSettings`, `ui/settings/`), which the shell and every
 freesbee app read and follow as it changes. **Settings** (`freesbee-settings
-[appearance|wallpaper|desktop|displays|keyboard|mouse|apps|about]`) edits it: light
+[appearance|wallpaper|desktop|displays|keyboard|mouse|apps|datetime|about]`) edits it: light
 or dark mode, the wallpaper (freesbee's own or any picture; right-click the
 desktop → Change Wallpaper…), Home and Trash on the desktop, displays, keyboard layouts
 (and the shortcut that switches them), Caps Lock and key repeat, mouse and
 touchpad (speed, natural scrolling, tap to click, secondary click), default
-apps, and an About page with the computer's processor, memory, graphics, storage and
+apps, the time zone and automatic time (Date & Time), and an About page with the computer's processor, memory, graphics, storage and
 FreeBSD version. Changes apply at once; there is no Apply button.
 
 Displays (resolution, refresh rate, scale, rotation, turning a screen off,

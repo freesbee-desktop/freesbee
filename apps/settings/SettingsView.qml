@@ -28,6 +28,8 @@ Item {
           keywords: qsTr("pointer cursor speed scroll natural tap click trackpad left-handed") },
         { id: "apps", label: qsTr("Default Apps"), glyph: Icons.squaresFour,
           keywords: qsTr("browser web mail terminal files text editor pictures images photos video music pdf open with") },
+        { id: "datetime", label: qsTr("Date & Time"), glyph: Icons.clock,
+          keywords: qsTr("time zone clock ntp automatic date city") },
         { id: "about", label: qsTr("About"), glyph: Icons.info,
           keywords: qsTr("version freebsd computer name processor memory graphics storage disk") }
     ]
@@ -171,6 +173,7 @@ Item {
     Component { id: keyboardPage; KeyboardPage {} }
     Component { id: mousePage; PointerPage {} }
     Component { id: appsPage; DefaultAppsPage {} }
+    Component { id: dateTimePage; DateTimePage {} }
     Component { id: aboutPage; AboutPage {} }
 
     Loader {
@@ -178,6 +181,6 @@ Item {
         anchors { left: sidebar.right; right: parent.right; top: parent.top; bottom: parent.bottom }
         sourceComponent: ({ appearance: appearancePage, wallpaper: wallpaperPage,
                             desktop: desktopPage, displays: displaysPage, keyboard: keyboardPage,
-                            mouse: mousePage, apps: appsPage, about: aboutPage })[root.currentSection.id]
+                            mouse: mousePage, apps: appsPage, datetime: dateTimePage, about: aboutPage })[root.currentSection.id]
     }
 }
