@@ -26,6 +26,8 @@ SettingsPage {
     property string joiningName: ""
     property double joiningSince: 0
     property string error: ""
+    // Why wifi.status failed ("" when it answered).
+    property string statusError: ""
 
     readonly property bool hasDevice: (status.interface ?? "") !== ""
     readonly property bool wifiOn: status.enabled === true
@@ -70,6 +72,7 @@ SettingsPage {
         target: SystemHelper
         function onFinished(op, ok, error, data) {
             if (op === "wifi.status") {
+                page.statusError = ok ? "" : error
                 if (ok)
                     page.status = data
                 page.loaded = true
@@ -124,11 +127,16 @@ SettingsPage {
         visible: !SystemHelper.available || (page.loaded && !page.hasDevice)
         note: !SystemHelper.available
               ? qsTr("Wi-Fi is set up through the system helper, which is not running. As root: sysrc freesbee_helperd_enable=YES && service freesbee_helperd start")
-              : qsTr("This computer has no Wi-Fi interface. If it has a Wi-Fi card, create one in /etc/rc.conf (wlans_<card>=\"wlan0\") and restart.")
+              : page.statusError === "unknown operation"
+              ? qsTr("The system helper running is older than Settings. As root: service freesbee_helperd restart")
+              : page.statusError !== ""
+              ? qsTr("The system helper could not read the Wi-Fi state: %1").arg(page.statusError)
+              : qsTr("This computer has no Wi-Fi interface (wlan0). If it has a Wi-Fi card, create one in /etc/rc.conf (wlans_<card>=\"wlan0\") and restart.")
 
         SettingRow {
             label: qsTr("Wi-Fi")
-            description: !SystemHelper.available ? qsTr("Not available") : qsTr("No Wi-Fi device")
+            description: !SystemHelper.available ? qsTr("Not available")
+                       : page.statusError !== "" ? qsTr("Could not be read") : qsTr("No Wi-Fi device")
         }
     }
 
