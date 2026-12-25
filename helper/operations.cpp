@@ -119,6 +119,9 @@ Plan wifiStatus(const Context &context)
         QJsonObject status = Wifi::parseStatus(outputs.value(0));
         status.insert(QStringLiteral("interface"), context.wifiInterface);
         status.insert(QStringLiteral("enabled"), context.wifiUp);
+        // wpa_cli does not always give the address: the interface does.
+        if (status.value(QStringLiteral("address")).toString().isEmpty())
+            status.insert(QStringLiteral("address"), context.wifiAddress);
         status.insert(QStringLiteral("saved"), savedList(context.wpaConf));
         return status;
     };

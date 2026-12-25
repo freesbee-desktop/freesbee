@@ -36,7 +36,7 @@ Item {
           keywords: qsTr("version freebsd computer name rename host processor memory graphics storage disk") }
     ]
 
-    property string current: SettingsSystem.startPage || "appearance"
+    property string current: SettingsSystem.startPage || sections[0].id
     readonly property var currentSection: sections.find(s => s.id === current) ?? sections[0]
     readonly property string title: currentSection.label
 

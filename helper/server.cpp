@@ -295,6 +295,12 @@ Context Connection::context() const
         if (interface.name().startsWith(QLatin1String("wlan"))) {
             context.wifiInterface = interface.name();
             context.wifiUp = interface.flags().testFlag(QNetworkInterface::IsUp);
+            for (const QNetworkAddressEntry &entry : interface.addressEntries()) {
+                if (entry.ip().protocol() == QAbstractSocket::IPv4Protocol) {
+                    context.wifiAddress = entry.ip().toString();
+                    break;
+                }
+            }
             break;
         }
     }

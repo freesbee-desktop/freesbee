@@ -154,7 +154,8 @@ SettingsPage {
             name: page.status.name ?? ""
             signal: page.current.signal
             secure: page.current.secure
-            status: qsTr("Connected") + ((page.status.address ?? "") !== "" ? " · " + page.status.address : "")
+            status: (page.status.address ?? "") !== "" ? qsTr("Connected") + " · " + page.status.address
+                                                      : qsTr("Connected, no IP address")
             forgettable: true
             onForgetClicked: SystemHelper.run("wifi.forget", { ssid: page.status.ssid })
         }

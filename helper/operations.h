@@ -15,6 +15,7 @@ struct Context
     QString wpaConf = QStringLiteral("/etc/wpa_supplicant.conf");
     QString wifiInterface;           // "" when there is no wlan(4) interface
     bool wifiUp = false;
+    QString wifiAddress;             // its IPv4 address, "" when it has none
 };
 
 // One program to run, by absolute path, with checked arguments.
