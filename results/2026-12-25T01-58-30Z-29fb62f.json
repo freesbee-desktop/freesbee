@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 458.0,
+  "commit": "29fb62fc7bcea47e78fb238aab638b80e4eb663b",
+  "date": "2026-12-25T01:58:30Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 145776,
+    "resident": 145844
+  },
+  "objects": {
+    "items": 1423,
+    "qobjects": 3525
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 1233,
+    "freesbee-shell": 1008,
+    "libFreesbeeUI.so": 207,
+    "libMahina.so": 32478
+  },
+  "startup_ms": {
+    "app": 1.16,
+    "engine": 9.17,
+    "first_frame": 144.47,
+    "qml": 130.59
+  },
+  "subject": "fix(session): use a cursor theme (Bibata Modern Classic, 24 px)"
+}
