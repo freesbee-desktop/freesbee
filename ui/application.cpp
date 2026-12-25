@@ -18,9 +18,12 @@ namespace {
 // FREESBEE_SCREENSHOT=<dir>: one second after start, save every visible window
 // to <dir>/<n>-<title>.png and quit. For docs, CI and reviewing changes.
 // Pair it with QT_QPA_PLATFORM=offscreen to render without a display.
+// FREESBEE_SCREENSHOT_DELAY=<ms> waits longer, for pages that load data.
 void scheduleScreenshots(const QString &dir)
 {
-    QTimer::singleShot(1000, qGuiApp, [dir] {
+    bool ok = false;
+    const int delay = qEnvironmentVariableIntValue("FREESBEE_SCREENSHOT_DELAY", &ok);
+    QTimer::singleShot(ok && delay > 0 ? delay : 1000, qGuiApp, [dir] {
         QDir().mkpath(dir);
         int n = 0;
         for (QWindow *window : QGuiApplication::topLevelWindows()) {

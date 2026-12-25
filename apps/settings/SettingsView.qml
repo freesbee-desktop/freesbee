@@ -14,6 +14,8 @@ Item {
     // The sections, in sidebar order. keywords help search find options that
     // are not in the section's name.
     readonly property var sections: [
+        { id: "wifi", label: qsTr("Wi-Fi"), glyph: Icons.wifiHigh,
+          keywords: qsTr("wireless network internet wlan join password hotspot") },
         { id: "appearance", label: qsTr("Appearance"), glyph: Icons.circleHalf,
           keywords: qsTr("dark light mode theme color accent") },
         { id: "wallpaper", label: qsTr("Wallpaper"), glyph: Icons.image,
@@ -31,7 +33,7 @@ Item {
         { id: "datetime", label: qsTr("Date & Time"), glyph: Icons.clock,
           keywords: qsTr("time zone clock ntp automatic date city") },
         { id: "about", label: qsTr("About"), glyph: Icons.info,
-          keywords: qsTr("version freebsd computer name processor memory graphics storage disk") }
+          keywords: qsTr("version freebsd computer name rename host processor memory graphics storage disk") }
     ]
 
     property string current: SettingsSystem.startPage || "appearance"
@@ -173,6 +175,7 @@ Item {
     Component { id: keyboardPage; KeyboardPage {} }
     Component { id: mousePage; PointerPage {} }
     Component { id: appsPage; DefaultAppsPage {} }
+    Component { id: wifiPage; WifiPage {} }
     Component { id: dateTimePage; DateTimePage {} }
     Component { id: aboutPage; AboutPage {} }
 
@@ -181,6 +184,6 @@ Item {
         anchors { left: sidebar.right; right: parent.right; top: parent.top; bottom: parent.bottom }
         sourceComponent: ({ appearance: appearancePage, wallpaper: wallpaperPage,
                             desktop: desktopPage, displays: displaysPage, keyboard: keyboardPage,
-                            mouse: mousePage, apps: appsPage, datetime: dateTimePage, about: aboutPage })[root.currentSection.id]
+                            mouse: mousePage, apps: appsPage, datetime: dateTimePage, wifi: wifiPage, about: aboutPage })[root.currentSection.id]
     }
 }

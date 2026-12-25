@@ -18,7 +18,7 @@ class SettingsSystem : public QObject
     Q_PROPERTY(QString startPage READ startPage CONSTANT)
 
     // About.
-    Q_PROPERTY(QString hostName READ hostName CONSTANT)
+    Q_PROPERTY(QString hostName READ hostName NOTIFY hostNameChanged)
     Q_PROPERTY(QString osName READ osName CONSTANT)        // "FreeBSD 15.2-RELEASE-p1"
     Q_PROPERTY(QString kernel READ kernel CONSTANT)
     Q_PROPERTY(QString processor READ processor CONSTANT)  // model and cores
@@ -61,6 +61,11 @@ public:
     Q_INVOKABLE bool open(const QString &path) const;
     // "~/Desktop" for paths in home.
     Q_INVOKABLE QString displayPath(const QString &path) const;
+    // After the computer was renamed.
+    Q_INVOKABLE void refreshHostName() { emit hostNameChanged(); }
+
+signals:
+    void hostNameChanged();
 
 private:
     QString m_startPage;

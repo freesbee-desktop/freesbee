@@ -39,6 +39,11 @@ int main(int argc, char *argv[])
     if (parser.isSet(group))
         options.group = parser.value(group);
     options.dryRun = parser.isSet(dryRun);
+    if (options.dryRun) {
+        options.wpaConf = qEnvironmentVariable("FREESBEE_HELPER_WPA_CONF");
+        options.wifiInterface = qEnvironmentVariable("FREESBEE_HELPER_WIFI_INTERFACE");
+        options.fakeRoot = qEnvironmentVariable("FREESBEE_HELPER_FAKE_ROOT");
+    }
     options.pamService = qEnvironmentVariable("FREESBEE_HELPER_PAM_SERVICE", options.pamService);
 
     if (!options.dryRun && geteuid() != 0) {

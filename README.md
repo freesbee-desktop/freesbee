@@ -159,9 +159,14 @@ cmake --build build
 sudo cmake --install build
 ```
 
-System settings (time zone, automatic time) go through `freesbee-helperd`, a
-small root service with a fixed list of operations; it asks for your password
-(through PAM) and lets in members of `wheel`. Turn it on once, as root:
+System settings (Wi-Fi, time zone, automatic time, computer name) go through
+`freesbee-helperd`, a small root service with a fixed list of operations; it
+lets in members of `wheel` and asks for your password (through PAM) before
+changing the system. Wi-Fi networks are saved in `/etc/wpa_supplicant.conf`
+(the key derived from the password, not the password; the first original is
+kept as `wpa_supplicant.conf.freesbee-backup`), so the Wi-Fi interface must be
+set up as the FreeBSD installer does (`wlans_<card>="wlan0"`,
+`ifconfig_wlan0="WPA DHCP"`). Turn the helper on once, as root:
 
 ```sh
 sysrc freesbee_helperd_enable=YES   # freesbee_helperd_group=<group> for another group
@@ -214,12 +219,13 @@ shows at 10% and another at 5%.
 **Settings:** freesbee keeps its own settings in `~/.config/freesbee/settings.ini`
 (FreesbeeUI's `FreesbeeSettings`, `ui/settings/`), which the shell and every
 freesbee app read and follow as it changes. **Settings** (`freesbee-settings
-[appearance|wallpaper|desktop|displays|keyboard|mouse|apps|datetime|about]`) edits it: light
+[wifi|appearance|wallpaper|desktop|displays|keyboard|mouse|apps|datetime|about]`) edits it: light
 or dark mode, the wallpaper (freesbee's own or any picture; right-click the
 desktop → Change Wallpaper…), Home and Trash on the desktop, displays, keyboard layouts
 (and the shortcut that switches them), Caps Lock and key repeat, mouse and
 touchpad (speed, natural scrolling, tap to click, secondary click), default
-apps, the time zone and automatic time (Date & Time), and an About page with the computer's processor, memory, graphics, storage and
+apps, Wi-Fi (join, forget, turn off), the time zone and automatic time (Date &
+Time), and an About page (where the computer can be renamed) with the computer's processor, memory, graphics, storage and
 FreeBSD version. Changes apply at once; there is no Apply button.
 
 Displays (resolution, refresh rate, scale, rotation, turning a screen off,

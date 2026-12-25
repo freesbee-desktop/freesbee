@@ -29,6 +29,10 @@ qt_add_qml_module(FreesbeeSettingsApp
         DateTimePage.qml
         ZonePicker.qml
         AuthSheet.qml
+        WifiPage.qml
+        NetworkRow.qml
+        JoinSheet.qml
+        RenameSheet.qml
     SOURCES
         system.h
         system.cpp

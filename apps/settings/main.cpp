@@ -4,7 +4,7 @@
 #include <freesbee/application.h>
 
 // freesbee-settings [page]: Settings, at the page given (appearance,
-// wallpaper, desktop, displays, keyboard, mouse, apps, datetime, about), so other parts of
+// wallpaper, desktop, displays, keyboard, mouse, apps, datetime, about, wifi), so other parts of
 // freesbee can open the right one ("Change Wallpaper…" on the desktop).
 int main(int argc, char *argv[])
 {

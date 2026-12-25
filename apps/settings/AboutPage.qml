@@ -2,10 +2,24 @@ import QtQuick
 import Freesbee.UI
 import Freesbee.Settings
 
-// About: this computer and the software on it. Read-only for now; renaming
-// the computer needs the privileged helper (notes: settings).
+// About: this computer and the software on it. The computer can be renamed,
+// through the system helper (it asks for the password).
 SettingsPage {
+    id: page
+
     title: qsTr("About")
+
+    property string error: ""
+
+    Connections {
+        target: SystemHelper
+        function onFinished(op, ok, error) {
+            if (op !== "hostname.set")
+                return
+            page.error = ok || error === qsTr("Cancelled.") ? "" : error
+            SettingsSystem.refreshHostName()
+        }
+    }
 
     Column {
         width: parent.width
@@ -71,10 +85,24 @@ SettingsPage {
     SettingsGroup {
         heading: qsTr("Software")
 
-        SettingRow { label: qsTr("Computer name"); value: SettingsSystem.hostName }
+        SettingRow {
+            label: qsTr("Computer name")
+            description: page.error !== "" ? page.error : SettingsSystem.hostName
+
+            Button {
+                text: qsTr("Rename…")
+                variant: Button.Variant.Outlined
+                size: Button.Size.Sm
+                enabled: SystemHelper.available && !SystemHelper.busy
+                onClicked: renameSheet.open()
+            }
+        }
         SettingRow { label: qsTr("System"); value: SettingsSystem.osName }
         SettingRow { label: qsTr("Kernel"); value: SettingsSystem.kernel }
         SettingRow { label: qsTr("Freesbee"); value: SettingsSystem.freesbeeVersion }
         SettingRow { label: qsTr("Qt"); value: SettingsSystem.qtVersion }
     }
+
+    RenameSheet { id: renameSheet }
+    AuthSheet {}
 }

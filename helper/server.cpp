@@ -6,6 +6,7 @@
 #include <QFile>
 #include <QJsonDocument>
 #include <QLocalSocket>
+#include <QNetworkInterface>
 #include <QMetaObject>
 #include <QProcess>
 #include <QThread>
@@ -231,11 +232,6 @@ void Connection::handle(const QByteArray &line)
         replyError(id, QStringLiteral("unknown operation"));
         return;
     }
-    if (!m_authorizedUntil.isValid() || QDateTime::currentDateTimeUtc() >= m_authorizedUntil) {
-        reply({{QStringLiteral("id"), id}, {QStringLiteral("ok"), false},
-               {QStringLiteral("error"), QStringLiteral("not authorized")}, {QStringLiteral("auth"), true}});
-        return;
-    }
     run(id, op, args);
 }
 
@@ -283,48 +279,116 @@ void Connection::authenticate(const QJsonValue &id, const QString &password)
     thread->start();
 }
 
+Context Connection::context() const
+{
+    Context context;
+    if (m_options.dryRun && !m_options.wpaConf.isEmpty())
+        context.wpaConf = m_options.wpaConf;
+    if (m_options.dryRun && !m_options.wifiInterface.isEmpty()) {
+        context.wifiInterface = m_options.wifiInterface;
+        context.wifiUp = true;
+        return context;
+    }
+    // The first wlan(4) interface.
+    const QList<QNetworkInterface> interfaces = QNetworkInterface::allInterfaces();
+    for (const QNetworkInterface &interface : interfaces) {
+        if (interface.name().startsWith(QLatin1String("wlan"))) {
+            context.wifiInterface = interface.name();
+            context.wifiUp = interface.flags().testFlag(QNetworkInterface::IsUp);
+            break;
+        }
+    }
+    return context;
+}
+
 void Connection::run(const QJsonValue &id, const QString &op, const QJsonObject &args)
 {
-    const Plan p = plan(op, args);
+    Plan p = plan(op, args, context());
+    // Quiet for the reads the Wi-Fi page repeats every few seconds.
+    const bool quiet = !p.apply && p.needsAuth == false && op != QLatin1String("wifi.power");
     if (!p.error.isEmpty()) {
         log(LOG_WARNING, QStringLiteral("%1: %2 %3 refused: %4").arg(m_user, op, describe(args), p.error));
         replyError(id, p.error);
         return;
     }
+    if (p.needsAuth && (!m_authorizedUntil.isValid() || QDateTime::currentDateTimeUtc() >= m_authorizedUntil)) {
+        reply({{QStringLiteral("id"), id}, {QStringLiteral("ok"), false},
+               {QStringLiteral("error"), QStringLiteral("not authorized")}, {QStringLiteral("auth"), true}});
+        return;
+    }
+    if (p.apply) {
+        const QString error = p.apply();
+        if (!error.isEmpty()) {
+            log(LOG_WARNING, QStringLiteral("%1: %2 %3 failed: %4").arg(m_user, op, describe(args), error));
+            replyError(id, error);
+            return;
+        }
+    }
     m_id = id;
     m_op = op;
     m_args = describe(args);
+    m_quiet = quiet;
     m_commands = p.commands;
+    m_outputs.clear();
+    m_result = p.result;
     m_busy = true;
     runCommand();
 }
 
-void Connection::runCommand()
+void Connection::finish(bool ok, const QString &error)
 {
-    auto finish = [this](bool ok, const QString &error) {
+    if (!m_quiet || !ok) {
         log(ok ? LOG_NOTICE : LOG_WARNING,
             QStringLiteral("%1: %2 %3 %4").arg(m_user, m_op, m_args, ok ? QStringLiteral("done") : QStringLiteral("failed: ") + error));
-        if (ok)
-            reply({{QStringLiteral("id"), m_id}, {QStringLiteral("ok"), true}});
-        else
-            replyError(m_id, error);
-        m_busy = false;
-        m_commands.clear();
-        next();
-    };
+    }
+    if (ok) {
+        QJsonObject message = m_result ? m_result(m_outputs) : QJsonObject();
+        message.insert(QStringLiteral("id"), m_id);
+        message.insert(QStringLiteral("ok"), true);
+        reply(message);
+    } else {
+        replyError(m_id, error);
+    }
+    m_busy = false;
+    m_commands.clear();
+    m_outputs.clear();
+    m_result = nullptr;
+    next();
+}
 
+void Connection::runCommand()
+{
     if (m_commands.isEmpty()) {
         finish(true, {});
         return;
     }
-    const QStringList command = m_commands.takeFirst();
+    const Command command = m_commands.takeFirst();
+    start(command, command.argv);
+}
 
+void Connection::start(const Command &command, const QStringList &argv)
+{
     if (m_options.dryRun) {
-        log(LOG_INFO, QStringLiteral("%1: would run %2").arg(m_user, command.join(u' ')));
+        if (!m_options.fakeRoot.isEmpty()) {
+            // Tests: the program of that name under the fake root.
+            Command fake = command;
+            QStringList fakeArgv = argv;
+            fakeArgv[0] = m_options.fakeRoot + argv[0];
+            if (!fake.fallback.isEmpty())
+                fake.fallback[0] = m_options.fakeRoot + fake.fallback[0];
+            launch(fake, fakeArgv);
+            return;
+        }
+        log(LOG_INFO, QStringLiteral("%1: would run %2").arg(m_user, argv.join(u' ')));
+        m_outputs.append(QString());
         QMetaObject::invokeMethod(this, &Connection::runCommand, Qt::QueuedConnection);
         return;
     }
+    launch(command, argv);
+}
 
+void Connection::launch(const Command &command, const QStringList &argv)
+{
     auto *process = new QProcess(this);
     m_process = process;
     QProcessEnvironment environment;
@@ -333,32 +397,49 @@ void Connection::runCommand()
     process->setProcessEnvironment(environment);
     process->setWorkingDirectory(QStringLiteral("/"));
     process->setStandardInputFile(QProcess::nullDevice());
-    process->setProcessChannelMode(QProcess::MergedChannels);
 
     auto *timeout = new QTimer(process);
     timeout->setSingleShot(true);
     connect(timeout, &QTimer::timeout, process, &QProcess::kill);
     timeout->start(commandTimeoutMs);
 
-    connect(process, &QProcess::finished, this, [this, process, command, finish](int code, QProcess::ExitStatus status) {
-        const QString output = QString::fromLocal8Bit(process->readAll()).trimmed();
-        process->deleteLater();
-        if (status != QProcess::NormalExit || code != 0) {
-            QString why = output.section(u'\n', -3).left(500);
-            if (why.isEmpty())
-                why = QStringLiteral("%1 failed").arg(command.first());
-            finish(false, why);
+    // Failed: the fallback when there is one, else go on (mayFail) or stop.
+    auto failed = [this, command, argv](const QString &why) {
+        if (!command.fallback.isEmpty() && argv != command.fallback) {
+            launch(command, command.fallback);
             return;
         }
+        if (command.mayFail) {
+            m_outputs.append(QString());
+            runCommand();
+            return;
+        }
+        finish(false, why);
+    };
+
+    connect(process, &QProcess::finished, this, [this, process, argv, failed](int code, QProcess::ExitStatus status) {
+        const QString output = QString::fromLocal8Bit(process->readAllStandardOutput());
+        const QString errors = QString::fromLocal8Bit(process->readAllStandardError()).trimmed();
+        process->deleteLater();
+        // wpa_cli answers "FAIL…" with a zero status.
+        const bool refused = argv.first().endsWith(QLatin1String("/wpa_cli")) && output.startsWith(QLatin1String("FAIL"));
+        if (status != QProcess::NormalExit || code != 0 || refused) {
+            QString why = (errors.isEmpty() ? output.trimmed() : errors).section(u'\n', -3).left(500);
+            if (why.isEmpty())
+                why = QStringLiteral("%1 failed").arg(argv.first());
+            failed(why);
+            return;
+        }
+        m_outputs.append(output);
         runCommand();
     });
-    connect(process, &QProcess::errorOccurred, this, [process, command, finish](QProcess::ProcessError error) {
+    connect(process, &QProcess::errorOccurred, this, [process, argv, failed](QProcess::ProcessError error) {
         if (error == QProcess::FailedToStart) {
             process->deleteLater();
-            finish(false, QStringLiteral("%1 could not be started").arg(command.first()));
+            failed(QStringLiteral("%1 could not be started").arg(argv.first()));
         }
     });
-    process->start(command.first(), command.mid(1));
+    process->start(argv.first(), argv.mid(1));
 }
 
 // ------------------------------------------------------------ Server

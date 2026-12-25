@@ -18,6 +18,14 @@ SystemHelper::SystemHelper(QObject *parent)
     probe();
 }
 
+SystemHelper::~SystemHelper()
+{
+    // Closing the socket emits disconnected: not to handlers of a helper
+    // that is going away.
+    disconnect(&m_socket, nullptr, this, nullptr);
+    m_socket.abort();
+}
+
 void SystemHelper::probe()
 {
     // Only whether the socket is there: connecting is left for the first
@@ -40,11 +48,21 @@ bool SystemHelper::ensureConnected()
     return true;
 }
 
+void SystemHelper::query(const QString &op, const QVariantMap &args)
+{
+    const Request request{m_nextId++, op, QJsonObject::fromVariantMap(args), true};
+    if (!ensureConnected()) {
+        emit finished(op, false, tr("The system helper is not running."), {});
+        return;
+    }
+    send(request);
+}
+
 void SystemHelper::run(const QString &op, const QVariantMap &args)
 {
-    const Request request{m_nextId++, op, QJsonObject::fromVariantMap(args)};
+    const Request request{m_nextId++, op, QJsonObject::fromVariantMap(args), false};
     if (!ensureConnected()) {
-        emit finished(op, false, tr("The system helper is not running."));
+        emit finished(op, false, tr("The system helper is not running."), {});
         return;
     }
     send(request);
@@ -57,7 +75,7 @@ void SystemHelper::send(const Request &request)
                               {QStringLiteral("args"), request.args}};
     m_socket.write(QJsonDocument(message).toJson(QJsonDocument::Compact) + '\n');
     m_socket.flush();
-    setBusy(true);
+    updateBusy();
 }
 
 void SystemHelper::authenticate(const QString &password)
@@ -80,7 +98,7 @@ void SystemHelper::cancelAuth()
 {
     const QList<Request> dropped = std::exchange(m_waitingAuth, {});
     for (const Request &request : dropped)
-        emit finished(request.op, false, tr("Cancelled."));
+        emit finished(request.op, false, tr("Cancelled."), {});
 }
 
 void SystemHelper::readReplies()
@@ -123,12 +141,16 @@ void SystemHelper::handle(const QJsonObject &reply)
                 if (m_waitingAuth.size() == 1)
                     notify = [this] { emit authNeeded(); };
             } else {
-                notify = [this, op = request.op, ok, error] { emit finished(op, ok, error); };
+                QVariantMap data = reply.toVariantMap();
+                data.remove(QStringLiteral("id"));
+                data.remove(QStringLiteral("ok"));
+                data.remove(QStringLiteral("error"));
+                notify = [this, op = request.op, ok, error, data] { emit finished(op, ok, error, data); };
             }
             break;
         }
     }
-    setBusy(!m_sent.isEmpty() || m_authId != 0);
+    updateBusy();
     if (notify)
         notify();
 }
@@ -140,7 +162,15 @@ void SystemHelper::dropAll(const QString &error)
     dropped += std::exchange(m_waitingAuth, {});
     setBusy(false);
     for (const Request &request : std::as_const(dropped))
-        emit finished(request.op, false, error);
+        emit finished(request.op, false, error, {});
+}
+
+void SystemHelper::updateBusy()
+{
+    bool busy = m_authId != 0;
+    for (const Request &request : std::as_const(m_sent))
+        busy = busy || !request.quiet;
+    setBusy(busy);
 }
 
 void SystemHelper::setBusy(bool busy)

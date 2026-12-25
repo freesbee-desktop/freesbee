@@ -14,7 +14,8 @@
 // authorization lasts for that connection (15 minutes).
 //
 //   SystemHelper.run("timezone.set", { zone: "Europe/Lisbon" })
-//   → finished("timezone.set", ok, error)
+//   → finished("timezone.set", ok, error, data)
+// `data` is the reply's own fields (wifi.status: ssid, name, saved…).
 class SystemHelper : public QObject
 {
     Q_OBJECT
@@ -28,11 +29,14 @@ class SystemHelper : public QObject
 
 public:
     explicit SystemHelper(QObject *parent = nullptr);
+    ~SystemHelper() override;
 
     bool available() const { return m_available; }
     bool busy() const { return m_busy; }
 
     Q_INVOKABLE void run(const QString &op, const QVariantMap &args = {});
+    // The same, for reads a page repeats (wifi.status): not counted in busy.
+    Q_INVOKABLE void query(const QString &op, const QVariantMap &args = {});
     Q_INVOKABLE void authenticate(const QString &password);
     Q_INVOKABLE void cancelAuth();
     // Checks whether the helper is there again.
@@ -45,13 +49,14 @@ signals:
     void authNeeded();
     // The password was wrong (or the helper asks to wait): why, for the sheet.
     void authFailed(const QString &error);
-    void finished(const QString &op, bool ok, const QString &error);
+    void finished(const QString &op, bool ok, const QString &error, const QVariantMap &data);
 
 private:
     struct Request {
         int id;
         QString op;
         QJsonObject args;
+        bool quiet = false;
     };
 
     bool ensureConnected();
@@ -59,6 +64,7 @@ private:
     void readReplies();
     void handle(const QJsonObject &reply);
     void setBusy(bool busy);
+    void updateBusy();
     void setAvailable(bool available);
     void dropAll(const QString &error);
 

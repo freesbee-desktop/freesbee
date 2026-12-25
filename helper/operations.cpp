@@ -1,9 +1,14 @@
 #include "operations.h"
 
+#include "wificonf.h"
+
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
+#include <QJsonArray>
 #include <QJsonValue>
 #include <QRegularExpression>
+#include <QSaveFile>
 
 namespace Freesbee::Helper {
 
@@ -13,11 +18,25 @@ const QString tzsetup = QStringLiteral("/usr/sbin/tzsetup");
 const QString sysrc = QStringLiteral("/usr/sbin/sysrc");
 const QString service = QStringLiteral("/usr/sbin/service");
 const QString hostname = QStringLiteral("/bin/hostname");
+const QString wpaCli = QStringLiteral("/usr/sbin/wpa_cli");
+const QString ifconfig = QStringLiteral("/sbin/ifconfig");
 
 Plan fail(const QString &error)
 {
-    return Plan{error, {}};
+    Plan p;
+    p.error = error;
+    return p;
 }
+
+Plan run(QList<Command> commands, bool needsAuth = true)
+{
+    Plan p;
+    p.commands = std::move(commands);
+    p.needsAuth = needsAuth;
+    return p;
+}
+
+// ---------------------------------------------------------------- System
 
 Plan timezoneSet(const QJsonObject &args)
 {
@@ -26,7 +45,7 @@ Plan timezoneSet(const QJsonObject &args)
         return fail(QStringLiteral("unknown time zone"));
     // With a zone name tzsetup asks nothing: it copies the zone file to
     // /etc/localtime and records the name in /var/db/zoneinfo.
-    return Plan{{}, {{tzsetup, zone}}};
+    return run({{{tzsetup, zone}}});
 }
 
 Plan ntpSet(const QJsonObject &args)
@@ -35,15 +54,15 @@ Plan ntpSet(const QJsonObject &args)
     if (!enabled.isBool())
         return fail(QStringLiteral("enabled must be true or false"));
     if (enabled.toBool()) {
-        return Plan{{}, {
-            {sysrc, QStringLiteral("ntpd_enable=YES"), QStringLiteral("ntpd_sync_on_start=YES")},
-            {service, QStringLiteral("ntpd"), QStringLiteral("restart")},
-        }};
+        return run({
+            {{sysrc, QStringLiteral("ntpd_enable=YES"), QStringLiteral("ntpd_sync_on_start=YES")}},
+            {{service, QStringLiteral("ntpd"), QStringLiteral("restart")}},
+        });
     }
-    return Plan{{}, {
-        {sysrc, QStringLiteral("ntpd_enable=NO")},
-        {service, QStringLiteral("ntpd"), QStringLiteral("onestop")},
-    }};
+    return run({
+        {{sysrc, QStringLiteral("ntpd_enable=NO")}},
+        {{service, QStringLiteral("ntpd"), QStringLiteral("onestop")}},
+    });
 }
 
 Plan hostnameSet(const QJsonObject &args)
@@ -51,11 +70,151 @@ Plan hostnameSet(const QJsonObject &args)
     const QString name = args.value(QStringLiteral("name")).toString();
     if (!validHostName(name))
         return fail(QStringLiteral("not a valid computer name"));
-    return Plan{{}, {
-        {sysrc, QStringLiteral("hostname=") + name},
-        {hostname, name},
-    }};
+    return run({
+        {{sysrc, QStringLiteral("hostname=") + name}},
+        {{hostname, name}},
+    });
 }
+
+// ---------------------------------------------------------------- Wi-Fi
+//
+// Reading and choosing networks needs no password, as on macOS: the helper
+// only lets in its group anyway. Networks are saved in wpa_supplicant.conf,
+// which wpa_supplicant reads again on `wpa_cli reconfigure`.
+
+QByteArray readFile(const QString &path)
+{
+    QFile file(path);
+    return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
+}
+
+QJsonArray savedList(const QString &conf)
+{
+    QJsonArray saved;
+    const QList<QByteArray> names = Wifi::savedNetworks(readFile(conf));
+    for (const QByteArray &ssid : names) {
+        saved.append(QJsonObject{{QStringLiteral("ssid"), QString::fromLatin1(ssid.toHex())},
+                                 {QStringLiteral("name"), Wifi::displayName(ssid)}});
+    }
+    return saved;
+}
+
+// wpa_cli talks to wpa_supplicant; when it is not running (no control
+// socket), its rc.d script starts it again for the interface.
+Command reconfigure(const QString &interface)
+{
+    return {{wpaCli, QStringLiteral("-i"), interface, QStringLiteral("reconfigure")}, false,
+            {service, QStringLiteral("wpa_supplicant"), QStringLiteral("restart"), interface}};
+}
+
+Plan wifiStatus(const Context &context)
+{
+    if (context.wifiInterface.isEmpty()) {
+        Plan p = run({}, false);
+        p.result = [](const QStringList &) { return QJsonObject{{QStringLiteral("interface"), QString()}}; };
+        return p;
+    }
+    Plan p = run({{{wpaCli, QStringLiteral("-i"), context.wifiInterface, QStringLiteral("status")}, true}}, false);
+    p.result = [context](const QStringList &outputs) {
+        QJsonObject status = Wifi::parseStatus(outputs.value(0));
+        status.insert(QStringLiteral("interface"), context.wifiInterface);
+        status.insert(QStringLiteral("enabled"), context.wifiUp);
+        status.insert(QStringLiteral("saved"), savedList(context.wpaConf));
+        return status;
+    };
+    return p;
+}
+
+Plan wifiScan(const Context &context)
+{
+    if (context.wifiInterface.isEmpty())
+        return fail(QStringLiteral("no Wi-Fi device"));
+    // "FAIL-BUSY" while a scan is already going on is fine.
+    return run({{{wpaCli, QStringLiteral("-i"), context.wifiInterface, QStringLiteral("scan")}, true}}, false);
+}
+
+Plan wifiNetworks(const Context &context)
+{
+    if (context.wifiInterface.isEmpty())
+        return fail(QStringLiteral("no Wi-Fi device"));
+    Plan p = run({{{wpaCli, QStringLiteral("-i"), context.wifiInterface, QStringLiteral("scan_results")}, true}},
+                 false);
+    p.result = [](const QStringList &outputs) {
+        return QJsonObject{{QStringLiteral("networks"), Wifi::parseScanResults(outputs.value(0))}};
+    };
+    return p;
+}
+
+Plan wifiPower(const QJsonObject &args, const Context &context)
+{
+    const QJsonValue enabled = args.value(QStringLiteral("enabled"));
+    if (!enabled.isBool())
+        return fail(QStringLiteral("enabled must be true or false"));
+    if (context.wifiInterface.isEmpty())
+        return fail(QStringLiteral("no Wi-Fi device"));
+    return run({{{ifconfig, context.wifiInterface,
+                  enabled.toBool() ? QStringLiteral("up") : QStringLiteral("down")}}}, false);
+}
+
+// The network name, sent as hex (names are bytes).
+QByteArray ssidArg(const QJsonObject &args)
+{
+    const QString hex = args.value(QStringLiteral("ssid")).toString();
+    static const QRegularExpression shape(QStringLiteral("^([0-9a-fA-F]{2}){1,32}$"));
+    if (!shape.match(hex).hasMatch())
+        return {};
+    return QByteArray::fromHex(hex.toLatin1());
+}
+
+Plan wifiJoin(const QJsonObject &args, const Context &context)
+{
+    if (context.wifiInterface.isEmpty())
+        return fail(QStringLiteral("no Wi-Fi device"));
+    const QByteArray ssid = ssidArg(args);
+    if (!Wifi::validSsid(ssid))
+        return fail(QStringLiteral("not a valid network name"));
+    const bool open = args.value(QStringLiteral("open")).toBool();
+    const QString password = args.value(QStringLiteral("password")).toString();
+    QByteArray psk;
+    if (!open && !password.isEmpty()) {
+        if (!Wifi::validPassphrase(password))
+            return fail(QStringLiteral("the password must have 8 to 63 characters"));
+        psk = Wifi::pskHex(password, ssid);
+    }
+    if (!open && psk.isEmpty() && !Wifi::savedNetworks(readFile(context.wpaConf)).contains(ssid))
+        return fail(QStringLiteral("this network needs a password"));
+
+    Plan p = run({
+        {{ifconfig, context.wifiInterface, QStringLiteral("up")}, true},
+        reconfigure(context.wifiInterface),
+    }, false);
+    const QString conf = context.wpaConf;
+    p.apply = [conf, ssid, psk, open] {
+        return replaceFile(conf, Wifi::withNetwork(readFile(conf), ssid, psk, open));
+    };
+    return p;
+}
+
+Plan wifiForget(const QJsonObject &args, const Context &context)
+{
+    if (context.wifiInterface.isEmpty())
+        return fail(QStringLiteral("no Wi-Fi device"));
+    const QByteArray ssid = ssidArg(args);
+    if (!Wifi::validSsid(ssid))
+        return fail(QStringLiteral("not a valid network name"));
+    const QString conf = context.wpaConf;
+    if (!Wifi::savedNetworks(readFile(conf)).contains(ssid))
+        return fail(QStringLiteral("this network is not saved"));
+    Plan p = run({reconfigure(context.wifiInterface)}, false);
+    p.apply = [conf, ssid] { return replaceFile(conf, Wifi::withoutNetwork(readFile(conf), ssid)); };
+    return p;
+}
+
+const QStringList operations = {
+    QStringLiteral("timezone.set"), QStringLiteral("ntp.set"), QStringLiteral("hostname.set"),
+    QStringLiteral("wifi.status"), QStringLiteral("wifi.scan"), QStringLiteral("wifi.networks"),
+    QStringLiteral("wifi.power"), QStringLiteral("wifi.join"), QStringLiteral("wifi.forget"),
+};
 
 } // namespace
 
@@ -86,13 +245,29 @@ bool validHostName(const QString &name)
     return true;
 }
 
-bool known(const QString &op)
+QString replaceFile(const QString &path, const QByteArray &contents)
 {
-    return op == QLatin1String("timezone.set") || op == QLatin1String("ntp.set")
-        || op == QLatin1String("hostname.set");
+    const QString backup = path + QStringLiteral(".freesbee-backup");
+    if (QFileInfo::exists(path) && !QFileInfo::exists(backup)) {
+        if (!QFile::copy(path, backup))
+            return QStringLiteral("could not keep a copy of %1").arg(path);
+        QFile::setPermissions(backup, QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+    }
+    QSaveFile file(path);
+    if (!file.open(QIODevice::WriteOnly) || file.write(contents) != contents.size())
+        return QStringLiteral("could not write %1").arg(path);
+    file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+    if (!file.commit())
+        return QStringLiteral("could not write %1").arg(path);
+    return {};
 }
 
-Plan plan(const QString &op, const QJsonObject &args)
+bool known(const QString &op)
+{
+    return operations.contains(op);
+}
+
+Plan plan(const QString &op, const QJsonObject &args, const Context &context)
 {
     if (op == QLatin1String("timezone.set"))
         return timezoneSet(args);
@@ -100,6 +275,18 @@ Plan plan(const QString &op, const QJsonObject &args)
         return ntpSet(args);
     if (op == QLatin1String("hostname.set"))
         return hostnameSet(args);
+    if (op == QLatin1String("wifi.status"))
+        return wifiStatus(context);
+    if (op == QLatin1String("wifi.scan"))
+        return wifiScan(context);
+    if (op == QLatin1String("wifi.networks"))
+        return wifiNetworks(context);
+    if (op == QLatin1String("wifi.power"))
+        return wifiPower(args, context);
+    if (op == QLatin1String("wifi.join"))
+        return wifiJoin(args, context);
+    if (op == QLatin1String("wifi.forget"))
+        return wifiForget(args, context);
     return fail(QStringLiteral("unknown operation"));
 }
 

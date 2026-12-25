@@ -8,6 +8,8 @@
 #include <QQueue>
 #include <QStringList>
 
+#include "operations.h"
+
 class QLocalSocket;
 class QProcess;
 
@@ -19,6 +21,12 @@ struct Options
     QString group = QStringLiteral("wheel");     // who may connect (and root)
     QString pamService = QStringLiteral("freesbee-helper");
     bool dryRun = false;                         // run nothing, log instead
+    // Dry run only, for tests: the wpa_supplicant.conf to edit, the Wi-Fi
+    // interface to report, and a folder whose usr/sbin/wpa_cli (and so on)
+    // are run instead of the real programs.
+    QString wpaConf;
+    QString wifiInterface;
+    QString fakeRoot;
 };
 
 // One client: who it is, whether it typed its password, and its requests,
@@ -38,8 +46,12 @@ private:
     void reply(const QJsonObject &message);
     void replyError(const QJsonValue &id, const QString &error);
     void authenticate(const QJsonValue &id, const QString &password);
+    Context context() const;
     void run(const QJsonValue &id, const QString &op, const QJsonObject &args);
     void runCommand();
+    void start(const Command &command, const QStringList &argv);
+    void launch(const Command &command, const QStringList &argv);
+    void finish(bool ok, const QString &error);
 
     QLocalSocket *m_socket;
     uid_t m_uid;
@@ -58,7 +70,10 @@ private:
     QJsonValue m_id;
     QString m_op;
     QString m_args;                 // for the log
-    QList<QStringList> m_commands;
+    bool m_quiet = false;
+    QList<Command> m_commands;
+    QStringList m_outputs;
+    std::function<QJsonObject(const QStringList &)> m_result;
     QPointer<QProcess> m_process;
 };
 
