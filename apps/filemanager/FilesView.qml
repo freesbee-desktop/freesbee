@@ -318,17 +318,8 @@ Item {
 
         anchors.fill: folderArea
 
-        // FileManager draws a rounded, bordered box, which a whole window
-        // does not want: flatten it.
-        // TODO: a frameless option in Mahina's FileManager, then drop this.
-        Component.onCompleted: {
-            for (const child of browser.children) {
-                if (child.border !== undefined) {
-                    child.radius = 0
-                    child.border.width = 0
-                }
-            }
-        }
+        // It fills the window: no rounded box.
+        framed: false
         model: folder
         currentPath: Files.startPath
         viewMode: FileManager.ViewMode.Icons
@@ -346,7 +337,6 @@ Item {
         onRenameRequested: (from, to) => folder.rename(from, to)
         onDeleteRequested: names => root.trash(names)
         onContextMenuRequested: (names, x, y) => {
-            const p = browser.mapToItem(root, x, y)
             itemMenu.model = names.length > 0 ? [
                 { label: qsTr("Open"), action: () => root.openNames(names) },
                 null,
@@ -361,7 +351,7 @@ Item {
                 null,
                 { label: qsTr("Open in New Window"), icon: Icons.appWindow, action: () => Files.newWindow(root.path) }
             ]
-            itemMenu.show(p.x, p.y)
+            itemMenu.popup(x, y)
         }
     }
 
@@ -464,7 +454,14 @@ Item {
         }
     }
 
-    PopupMenu { id: itemMenu }
+    // Opened from the file view's contextMenuRequested; each item carries its
+    // action.
+    ContextMenu {
+        id: itemMenu
+        anchor: browser
+        openOnRightClick: false
+        onTriggered: (index, item) => item.action()
+    }
 
     Toaster {
         id: toaster

@@ -11,7 +11,6 @@ qt_add_qml_module(FreesbeeFileManager
     DEPENDENCIES TARGET FreesbeeUI
     QML_FILES
         FilesView.qml
-        PopupMenu.qml
         Main.qml
     SOURCES
         foldermodel.h
