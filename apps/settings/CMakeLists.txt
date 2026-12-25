@@ -22,6 +22,7 @@ qt_add_qml_module(FreesbeeSettingsApp
         AboutPage.qml
         DefaultAppsPage.qml
         KeyboardPage.qml
+        LayoutPicker.qml
         PointerPage.qml
     SOURCES
         system.h

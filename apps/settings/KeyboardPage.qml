@@ -149,6 +149,11 @@ SettingsPage {
         }
     }
 
+    LayoutPicker {
+        id: picker
+        onPicked: (layout, variant) => page.addLayout(layout, variant)
+    }
+
     SettingsGroup {
         heading: qsTr("Input sources")
         note: page.shown.length > 1
@@ -190,17 +195,13 @@ SettingsPage {
         SettingRow {
             label: qsTr("Add a layout")
 
-            ComboBox {
-                id: add
-                width: 260
+            Button {
                 anchors.verticalCenter: parent.verticalCenter
-                placeholder: qsTr("Search layouts…")
-                model: KeyboardLayouts.all.map(l => ({ value: l.id, label: l.name }))
-                onSelectionChanged: (index, item) => {
-                    const l = KeyboardLayouts.all[index]
-                    page.addLayout(l.layout, l.variant)
-                    currentIndex = -1
-                }
+                text: qsTr("Add Layout…")
+                iconName: Icons.plus
+                variant: Button.Variant.Outlined
+                size: Button.Size.Sm
+                onClicked: picker.open()
             }
         }
 

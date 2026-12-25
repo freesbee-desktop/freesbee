@@ -45,9 +45,21 @@ KeyboardLayouts::KeyboardLayouts(QObject *parent)
         }
     }
 
+    // By layout ("Portuguese (Brazil)"), the layout itself before its
+    // variants, then the variants by name.
+    QHash<QString, QString> layoutNames;
+    for (const Item &item : std::as_const(items)) {
+        if (item.variant.isEmpty())
+            layoutNames.insert(item.layout, item.name);
+    }
     QCollator collator;
     collator.setCaseSensitivity(Qt::CaseInsensitive);
     std::sort(items.begin(), items.end(), [&](const Item &a, const Item &b) {
+        const int byLayout = collator.compare(layoutNames.value(a.layout, a.name), layoutNames.value(b.layout, b.name));
+        if (byLayout != 0)
+            return byLayout < 0;
+        if (a.variant.isEmpty() != b.variant.isEmpty())
+            return a.variant.isEmpty();
         return collator.compare(a.name, b.name) < 0;
     });
     for (const Item &item : std::as_const(items)) {
