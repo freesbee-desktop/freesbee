@@ -8,6 +8,7 @@
 #include <freesbee/freesbeesettings.h>
 
 #include "desktopentries.h"
+#include "displays.h"
 #include "labwcconfig.h"
 #include "desktopfolder.h"
 #include "windows.h"
@@ -157,6 +158,13 @@ int main(int argc, char *argv[])
         QObject::connect(Freesbee::Settings::instance(), &Freesbee::Settings::changed, &labwcConfig,
                          qOverload<>(&QTimer::start));
     }
+
+    // Screens: apply the setup saved in Settings → Displays for the screens
+    // connected now, at login and whenever one is plugged in or out.
+    Freesbee::Displays displays;
+    QObject::connect(&displays, &Freesbee::Displays::screensChanged, &displays, [&displays] {
+        displays.restore();
+    });
 
     return app.exec();
 }

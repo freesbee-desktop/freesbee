@@ -71,7 +71,7 @@ target_link_libraries(FreesbeeShell_All INTERFACE FreesbeeShell FreesbeeShellplu
 
 # ---------------------------------------------------------------- freesbee-shell
 qt_add_executable(freesbee-shell main.cpp)
-target_link_libraries(freesbee-shell PRIVATE FreesbeeShell_All FreesbeeLabwcConfig)
+target_link_libraries(freesbee-shell PRIVATE FreesbeeShell_All FreesbeeLabwcConfig FreesbeeDisplays)
 
 if(LayerShellQt_FOUND)
     target_link_libraries(freesbee-shell PRIVATE LayerShellQt::Interface)

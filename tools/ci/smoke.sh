@@ -53,7 +53,7 @@ rm -rf "$folder"
 # Settings, one run per page, on a home of its own (it never writes there
 # unless a setting is changed).
 home=$(mktemp -d)
-for page in appearance wallpaper desktop keyboard mouse apps about; do
+for page in appearance wallpaper desktop displays keyboard mouse apps about; do
     run "settings-$page" env HOME="$home" XDG_CONFIG_HOME="$home/.config" \
         "$build/apps/settings/freesbee-settings" "$page"
 done

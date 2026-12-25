@@ -85,29 +85,6 @@ SettingsPage {
         { value: "caps:none", label: qsTr("Nothing") }
     ]
 
-    // A Dropdown kept in step with a setting (it sets its own index when
-    // clicked, dropping a binding).
-    component ChoiceRow: SettingRow {
-        id: row
-
-        property var choices: []
-        property string current: ""
-        signal chosen(string value)
-
-        readonly property int selectedIndex: choices.findIndex(c => c.value === current)
-        onSelectedIndexChanged: if (dropdown.currentIndex !== selectedIndex) dropdown.currentIndex = selectedIndex
-
-        Dropdown {
-            id: dropdown
-            width: 200
-            anchors.verticalCenter: parent.verticalCenter
-            model: row.choices
-            currentIndex: row.selectedIndex
-            onCurrentIndexChanged: if (currentIndex >= 0 && currentIndex !== row.selectedIndex)
-                                       row.chosen(row.choices[currentIndex].value)
-        }
-    }
-
     // A slider saved when it stops moving, so a drag writes the file once.
     component SliderRow: SettingRow {
         id: row

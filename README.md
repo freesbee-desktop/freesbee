@@ -76,6 +76,7 @@ freesbee/
 │   ├── TopBarPanel.qml       # the top panel bound to ShellState, for TopBar and TopMenus
 │   ├── TopMenus.qml          # overlay window for the top bar's open menu or panel
 │   └── BottomBar.qml         # layer-shell window for the bottom panel
+├── common/displays/          # the screens over wlr-output-management, for Settings and the shell
 ├── apps/calculator/          # freesbee-calculator
 ├── apps/filemanager/         # freesbee-filemanager, shown as Files
 ├── apps/settings/            # freesbee-settings, shown as Settings
@@ -187,13 +188,21 @@ battery, dark mode) and the clock opens a month calendar.
 **Settings:** freesbee keeps its own settings in `~/.config/freesbee/settings.ini`
 (FreesbeeUI's `FreesbeeSettings`, `ui/settings/`), which the shell and every
 freesbee app read and follow as it changes. **Settings** (`freesbee-settings
-[appearance|wallpaper|desktop|keyboard|mouse|apps|about]`) edits it: light
+[appearance|wallpaper|desktop|displays|keyboard|mouse|apps|about]`) edits it: light
 or dark mode, the wallpaper (freesbee's own or any picture; right-click the
-desktop → Change Wallpaper…), Home and Trash on the desktop, keyboard layouts
+desktop → Change Wallpaper…), Home and Trash on the desktop, displays, keyboard layouts
 (and the shortcut that switches them), Caps Lock and key repeat, mouse and
 touchpad (speed, natural scrolling, tap to click, secondary click), default
 apps, and an About page with the computer's processor, memory, graphics, storage and
 FreeBSD version. Changes apply at once; there is no Apply button.
+
+Displays (resolution, refresh rate, scale, rotation, turning a screen off,
+and dragging screens into place) talk to labwc over wlr-output-management.
+A change that could leave a screen unusable asks to be kept and goes back by
+itself after 15 seconds. Kept setups are saved in
+`~/.config/freesbee/displays.json`, one per set of connected screens, and
+the shell applies the right one at login and when a screen is plugged in or
+out, so a laptop gets one setup on its own and another at a desk.
 
 Default apps (web browser, mail, terminal, files, text editor, pictures,
 video, music, PDF) offer the installed apps that open each kind of file and

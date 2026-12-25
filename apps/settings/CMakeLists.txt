@@ -15,6 +15,8 @@ qt_add_qml_module(FreesbeeSettingsApp
         SettingsGroup.qml
         SettingRow.qml
         SettingToggle.qml
+        ChoiceRow.qml
+        DisplaysPage.qml
         WallpaperView.qml
         AppearancePage.qml
         WallpaperPage.qml
@@ -31,10 +33,11 @@ qt_add_qml_module(FreesbeeSettingsApp
         defaultapps.cpp
         keyboardlayouts.h
         keyboardlayouts.cpp
+        displaysforeign.h
 )
 
 target_compile_definitions(FreesbeeSettingsApp PRIVATE FREESBEE_VERSION="${PROJECT_VERSION}")
-target_link_libraries(FreesbeeSettingsApp PUBLIC Qt6::Quick FreesbeeUI::FreesbeeUI)
+target_link_libraries(FreesbeeSettingsApp PUBLIC Qt6::Quick FreesbeeUI::FreesbeeUI FreesbeeDisplays)
 
 add_library(FreesbeeSettingsApp_All INTERFACE)
 target_link_libraries(FreesbeeSettingsApp_All INTERFACE

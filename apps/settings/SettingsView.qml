@@ -20,6 +20,8 @@ Item {
           keywords: qsTr("background picture photo desktop") },
         { id: "desktop", label: qsTr("Desktop"), glyph: Icons.desktop,
           keywords: qsTr("home trash icons folder") },
+        { id: "displays", label: qsTr("Displays"), glyph: Icons.monitor,
+          keywords: qsTr("screen monitor resolution scale size zoom refresh rate hz rotation arrangement external") },
         { id: "keyboard", label: qsTr("Keyboard"), glyph: Icons.keyboard,
           keywords: qsTr("layout language input source caps lock repeat typing shortcut") },
         { id: "mouse", label: qsTr("Mouse & Touchpad"), glyph: Icons.mouse,
@@ -41,24 +43,9 @@ Item {
         return sections.filter(s => (s.label + " " + s.keywords).toLowerCase().indexOf(q) >= 0)
     }
 
-    // Mahina's SearchInput does not pass focus on to its text field, so find
-    // the field. TODO: a focus forwarding SearchInput in Mahina.
     function focusSearch() {
-        const find = item => {
-            if (item.placeholderText !== undefined)
-                return item
-            for (let i = 0; i < item.children.length; ++i) {
-                const found = find(item.children[i])
-                if (found)
-                    return found
-            }
-            return null
-        }
-        const field = find(search)
-        if (field) {
-            field.forceActiveFocus()
-            field.selectAll()
-        }
+        search.forceActiveFocus()
+        search.selectAll()
     }
 
     function show(id) {
@@ -180,6 +167,7 @@ Item {
     Component { id: appearancePage; AppearancePage {} }
     Component { id: wallpaperPage; WallpaperPage {} }
     Component { id: desktopPage; DesktopPage {} }
+    Component { id: displaysPage; DisplaysPage {} }
     Component { id: keyboardPage; KeyboardPage {} }
     Component { id: mousePage; PointerPage {} }
     Component { id: appsPage; DefaultAppsPage {} }
@@ -189,7 +177,7 @@ Item {
         id: page
         anchors { left: sidebar.right; right: parent.right; top: parent.top; bottom: parent.bottom }
         sourceComponent: ({ appearance: appearancePage, wallpaper: wallpaperPage,
-                            desktop: desktopPage, keyboard: keyboardPage,
+                            desktop: desktopPage, displays: displaysPage, keyboard: keyboardPage,
                             mouse: mousePage, apps: appsPage, about: aboutPage })[root.currentSection.id]
     }
 }
