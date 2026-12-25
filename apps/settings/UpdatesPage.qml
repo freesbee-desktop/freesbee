@@ -128,6 +128,8 @@ SettingsPage {
         SettingRow {
             label: SettingsSystem.osName
             description: page.checking ? qsTr("Looking for updates…")
+                       : page.checkError === "unknown operation"
+                         ? qsTr("The system helper running is older than Settings. As root: service freesbee_helperd restart")
                        : page.checkError !== "" ? qsTr("Could not look for updates: %1").arg(page.checkError)
                        : page.installing ? qsTr("Installing…")
                        : page.packages.length > 0 ? (page.packages.length === 1 ? qsTr("1 update available")
