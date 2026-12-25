@@ -49,7 +49,9 @@ endif()
 target_sources(FreesbeeUI PRIVATE
     include/freesbee/dbus.h
     menus/menuexport.h
-    menus/menuexport.cpp)
+    menus/menuexport.cpp
+    help/apphelp.h
+    help/apphelp.cpp)
 if(Qt6DBus_FOUND)
     target_link_libraries(FreesbeeUI PRIVATE Qt6::DBus)
     target_compile_definitions(FreesbeeUI PRIVATE FREESBEE_HAVE_DBUS)
@@ -66,6 +68,7 @@ set_target_properties(FreesbeeUI PROPERTIES
 
 target_include_directories(FreesbeeUI PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include
     PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/probes ${CMAKE_CURRENT_SOURCE_DIR}/menus
+            ${CMAKE_CURRENT_SOURCE_DIR}/help
             ${CMAKE_CURRENT_SOURCE_DIR}/files
             # The QML type registrar includes headers by file name.
             ${CMAKE_CURRENT_SOURCE_DIR}/include/freesbee)

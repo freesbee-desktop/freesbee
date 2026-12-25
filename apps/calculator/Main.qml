@@ -9,6 +9,8 @@ FreesbeeWindow {
     visible: true
     title: qsTr("Calculator")
     menus: view.menus
+    helpPage: "calculator"
+    appName: qsTr("Calculator")
 
     CalculatorView {
         id: view

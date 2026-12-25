@@ -13,6 +13,8 @@ FreesbeeWindow {
     visible: true
     title: view.title
     menus: view.menus
+    helpPage: "text-editor"
+    appName: qsTr("Text Editor")
 
     // Unsaved changes ask first; the view says when the window may go.
     onClosing: close => {

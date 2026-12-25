@@ -11,6 +11,8 @@ FreesbeeWindow {
     visible: true
     title: view.title
     menus: view.menus
+    helpPage: "settings"
+    appName: qsTr("Settings")
 
     SettingsView {
         id: view

@@ -63,6 +63,8 @@ for page in wifi appearance wallpaper desktop displays energy keyboard mouse app
         "$build/apps/settings/freesbee-settings" "$page"
 done
 rm -rf "$home"
+run help             "$build/apps/help/freesbee-help"
+run help-page        "$build/apps/help/freesbee-help" topics/shortcuts.md
 run hello            "$build/examples/hello-freesbee/hello-freesbee"
 
 # The real shell with its app grid open, reading .desktop files: the ones of

@@ -52,6 +52,9 @@ QtObject {
     readonly property var menus: buildMenus(appId, windowId, Windows.activeMaximized, ShellMenus.revision)
 
     function buildMenus(appId, windowId, maximized, revision) {
+        // TODO: a Help menu for the desktop itself (Freesbee Help), as Finder
+        // has, once Mahina's MenuBar sizes dropdown items without parent.width
+        // (it warns as each one is made).
         if (windowId < 0)
             return []
         const own = ShellMenus.menus(appId).map((menu, i) => ({

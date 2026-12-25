@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Help
+Comment=Learn how to use Freesbee and its apps
+Exec=freesbee-help
+Icon=freesbee-help
+Categories=Utility;Documentation;
+Keywords=manual;guide;documentation;how to;

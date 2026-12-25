@@ -83,12 +83,14 @@ freesbee/
 ├── common/power/             # battery, brightness and idle defaults, for Settings and the shell
 ├── apps/calculator/          # freesbee-calculator
 ├── apps/filemanager/         # freesbee-filemanager, shown as Files
+├── apps/help/                # freesbee-help, shown as Help: the pages in docs/user
 ├── apps/settings/            # freesbee-settings, shown as Settings
 ├── apps/text-editor/         # freesbee-text-editor, shown as Text Editor
 ├── tools/desktop-preview/    # freesbee-preview: the whole desktop in one window, for reviews
 ├── tools/ci/                 # smoke test run by CI
 ├── tools/perf/               # performance measurements (perf.py, DTrace scripts)
 ├── docs/                     # architecture rules and screenshots
+│   └── user/                 # the user documentation (Markdown), shown in Help
 ├── examples/hello-freesbee/  # the smallest Freesbee app: copy it to start one
 ├── session/                  # freesbee-session, freesbee-labwc-config, freesbee-terminal, display manager entry
 ├── lock/                     # freesbee-lock, the lock screen (ext-session-lock-v1, PAM)
@@ -345,6 +347,20 @@ file's encoding (UTF-8, or Latin-1 when that is what it was), line endings and
 byte-order mark, reloads a file changed by another program unless you have
 unsaved changes (then it asks), and asks before closing a tab or the window
 with unsaved changes. Plain text files open in it by default.
+
+**Help:** `freesbee-help [page or app id]` shows the user documentation,
+written in Markdown in `docs/user` and installed to
+`share/freesbee/help/<language>` (English for now; a translation falls back to
+the English page where it has none). Topics in a sidebar built from
+`index.md`, search across the pages, back and forward, links between pages
+opening inside Help and web links in the browser. Pages render with Qt's own
+Markdown support, without HTML and without remote images, and work offline.
+F1 in a Freesbee app opens its page (`freesbee-help calculator`), as does the
+first item of its Help menu; a FreesbeeUI app gets both by setting
+`helpPage` on its `FreesbeeWindow`. Other apps can install
+`share/freesbee/help/en/<app-id>.md`, which shows under More Apps. Run from
+the build tree, it reads the pages from the sources; `FREESBEE_HELP_DIR=docs/user`
+shows them while writing.
 
 **Desktop preview:** `build/tools/desktop-preview/freesbee-preview` shows the
 whole desktop (wallpaper, bars, an app window) in one 1440×900 window, built

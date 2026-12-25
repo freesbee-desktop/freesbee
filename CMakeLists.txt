@@ -98,6 +98,7 @@ if(FREESBEE_BUILD_APPS)
     add_subdirectory(apps/text-editor)
     add_subdirectory(apps/filemanager)
     add_subdirectory(apps/settings)
+    add_subdirectory(apps/help)
 endif()
 
 # ---------------------------------------------------------------- Shell

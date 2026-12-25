@@ -11,6 +11,8 @@ FreesbeeWindow {
     visible: true
     title: view.title
     menus: view.menus
+    helpPage: "filemanager"
+    appName: qsTr("Files")
 
     FilesView {
         id: view
