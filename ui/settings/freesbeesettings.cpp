@@ -16,6 +16,8 @@ namespace {
 const QString darkKey = QStringLiteral("appearance/dark");
 const QString wallpaperKey = QStringLiteral("wallpaper/source");
 const QString terminalKey = QStringLiteral("apps/terminal");
+const QString showHomeKey = QStringLiteral("desktop/showHome");
+const QString showTrashKey = QStringLiteral("desktop/showTrash");
 
 } // namespace
 
@@ -77,6 +79,8 @@ void Settings::reload()
     QString terminal = file.value(terminalKey).toString().trimmed();
     if (terminal.isEmpty())
         terminal = QString::fromLatin1(defaultTerminal);
+    const bool showHome = file.value(showHomeKey, true).toBool();
+    const bool showTrash = file.value(showTrashKey, true).toBool();
 
     if (dark != m_darkMode) {
         m_darkMode = dark;
@@ -90,6 +94,34 @@ void Settings::reload()
         m_terminal = terminal;
         Q_EMIT terminalChanged();
     }
+    if (showHome != m_showHome || showTrash != m_showTrash) {
+        m_showHome = showHome;
+        m_showTrash = showTrash;
+        Q_EMIT desktopChanged();
+    }
+}
+
+bool Settings::contains(const QString &key) const
+{
+    return QSettings(m_path, QSettings::IniFormat).contains(key);
+}
+
+void Settings::setShowHomeOnDesktop(bool shown)
+{
+    if (shown == m_showHome)
+        return;
+    m_showHome = shown;
+    write(showHomeKey, shown, true);
+    Q_EMIT desktopChanged();
+}
+
+void Settings::setShowTrashOnDesktop(bool shown)
+{
+    if (shown == m_showTrash)
+        return;
+    m_showTrash = shown;
+    write(showTrashKey, shown, true);
+    Q_EMIT desktopChanged();
 }
 
 // Writes one key; a value equal to the default removes it instead, so the

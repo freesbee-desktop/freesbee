@@ -22,8 +22,6 @@ qt_add_qml_module(FreesbeeShell
         TopPanel.qml
         BottomPanel.qml
         WorkspaceSwitcher.qml
-        Wallpaper.qml
-        Tagline.qml
         QuickToggle.qml
         QuickSettings.qml
         CalendarPanel.qml

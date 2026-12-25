@@ -136,6 +136,8 @@ qt_add_qml_module(FreesbeeUI
         FreesbeeWindow.qml
         Logo.qml
         LogoMark.qml
+        Tagline.qml
+        Wallpaper.qml
 )
 
 target_link_libraries(FreesbeeUI PUBLIC Qt6::Gui Qt6::Qml Qt6::Quick ${FREESBEE_MAHINA_LIBS})

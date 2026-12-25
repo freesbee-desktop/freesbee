@@ -93,8 +93,9 @@ Item {
             DesktopFolder.rows = rows
     }
 
-    // Right-click on the desktop itself: bring back a hidden Home or Trash
-    // (until Settings can). Under the icons, so their own menus win.
+    // Right-click on the desktop itself: Change Wallpaper (Settings), and
+    // bring back a hidden Home or Trash. Under the icons, so their own menus
+    // win.
     Item {
         id: background
 
@@ -104,12 +105,18 @@ Item {
         anchors.fill: parent
 
         ContextMenu {
-            anchor: DesktopFolder.active && background.hidden.length > 0 ? background : null
-            model: background.hidden.map(key => ({
-                label: key === ":home" ? qsTr("Show Home") : qsTr("Show Trash"),
-                key: key
-            }))
-            onTriggered: (index, item) => DesktopFolder.setSystemShown(item.key, true)
+            anchor: DesktopFolder.active ? background : null
+            model: [{ label: qsTr("Change Wallpaper…"), key: "wallpaper" }].concat(
+                background.hidden.map(key => ({
+                    label: key === ":home" ? qsTr("Show Home") : qsTr("Show Trash"),
+                    key: key
+                })))
+            onTriggered: (index, item) => {
+                if (item.key === "wallpaper")
+                    System.run(["freesbee-settings", "wallpaper"])
+                else
+                    DesktopFolder.setSystemShown(item.key, true)
+            }
         }
     }
 

@@ -50,6 +50,14 @@ printf 'notes\n' > "$folder/notes.txt"
 printf '%%PDF-1.4\n' > "$folder/paper.pdf"
 run files            env HOME="$folder" "$build/apps/filemanager/freesbee-filemanager" "$folder"
 rm -rf "$folder"
+# Settings, one run per page, on a home of its own (it never writes there
+# unless a setting is changed).
+home=$(mktemp -d)
+for page in appearance wallpaper desktop about; do
+    run "settings-$page" env HOME="$home" XDG_CONFIG_HOME="$home/.config" \
+        "$build/apps/settings/freesbee-settings" "$page"
+done
+rm -rf "$home"
 run hello            "$build/examples/hello-freesbee/hello-freesbee"
 
 # The real shell with its app grid open, reading .desktop files: the ones of

@@ -43,6 +43,9 @@ class FREESBEE_UI_EXPORT Settings : public QObject
     // group words with spaces). It must take `-e program args…` to run a
     // program, as foot, xterm and alacritty do.
     Q_PROPERTY(QString terminal READ terminal WRITE setTerminal NOTIFY terminalChanged)
+    // Desktop: show Home and Trash on it (both by default).
+    Q_PROPERTY(bool showHomeOnDesktop READ showHomeOnDesktop WRITE setShowHomeOnDesktop NOTIFY desktopChanged)
+    Q_PROPERTY(bool showTrashOnDesktop READ showTrashOnDesktop WRITE setShowTrashOnDesktop NOTIFY desktopChanged)
     // The file, for messages and tests.
     Q_PROPERTY(QString path READ path CONSTANT)
 
@@ -64,6 +67,13 @@ public:
     // by what runs a program in it: prepend it to that program's argv.
     QStringList terminalCommand() const;
 
+    bool showHomeOnDesktop() const { return m_showHome; }
+    void setShowHomeOnDesktop(bool shown);
+    bool showTrashOnDesktop() const { return m_showTrash; }
+    void setShowTrashOnDesktop(bool shown);
+    // Whether the file sets the key ("desktop/showHome"), for migrations.
+    bool contains(const QString &key) const;
+
     QString path() const { return m_path; }
 
     static constexpr auto defaultTerminal = "foot";
@@ -72,6 +82,7 @@ Q_SIGNALS:
     void darkModeChanged();
     void wallpaperChanged();
     void terminalChanged();
+    void desktopChanged();
 
 private:
     explicit Settings(QObject *parent = nullptr);
@@ -87,6 +98,8 @@ private:
     bool m_darkMode = false;
     QString m_wallpaper;
     QString m_terminal = QString::fromLatin1(defaultTerminal);
+    bool m_showHome = true;
+    bool m_showTrash = true;
 };
 
 } // namespace Freesbee

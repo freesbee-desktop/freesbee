@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+GenericName=System Settings
+Comment=Change the appearance, wallpaper and desktop, and see what this computer has
+Exec=freesbee-settings
+Icon=freesbee-settings
+Categories=Settings;DesktopSettings;System;
+Keywords=preferences;configuration;appearance;dark;wallpaper;background;about;
+StartupWMClass=freesbee-settings

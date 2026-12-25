@@ -1,5 +1,7 @@
 #include "desktopfolder.h"
 
+#include <freesbee/freesbeesettings.h>
+
 #include "desktopentries.h"
 
 #include <QDir>
@@ -110,6 +112,18 @@ DesktopFolder::DesktopFolder(QObject *parent)
     connect(&m_rescan, &QTimer::timeout, this, &DesktopFolder::scan);
     connect(&m_watcher, &QFileSystemWatcher::directoryChanged, &m_rescan,
             qOverload<>(&QTimer::start));
+    // Home and Trash are shown or hidden in settings (Settings → Desktop, or
+    // their right-click menu here).
+    connect(Freesbee::Settings::instance(), &Freesbee::Settings::desktopChanged, this, [this] {
+        if (m_active)
+            scan();
+    });
+}
+
+bool DesktopFolder::systemShown(const QString &key) const
+{
+    const auto *settings = Freesbee::Settings::instance();
+    return key == homeKey ? settings->showHomeOnDesktop() : settings->showTrashOnDesktop();
 }
 
 QString DesktopFolder::trashFiles() const
@@ -152,14 +166,23 @@ void DesktopFolder::load()
     if (!file.open(QIODevice::ReadOnly))
         return;
     const QJsonObject root = QJsonDocument::fromJson(file.readAll()).object();
-    const QJsonObject system = root.value(QStringLiteral("system")).toObject();
-    for (const QString &key : {homeKey, trashKey})
-        m_systemShown.insert(key, system.value(key.mid(1)).toBool(true));
     const QJsonObject cells = root.value(QStringLiteral("positions")).toObject();
     for (auto it = cells.begin(); it != cells.end(); ++it) {
         const QJsonArray cell = it.value().toArray();
         if (cell.size() == 2)
             m_cells.insert(it.key(), QPoint(cell.at(0).toInt(), cell.at(1).toInt()));
+    }
+
+    // Before settings.ini, Home and Trash being hidden was kept here: move it
+    // there once, then save the file without it.
+    const QJsonObject system = root.value(QStringLiteral("system")).toObject();
+    if (!system.isEmpty()) {
+        auto *settings = Freesbee::Settings::instance();
+        if (!system.value(QStringLiteral("home")).toBool(true) && !settings->contains(QStringLiteral("desktop/showHome")))
+            settings->setShowHomeOnDesktop(false);
+        if (!system.value(QStringLiteral("trash")).toBool(true) && !settings->contains(QStringLiteral("desktop/showTrash")))
+            settings->setShowTrashOnDesktop(false);
+        save();
     }
 }
 
@@ -170,10 +193,6 @@ void DesktopFolder::save() const
         cells.insert(it.key(), QJsonArray{it.value().x(), it.value().y()});
     const QJsonObject root{
         {QStringLiteral("version"), 1},
-        {QStringLiteral("system"), QJsonObject{
-            {QStringLiteral("home"), m_systemShown.value(homeKey, true)},
-            {QStringLiteral("trash"), m_systemShown.value(trashKey, true)},
-        }},
         {QStringLiteral("positions"), cells},
     };
     QDir().mkpath(QFileInfo(m_statePath).path());
@@ -202,7 +221,7 @@ void DesktopFolder::scan()
 
     QList<QVariantMap> list;
     for (const QString &key : {homeKey, trashKey}) {
-        if (m_systemShown.value(key, true)) {
+        if (systemShown(key)) {
             list << QVariantMap{
                 {QStringLiteral("key"), key},
                 {QStringLiteral("name"), key == homeKey ? tr("Home") : tr("Trash")},
@@ -422,9 +441,11 @@ bool DesktopFolder::undoTrash()
 
 void DesktopFolder::setSystemShown(const QString &key, bool shown)
 {
-    if (!isSystem(key) || m_systemShown.value(key, true) == shown)
+    if (!isSystem(key))
         return;
-    m_systemShown.insert(key, shown);
-    save();
-    scan();
+    // Settings signals desktopChanged, which rescans.
+    if (key == homeKey)
+        Freesbee::Settings::instance()->setShowHomeOnDesktop(shown);
+    else
+        Freesbee::Settings::instance()->setShowTrashOnDesktop(shown);
 }

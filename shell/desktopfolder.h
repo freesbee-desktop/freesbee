@@ -81,6 +81,7 @@ private:
     void watch();
     void load();
     void save() const;
+    bool systemShown(const QString &key) const;
 
     bool m_active = false;
     QString m_path;
@@ -90,7 +91,6 @@ private:
     bool m_rowsKnown = false;  // set by DesktopIcons; cells are saved after
     bool m_trashFull = false;
     QHash<QString, QPoint> m_cells;
-    QHash<QString, bool> m_systemShown;
     QString m_trashedFrom, m_trashedTo;  // for undoTrash()
     QPoint m_trashedCell{-1, -1};
     QFileSystemWatcher m_watcher;

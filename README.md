@@ -45,6 +45,8 @@ freesbee/
 │   ├── FreesbeeTheme.qml     # Freesbee colors, applied with Theme.load(); dark mode from settings
 │   ├── FreesbeeWindow.qml    # base window for apps
 │   ├── LogoMark.qml          # the top bar's mark: the bee's striped body
+│   ├── Wallpaper.qml         # the desktop background: the bee and the tagline, or an image (desktop, Settings)
+│   ├── Tagline.qml           # the wallpaper's art: the bee and the tagline, centered
 │   └── Logo.qml              # Freesbee logo: the bee
 ├── shell/                    # Freesbee.Shell (desktop, bars, app grid) and freesbee-shell
 │   ├── main.cpp              # loads the desktop and the bars and puts them on layer-shell layers
@@ -65,8 +67,6 @@ freesbee/
 │   ├── Desktop.qml           # background-layer window: wallpaper and desktop items
 │   ├── DesktopIcons.qml      # the grid of desktop items, its menus and questions
 │   ├── DesktopIcon.qml       # a desktop item: icon and label
-│   ├── Wallpaper.qml         # the desktop background: the bee and the tagline, or an image
-│   ├── Tagline.qml           # the wallpaper's art: the bee and the tagline, centered
 │   ├── QuickSettings.qml     # the panel under the top bar's status icons
 │   ├── CalendarPanel.qml     # the month calendar under the clock
 │   ├── QuickToggle.qml       # one toggle tile in quick settings
@@ -77,6 +77,7 @@ freesbee/
 │   └── BottomBar.qml         # layer-shell window for the bottom panel
 ├── apps/calculator/          # freesbee-calculator
 ├── apps/filemanager/         # freesbee-filemanager, shown as Files
+├── apps/settings/            # freesbee-settings, shown as Settings
 ├── apps/text-editor/         # the text editor's view (no executable until it opens and saves files)
 ├── tools/desktop-preview/    # freesbee-preview: the whole desktop in one window, for reviews
 ├── tools/ci/                 # smoke test run by CI
@@ -138,7 +139,7 @@ cmake --build build
 ```
 
 This builds `freesbee-shell`, `freesbee-calculator`, `freesbee-filemanager`,
-`freesbee-preview` and the `hello-freesbee` example.
+`freesbee-settings`, `freesbee-preview` and the `hello-freesbee` example.
 
 ## Running
 
@@ -179,9 +180,12 @@ battery, dark mode) and the clock opens a month calendar.
 
 **Settings:** freesbee keeps its own settings in `~/.config/freesbee/settings.ini`
 (FreesbeeUI's `FreesbeeSettings`, `ui/settings/`), which the shell and every
-freesbee app read and follow as it changes. For now it holds dark mode (saved
-from quick settings, so it survives a restart and reaches every freesbee
-app), the wallpaper and the terminal:
+freesbee app read and follow as it changes. **Settings** (`freesbee-settings
+[appearance|wallpaper|desktop|about]`) edits it: light or dark mode, the
+wallpaper (freesbee's own or any picture; right-click the desktop →
+Change Wallpaper…), Home and Trash on the desktop, and an About page with
+the computer's processor, memory, graphics, storage and FreeBSD version.
+Changes apply at once; there is no Apply button. The file itself:
 
 ```ini
 [appearance]
@@ -190,14 +194,16 @@ dark=true
 [wallpaper]
 source=/home/me/Pictures/beach.jpg
 
+[desktop]
+showHome=false
+
 [apps]
 terminal=alacritty
 ```
 
 The terminal must take `-e program args…`; foot is the default. Super+Return
 (`freesbee-terminal`) and apps marked `Terminal=true` open in it. Only the
-keys you change are written; the rest follow freesbee's defaults. A Settings
-app to edit them comes next.
+keys you change are written; the rest follow freesbee's defaults.
 
 **App grid:** the Apps button opens every installed app, read from the
 `.desktop` files in `$XDG_DATA_HOME/applications` and each
