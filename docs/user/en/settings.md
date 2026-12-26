@@ -16,6 +16,8 @@ there is no Apply button. Type in the search field to find a setting.
   computer sleeps. See [Battery, sleep and locking](topics/energy.md).
 - **Keyboard**: layouts, the shortcut that switches between them, Caps Lock
   and key repeat.
+- **Language**: the language of Freesbee and its apps. It applies from the
+  next time you log in; the page offers to log out.
 - **Mouse & Touchpad**: speed, natural scrolling, tap to click, secondary
   click.
 - **Default Apps**: which app opens web pages, mail, pictures, music, PDFs and

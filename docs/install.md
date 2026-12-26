@@ -126,16 +126,9 @@ After a restart, ly shows on the second console (Ctrl+Alt+F2). Pick
 
 ## 7. Language
 
-Freesbee follows your session's language. It speaks English and Brazilian
-Portuguese. For Portuguese, add to `~/.login_conf` in your home folder:
-
-```
-me:\
-	:charset=UTF-8:\
-	:lang=pt_BR.UTF-8:
-```
-
-and log in again.
+Freesbee speaks English and Brazilian Portuguese. Pick the language in
+Settings → Language, then log out and back in. Until you pick one, Freesbee
+follows your login's language.
 
 ## Updating Freesbee
 

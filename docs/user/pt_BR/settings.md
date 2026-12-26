@@ -18,6 +18,8 @@ encontrar um ajuste.
   em repouso. Veja [Bateria, repouso e bloqueio](topics/energy.md).
 - **Teclado**: layouts, o atalho que alterna entre eles, Caps Lock e
   repetição de teclas.
+- **Idioma**: o idioma do Freesbee e dos seus apps. Vale a partir do próximo
+  login; a página oferece encerrar a sessão.
 - **Mouse e Touchpad**: velocidade, rolagem natural, tocar para clicar, clique
   secundário.
 - **Apps Padrão**: qual app abre páginas web, e-mail, imagens, músicas, PDFs e

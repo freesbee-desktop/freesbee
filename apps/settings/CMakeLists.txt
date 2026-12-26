@@ -24,6 +24,7 @@ qt_add_qml_module(FreesbeeSettingsApp
         AboutPage.qml
         DefaultAppsPage.qml
         KeyboardPage.qml
+        LanguagePage.qml
         LayoutPicker.qml
         PointerPage.qml
         DateTimePage.qml

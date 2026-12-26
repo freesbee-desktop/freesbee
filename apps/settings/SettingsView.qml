@@ -28,6 +28,8 @@ Item {
           keywords: qsTr("battery power brightness screen off sleep suspend idle inactive lock charge capacity") },
         { id: "keyboard", label: qsTr("Keyboard"), glyph: Icons.keyboard,
           keywords: qsTr("layout language input source caps lock repeat typing shortcut") },
+        { id: "language", label: qsTr("Language"), glyph: Icons.globe,
+          keywords: qsTr("language translation locale region english portuguese") },
         { id: "mouse", label: qsTr("Mouse & Touchpad"), glyph: Icons.mouse,
           keywords: qsTr("pointer cursor speed scroll natural tap click trackpad left-handed") },
         { id: "apps", label: qsTr("Default Apps"), glyph: Icons.squaresFour,
@@ -190,6 +192,7 @@ Item {
     Component { id: desktopPage; DesktopPage {} }
     Component { id: displaysPage; DisplaysPage {} }
     Component { id: keyboardPage; KeyboardPage {} }
+    Component { id: languagePage; LanguagePage {} }
     Component { id: mousePage; PointerPage {} }
     Component { id: appsPage; DefaultAppsPage {} }
     Component { id: wifiPage; WifiPage {} }
@@ -203,7 +206,7 @@ Item {
         id: page
         anchors { left: sidebar.right; right: parent.right; top: parent.top; bottom: parent.bottom }
         sourceComponent: ({ appearance: appearancePage, wallpaper: wallpaperPage,
-                            desktop: desktopPage, displays: displaysPage, keyboard: keyboardPage,
+                            desktop: desktopPage, displays: displaysPage, keyboard: keyboardPage, language: languagePage,
                             mouse: mousePage, apps: appsPage, datetime: dateTimePage, wifi: wifiPage, energy: energyPage, updates: updatesPage, freebsd: freebsdPage, about: aboutPage })[root.currentSection.id]
     }
 }

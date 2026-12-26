@@ -22,7 +22,7 @@ Log out and back in (reboot, for the driver), then run freesbee-session.
 To get a graphical login at boot, install a display manager that lists
 Wayland sessions, such as x11/ly, and pick Freesbee there.
 
-For Brazilian Portuguese, set :lang=pt_BR.UTF-8: in ~/.login_conf.
+To use Freesbee in Brazilian Portuguese, pick it in Settings -> Language.
 EOM
 }
 { type: upgrade

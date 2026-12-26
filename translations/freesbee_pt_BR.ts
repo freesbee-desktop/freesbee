@@ -2114,6 +2114,40 @@
     </message>
 </context>
 <context>
+    <name>LanguagePage</name>
+    <message>
+        <location filename="../apps/settings/LanguagePage.qml" line="+11" />
+        <location line="+9" />
+        <source>Language</source>
+        <translation>Idioma</translation>
+    </message>
+    <message>
+        <location line="-3" />
+        <source>Freesbee and its apps use this language from the next time you log in. Other apps follow it too when they are translated.</source>
+        <translation>O Freesbee e seus apps usam este idioma a partir do próximo login. Outros apps também o seguem quando estão traduzidos.</translation>
+    </message>
+    <message>
+        <location line="+6" />
+        <source>Same as the login (%1)</source>
+        <translation>O mesmo do login (%1)</translation>
+    </message>
+    <message>
+        <location line="+10" />
+        <source>Log out to use the new language</source>
+        <translation>Encerre a sessão para usar o novo idioma</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Save your work first: open apps close.</source>
+        <translation>Salve seu trabalho antes: os apps abertos serão fechados.</translation>
+    </message>
+    <message>
+        <location line="+3" />
+        <source>Log Out</source>
+        <translation>Encerrar Sessão</translation>
+    </message>
+</context>
+<context>
     <name>LayoutPicker</name>
     <message>
         <location filename="../apps/settings/LayoutPicker.qml" line="+56" />
@@ -2811,7 +2845,7 @@
 <context>
     <name>SettingsSystem</name>
     <message numerus="yes">
-        <location filename="../apps/settings/system.cpp" line="+134" />
+        <location filename="../apps/settings/system.cpp" line="+142" />
         <source>%n threads</source>
         <translation><numerusform>%n thread</numerusform><numerusform>%n threads</numerusform></translation>
     </message>
@@ -2897,6 +2931,16 @@
         <location line="+1" />
         <source>layout language input source caps lock repeat typing shortcut</source>
         <translation>layout language input source caps lock repeat typing shortcut idioma entrada repetição digitação atalho abnt</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Language</source>
+        <translation>Idioma</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>language translation locale region english portuguese</source>
+        <translation>idioma língua tradução localidade região inglês português</translation>
     </message>
     <message>
         <location line="+1" />

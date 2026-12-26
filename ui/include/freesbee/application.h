@@ -25,4 +25,9 @@ FREESBEE_UI_EXPORT void prepareEngine(QQmlEngine &engine);
 // FREESBEE_SCREENSHOT) always start a copy of their own.
 FREESBEE_UI_EXPORT bool openedElsewhere(const QStringList &arguments);
 
+// The languages Freesbee is translated into, as locale names ("pt_BR"):
+// those with a freesbee_<name>.qm where the apps look for translations.
+// English, the source language, is not among them.
+FREESBEE_UI_EXPORT QStringList translations();
+
 } // namespace Freesbee

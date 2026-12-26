@@ -36,6 +36,36 @@ if [ -z "${XDG_RUNTIME_DIR:-}" ]; then
     export XDG_RUNTIME_DIR
 fi
 
+# Language: the one picked in Settings → Language (language= in the
+# [session] group of ~/.config/freesbee/settings.ini, a locale name such as
+# pt_BR), over the login's (~/.login_conf). LC_ALL and LC_MESSAGES would hide
+# LANG, so they go. FREESBEE_LOGIN_LANG keeps the login's, and
+# FREESBEE_SESSION_LANGUAGE what was applied, for Settings.
+export FREESBEE_LOGIN_LANG="${LANG:-}"
+settings="${XDG_CONFIG_HOME:-$HOME/.config}/freesbee/settings.ini"
+language=""
+if [ -r "$settings" ]; then
+    language=$(awk '
+        /^\[/ { group = $0; next }
+        group == "[session]" && /^language[ \t]*=/ {
+            sub(/^language[ \t]*=[ \t]*/, ""); sub(/[ \t\r]+$/, ""); print; exit
+        }' "$settings")
+fi
+case "$language" in
+    "") ;;
+    *[!A-Za-z_]*) echo "freesbee-session: ignoring language \"$language\" in $settings" >&2; language="" ;;
+    *)
+        if [ -d "/usr/share/locale/$language.UTF-8" ] || [ ! -d /usr/share/locale ]; then
+            export LANG="$language.UTF-8"
+            unset LC_ALL LC_MESSAGES
+        else
+            echo "freesbee-session: no locale $language.UTF-8 on this system" >&2
+            language=""
+        fi
+        ;;
+esac
+export FREESBEE_SESSION_LANGUAGE="$language"
+
 export XDG_SESSION_TYPE=wayland
 export XDG_SESSION_DESKTOP=freesbee
 # "wlroots" keeps xdg-desktop-portal-wlr working (screen sharing, screenshots).

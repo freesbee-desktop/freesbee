@@ -421,17 +421,15 @@ QT_QPA_PLATFORM=offscreen FREESBEE_SCREENSHOT=shots ./build/examples/hello-frees
 
 Freesbee follows the language of the session's locale. Brazilian Portuguese is
 the first translation: the apps, the shell, the lock screen, the help pages
-and the `.desktop` files. To use it, set the language for your login class or
-user, for example in `~/.login_conf`:
+and the `.desktop` files. Pick it in Settings → Language; it applies from the
+next login. Settings saves the choice as `language=` in the `[session]` group
+of `~/.config/freesbee/settings.ini`, and `freesbee-session` sets `LANG` from
+it (`pt_BR` becomes `LANG=pt_BR.UTF-8`) over the login's own, from
+`~/.login_conf` or the login class. Without a translation for the language,
+everything stays in English.
 
-```
-me:\
-	:charset=UTF-8:\
-	:lang=pt_BR.UTF-8:
-```
-
-(or `LANG=pt_BR.UTF-8` before `freesbee-session`). Without a translation for
-the language, everything stays in English.
+Settings lists English and every `freesbee_<language>.qm` it finds, so a new
+translation shows up there once it is built and installed.
 
 The texts are in `translations/freesbee_<language>.ts`, one file per language
 for all of Freesbee, edited with Qt Linguist (`qt6-tools`) or any text

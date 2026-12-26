@@ -49,9 +49,9 @@ void scheduleScreenshots(const QString &dir)
 // first freesbee_<lang>.qm found wins: FREESBEE_TRANSLATIONS, the install
 // (<bindir>/../share/freesbee/translations), the data directories, then the
 // build tree. English needs none.
-void loadTranslations()
+// Where the .qm files are looked for, first match winning.
+QStringList translationDirs()
 {
-    const QLocale locale;
     QStringList dirs;
     if (const QString own = qEnvironmentVariable("FREESBEE_TRANSLATIONS"); !own.isEmpty())
         dirs << own;
@@ -61,6 +61,13 @@ void loadTranslations()
 #ifdef FREESBEE_BUILD_TRANSLATIONS
     dirs << QStringLiteral(FREESBEE_BUILD_TRANSLATIONS);
 #endif
+    return dirs;
+}
+
+void loadTranslations()
+{
+    const QLocale locale;
+    const QStringList dirs = translationDirs();
     auto *freesbee = new QTranslator(qGuiApp);
     for (const QString &dir : std::as_const(dirs)) {
         if (freesbee->load(locale, QStringLiteral("freesbee"), QStringLiteral("_"), dir)) {
@@ -108,6 +115,21 @@ void prepareEngine(QQmlEngine &engine)
             }
         });
     }
+}
+
+QStringList translations()
+{
+    QStringList names;
+    static const QRegularExpression file(QStringLiteral("^freesbee_([A-Za-z]+(?:_[A-Za-z]+)?)\\.qm$"));
+    for (const QString &dir : translationDirs()) {
+        for (const QString &entry : QDir(dir).entryList({QStringLiteral("freesbee_*.qm")}, QDir::Files)) {
+            const QRegularExpressionMatch m = file.match(entry);
+            if (m.hasMatch() && !names.contains(m.captured(1)))
+                names << m.captured(1);
+        }
+    }
+    names.sort();
+    return names;
 }
 
 } // namespace Freesbee

@@ -3,6 +3,7 @@
 #include <QObject>
 #include <QString>
 #include <QUrl>
+#include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
 // What Settings needs from the system: facts for About, the start page from
@@ -37,6 +38,16 @@ class SettingsSystem : public QObject
     Q_PROPERTY(QString picturesFolder READ picturesFolder CONSTANT)
     Q_PROPERTY(QString desktopFolder READ desktopFolder CONSTANT)
 
+    // The languages to pick for the session: { value, label }, English and
+    // each translation, named in their own language ("Português (Brasil)").
+    Q_PROPERTY(QVariantList languages READ languages CONSTANT)
+    // The language the login gives, before Settings' choice (freesbee-session
+    // keeps it in FREESBEE_LOGIN_LANG), named in its own language.
+    Q_PROPERTY(QString loginLanguage READ loginLanguage CONSTANT)
+    // The language this session started with (session/language then), so
+    // the page knows when a new choice waits for the next login.
+    Q_PROPERTY(QString sessionLanguage READ sessionLanguage CONSTANT)
+
 public:
     explicit SettingsSystem(QObject *parent = nullptr);
 
@@ -56,6 +67,9 @@ public:
     QStringList wallpapers() const;
     QString picturesFolder() const;
     QString desktopFolder() const;
+    QVariantList languages() const;
+    QString loginLanguage() const;
+    QString sessionLanguage() const { return m_sessionLanguage; }
 
     Q_INVOKABLE bool exists(const QString &path) const;
     // A file:// URL from a file dialog as a local path.
@@ -68,6 +82,8 @@ public:
     // an update of FreeBSD itself.
     Q_INVOKABLE bool canRestart() const;
     Q_INVOKABLE bool restart() const;
+    // Ends the session (labwc --exit), after the language was changed.
+    Q_INVOKABLE bool logOut() const;
     // After the computer was renamed.
     Q_INVOKABLE void refreshHostName() { emit hostNameChanged(); }
 
@@ -76,6 +92,7 @@ signals:
 
 private:
     QString m_startPage;
+    QString m_sessionLanguage;
     QString m_osName;
     QString m_processor;
     QString m_memory;

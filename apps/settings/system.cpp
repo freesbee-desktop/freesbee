@@ -1,5 +1,8 @@
 #include "system.h"
 
+#include <freesbee/application.h>
+#include <freesbee/freesbeesettings.h>
+
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -23,7 +26,7 @@
 namespace {
 
 const QStringList pageIds{QStringLiteral("appearance"), QStringLiteral("wallpaper"),
-                          QStringLiteral("desktop"), QStringLiteral("displays"), QStringLiteral("keyboard"), QStringLiteral("mouse"),
+                          QStringLiteral("desktop"), QStringLiteral("displays"), QStringLiteral("keyboard"), QStringLiteral("language"), QStringLiteral("mouse"),
                           QStringLiteral("apps"), QStringLiteral("datetime"), QStringLiteral("about"), QStringLiteral("wifi"),
                           QStringLiteral("energy"), QStringLiteral("updates"),
                           QStringLiteral("freebsd")};
@@ -107,6 +110,11 @@ QString glRenderer()
 SettingsSystem::SettingsSystem(QObject *parent)
     : QObject(parent)
 {
+    // freesbee-session says which language it applied; elsewhere (a preview)
+    // the saved choice stands for it.
+    m_sessionLanguage = qEnvironmentVariableIsSet("FREESBEE_SESSION_LANGUAGE")
+        ? qEnvironmentVariable("FREESBEE_SESSION_LANGUAGE")
+        : Freesbee::Settings::instance()->value(QStringLiteral("session/language")).toString();
     const QStringList args = QCoreApplication::arguments();
     for (qsizetype i = 1; i < args.size(); ++i) {
         if (pageIds.contains(args.at(i).toLower())) {
@@ -211,6 +219,52 @@ QString SettingsSystem::displayPath(const QString &path) const
     if (path.startsWith(home + u'/'))
         return u'~' + path.mid(home.size());
     return path;
+}
+
+namespace {
+
+// A language named in itself, capitalized: "English", "Português (Brasil)".
+// English is one entry whatever the country.
+QString languageName(const QString &name)
+{
+    const QLocale locale(name);
+    if (locale.language() == QLocale::English || locale.language() == QLocale::C)
+        return QStringLiteral("English");
+    QString label = locale.nativeLanguageName();
+    if (!label.isEmpty())
+        label[0] = label[0].toUpper();
+    if (name.contains(QLatin1Char('_')) && !locale.nativeTerritoryName().isEmpty())
+        label += QStringLiteral(" (%1)").arg(locale.nativeTerritoryName());
+    return label;
+}
+
+} // namespace
+
+QVariantList SettingsSystem::languages() const
+{
+    QVariantList list{QVariantMap{{QStringLiteral("value"), QStringLiteral("en_US")},
+                                  {QStringLiteral("label"), languageName(QStringLiteral("en_US"))}}};
+    for (const QString &name : Freesbee::translations())
+        list << QVariantMap{{QStringLiteral("value"), name}, {QStringLiteral("label"), languageName(name)}};
+    return list;
+}
+
+QString SettingsSystem::loginLanguage() const
+{
+    QString lang = qEnvironmentVariable("FREESBEE_LOGIN_LANG");
+    if (!qEnvironmentVariableIsSet("FREESBEE_LOGIN_LANG"))
+        lang = qEnvironmentVariable("LANG");
+    lang = lang.section(QLatin1Char('.'), 0, 0);   // pt_BR.UTF-8
+    return languageName(lang.isEmpty() ? QStringLiteral("C") : lang);
+}
+
+bool SettingsSystem::logOut() const
+{
+#ifdef __FreeBSD__
+    return QProcess::startDetached(QStringLiteral("labwc"), {QStringLiteral("--exit")});
+#else
+    return false;
+#endif
 }
 
 bool SettingsSystem::canRestart() const
