@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 601.0,
+  "commit": "a591887ae720689a2d9a5af11286210be2d57683",
+  "date": "2026-12-26T00:20:06Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 149304,
+    "resident": 155184
+  },
+  "objects": {
+    "items": 1902,
+    "qobjects": 4916
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2352,
+    "freesbee-shell": 1702,
+    "libFreesbeeUI.so": 699,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.19,
+    "engine": 9.37,
+    "first_frame": 201.34,
+    "qml": 181.39
+  },
+  "subject": "feat(shell): volume icon follows the level; mute from quick settings"
+}
