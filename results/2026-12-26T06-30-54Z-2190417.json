@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 689.0,
+  "commit": "219041759118e3a645c072d9d76ca3a20ef070d9",
+  "date": "2026-12-26T06:30:54Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 155844,
+    "resident": 156312
+  },
+  "objects": {
+    "items": 1902,
+    "qobjects": 4916
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2352,
+    "freesbee-shell": 1702,
+    "libFreesbeeUI.so": 702,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 0.98,
+    "engine": 8.32,
+    "first_frame": 189.74,
+    "qml": 170.45
+  },
+  "subject": "ci: install fonts so labwc starts for the capture test; fix a C++20 lambda capture"
+}
