@@ -37,7 +37,11 @@ Window {
 
     width: 360
     height: Math.max(1, stack.implicitHeight)
-    visible: level !== "" || Notifications.banners.count > 0
+    // Hidden while a top bar panel is open (the calendar with the notification
+    // center, quick settings): it sits in the same corner and would
+    // peek out from under the panel. The warning and the banners come back
+    // when the panel closes.
+    visible: (level !== "" || Notifications.banners.count > 0) && ShellState.topPanel === ""
     color: "transparent"
     title: qsTr("Freesbee notifications")
     flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.WindowDoesNotAcceptFocus
