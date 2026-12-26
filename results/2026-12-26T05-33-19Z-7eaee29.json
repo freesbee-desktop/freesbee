@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 712.0,
+  "commit": "7eaee297ad131bb445352d76562bedf87038c444",
+  "date": "2026-12-26T05:33:19Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 154852,
+    "resident": 155168
+  },
+  "objects": {
+    "items": 1902,
+    "qobjects": 4916
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2352,
+    "freesbee-shell": 1702,
+    "libFreesbeeUI.so": 702,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.36,
+    "engine": 10.72,
+    "first_frame": 233.01,
+    "qml": 210.09
+  },
+  "subject": "docs(readme): status for 0.45.0, installing and using, new screenshots and roadmap"
+}
