@@ -8,19 +8,30 @@
 # (graphics/wayland on FreeBSD) but not Qt's Wayland module. LayerShellQt,
 # when found, keeps the toolbar and the selection above everything.
 
+# pkg-config only gives hints: the header and library are looked up directly
+# and wrapped in a target of our own, so a build tree configured before
+# (with pkg-config's results cached) finds them the same way.
 find_package(PkgConfig QUIET)
 if(PkgConfig_FOUND)
-    pkg_check_modules(WAYLAND_CLIENT QUIET IMPORTED_TARGET wayland-client)
+    pkg_check_modules(_FREESBEE_WL QUIET wayland-client)
     pkg_get_variable(_freesbee_wayland_scanner wayland-scanner wayland_scanner)
 endif()
+find_path(WAYLAND_CLIENT_INCLUDE_DIR wayland-client.h HINTS ${_FREESBEE_WL_INCLUDE_DIRS})
+find_library(WAYLAND_CLIENT_LIBRARY NAMES wayland-client HINTS ${_FREESBEE_WL_LIBRARY_DIRS})
 if(_freesbee_wayland_scanner AND EXISTS "${_freesbee_wayland_scanner}")
     set(WAYLAND_SCANNER "${_freesbee_wayland_scanner}" CACHE FILEPATH "wayland-scanner")
 else()
     find_program(WAYLAND_SCANNER NAMES wayland-scanner)
 endif()
-if(NOT WAYLAND_CLIENT_FOUND OR NOT WAYLAND_SCANNER)
+if(NOT WAYLAND_CLIENT_INCLUDE_DIR OR NOT WAYLAND_CLIENT_LIBRARY OR NOT WAYLAND_SCANNER)
     message(STATUS "freesbee: wayland-client or wayland-scanner NOT found, freesbee-screenshot is not built")
     return()
+endif()
+if(NOT TARGET Freesbee::WaylandClient)
+    add_library(Freesbee::WaylandClient INTERFACE IMPORTED)
+    set_target_properties(Freesbee::WaylandClient PROPERTIES
+        INTERFACE_INCLUDE_DIRECTORIES "${WAYLAND_CLIENT_INCLUDE_DIR}"
+        INTERFACE_LINK_LIBRARIES "${WAYLAND_CLIENT_LIBRARY}")
 endif()
 
 enable_language(C)   # the protocol code wayland-scanner writes
@@ -42,7 +53,7 @@ endforeach()
 
 add_library(FreesbeeCapture STATIC capture.h capture.cpp ${_protocol_sources})
 target_include_directories(FreesbeeCapture PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_BINARY_DIR})
-target_link_libraries(FreesbeeCapture PUBLIC Qt6::Gui PkgConfig::WAYLAND_CLIENT)
+target_link_libraries(FreesbeeCapture PUBLIC Qt6::Gui Freesbee::WaylandClient)
 
 qt_add_library(FreesbeeScreenshot STATIC)
 
