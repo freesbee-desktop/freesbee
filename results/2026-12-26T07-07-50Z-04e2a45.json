@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 1030.0,
+  "commit": "04e2a457dc11891f4d7892317d5028bad49f7be4",
+  "date": "2026-12-26T07:07:50Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 156204,
+    "resident": 156288
+  },
+  "objects": {
+    "items": 1902,
+    "qobjects": 4916
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2358,
+    "freesbee-shell": 1709,
+    "libFreesbeeUI.so": 702,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.18,
+    "engine": 10.26,
+    "first_frame": 251.67,
+    "qml": 227.03
+  },
+  "subject": "fix(shell): close the app grid when the bottom bar opens an app, a workspace or the desktop"
+}
