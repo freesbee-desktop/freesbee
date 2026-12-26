@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 696.0,
+  "commit": "6805c58314a03e0e3e46d93538a079c7e6a08a98",
+  "date": "2026-12-26T00:59:10Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 155080,
+    "resident": 155228
+  },
+  "objects": {
+    "items": 1902,
+    "qobjects": 4916
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2352,
+    "freesbee-shell": 1702,
+    "libFreesbeeUI.so": 699,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.4,
+    "engine": 10.68,
+    "first_frame": 233.44,
+    "qml": 208.27
+  },
+  "subject": "build: fetch Mahina by its v0.45.32 tag; install guide draft"
+}
