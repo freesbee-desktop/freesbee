@@ -122,7 +122,28 @@ ttyv1	"/usr/libexec/getty Ly"	xterm	on	secure
 ```
 
 After a restart, ly shows on the second console (Ctrl+Alt+F2). Pick
-**Freesbee** as the session, type your password, and it starts.
+**Freesbee** as the session, type your password, and it starts. ly remembers
+the session and the user, so next time only the password is needed.
+
+### Logging in automatically
+
+ly can also log you in without asking for a password, straight into
+Freesbee, as a Mac with automatic login does. In
+`/usr/local/etc/ly/config.ini` (copy it from `config.ini.sample` if it is not
+there), set:
+
+```ini
+auto_login_user = <your user>
+auto_login_session = freesbee
+```
+
+> [!WARNING]
+> Anyone who turns the computer on gets into your account, files included.
+> Use it only on a computer that stays with you and whose disk is encrypted
+> (the installer's **Encrypt Disks** option, with ZFS). Locking the screen
+> does not help: whoever restarts the computer is logged in again.
+
+To go back to the password, set both lines to `null`.
 
 ## 7. Language
 
