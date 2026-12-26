@@ -61,6 +61,34 @@ osd.border.color: #E4E6EA
 osd.border.width: 1
 osd.label.text.color: #1F2933
 
+# Alt+Tab, "thumbnail" style (rc.xml): the windows' pictures in a grid, the
+# chosen one on a light navy tile with a navy border, as selected items in
+# Freesbee's apps.
+osd.window-switcher.style-thumbnail.width.max: 80%
+osd.window-switcher.style-thumbnail.padding: 12
+osd.window-switcher.style-thumbnail.item.width: 232
+osd.window-switcher.style-thumbnail.item.height: 188
+osd.window-switcher.style-thumbnail.item.padding: 10
+osd.window-switcher.style-thumbnail.item.active.border.width: 2
+osd.window-switcher.style-thumbnail.item.active.border.color: #14283D
+osd.window-switcher.style-thumbnail.item.active.bg.color: #E1E8F0
+osd.window-switcher.style-thumbnail.item.icon.size: 36
+
+# The "classic" style, for those who switch to it in their own rc.xml: a list
+# with roomier rows and the same selection.
+osd.window-switcher.style-classic.width: 480
+osd.window-switcher.style-classic.padding: 8
+osd.window-switcher.style-classic.item.padding.x: 12
+osd.window-switcher.style-classic.item.padding.y: 6
+osd.window-switcher.style-classic.item.active.border.width: 0
+osd.window-switcher.style-classic.item.active.bg.color: #E1E8F0
+osd.window-switcher.style-classic.item.icon.size: 20
+
+# The workspace switcher (Super+1..4): small boxes, the current one filled.
+osd.workspace-switcher.boxes.width: 16
+osd.workspace-switcher.boxes.height: 16
+osd.workspace-switcher.boxes.border.width: 2
+
 # ---------------------------------------------------------------- Snapping
 # The preview shown while dragging a window to an edge.
 snapping.overlay.region.bg.color: #2F6FDE33

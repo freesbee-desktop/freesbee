@@ -36,12 +36,24 @@
       <size>10</size>
       <weight>semibold</weight>
     </font>
+    <font place="OnScreenDisplay">
+      <name>Inter Variable</name>
+      <size>10</size>
+      <weight>medium</weight>
+    </font>
     <titlebar>
       <!-- Minimize and close only, on the right. -->
       <layout>:iconify,close</layout>
     </titlebar>
   </theme>
 
+  <!-- Alt+Tab: a grid of the windows' pictures, each with its icon and title,
+       on the screen in use (labwc 0.20's "thumbnail" style; sizes and colors
+       in the theme). The chosen window comes forward while you pick, without
+       the outline drawn around it by default. -->
+  <windowSwitcher preview="yes" outlines="no">
+    <osd show="yes" style="thumbnail" output="focused" thumbnailLabelFormat="%T" />
+  </windowSwitcher>
   <!-- Four workspaces, matching the bottom bar. -->
   <desktops>
     <number>4</number>
