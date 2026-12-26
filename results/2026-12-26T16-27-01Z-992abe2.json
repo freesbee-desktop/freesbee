@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 1047.0,
+  "commit": "992abe2f43e80e303cefce3a2307d9a3c1643cd8",
+  "date": "2026-12-26T16:27:01Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 156244,
+    "resident": 156388
+  },
+  "objects": {
+    "items": 1902,
+    "qobjects": 4916
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2394,
+    "freesbee-shell": 1745,
+    "libFreesbeeUI.so": 702,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.21,
+    "engine": 10.41,
+    "first_frame": 252.8,
+    "qml": 228.16
+  },
+  "subject": "feat(shell): workspace popup of its own in place of labwc's"
+}
