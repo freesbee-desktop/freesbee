@@ -30,6 +30,54 @@ int readVolume()
     close(fd);
     return ok ? qMax(value & 0x7f, (value >> 8) & 0x7f) : -1;
 }
+
+bool writeVolume(int percent)
+{
+    const int fd = open("/dev/mixer", O_RDWR | O_CLOEXEC);
+    if (fd < 0)
+        return false;
+    int value = percent | (percent << 8);
+    const bool ok = ioctl(fd, SOUND_MIXER_WRITE_VOLUME, &value) == 0;
+    close(fd);
+    return ok;
+}
+
+// The kernel's mute (FreeBSD 14 and later): a mask of muted devices, which
+// `mixer vol.mute` reads and writes too. 0 or 1, or -1 when there is none.
+int readMute()
+{
+#ifdef SOUND_MIXER_READ_MUTE
+    const int fd = open("/dev/mixer", O_RDONLY | O_CLOEXEC);
+    if (fd < 0)
+        return -1;
+    int mask = 0;
+    const bool ok = ioctl(fd, SOUND_MIXER_READ_MUTE, &mask) == 0;
+    close(fd);
+    return ok ? ((mask & (1 << SOUND_MIXER_VOLUME)) ? 1 : 0) : -1;
+#else
+    return -1;
+#endif
+}
+
+bool writeMute(bool muted)
+{
+#ifdef SOUND_MIXER_WRITE_MUTE
+    const int fd = open("/dev/mixer", O_RDWR | O_CLOEXEC);
+    if (fd < 0)
+        return false;
+    int mask = 0;
+    bool ok = ioctl(fd, SOUND_MIXER_READ_MUTE, &mask) == 0;
+    if (ok) {
+        mask = muted ? (mask | (1 << SOUND_MIXER_VOLUME)) : (mask & ~(1 << SOUND_MIXER_VOLUME));
+        ok = ioctl(fd, SOUND_MIXER_WRITE_MUTE, &mask) == 0;
+    }
+    close(fd);
+    return ok;
+#else
+    Q_UNUSED(muted);
+    return false;
+#endif
+}
 #endif
 
 } // namespace
@@ -42,8 +90,11 @@ System::System(QObject *parent)
     m_timer.start();
     // Plugging in the charger should show within a moment: two sysctls
     // every couple of seconds cost next to nothing.
+    // So does the volume changed elsewhere (mixer(8), a keyboard's keys),
+    // for the icon in the top bar.
     m_powerTimer.setInterval(2 * 1000);
     connect(&m_powerTimer, &QTimer::timeout, this, &System::readPower);
+    connect(&m_powerTimer, &QTimer::timeout, this, &System::readSound);
     m_powerTimer.start();
     refresh();
 }
@@ -57,10 +108,9 @@ void System::refresh()
 {
 #ifdef __FreeBSD__
     readPower();
-    const int volume = readVolume();
+    readSound();
     const int brightness = Freesbee::Power::brightness();
-    if (volume != m_volume || brightness != m_brightness) {
-        m_volume = volume;
+    if (brightness != m_brightness) {
         m_brightness = brightness;
         emit changed();
     }
@@ -79,22 +129,75 @@ void System::readPower()
     }
 }
 
+void System::readSound()
+{
+#ifdef __FreeBSD__
+    const int volume = readVolume();
+    const int mute = readMute();
+    // Without the kernel's mute, muted lasts while the level stays at the 0
+    // muting set; raising it elsewhere ends it.
+    const bool muted = mute >= 0 ? mute == 1 : (m_unmuteVolume >= 0 && volume == 0);
+    if (mute < 0 && !muted)
+        m_unmuteVolume = -1;
+    if (volume != m_volume || muted != m_muted) {
+        m_volume = volume;
+        m_muted = muted;
+        emit changed();
+    }
+#endif
+}
+
 void System::setVolume(int percent)
 {
 #ifdef __FreeBSD__
     percent = qBound(0, percent, 100);
-    const int fd = open("/dev/mixer", O_RDWR | O_CLOEXEC);
-    if (fd < 0)
-        return;
-    int value = percent | (percent << 8);
-    const bool ok = ioctl(fd, SOUND_MIXER_WRITE_VOLUME, &value) == 0;
-    close(fd);
-    if (ok && percent != m_volume) {
-        m_volume = percent;
-        emit changed();
+    bool moved = false;
+    if (m_muted) {
+        if (!writeMute(false))
+            m_unmuteVolume = -1;   // the level set below ends the stand-in mute
+        m_muted = false;
+        moved = true;
     }
+    if (writeVolume(percent) && percent != m_volume) {
+        m_volume = percent;
+        moved = true;
+    }
+    if (moved)
+        emit changed();
 #else
     Q_UNUSED(percent);
+#endif
+}
+
+void System::setMuted(bool muted)
+{
+#ifdef __FreeBSD__
+    if (muted == m_muted || m_volume < 0)
+        return;
+    if (writeMute(muted)) {
+        m_muted = muted;
+        emit changed();
+        return;
+    }
+    // No mute in this kernel: keep the level and set 0, then put it back.
+    if (muted) {
+        m_unmuteVolume = m_volume > 0 ? m_volume : 50;
+        if (writeVolume(0)) {
+            m_volume = 0;
+            m_muted = true;
+            emit changed();
+        }
+    } else {
+        const int level = m_unmuteVolume > 0 ? m_unmuteVolume : 50;
+        m_unmuteVolume = -1;
+        if (writeVolume(level)) {
+            m_volume = level;
+            m_muted = false;
+            emit changed();
+        }
+    }
+#else
+    Q_UNUSED(muted);
 #endif
 }
 

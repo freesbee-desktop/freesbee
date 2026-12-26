@@ -17,6 +17,7 @@ Rectangle {
     property bool doNotDisturb: false
     property real brightness: 70      // percent; -1 hides the slider
     property real volume: 45          // percent; -1 hides the slider
+    property bool muted: false        // the speaker by the slider mutes
     property bool showBluetooth: true
     property bool showDoNotDisturb: true
     property bool showSession: true   // Settings, Lock and Power off
@@ -29,6 +30,7 @@ Rectangle {
 
     signal brightnessMoved(real value)
     signal volumeMoved(real value)
+    signal mutedToggled(bool muted)
     signal openSettings()
     signal wifiToggled(bool on)
     signal doNotDisturbToggled(bool on)
@@ -38,6 +40,14 @@ Rectangle {
     signal powerOff()
 
     width: 340
+
+    // The speaker: crossed out when muted, then no, one or two waves.
+    function speakerIcon(volume, muted) {
+        return muted ? Icons.speakerSlash
+             : volume <= 0 ? Icons.speakerNone
+             : volume < 50 ? Icons.speakerLow
+             : Icons.speakerHigh
+    }
     implicitHeight: layout.implicitHeight + 32
     radius: 14
     color: Theme.surface
@@ -114,24 +124,99 @@ Rectangle {
             }
         }
 
-        Slider {
-            Layout.fillWidth: true
+        Text {
             visible: root.brightness >= 0
-            label: qsTr("Brightness")
-            from: 0
-            to: 100
-            value: Math.max(0, root.brightness)
-            onMoved: root.brightnessMoved(value)
+            text: qsTr("Brightness")
+            color: Theme.textPrimary
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.textSm
+            font.weight: Theme.weightMedium
         }
 
-        Slider {
+        RowLayout {
             Layout.fillWidth: true
+            Layout.topMargin: -Theme.sp2
+            visible: root.brightness >= 0
+            spacing: Theme.sp2
+
+            // The same width as the speaker button below, so the bars line up.
+            Item {
+                Layout.preferredWidth: 32
+                Layout.preferredHeight: 32
+                Layout.leftMargin: -6
+
+                Icon {
+                    anchors.centerIn: parent
+                    name: Icons.sun
+                    size: 18
+                    color: Theme.textSecondary
+                }
+            }
+
+            Slider {
+                Layout.fillWidth: true
+                from: 0
+                to: 100
+                value: Math.max(0, root.brightness)
+                onMoved: root.brightnessMoved(value)
+            }
+        }
+
+        Text {
             visible: root.volume >= 0
-            label: qsTr("Volume")
-            from: 0
-            to: 100
-            value: Math.max(0, root.volume)
-            onMoved: root.volumeMoved(value)
+            text: root.muted ? qsTr("Volume · muted") : qsTr("Volume")
+            color: Theme.textPrimary
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.textSm
+            font.weight: Theme.weightMedium
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.topMargin: -Theme.sp2
+            visible: root.volume >= 0
+            spacing: Theme.sp2
+
+            // Mutes and unmutes, keeping the level.
+            Rectangle {
+                id: speaker
+
+                Layout.preferredWidth: 32
+                Layout.preferredHeight: 32
+                Layout.leftMargin: -6
+                radius: Theme.radiusMd
+                color: speakerArea.pressed ? Theme.borderStrong
+                     : speakerArea.containsMouse ? Theme.hover
+                     : "transparent"
+                activeFocusOnTab: true
+                Accessible.role: Accessible.Button
+                Accessible.name: root.muted ? qsTr("Unmute") : qsTr("Mute")
+                Keys.onSpacePressed: root.mutedToggled(!root.muted)
+
+                Icon {
+                    anchors.centerIn: parent
+                    name: root.speakerIcon(root.volume, root.muted)
+                    size: 18
+                    color: root.muted ? Theme.textSecondary : Theme.textPrimary
+                }
+
+                MouseArea {
+                    id: speakerArea
+
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: root.mutedToggled(!root.muted)
+                }
+            }
+
+            Slider {
+                Layout.fillWidth: true
+                from: 0
+                to: 100
+                value: Math.max(0, root.volume)
+                onMoved: root.volumeMoved(value)
+            }
         }
 
         ProgressBar {

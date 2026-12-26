@@ -18,6 +18,17 @@ Rectangle {
     // the loader menu): its name, shown as a reminder; "" hides it.
     property string otherBootEnvironment: ""
     property bool doNotDisturb: false     // a bell with a slash among the status icons
+    // Sound: the level in percent (-1, no mixer: no icon) and muted.
+    property int volume: 70
+    property bool muted: false
+
+    // The speaker: crossed out when muted, then no, one or two waves.
+    function speakerIcon(volume, muted) {
+        return muted ? Icons.speakerSlash
+             : volume <= 0 ? Icons.speakerNone
+             : volume < 50 ? Icons.speakerLow
+             : Icons.speakerHigh
+    }
     property date now: new Date()
     property bool live: true              // false keeps `now` fixed (previews)
     property bool quickSettingsOpen: false
@@ -190,10 +201,11 @@ Rectangle {
                 }
 
                 Icon {
-                    name: Icons.speakerHigh
+                    visible: root.volume >= 0
+                    name: root.speakerIcon(root.volume, root.muted)
                     size: 17
                     anchors.verticalCenter: parent.verticalCenter
-                    Accessible.name: qsTr("Volume")
+                    Accessible.name: root.muted ? qsTr("Volume: muted") : qsTr("Volume: %1%").arg(root.volume)
                 }
 
                 Row {

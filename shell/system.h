@@ -22,6 +22,8 @@ class System : public QObject
     Q_PROPERTY(bool charging READ charging NOTIFY changed)
     // Master volume in percent (sound(4) mixer), or -1 without a mixer.
     Q_PROPERTY(int volume READ volume NOTIFY changed)
+    // Sound muted (the mixer's mute, as `mixer vol.mute`): the level stays.
+    Q_PROPERTY(bool muted READ muted NOTIFY changed)
     // Screen brightness in percent (backlight(9)), or -1 without a backlight
     // the user may change (the device needs the video group).
     Q_PROPERTY(int brightness READ brightness NOTIFY changed)
@@ -45,6 +47,7 @@ public:
     bool onAC() const { return m_onAC; }
     bool charging() const { return m_charging; }
     int volume() const { return m_volume; }
+    bool muted() const { return m_muted; }
     int brightness() const { return m_brightness; }
     bool wifiDevice() const { return m_wifiDevice; }
     bool wifiOn() const { return m_wifiOn; }
@@ -53,7 +56,9 @@ public:
 
     // Reads everything again now (quick settings calls it when it opens).
     Q_INVOKABLE void refresh();
+    // Moving the volume unmutes, as on macOS.
     Q_INVOKABLE void setVolume(int percent);
+    Q_INVOKABLE void setMuted(bool muted);
     Q_INVOKABLE void setBrightness(int percent);
     Q_INVOKABLE void setWifi(bool on);
 
@@ -92,11 +97,15 @@ signals:
 private:
     void readWifi();
     void readPower();
+    void readSound();
 
     int m_battery = -1;
     bool m_onAC = false;
     bool m_charging = false;
     int m_volume = -1;
+    bool m_muted = false;
+    // Without the kernel's mute: the level to go back to (muting sets 0).
+    int m_unmuteVolume = -1;
     int m_brightness = -1;
     bool m_wifiDevice = false;
     bool m_wifiOn = false;

@@ -45,6 +45,8 @@ Window {
         wifiNetwork: System.wifiNetwork
         brightness: System.brightness
         volume: System.volume
+        muted: System.muted
+        onMutedToggled: muted => System.setMuted(muted)
         battery: System.battery
         charging: System.charging
         userName: System.userName

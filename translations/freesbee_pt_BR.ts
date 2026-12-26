@@ -322,7 +322,7 @@
 <context>
     <name>Authenticator</name>
     <message>
-        <location filename="../lock/authenticator.cpp" line="+98" />
+        <location filename="../lock/authenticator.cpp" line="+99" />
         <location line="+15" />
         <source>Incorrect password</source>
         <translation>Senha incorreta</translation>
@@ -1853,7 +1853,7 @@
         <translation>Ajuda</translation>
     </message>
     <message>
-        <location line="+58" />
+        <location line="+67" />
         <source>File</source>
         <translation>Arquivo</translation>
     </message>
@@ -2364,7 +2364,7 @@
         <translation>Não foi possível remover %1: %2</translation>
     </message>
     <message>
-        <location line="+23" />
+        <location line="+36" />
         <source>File</source>
         <translation>Arquivo</translation>
     </message>
@@ -2657,7 +2657,7 @@
 <context>
     <name>QuickSettings</name>
     <message>
-        <location filename="../shell/QuickSettings.qml" line="+48" />
+        <location filename="../shell/QuickSettings.qml" line="+58" />
         <source>Quick settings</source>
         <translation>Configurações rápidas</translation>
     </message>
@@ -2697,17 +2697,32 @@
         <translation>Modo Escuro</translation>
     </message>
     <message>
-        <location line="+9" />
+        <location line="+8" />
         <source>Brightness</source>
         <translation>Brilho</translation>
     </message>
     <message>
-        <location line="+10" />
+        <location line="+38" />
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location line="+10" />
+        <location line="+0" />
+        <source>Volume · muted</source>
+        <translation>Volume · sem som</translation>
+    </message>
+    <message>
+        <location line="+26" />
+        <source>Unmute</source>
+        <translation>Ativar o som</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Mute</source>
+        <translation>Tirar o som</translation>
+    </message>
+    <message>
+        <location line="+32" />
         <source>Battery · charging</source>
         <translation>Bateria · carregando</translation>
     </message>
@@ -2944,7 +2959,7 @@
         <translation>freebsd foundation donate donation support handbook forums help community fundação doar doação apoio fóruns ajuda comunidade</translation>
     </message>
     <message>
-        <location line="+25" />
+        <location line="+36" />
         <source>File</source>
         <translation>Arquivo</translation>
     </message>
@@ -2982,7 +2997,7 @@
 <context>
     <name>ShellState</name>
     <message>
-        <location filename="../shell/ShellState.qml" line="+46" />
+        <location filename="../shell/ShellState.qml" line="+56" />
         <source>Freesbee</source>
         <translation>Freesbee</translation>
     </message>
@@ -3390,7 +3405,7 @@
         <translation>Freesbee</translation>
     </message>
     <message>
-        <location line="+61" />
+        <location line="+72" />
         <source>System menu</source>
         <translation>Menu do sistema</translation>
     </message>
@@ -3425,9 +3440,14 @@
         <translation>Wi-Fi: desconectado</translation>
     </message>
     <message>
-        <location line="+7" />
-        <source>Volume</source>
-        <translation>Volume</translation>
+        <location line="+8" />
+        <source>Volume: muted</source>
+        <translation>Volume: sem som</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Volume: %1%</source>
+        <translation>Volume: %1%</translation>
     </message>
     <message>
         <location line="+18" />
