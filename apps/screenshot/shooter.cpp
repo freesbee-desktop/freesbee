@@ -277,7 +277,7 @@ bool Shooter::freeze()
 
 void Shooter::captureRegion(const QString &screen, const QRectF &rect, const QSizeF &viewSize, bool timer)
 {
-    after(timer && delay() > 0, [=, this] {
+    after(timer && delay() > 0, [this, screen, rect, viewSize, timer] {
         QImage image = frozen(screen);
         if (timer && delay() > 0 && !m_demo) {
             // A new picture, of what the screen shows after the wait.
