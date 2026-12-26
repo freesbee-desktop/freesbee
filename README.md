@@ -512,6 +512,16 @@ After 0.45:
 - Bluetooth, and NVIDIA graphics tested.
 - A control API for Settings and scripts, designed for security first.
 - More languages: translations are welcome (see [Translations](#translations)).
+- Apps in repositories of their own, in the
+  [freesbee-desktop](https://github.com/freesbee-desktop) organization:
+  1. FreesbeeUI installable on its own (`find_package(FreesbeeUI)`, a version
+     and a port), as Mahina is, so apps can build against it.
+  2. Each app in `apps/` buildable alone against the installed FreesbeeUI,
+     with its own translations and help page.
+  3. Calculator, Text Editor and Screenshot move out, keeping their history;
+     new apps start in their own repositories.
+  4. The desktop itself stays here: the shell, the session, the lock screen,
+     the system helper, Settings, Packages, Help and Files.
 
 ## Contributing
 
