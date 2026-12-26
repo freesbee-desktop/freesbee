@@ -63,7 +63,7 @@ set(FREESBEE_MAHINA_TAG "" CACHE STRING "Mahina tag or commit to fetch instead o
 if(FREESBEE_MAHINA_TAG)
     set(_freesbee_mahina_tag ${FREESBEE_MAHINA_TAG})
 else()
-    set(_freesbee_mahina_tag ${_freesbee_mahina_pin})
+    set(_freesbee_mahina_tag v${_freesbee_mahina_pin})   # tags are vX.Y.Z
 endif()
 
 # Mahina::All links what either build of Mahina needs, static or shared.

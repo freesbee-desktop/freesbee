@@ -91,6 +91,7 @@ freesbee/
 ├── tools/ci/                 # smoke test run by CI
 ├── tools/perf/               # performance measurements (perf.py, DTrace scripts)
 ├── docs/                     # architecture rules and screenshots
+│   ├── install.md            # installing Freesbee, for users
 │   └── user/<language>/      # the user documentation (Markdown), shown in Help
 ├── translations/             # the apps' translations (Qt Linguist .ts files)
 ├── examples/hello-freesbee/  # the smallest Freesbee app: copy it to start one
@@ -107,9 +108,9 @@ The rules that keep this layout working are in [docs/architecture.md](docs/archi
 
 ## Dependencies (FreeBSD)
 
-To install rather than develop, use the ports in [`port/`](port/README.md),
-which bring every dependency, the system helper and the session entry. To
-build from the sources:
+To install rather than develop, follow [docs/install.md](docs/install.md):
+it uses the ports in [`port/`](port/README.md), which bring every dependency,
+the system helper and the session entry. To build from the sources:
 
 ```sh
 pkg install cmake ninja git qt6-base qt6-declarative qt6-tools labwc seatd foot dejavu xdg-utils pcmanfm-qt bibata-cursor-theme
