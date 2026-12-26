@@ -36,6 +36,7 @@ qt_add_qml_module(FreesbeeShell
         NotificationCard.qml
         NotificationList.qml
         BatteryWarningCard.qml
+        WorkspacePopup.qml
     SOURCES
         system.h
         system.cpp

@@ -114,6 +114,7 @@ fi
 
 run shell-quick-settings "$build/shell/freesbee-shell" --quick-settings
 run shell-calendar       "$build/shell/freesbee-shell" --calendar
+run shell-workspace-popup "$build/shell/freesbee-shell" --workspace-popup
 
 # In Brazilian Portuguese, when the translations were built (qt6-tools): the
 # desktop, Settings and a help page (from docs/user/pt_BR).

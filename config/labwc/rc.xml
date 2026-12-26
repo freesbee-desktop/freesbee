@@ -54,9 +54,12 @@
   <windowSwitcher preview="yes" outlines="no">
     <osd show="yes" style="thumbnail" output="focused" thumbnailLabelFormat="%T" />
   </windowSwitcher>
-  <!-- Four workspaces, matching the bottom bar. -->
+  <!-- Four workspaces, matching the bottom bar. The shell shows its own
+       popup when the workspace changes (shell/WorkspacePopup.qml), so
+       labwc's is off. -->
   <desktops>
     <number>4</number>
+    <popupTime>0</popupTime>
   </desktops>
 
   <!-- Drag to an edge: top maximizes, sides take half the screen. -->

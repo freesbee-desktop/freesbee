@@ -2265,7 +2265,7 @@
 <context>
     <name>NotificationBanners</name>
     <message>
-        <location filename="../shell/NotificationBanners.qml" line="+42" />
+        <location filename="../shell/NotificationBanners.qml" line="+46" />
         <source>Freesbee notifications</source>
         <translation>Notificações do Freesbee</translation>
     </message>
@@ -2686,7 +2686,7 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../shell/main.cpp" line="+191" />
+        <location filename="../shell/main.cpp" line="+203" />
         <source>Updates</source>
         <translation>Atualizações</translation>
     </message>
@@ -3077,7 +3077,7 @@
 <context>
     <name>ShellState</name>
     <message>
-        <location filename="../shell/ShellState.qml" line="+56" />
+        <location filename="../shell/ShellState.qml" line="+68" />
         <source>Freesbee</source>
         <translation>Freesbee</translation>
     </message>
@@ -3121,24 +3121,24 @@
 <context>
     <name>Shooter</name>
     <message>
-        <location filename="../apps/screenshot/shooter.cpp" line="+164" />
+        <location filename="../apps/screenshot/shooter.cpp" line="+172" />
         <source>Screenshots</source>
         <extracomment>The folder in Pictures where screenshots are saved.</extracomment>
         <translation>Capturas de Tela</translation>
     </message>
     <message>
-        <location line="+46" />
-        <location line="+202" />
+        <location line="+53" />
+        <location line="+203" />
         <source>Screenshot</source>
         <translation>Captura de Tela</translation>
     </message>
     <message>
-        <location line="-201" />
+        <location line="-202" />
         <source>Could not take the screenshot</source>
         <translation>Não foi possível tirar a captura de tela</translation>
     </message>
     <message>
-        <location line="+79" />
+        <location line="+80" />
         <source>Files</source>
         <translation>Arquivos</translation>
     </message>
@@ -4123,6 +4123,19 @@
         <location line="+1" />
         <source>There are no open windows to capture · Esc to close</source>
         <translation>Não há janelas abertas para capturar · Esc para fechar</translation>
+    </message>
+</context>
+<context>
+    <name>WorkspacePopup</name>
+    <message>
+        <location filename="../shell/WorkspacePopup.qml" line="+35" />
+        <source>Freesbee workspaces</source>
+        <translation>Espaços de trabalho do Freesbee</translation>
+    </message>
+    <message>
+        <location line="+126" />
+        <source>Workspace %1</source>
+        <translation>Espaço de trabalho %1</translation>
     </message>
 </context>
 <context>

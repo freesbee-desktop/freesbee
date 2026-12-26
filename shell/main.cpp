@@ -84,7 +84,9 @@ int main(int argc, char *argv[])
     QQuickWindow *topMenus = load(engine, "TopMenus");
     // Hidden until a notification comes or the battery runs low.
     QQuickWindow *banners = load(engine, "NotificationBanners");
-    if (!topBar || !bottomBar || !appGrid || !topMenus || !banners)
+    // Hidden until the workspace changes.
+    QQuickWindow *workspacePopup = load(engine, "WorkspacePopup");
+    if (!topBar || !bottomBar || !appGrid || !topMenus || !banners || !workspacePopup)
         return 1;
 
     const QRect screen = app.primaryScreen()->geometry();
@@ -109,6 +111,9 @@ int main(int argc, char *argv[])
     pin(banners, Layer::LayerOverlay, Layer::Anchors(Layer::AnchorTop | Layer::AnchorRight), 0,
         QStringLiteral("freesbee-notifications"));
     Layer::get(banners)->setMargins(QMargins(0, 8, 12, 0));
+    // In the middle of the screen (no edges), over windows, no keyboard.
+    pin(workspacePopup, Layer::LayerOverlay, Layer::Anchors(), 0,
+        QStringLiteral("freesbee-workspace-popup"));
 
     // The desktop (wallpaper and shortcuts) behind every window. Only with
     // layer-shell: inside another desktop it would cover everything.
@@ -130,13 +135,16 @@ int main(int argc, char *argv[])
     topMenus->setGeometry(screen);
     banners->setPosition(screen.right() - banners->width() - 12,
                                 screen.top() + topBar->height() + 8);
+    workspacePopup->setPosition(screen.center() - QPoint(workspacePopup->width() / 2,
+                                                         workspacePopup->height() / 2));
 #endif
 
     topBar->show();
     bottomBar->show();
 
     // For screenshots and the smoke test: --app-grid opens the app grid at
-    // start, --quick-settings and --calendar the top bar's panels.
+    // start, --quick-settings and --calendar the top bar's panels,
+    // --workspace-popup keeps the workspace popup on screen (on workspace 2).
     const QStringList args = app.arguments();
     QObject *state = engine.singletonInstance<QObject *>("Freesbee.Shell", "ShellState");
     if (args.contains(QStringLiteral("--app-grid")))
@@ -145,6 +153,10 @@ int main(int argc, char *argv[])
         QMetaObject::invokeMethod(state, "togglePanel", QVariant(QStringLiteral("quickSettings")));
     else if (args.contains(QStringLiteral("--calendar")))
         QMetaObject::invokeMethod(state, "togglePanel", QVariant(QStringLiteral("calendar")));
+    if (args.contains(QStringLiteral("--workspace-popup"))) {
+        workspacePopup->setProperty("held", true);
+        QMetaObject::invokeMethod(workspacePopup, "flash", QVariant(1));
+    }
 
     // Under labwc: when settings change (Settings → Keyboard, say), write
     // labwc's configuration again and have labwc reload it. Settings changes

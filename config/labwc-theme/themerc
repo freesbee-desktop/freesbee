@@ -84,11 +84,6 @@ osd.window-switcher.style-classic.item.active.border.width: 0
 osd.window-switcher.style-classic.item.active.bg.color: #E1E8F0
 osd.window-switcher.style-classic.item.icon.size: 20
 
-# The workspace switcher (Super+1..4): small boxes, the current one filled.
-osd.workspace-switcher.boxes.width: 16
-osd.workspace-switcher.boxes.height: 16
-osd.workspace-switcher.boxes.border.width: 2
-
 # ---------------------------------------------------------------- Snapping
 # The preview shown while dragging a window to an edge.
 snapping.overlay.region.bg.color: #2F6FDE33
