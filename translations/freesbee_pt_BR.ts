@@ -488,6 +488,24 @@
     </message>
 </context>
 <context>
+    <name>Capture</name>
+    <message>
+        <location filename="../apps/screenshot/capture.cpp" line="+486" />
+        <source>Not running in a Wayland session.</source>
+        <translation>Não está numa sessão Wayland.</translation>
+    </message>
+    <message>
+        <location line="+9" />
+        <source>This compositor cannot take screenshots (it lacks ext-image-copy-capture-v1).</source>
+        <translation>Este compositor não consegue tirar capturas de tela (falta o ext-image-copy-capture-v1).</translation>
+    </message>
+    <message>
+        <location line="+81" />
+        <source>The compositor did not send a picture of the screen.</source>
+        <translation>O compositor não enviou uma imagem da tela.</translation>
+    </message>
+</context>
+<context>
     <name>ConfirmSheet</name>
     <message>
         <location filename="../apps/packages/ConfirmSheet.qml" line="+44" />
@@ -2843,6 +2861,24 @@
     </message>
 </context>
 <context>
+    <name>SelectionOverlay</name>
+    <message>
+        <location filename="../apps/screenshot/SelectionOverlay.qml" line="+15" />
+        <source>Screenshot Selection</source>
+        <translation>Seleção da Captura</translation>
+    </message>
+    <message>
+        <location line="+64" />
+        <source>%1 × %2</source>
+        <translation>%1 × %2</translation>
+    </message>
+    <message>
+        <location line="+20" />
+        <source>Drag to select an area · Esc to cancel</source>
+        <translation>Arraste para selecionar uma área · Esc para cancelar</translation>
+    </message>
+</context>
+<context>
     <name>SettingsSystem</name>
     <message numerus="yes">
         <location filename="../apps/settings/system.cpp" line="+142" />
@@ -3080,6 +3116,103 @@
         <location line="+3" />
         <source>Close</source>
         <translation>Fechar</translation>
+    </message>
+</context>
+<context>
+    <name>Shooter</name>
+    <message>
+        <location filename="../apps/screenshot/shooter.cpp" line="+164" />
+        <source>Screenshots</source>
+        <extracomment>The folder in Pictures where screenshots are saved.</extracomment>
+        <translation>Capturas de Tela</translation>
+    </message>
+    <message>
+        <location line="+46" />
+        <location line="+202" />
+        <source>Screenshot</source>
+        <translation>Captura de Tela</translation>
+    </message>
+    <message>
+        <location line="-201" />
+        <source>Could not take the screenshot</source>
+        <translation>Não foi possível tirar a captura de tela</translation>
+    </message>
+    <message>
+        <location line="+79" />
+        <source>Files</source>
+        <translation>Arquivos</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>notes.md — Text Editor</source>
+        <translation>notes.md — Editor de Texto</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Calculator</source>
+        <translation>Calculadora</translation>
+    </message>
+    <message>
+        <location line="+25" />
+        <source>The window closed before the picture.</source>
+        <translation>A janela fechou antes da captura.</translation>
+    </message>
+    <message>
+        <location line="+20" />
+        <location line="+23" />
+        <source>Could not save %1.</source>
+        <translation>Não foi possível salvar %1.</translation>
+    </message>
+    <message>
+        <location line="-9" />
+        <source>Could not make the folder %1.</source>
+        <translation>Não foi possível criar a pasta %1.</translation>
+    </message>
+    <message>
+        <location line="+3" />
+        <source>Screenshot %1 at %2</source>
+        <extracomment>The file name of a screenshot: the date (2026-12-28) and the time (14.32.10).</extracomment>
+        <translation>Captura de Tela %1 às %2</translation>
+    </message>
+    <message>
+        <location line="+21" />
+        <source>Could not copy the screenshot.</source>
+        <translation>Não foi possível copiar a captura de tela.</translation>
+    </message>
+    <message>
+        <location line="+14" />
+        <source>Screenshot copied</source>
+        <translation>Captura de tela copiada</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Screenshot saved</source>
+        <translation>Captura de tela salva</translation>
+    </message>
+    <message numerus="yes">
+        <location line="+3" />
+        <source>%n screenshots in %1</source>
+        <translation><numerusform>%n captura de tela em %1</numerusform><numerusform>%n capturas de tela em %1</numerusform></translation>
+    </message>
+    <message>
+        <location line="+3" />
+        <source>Also on the clipboard.</source>
+        <translation>Também está na área de transferência.</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Paste it into any app.</source>
+        <translation>Cole em qualquer app.</translation>
+    </message>
+    <message>
+        <location line="+4" />
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Show in Files</source>
+        <translation>Mostrar no Arquivos</translation>
     </message>
 </context>
 <context>
@@ -3423,6 +3556,99 @@
         <location line="+20" />
         <source>Plain Text</source>
         <translation>Texto Simples</translation>
+    </message>
+</context>
+<context>
+    <name>Toolbar</name>
+    <message>
+        <location filename="../apps/screenshot/Toolbar.qml" line="+19" />
+        <source>Screenshot</source>
+        <translation>Captura de Tela</translation>
+    </message>
+    <message>
+        <location line="+46" />
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <location line="+8" />
+        <source>Entire Screen</source>
+        <translation>Tela Inteira</translation>
+    </message>
+    <message>
+        <location line="+5" />
+        <source>Window</source>
+        <translation>Janela</translation>
+    </message>
+    <message>
+        <location line="+6" />
+        <source>Selection</source>
+        <translation>Seleção</translation>
+    </message>
+    <message>
+        <location line="+7" />
+        <source>Options</source>
+        <translation>Opções</translation>
+    </message>
+    <message>
+        <location line="+18" />
+        <source>Save to</source>
+        <translation>Salvar em</translation>
+    </message>
+    <message>
+        <location line="+7" />
+        <source>Screenshots</source>
+        <translation>Capturas de Tela</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Desktop</source>
+        <translation>Área de Trabalho</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Clipboard</source>
+        <translation>Área de Transferência</translation>
+    </message>
+    <message>
+        <location line="+6" />
+        <source>Timer</source>
+        <translation>Temporizador</translation>
+    </message>
+    <message>
+        <location line="+7" />
+        <source>None</source>
+        <translation>Nenhum</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>5 seconds</source>
+        <translation>5 segundos</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>10 seconds</source>
+        <translation>10 segundos</translation>
+    </message>
+    <message>
+        <location line="+7" />
+        <source>Show the pointer</source>
+        <translation>Mostrar o ponteiro</translation>
+    </message>
+    <message>
+        <location line="+13" />
+        <source>Screenshots go only to the clipboard, to paste into any app.</source>
+        <translation>As capturas vão só para a área de transferência, para colar em qualquer app.</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Screenshots are saved on the desktop and copied to the clipboard.</source>
+        <translation>As capturas são salvas na área de trabalho e copiadas para a área de transferência.</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Screenshots are saved in %1 and copied to the clipboard.</source>
+        <translation>As capturas são salvas em %1 e copiadas para a área de transferência.</translation>
     </message>
 </context>
 <context>
@@ -3879,6 +4105,24 @@
         <location line="+0" />
         <source>No other networks found</source>
         <translation>Nenhuma outra rede encontrada</translation>
+    </message>
+</context>
+<context>
+    <name>WindowPicker</name>
+    <message>
+        <location filename="../apps/screenshot/WindowPicker.qml" line="+16" />
+        <source>Screenshot Window</source>
+        <translation>Janela da Captura</translation>
+    </message>
+    <message>
+        <location line="+28" />
+        <source>Click a window to capture it · Esc to cancel</source>
+        <translation>Clique numa janela para capturá-la · Esc para cancelar</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>There are no open windows to capture · Esc to close</source>
+        <translation>Não há janelas abertas para capturar · Esc para fechar</translation>
     </message>
 </context>
 <context>

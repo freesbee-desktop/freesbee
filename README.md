@@ -20,9 +20,9 @@ Freesbee is a desktop environment, not a distribution: it installs on the
 FreeBSD you already have.
 
 The native apps so far: Files, Text Editor, Calculator, Settings (including
-system updates), Packages, and Help, which shows the user documentation
-offline. Planned: a terminal of its own, a calendar, notes, a clock, an image
-and PDF viewer, a system monitor, a screenshot tool, a disk manager, an
+system updates), Packages, Screenshot, and Help, which shows the user
+documentation offline. Planned: a terminal of its own, a calendar, notes, a
+clock, an image and PDF viewer, a system monitor, a disk manager, an
 archive manager, a music and video player, and a jail manager.
 
 Browsers, office suites, email and image editors are not among them: well-known
@@ -111,6 +111,7 @@ freesbee/
 ├── apps/filemanager/         # freesbee-filemanager, shown as Files
 ├── apps/help/                # freesbee-help, shown as Help: the pages in docs/user/<language>
 ├── apps/packages/            # freesbee-packages, shown as Packages
+├── apps/screenshot/          # freesbee-screenshot, shown as Screenshot (protocols/: capture, window list, clipboard)
 ├── apps/settings/            # freesbee-settings, shown as Settings
 ├── apps/text-editor/         # freesbee-text-editor, shown as Text Editor
 ├── tools/desktop-preview/    # freesbee-preview: the whole desktop in one window, for reviews
@@ -140,7 +141,7 @@ the system helper and the session entry. To build from the sources:
 
 ```sh
 pkg install cmake ninja git qt6-base qt6-declarative qt6-tools labwc seatd foot dejavu xdg-utils pcmanfm-qt bibata-cursor-theme
-pkg install qt6-wayland plasma6-layer-shell-qt unix-selfauth-helper
+pkg install qt6-wayland plasma6-layer-shell-qt unix-selfauth-helper pkgconf wayland
 ```
 
 To run the session on real hardware, set up the graphics driver and seatd
@@ -252,7 +253,7 @@ time, the bars open as plain windows at the top and bottom of the screen.
 workspace (click one to focus it, or to minimize it when it has focus), Show
 Desktop minimizes the workspace's windows and a second click brings them back,
 and the workspace tiles follow labwc's workspaces. Super+1..4 switches
-workspace and Super+Shift+1..4 moves the focused window, as does "Move to
+workspace and Super+Ctrl+1..4 moves the focused window, as does "Move to
 workspace" in the title bar's menu. The top bar shows the focused app's name
 and menus: the ones a FreesbeeUI app sends, then a Window menu (Minimize,
 Zoom, Close) that every app gets. These come from labwc over Wayland
@@ -412,6 +413,23 @@ first item of its Help menu; a FreesbeeUI app gets both by setting
 `share/freesbee/help/en/<app-id>.md`, which shows under More Apps. Run from
 the build tree, it reads the pages from the sources; `FREESBEE_HELP_DIR=docs/user/en`
 shows them while writing.
+
+**Screenshot:** `freesbee-screenshot [toolbar|screen|region|window]` takes
+screenshots: every screen (Super+Shift+3), a region dragged over a still
+picture of the screen (Super+Shift+4), or a window picked from the open ones,
+by itself even when covered; the toolbar (Super+Shift+5, Print) has the three
+and the options (save to Pictures/Screenshots, the desktop or only the
+clipboard; a 5 or 10 second timer; the pointer). Each one is saved as a PNG,
+put on the clipboard and announced in a notification. It talks to labwc over
+its own Wayland connection in plain libwayland (`apps/screenshot/capture.cpp`):
+ext-image-copy-capture-v1 with ext-image-capture-source-v1 for screens and
+windows, ext-foreign-toplevel-list-v1 for the window list and
+ext-data-control-v1 for the clipboard, served until another copy replaces it.
+It needs `wayland-client` and `wayland-scanner` (pkgconf, `wayland`) to
+build. `--file PATH` saves without any interface (`screen`, and `window
+--app-id <id>`), which `tools/ci/capture.sh` uses to take real screenshots
+under a headless labwc in CI; `--demo` shows the interface with made-up
+pictures.
 
 **Desktop preview:** `build/tools/desktop-preview/freesbee-preview` shows the
 whole desktop (wallpaper, bars, an app window) in one 1440×900 window, built

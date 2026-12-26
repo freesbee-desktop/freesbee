@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Screenshot
+Name[pt_BR]=Captura de Tela
+Comment=Take a picture of the screen, a window or a part of it
+Comment[pt_BR]=Tire uma foto da tela, de uma janela ou de uma parte dela
+Exec=freesbee-screenshot
+Icon=freesbee-screenshot
+Categories=Utility;Graphics;
+Keywords=screenshot;capture;print screen;snapshot;
+Keywords[pt_BR]=captura;print;foto da tela;imagem da tela;

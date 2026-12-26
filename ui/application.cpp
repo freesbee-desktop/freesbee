@@ -44,12 +44,9 @@ void scheduleScreenshots(const QString &dir)
     });
 }
 
-// Freesbee's strings in the user's language (LANG, LC_MESSAGES or LANGUAGE:
-// QLocale's UI languages), plus Qt's own (standard buttons, dialogs). The
-// first freesbee_<lang>.qm found wins: FREESBEE_TRANSLATIONS, the install
-// (<bindir>/../share/freesbee/translations), the data directories, then the
-// build tree. English needs none.
-// Where the .qm files are looked for, first match winning.
+// Where the .qm files are looked for, first match winning:
+// FREESBEE_TRANSLATIONS, the install (<bindir>/../share/freesbee/translations),
+// the data directories, then the build tree.
 QStringList translationDirs()
 {
     QStringList dirs;
@@ -64,6 +61,9 @@ QStringList translationDirs()
     return dirs;
 }
 
+// Freesbee's strings in the user's language (LANG, LC_MESSAGES or LANGUAGE:
+// QLocale's UI languages), plus Qt's own (standard buttons, dialogs). The
+// first freesbee_<lang>.qm found wins. English needs none.
 void loadTranslations()
 {
     const QLocale locale;

@@ -20,7 +20,7 @@ set(freesbee_ts_files ${CMAKE_CURRENT_SOURCE_DIR}/freesbee_pt_BR.ts)
 set(freesbee_translated_targets FreesbeeUI FreesbeeHelperClient FreesbeeHelperQml)
 foreach(target IN ITEMS
         FreesbeeCalculator FreesbeeTextEditor FreesbeeFileManager FreesbeeSettingsApp
-        FreesbeeHelp FreesbeePackages FreesbeeShell freesbee-shell FreesbeeLock freesbee-lock)
+        FreesbeeHelp FreesbeePackages FreesbeeScreenshot FreesbeeCapture freesbee-screenshot FreesbeeShell freesbee-shell FreesbeeLock freesbee-lock)
     if(TARGET ${target})
         list(APPEND freesbee_translated_targets ${target})
     endif()

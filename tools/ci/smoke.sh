@@ -100,6 +100,18 @@ else
 fi
 kill "$first" 2>/dev/null || true
 
+# Screenshot: its toolbar, the selection and the window picker, with made-up
+# pictures (FREESBEE_SCREENSHOT turns on its demo); built when wayland-client
+# and wayland-scanner were found.
+screenshot="$build/apps/screenshot/freesbee-screenshot"
+if [ -x "$screenshot" ]; then
+    home=$(mktemp -d)
+    for mode in toolbar region window; do
+        run "screenshot-$mode" env HOME="$home" XDG_CONFIG_HOME="$home/.config" "$screenshot" "$mode"
+    done
+    rm -rf "$home"
+fi
+
 run shell-quick-settings "$build/shell/freesbee-shell" --quick-settings
 run shell-calendar       "$build/shell/freesbee-shell" --calendar
 

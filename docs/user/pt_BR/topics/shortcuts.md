@@ -9,7 +9,17 @@ Super é a tecla com o logotipo do Windows na maioria dos teclados.
 | Super+Return | Abrir um terminal |
 | Super+L | Bloquear a tela |
 | Super+1 … Super+4 | Ir para o espaço de trabalho 1 a 4 |
-| Super+Shift+1 … Super+Shift+4 | Mover a janela para o espaço de trabalho 1 a 4 |
+| Super+Ctrl+1 … Super+Ctrl+4 | Mover a janela para o espaço de trabalho 1 a 4 |
+
+## Capturas de tela
+
+| Atalho | O que faz |
+|---|---|
+| Super+Shift+3 | Capturar a tela inteira |
+| Super+Shift+4 | Capturar uma parte da tela: arraste sobre ela |
+| Super+Shift+5, Print | A barra de captura: tela, janela, seleção e opções |
+
+Veja [Captura de Tela](../screenshot.md).
 
 ## Janelas
 

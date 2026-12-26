@@ -42,7 +42,7 @@ jobs:
           release: ${{ matrix.release }}
           usesh: true
           prepare: |
-            pkg install -y cmake ninja git python3 qt6-base qt6-declarative qt6-tools qt6-wayland plasma6-layer-shell-qt
+            pkg install -y cmake ninja git python3 qt6-base qt6-declarative qt6-tools qt6-wayland plasma6-layer-shell-qt pkgconf wayland labwc
           run: |
             set -e
             freebsd-version
@@ -53,6 +53,7 @@ jobs:
             cmake --build build
             end=$(date +%s)
             sh tools/ci/smoke.sh build shots
+            sh tools/ci/capture.sh build capture
             sh tools/ci/dtrace.sh build
             python3 tools/perf/perf.py measure --build build --runs 5 \
                 --build-seconds $((end - start)) --out perf/result.json
@@ -74,7 +75,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: screenshots-freebsd-${{ matrix.release }}
-          path: shots/
+          path: |
+            shots/
+            capture/
           if-no-files-found: ignore
 
       - name: Upload performance results

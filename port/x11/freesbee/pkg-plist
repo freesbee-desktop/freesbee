@@ -4,6 +4,7 @@ bin/freesbee-help
 bin/freesbee-labwc-config
 bin/freesbee-lock
 bin/freesbee-packages
+bin/freesbee-screenshot
 bin/freesbee-session
 bin/freesbee-settings
 bin/freesbee-shell
@@ -20,12 +21,14 @@ share/applications/freesbee-filemanager.desktop
 share/applications/freesbee-help.desktop
 share/applications/freesbee-mimeapps.list
 share/applications/freesbee-packages.desktop
+share/applications/freesbee-screenshot.desktop
 share/applications/freesbee-settings.desktop
 share/applications/freesbee-text-editor.desktop
 share/freesbee/help/en/calculator.md
 share/freesbee/help/en/filemanager.md
 share/freesbee/help/en/index.md
 share/freesbee/help/en/packages.md
+share/freesbee/help/en/screenshot.md
 share/freesbee/help/en/settings.md
 share/freesbee/help/en/text-editor.md
 share/freesbee/help/en/topics/desktop.md
@@ -39,6 +42,7 @@ share/freesbee/help/pt_BR/calculator.md
 share/freesbee/help/pt_BR/filemanager.md
 share/freesbee/help/pt_BR/index.md
 share/freesbee/help/pt_BR/packages.md
+share/freesbee/help/pt_BR/screenshot.md
 share/freesbee/help/pt_BR/settings.md
 share/freesbee/help/pt_BR/text-editor.md
 share/freesbee/help/pt_BR/topics/desktop.md
@@ -56,6 +60,7 @@ share/icons/hicolor/scalable/apps/freesbee-calculator.svg
 share/icons/hicolor/scalable/apps/freesbee-filemanager.svg
 share/icons/hicolor/scalable/apps/freesbee-help.svg
 share/icons/hicolor/scalable/apps/freesbee-packages.svg
+share/icons/hicolor/scalable/apps/freesbee-screenshot.svg
 share/icons/hicolor/scalable/apps/freesbee-settings.svg
 share/icons/hicolor/scalable/apps/freesbee-text-editor.svg
 share/themes/freesbee/labwc/themerc

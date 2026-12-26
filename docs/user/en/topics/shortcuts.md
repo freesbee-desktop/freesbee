@@ -9,7 +9,17 @@ Super is the key with the Windows logo on most keyboards.
 | Super+Return | Open a terminal |
 | Super+L | Lock the screen |
 | Super+1 … Super+4 | Go to workspace 1 to 4 |
-| Super+Shift+1 … Super+Shift+4 | Move the window to workspace 1 to 4 |
+| Super+Ctrl+1 … Super+Ctrl+4 | Move the window to workspace 1 to 4 |
+
+## Screenshots
+
+| Shortcut | What it does |
+|---|---|
+| Super+Shift+3 | Capture the whole screen |
+| Super+Shift+4 | Capture a part of the screen: drag over it |
+| Super+Shift+5, Print | The screenshot toolbar: screen, window, selection and options |
+
+See [Screenshot](../screenshot.md).
 
 ## Windows
 

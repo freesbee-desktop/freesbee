@@ -101,20 +101,35 @@
     <keybind key="W-4">
       <action name="GoToDesktop" to="4" />
     </keybind>
-    <!-- Move the focused window: Super+Shift+1..4. It follows the window
-         (labwc's default), which is also how the bottom bar learns that the
-         window changed workspace. -->
-    <keybind key="W-S-1">
+    <!-- Move the focused window: Super+Ctrl+1..4 (Super+Shift+3 to 5 take
+         screenshots, as on macOS). It follows the window (labwc's default),
+         which is also how the bottom bar learns that the window changed
+         workspace. -->
+    <keybind key="W-C-1">
       <action name="SendToDesktop" to="1" />
     </keybind>
-    <keybind key="W-S-2">
+    <keybind key="W-C-2">
       <action name="SendToDesktop" to="2" />
     </keybind>
-    <keybind key="W-S-3">
+    <keybind key="W-C-3">
       <action name="SendToDesktop" to="3" />
     </keybind>
-    <keybind key="W-S-4">
+    <keybind key="W-C-4">
       <action name="SendToDesktop" to="4" />
+    </keybind>
+    <!-- Screenshots (freesbee-screenshot): the whole screen, a region, and
+         the toolbar with every option, which the Print key opens too. -->
+    <keybind key="W-S-3">
+      <action name="Execute" command="freesbee-screenshot screen" />
+    </keybind>
+    <keybind key="W-S-4">
+      <action name="Execute" command="freesbee-screenshot region" />
+    </keybind>
+    <keybind key="W-S-5">
+      <action name="Execute" command="freesbee-screenshot toolbar" />
+    </keybind>
+    <keybind key="Print">
+      <action name="Execute" command="freesbee-screenshot toolbar" />
     </keybind>
     <!-- The right-click window menu, from the keyboard (accessibility). -->
     <keybind key="A-space">

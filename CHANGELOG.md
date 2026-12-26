@@ -16,7 +16,8 @@ graphics card, on the labwc Wayland compositor. It installs from the ports in
   About This Computer, Settings, Sleep, Restart, Shut Down, Lock Screen and
   Log Out.
 - A bottom bar with the app grid, the apps open on the current workspace, Show
-  Desktop and four workspaces.
+  Desktop and four workspaces: Super+1…4 switches, Super+Ctrl+1…4 moves the
+  focused window.
 - Quick settings: Wi-Fi, Do Not Disturb, dark mode, brightness, volume with
   mute, battery, and the number of pending updates.
 - The desktop shows Home, Trash and the files in `~/Desktop`; the wallpaper is
@@ -38,6 +39,11 @@ graphics card, on the labwc Wayland compositor. It installs from the ports in
   About and FreeBSD.
 - **Packages**: find, install and remove software from FreeBSD's repository,
   with a list of featured apps.
+- **Screenshot**: the whole screen (Super+Shift+3), a part of it dragged over
+  a still picture (Super+Shift+4), or a window by itself, picked from the open
+  ones; the toolbar (Super+Shift+5 or Print) adds a timer and where to save.
+  Each screenshot is saved as a PNG in Pictures/Screenshots (or on the
+  desktop), copied to the clipboard, and announced in a notification.
 - **Help**: the user documentation, offline, opened with F1 or each app's Help
   menu.
 - Help, Packages and Settings open a single window: launching one again

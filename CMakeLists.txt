@@ -103,6 +103,7 @@ if(FREESBEE_BUILD_APPS)
     add_subdirectory(apps/settings)
     add_subdirectory(apps/help)
     add_subdirectory(apps/packages)
+    add_subdirectory(apps/screenshot)
 endif()
 
 # ---------------------------------------------------------------- Shell

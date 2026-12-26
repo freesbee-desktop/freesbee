@@ -24,6 +24,7 @@ Para encontrar algo, digite no campo de busca no alto da barra lateral.
 - [Editor de Texto](text-editor.md)
 - [Calculadora](calculator.md)
 - [Pacotes](packages.md)
+- [Captura de Tela](screenshot.md)
 - [Configurações](settings.md)
 
 ## Seu computador

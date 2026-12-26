@@ -21,7 +21,7 @@ RUN_DEPENDS=	foot:x11/foot \
 		${LOCALBASE}/share/fonts/dejavu/DejaVuSans.ttf:x11-fonts/dejavu \
 		${LOCALBASE}/share/icons/Bibata-Modern-Classic/index.theme:x11-themes/bibata-cursor-theme
 
-USES=		cmake compiler:c++17-lang gl qt:6
+USES=		cmake compiler:c++17-lang gl pkgconfig qt:6
 USE_GITHUB=	yes
 GH_ACCOUNT=	freesbee-desktop
 USE_GL=		gl opengl
