@@ -25,10 +25,19 @@ Window {
         workspace: Workspaces.available ? Workspaces.current : 0
 
         onAppsClicked: ShellState.appGridOpen = !ShellState.appGridOpen
-        onShowDesktopClicked: Windows.toggleShowDesktop()
-        onWorkspaceClicked: index => Workspaces.activate(index)
+        // The rest of the bar's buttons close the app grid, which would
+        // otherwise stay over what they bring forward.
+        onShowDesktopClicked: {
+            ShellState.appGridOpen = false
+            Windows.toggleShowDesktop()
+        }
+        onWorkspaceClicked: index => {
+            ShellState.appGridOpen = false
+            Workspaces.activate(index)
+        }
         // An open app comes forward (or minimizes, if it has focus).
         onLaunch: app => {
+            ShellState.appGridOpen = false
             if (!Windows.activateApp(app.id))
                 Apps.launch(app)
         }

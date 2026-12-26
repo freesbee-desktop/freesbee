@@ -27,6 +27,18 @@ QtObject {
         }
     }
 
+    // Another workspace, by the bar or by Super+1..4, closes the app grid.
+    readonly property Connections workspaceWatcher: Connections {
+        target: Workspaces
+        property int last: Workspaces.current
+        function onChanged() {
+            if (Workspaces.current !== last) {
+                last = Workspaces.current
+                state.appGridOpen = false
+            }
+        }
+    }
+
     // The open menu of the focused app (-1: none), and the panel open on the
     // right ("quickSettings", "calendar" or "").
     property int topMenu: -1
