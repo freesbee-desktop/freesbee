@@ -16,22 +16,48 @@ The goals are simple:
   jails;
 - safe by default.
 
-The native apps, in no particular order: a terminal, a file manager, Settings
-(including system updates), a text editor, a calculator, a calendar, notes, a
-clock, a package manager, an image and PDF viewer, a system monitor, a
-screenshot tool, a disk manager, an archive manager, a music and video player, a
-jail manager, and Help, which shows the user documentation offline.
+Freesbee is a desktop environment, not a distribution: it installs on the
+FreeBSD you already have.
+
+The native apps so far: Files, Text Editor, Calculator, Settings (including
+system updates), Packages, and Help, which shows the user documentation
+offline. Planned: a terminal of its own, a calendar, notes, a clock, an image
+and PDF viewer, a system monitor, a screenshot tool, a disk manager, an
+archive manager, a music and video player, and a jail manager.
 
 Browsers, office suites, email and image editors are not among them: well-known
 apps already do those jobs, and Freesbee makes them fit in instead.
 
-## Development status
-
-Early. The bars, app grid, quick settings, wallpaper, a calculator and a text
-editor exist as real QML and can be seen in `freesbee-preview`; most of them
-are not wired to the system yet.
-
 ![The Freesbee desktop in dark mode, with the calculator open](docs/screenshots/desktop-dark.png)
+
+## Status
+
+**0.45.0, the first public release** (December 28, 2026). I use and test
+Freesbee on a FreeBSD 15 laptop, but it is young: expect rough edges.
+What it does and what it does not do yet are in the [CHANGELOG](CHANGELOG.md).
+
+| | |
+| --- | --- |
+| ![The Text Editor with its File menu open in the top bar](docs/screenshots/menus.png) | ![Quick settings in dark mode: Wi-Fi, Do Not Disturb, brightness, volume, battery and pending updates](docs/screenshots/quick-settings-dark.png) |
+| The focused app's menus live in the top bar. | Quick settings, a click from the top bar. |
+| ![Settings, on the Appearance page](docs/screenshots/settings.png) | ![Packages, showing featured apps to install](docs/screenshots/packages.png) |
+| Settings: one window for the desktop and the system. | Packages installs apps from FreeBSD's repository. |
+
+## Installing
+
+Freesbee needs FreeBSD 15 or later with an Intel or AMD graphics card; ZFS is
+recommended, for the boot environments. Follow the
+[installation guide](docs/install.md): it sets up the graphics driver, installs
+Freesbee from the ports in [`port/`](port/README.md), and shows how to start
+it from the console or a login screen.
+
+## Using
+
+Press F1 in any Freesbee app, or open Help from the app grid. The same pages
+are in [`docs/user/`](docs/user/en/index.md), in English and Brazilian
+Portuguese.
+
+The rest of this README is for people who build Freesbee or write apps for it.
 
 ## Layout
 
@@ -459,12 +485,15 @@ Freesbee's own apps share Mahina and FreesbeeUI as shared libraries, installed p
 
 ## Roadmap
 
-- Measure performance from the start, in CI.
-- App grid, open windows and quick settings working in the real session.
-- System updates in Settings, with automatic boot environments.
+After 0.45:
+- Freesbee in the FreeBSD ports tree, so it installs with `pkg install freesbee`.
+- Its own login screen, with the lock screen's look.
+- More of the planned apps, starting with the ones a daily desktop misses most.
+- Release upgrades of FreeBSD from Settings, booting the new release once on
+  trial before keeping it.
+- Bluetooth, and NVIDIA graphics tested.
 - A control API for Settings and scripts, designed for security first.
-- Help with offline documentation, opened with F1.
-- Translations: Brazilian Portuguese done; more languages welcome.
+- More languages: translations are welcome (see [Translations](#translations)).
 
 ## Contributing
 
