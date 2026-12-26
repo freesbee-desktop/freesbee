@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 827.0,
+  "commit": "c846c6d96ec1091def0055fef4dfcf02043c2679",
+  "date": "2026-12-26T01:47:26Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 155092,
+    "resident": 155196
+  },
+  "objects": {
+    "items": 1902,
+    "qobjects": 4916
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2352,
+    "freesbee-shell": 1702,
+    "libFreesbeeUI.so": 699,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.47,
+    "engine": 11.41,
+    "first_frame": 260.24,
+    "qml": 231.91
+  },
+  "subject": "build: first public version is 0.45.0"
+}
