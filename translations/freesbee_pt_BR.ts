@@ -918,7 +918,7 @@
         <translation>Terminal</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+43"/>
         <source>Open</source>
         <translation>Abrir</translation>
     </message>
@@ -1361,11 +1361,13 @@
         <location line="+1"/>
         <location line="+1"/>
         <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
         <source>Freesbee Apps</source>
         <translation>Apps do Freesbee</translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-7"/>
         <source>View images and PDFs</source>
         <translation>Veja imagens e PDFs</translation>
     </message>
@@ -1393,6 +1395,16 @@
         <location line="+1"/>
         <source>Play videos and music</source>
         <translation>Toque vídeos e músicas</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>World clocks, alarms, stopwatch and timer</source>
+        <translation>Relógios mundiais, alarmes, cronômetro e temporizador</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Read the system and session logs</source>
+        <translation>Leia os logs do sistema e da sessão</translation>
     </message>
     <message>
         <location line="+1"/>

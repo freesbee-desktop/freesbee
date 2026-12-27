@@ -245,7 +245,9 @@ when those settings change and has labwc reload it. To change more, copy
 `share/freesbee/labwc/` to `~/.config/freesbee/labwc/` and edit the copy;
 settings still apply on top of it. Your own `~/.config/labwc/` is left alone,
 so labwc on its own keeps working as before. Arguments go to
-labwc: `freesbee-session -d` logs debug output.
+labwc: `freesbee-session -d` logs debug output. The session's output (labwc,
+the shell and the apps it starts) goes to `~/.local/state/freesbee/session.log`,
+and the previous session's to `session.log.old`.
 
 **Inside another desktop (development):** if LayerShellQt is not found at build
 time, the bars open as plain windows at the top and bottom of the screen.

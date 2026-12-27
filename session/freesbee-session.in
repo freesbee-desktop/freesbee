@@ -7,6 +7,7 @@
 # a display manager (share/wayland-sessions/freesbee.desktop).
 #
 # Arguments are passed to labwc, for example freesbee-session -d for debug logs.
+# The session's output goes to ~/.local/state/freesbee/session.log.
 #
 # labwc's configuration is generated (freesbee-labwc-config) from freesbee's
 # files plus the choices made in Settings. To change more, copy the files from
@@ -139,12 +140,40 @@ redraw_console() {
     vidcontrol -s "$current" <"$console" >/dev/null 2>&1
 }
 
+# The session's output (labwc, freesbee-shell and the apps started from it)
+# goes to ~/.local/state/freesbee/session.log, where Logs shows it under
+# Desktop; the previous session's is kept as session.log.old. Only this user
+# can read them. If the file cannot be made, the output stays where it was.
+log=""
+state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/freesbee"
+if (umask 077 && mkdir -p "$state_dir") 2>/dev/null && [ -d "$state_dir" ] && [ ! -L "$state_dir/session.log" ]; then
+    [ -f "$state_dir/session.log" ] && mv -f "$state_dir/session.log" "$state_dir/session.log.old"
+    if (umask 077 && : >"$state_dir/session.log") 2>/dev/null; then
+        log="$state_dir/session.log"
+        echo "freesbee-session: started $(date '+%Y-%m-%d %H:%M:%S')" >>"$log"
+    fi
+fi
+
+run_session() {
+    if [ -n "$log" ]; then
+        "$@" >>"$log" 2>&1
+    else
+        "$@"
+    fi
+}
+
 # A session bus, for apps that need D-Bus (notifications, portals).
 if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && command -v dbus-run-session >/dev/null 2>&1; then
-    dbus-run-session -- labwc -C "$config" "$@"
+    run_session dbus-run-session -- labwc -C "$config" "$@"
 else
-    labwc -C "$config" "$@"
+    run_session labwc -C "$config" "$@"
 fi
 status=$?
 redraw_console
+# labwc failed: what it said would otherwise be only in the file, out of
+# sight of someone at the console.
+if [ "$status" -ne 0 ] && [ -n "$log" ]; then
+    echo "freesbee-session: labwc ended with status $status; the end of $log:" >&2
+    tail -n 20 "$log" >&2
+fi
 exit "$status"

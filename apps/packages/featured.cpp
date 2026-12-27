@@ -18,6 +18,8 @@ const QList<FeaturedApp> featuredApps = {
     {"freesbee-disks", "Disks", QT_TRANSLATE_NOOP("Featured", "Disks, ZFS pools and boot environments"), QT_TRANSLATE_NOOP("Featured", "Freesbee Apps"), "hardDrives"},
     {"freesbee-jails", "Jails", QT_TRANSLATE_NOOP("Featured", "See the jails on this computer"), QT_TRANSLATE_NOOP("Featured", "Freesbee Apps"), "shippingContainer"},
     {"freesbee-media", "Media", QT_TRANSLATE_NOOP("Featured", "Play videos and music"), QT_TRANSLATE_NOOP("Featured", "Freesbee Apps"), "playCircle"},
+    {"freesbee-clock", "Clock", QT_TRANSLATE_NOOP("Featured", "World clocks, alarms, stopwatch and timer"), QT_TRANSLATE_NOOP("Featured", "Freesbee Apps"), "alarm"},
+    {"freesbee-logs", "Logs", QT_TRANSLATE_NOOP("Featured", "Read the system and session logs"), QT_TRANSLATE_NOOP("Featured", "Freesbee Apps"), "listMagnifyingGlass"},
     {"firefox", "Firefox", QT_TRANSLATE_NOOP("Featured", "Web browser from Mozilla"), QT_TRANSLATE_NOOP("Featured", "Internet"), "globe"},
     {"chromium", "Chromium", QT_TRANSLATE_NOOP("Featured", "Web browser, the open source base of Chrome"), QT_TRANSLATE_NOOP("Featured", "Internet"), "globe"},
     {"thunderbird", "Thunderbird", QT_TRANSLATE_NOOP("Featured", "Mail, calendar and contacts"), QT_TRANSLATE_NOOP("Featured", "Internet"), "envelope"},
