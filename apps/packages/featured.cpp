@@ -8,6 +8,16 @@
 // time, so a name that changes in the ports tree only hides its card.
 // Summaries and categories are translated (context "Featured").
 const QList<FeaturedApp> featuredApps = {
+    // Freesbee's own apps, first, so a new desktop is one click from them.
+    // Their ports come after 0.45; until then the repository lacks them and
+    // the section stays hidden. Player is planned (notes: freesbee-player).
+    {"freesbee-terminal", "Terminal", QT_TRANSLATE_NOOP("Featured", "Command line, with tabs"), QT_TRANSLATE_NOOP("Featured", "Freesbee Apps"), "terminalWindow"},
+    {"freesbee-preview", "Preview", QT_TRANSLATE_NOOP("Featured", "View images and PDFs"), QT_TRANSLATE_NOOP("Featured", "Freesbee Apps"), "image"},
+    {"freesbee-monitor", "Monitor", QT_TRANSLATE_NOOP("Featured", "See what uses the processor and memory"), QT_TRANSLATE_NOOP("Featured", "Freesbee Apps"), "gauge"},
+    {"freesbee-notes", "Notes", QT_TRANSLATE_NOOP("Featured", "Quick notes in Markdown"), QT_TRANSLATE_NOOP("Featured", "Freesbee Apps"), "notePencil"},
+    {"freesbee-disks", "Disks", QT_TRANSLATE_NOOP("Featured", "Disks, ZFS pools and boot environments"), QT_TRANSLATE_NOOP("Featured", "Freesbee Apps"), "hardDrives"},
+    {"freesbee-jails", "Jails", QT_TRANSLATE_NOOP("Featured", "See the jails on this computer"), QT_TRANSLATE_NOOP("Featured", "Freesbee Apps"), "shippingContainer"},
+    {"freesbee-player", "Player", QT_TRANSLATE_NOOP("Featured", "Play videos and music"), QT_TRANSLATE_NOOP("Featured", "Freesbee Apps"), "playCircle"},
     {"firefox", "Firefox", QT_TRANSLATE_NOOP("Featured", "Web browser from Mozilla"), QT_TRANSLATE_NOOP("Featured", "Internet"), "globe"},
     {"chromium", "Chromium", QT_TRANSLATE_NOOP("Featured", "Web browser, the open source base of Chrome"), QT_TRANSLATE_NOOP("Featured", "Internet"), "globe"},
     {"thunderbird", "Thunderbird", QT_TRANSLATE_NOOP("Featured", "Mail, calendar and contacts"), QT_TRANSLATE_NOOP("Featured", "Internet"), "envelope"},

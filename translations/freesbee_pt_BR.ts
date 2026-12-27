@@ -1349,7 +1349,53 @@
 <context>
     <name>Featured</name>
     <message>
-        <location filename="../apps/packages/featured.cpp" line="+11"/>
+        <location filename="../apps/packages/featured.cpp" line="+14"/>
+        <source>Command line, with tabs</source>
+        <translation>Linha de comando, com abas</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <location line="+1"/>
+        <source>Freesbee Apps</source>
+        <translation>Apps do Freesbee</translation>
+    </message>
+    <message>
+        <location line="-5"/>
+        <source>View images and PDFs</source>
+        <translation>Veja imagens e PDFs</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>See what uses the processor and memory</source>
+        <translation>Veja o que usa o processador e a memória</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Quick notes in Markdown</source>
+        <translation>Notas rápidas em Markdown</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Disks, ZFS pools and boot environments</source>
+        <translation>Discos, pools ZFS e ambientes de boot</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>See the jails on this computer</source>
+        <translation>Veja as jails deste computador</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Play videos and music</source>
+        <translation>Toque vídeos e músicas</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Web browser from Mozilla</source>
         <translation>Navegador web da Mozilla</translation>
     </message>

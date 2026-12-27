@@ -62,6 +62,10 @@ private slots:
         for (const QVariant &section : featured)
             for (const QVariant &app : section.toMap().value("apps").toList())
                 QVERIFY(app.toMap().value("name") != QStringLiteral("obs-studio"));
+        // Freesbee's own apps come first, but only once their ports exist:
+        // this repository has none, so their section is left out.
+        for (const QVariant &section : featured)
+            QVERIFY(section.toMap().value("title") != QStringLiteral("Freesbee Apps"));
 
         // Installed on purpose (libxkbcommon came as a dependency).
         const QVariantList all = catalog.installed(false);
