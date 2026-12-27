@@ -2,7 +2,8 @@
 """Writes the title bar buttons of Freesbee's labwc theme (config/labwc-theme).
 
 The icons are Phosphor's, as in Freesbee's apps: the glyphs are taken from
-Mahina's Phosphor-Regular.ttf and saved as SVG, one file per button for the
+Mahina's Phosphor-Bold.ttf (the bold weight reads at this small size, on a
+white title bar) and saved as SVG, one file per button for the
 focused window ("-active") and the others ("-inactive"), in the theme's
 colors. labwc draws an SVG over the whole button (window.button.width ×
 height in themerc), so the glyph is drawn at ICON px in the middle of BUTTON.
@@ -11,7 +12,7 @@ Without hover icons, labwc keeps its hover background (themerc).
 Needs fontTools. Run it again after changing a color or size here or in
 themerc, and commit the SVG files:
 
-    python3 tools/labwc-theme-icons.py <mahina>/assets/fonts/Phosphor-Regular.ttf
+    python3 tools/labwc-theme-icons.py <mahina>/assets/fonts/Phosphor-Bold.ttf
 """
 
 import os
@@ -24,7 +25,7 @@ from fontTools.ttLib import TTFont
 BUTTON = 26          # window.button.width and height in themerc
 ICON = 16            # the glyph's size inside it, as Button.Size.Sm in the apps
 COLORS = {           # window.(in)active.button.unpressed.image.color in themerc
-    "active": "#4A5462",
+    "active": "#2E3846",
     "inactive": "#9AA3AE",
 }
 BUTTONS = {          # labwc's name: (Phosphor's code point in Mahina's Icons.qml,

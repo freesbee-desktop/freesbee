@@ -31,9 +31,9 @@ window.label.text.justify: Left
 window.button.width: 26
 window.button.height: 26
 window.button.spacing: 2
-window.button.hover.bg.color: #E8EAEE
+window.button.hover.bg.color: #D5DAE1
 window.button.hover.bg.corner-radius: 6
-window.active.button.unpressed.image.color: #4A5462
+window.active.button.unpressed.image.color: #2E3846
 window.inactive.button.unpressed.image.color: #9AA3AE
 
 # ---------------------------------------------------------------- Shadows

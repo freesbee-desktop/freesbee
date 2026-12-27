@@ -2,5 +2,5 @@
 <!-- Freesbee's labwc theme: written by tools/labwc-theme-icons.py from
      Phosphor Icons (MIT License, Copyright (c) 2020 Phosphor Icons). -->
 <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26">
-  <path fill="#9AA3AE" d="M19 18.5Q19 18.703 18.852 18.852Q18.703 19 18.5 19H7.5Q7.297 19 7.148 18.852Q7 18.703 7 18.5Q7 18.297 7.148 18.148Q7.297 18 7.5 18H18.5Q18.703 18 18.852 18.148Q19 18.297 19 18.5Z"/>
+  <path fill="#9AA3AE" d="M19.25 18.5Q19.25 18.812 19.031 19.031Q18.812 19.25 18.5 19.25H7.5Q7.188 19.25 6.969 19.031Q6.75 18.812 6.75 18.5Q6.75 18.188 6.969 17.969Q7.188 17.75 7.5 17.75H18.5Q18.812 17.75 19.031 17.969Q19.25 18.188 19.25 18.5Z"/>
 </svg>
