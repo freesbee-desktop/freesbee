@@ -2251,6 +2251,131 @@
     </message>
 </context>
 <context>
+    <name>NetworkPage</name>
+    <message>
+        <location filename="../apps/settings/NetworkPage.qml" line="+18"/>
+        <source>Network</source>
+        <translation>Rede</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>%1 Gbit/s</source>
+        <translation>%1 Gbit/s</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 Mbit/s</source>
+        <translation>%1 Mbit/s</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>No cable</source>
+        <translation>Sem cabo</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Not connected</source>
+        <translation>Não conectado</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+2"/>
+        <source>Connected</source>
+        <translation>Conectado</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cable connected, no IP address</source>
+        <translation>Cabo conectado, sem endereço IP</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Cancelled.</source>
+        <translation>Cancelado.</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Wi-Fi is on its own page. A USB network adapter, or a phone shared over USB, shows up here when plugged in.</source>
+        <translation>O Wi-Fi tem a sua própria página. Um adaptador de rede USB, ou um celular compartilhado por USB, aparece aqui quando conectado.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location line="+27"/>
+        <source>Ethernet</source>
+        <translation>Ethernet</translation>
+    </message>
+    <message>
+        <location line="-26"/>
+        <source>This computer has no cable port</source>
+        <translation>Este computador não tem porta de cabo</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>USB Ethernet (%1)</source>
+        <translation>Ethernet USB (%1)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Ethernet (%1)</source>
+        <translation>Ethernet (%1)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Changing this is done by the system helper, which is not running. As root: sysrc freesbee_helperd_enable=YES &amp;&amp; service freesbee_helperd start</source>
+        <translation>Esta mudança é feita pelo helper do sistema, que não está rodando. Como root: sysrc freesbee_helperd_enable=YES &amp;&amp; service freesbee_helperd start</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>This port has an address set by hand in /etc/rc.conf (%1). Turning on automatic address replaces it.</source>
+        <translation>Esta porta tem um endereço definido à mão em /etc/rc.conf (%1). Ligar o endereço automático o substitui.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Changing this asks for your password.</source>
+        <translation>Mudar isto pede a sua senha.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>USB Ethernet</source>
+        <translation>Ethernet USB</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Changing…</source>
+        <translation>Mudando…</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Get an address automatically</source>
+        <translation>Obter endereço automaticamente</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Asks the router for one when the cable is plugged in (DHCP).</source>
+        <translation>Pede um ao roteador quando o cabo é conectado (DHCP).</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Router</source>
+        <translation>Roteador</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>DNS servers</source>
+        <translation>Servidores DNS</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>IPv6 address</source>
+        <translation>Endereço IPv6</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Hardware address</source>
+        <translation>Endereço físico</translation>
+    </message>
+</context>
+<context>
     <name>NetworkRow</name>
     <message>
         <location filename="../apps/settings/NetworkRow.qml" line="+94"/>
@@ -2909,6 +3034,16 @@
         <location line="+1"/>
         <source>wireless network internet wlan join password hotspot</source>
         <translation>wireless network internet wlan join password hotspot rede sem fio entrar senha</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Network</source>
+        <translation>Rede</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>ethernet cable wired lan internet ip address dhcp router gateway dns usb tethering</source>
+        <translation>ethernet cabo cabeada lan internet ip endereço dhcp roteador gateway dns usb ancoragem rede</translation>
     </message>
     <message>
         <location line="+1"/>

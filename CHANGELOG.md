@@ -37,7 +37,7 @@ graphics card, on the labwc Wayland compositor. It installs from the ports in
 - **Text Editor**: tabs, syntax coloring, word wrap, find, and the File, Edit
   and View menus in the top bar.
 - **Calculator**.
-- **Settings**: Wi-Fi, Appearance, Wallpaper, Desktop, Displays, Energy,
+- **Settings**: Wi-Fi, Network (cable ports), Appearance, Wallpaper, Desktop, Displays, Energy,
   Keyboard, Language, Mouse & Touchpad, Default Apps, Date & Time, Updates,
   About and FreeBSD.
 - **Packages**: find, install and remove software from FreeBSD's repository,
@@ -63,8 +63,8 @@ graphics card, on the labwc Wayland compositor. It installs from the ports in
   `bectl`, `sysrc`, `wpa_cli`, `tzsetup`). Password attempts are throttled per
   user, and only one system change runs at a time. See
   [SECURITY.md](SECURITY.md).
-- Wi-Fi networks, the computer's name, the time zone and automatic time are set
-  from Settings.
+- Wi-Fi networks, DHCP on cable ports, the computer's name, the time zone and
+  automatic time are set from Settings.
 - `freesbee-session` starts labwc with a configuration generated from
   Freesbee's settings (keyboard layout, pointer, displays) and a session entry
   for display managers.

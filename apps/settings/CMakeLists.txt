@@ -30,6 +30,7 @@ qt_add_qml_module(FreesbeeSettingsApp
         DateTimePage.qml
         ZonePicker.qml
         WifiPage.qml
+        NetworkPage.qml
         NetworkRow.qml
         JoinSheet.qml
         RenameSheet.qml
@@ -48,6 +49,8 @@ qt_add_qml_module(FreesbeeSettingsApp
         datetime.cpp
         energy.h
         energy.cpp
+        network.h
+        network.cpp
 )
 
 target_compile_definitions(FreesbeeSettingsApp PRIVATE FREESBEE_VERSION="${PROJECT_VERSION}"
@@ -61,6 +64,17 @@ target_link_libraries(FreesbeeSettingsApp_All INTERFACE
 
 qt_add_executable(freesbee-settings main.cpp)
 target_link_libraries(freesbee-settings PRIVATE FreesbeeSettingsApp_All)
+
+find_package(Qt6 QUIET COMPONENTS Test)
+if(TARGET Qt6::Test)
+    # The Network page's parsers, against tests/network-sample (also the
+    # smoke test's sample).
+    qt_add_executable(tst_settings_network tests/tst_network.cpp network.cpp)
+    target_include_directories(tst_settings_network PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    target_compile_definitions(tst_settings_network PRIVATE
+        NETWORK_SAMPLE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/network-sample")
+    target_link_libraries(tst_settings_network PRIVATE Qt6::Qml Qt6::Test)
+endif()
 
 include(GNUInstallDirs)
 install(TARGETS freesbee-settings RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})

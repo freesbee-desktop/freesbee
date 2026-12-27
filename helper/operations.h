@@ -16,6 +16,7 @@ struct Context
     QString wifiInterface;           // "" when there is no wlan(4) interface
     bool wifiUp = false;
     QString wifiAddress;             // its IPv4 address, "" when it has none
+    QStringList wiredInterfaces;     // the cable (Ethernet) ports: "em0", "ue0", …
 };
 
 struct Command;
@@ -61,6 +62,10 @@ bool known(const QString &op);
 // Checks, exposed for tests.
 bool validZone(const QString &zone, const QString &zoneinfoDir = QStringLiteral("/usr/share/zoneinfo"));
 bool validHostName(const QString &name);
+// Whether an interface name can be a cable port of the computer (not Wi-Fi,
+// loopback, a bridge, tap, epair, VLAN, …). The same list as Settings'
+// Network page (apps/settings/network.cpp).
+bool wiredName(const QString &name);
 
 // Replaces a root-only file in one step (a temporary file, then rename),
 // after keeping the first original next to it as <path>.freesbee-backup.

@@ -93,6 +93,47 @@ private slots:
         QVERIFY(!plan(QStringLiteral("hostname.set"), {{QStringLiteral("name"), QStringLiteral("a=b")}}).error.isEmpty());
     }
 
+    void ethernet()
+    {
+        QVERIFY(wiredName(QStringLiteral("em0")));
+        QVERIFY(wiredName(QStringLiteral("re0")));
+        QVERIFY(wiredName(QStringLiteral("ue0")));
+        QVERIFY(wiredName(QStringLiteral("igb1")));
+        for (const char *name : {"wlan0", "lo0", "bridge0", "tap3", "epair0a", "epair0b", "vlan10", "lagg0",
+                                 "em0;reboot", "-x0", "em", "EM0", "../em0", "averyveryverylongname0"})
+            QVERIFY2(!wiredName(QString::fromLatin1(name)), name);
+
+        Context context;
+        context.wiredInterfaces = {QStringLiteral("em0")};
+        const QString sysrc = QStringLiteral("/usr/sbin/sysrc");
+
+        Plan p = plan(QStringLiteral("ethernet.dhcp"), {{QStringLiteral("interface"), QStringLiteral("em0")},
+                                                        {QStringLiteral("enabled"), true}}, context);
+        QVERIFY(p.error.isEmpty());
+        QVERIFY(p.needsAuth);
+        QCOMPARE(p.commands.size(), 2);
+        QCOMPARE(p.commands.at(0).argv, (QStringList{sysrc, QStringLiteral("ifconfig_em0=DHCP")}));
+        QCOMPARE(p.commands.at(1).argv, (QStringList{QStringLiteral("/usr/sbin/service"), QStringLiteral("netif"),
+                                                     QStringLiteral("restart"), QStringLiteral("em0")}));
+
+        p = plan(QStringLiteral("ethernet.dhcp"), {{QStringLiteral("interface"), QStringLiteral("em0")},
+                                                   {QStringLiteral("enabled"), false}}, context);
+        QVERIFY(p.error.isEmpty());
+        QCOMPARE(p.commands.at(0).argv, (QStringList{sysrc, QStringLiteral("-x"), QStringLiteral("ifconfig_em0")}));
+        QVERIFY(p.commands.at(0).mayFail);
+
+        // Only a cable port this computer has, and a real true/false.
+        QVERIFY(!plan(QStringLiteral("ethernet.dhcp"), {{QStringLiteral("interface"), QStringLiteral("re0")},
+                                                        {QStringLiteral("enabled"), true}}, context).error.isEmpty());
+        QVERIFY(!plan(QStringLiteral("ethernet.dhcp"), {{QStringLiteral("interface"), QStringLiteral("wlan0")},
+                                                        {QStringLiteral("enabled"), true}}, context).error.isEmpty());
+        QVERIFY(!plan(QStringLiteral("ethernet.dhcp"), {{QStringLiteral("interface"), QStringLiteral("em0")},
+                                                        {QStringLiteral("enabled"), QStringLiteral("yes")}}, context).error.isEmpty());
+        context.wiredInterfaces.append(QStringLiteral("em0=x"));
+        QVERIFY(!plan(QStringLiteral("ethernet.dhcp"), {{QStringLiteral("interface"), QStringLiteral("em0=x")},
+                                                        {QStringLiteral("enabled"), true}}, context).error.isEmpty());
+    }
+
     void wifiConf()
     {
         using namespace Wifi;

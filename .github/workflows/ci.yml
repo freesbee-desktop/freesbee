@@ -1,4 +1,4 @@
-# Builds Freesbee on FreeBSD, runs the smoke test (tools/ci/smoke.sh), checks
+# Builds Freesbee on FreeBSD, runs the unit tests (tst_*) and the smoke test (tools/ci/smoke.sh), checks
 # the DTrace probes (tools/ci/dtrace.sh) and measures performance
 # (tools/perf/perf.py).
 # GitHub has no FreeBSD runners, so the job boots FreeBSD in a VM on Ubuntu
@@ -52,6 +52,10 @@ jobs:
             start=$(date +%s)
             cmake --build build
             end=$(date +%s)
+            for test in $(find build -name 'tst_*' -type f -perm -u+x | sort); do
+              echo "== $test"
+              QT_QPA_PLATFORM=offscreen "$test"
+            done
             sh tools/ci/smoke.sh build shots
             sh tools/ci/capture.sh build capture
             sh tools/ci/dtrace.sh build

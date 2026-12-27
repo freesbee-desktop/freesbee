@@ -220,6 +220,32 @@ Plan wifiForget(const QJsonObject &args, const Context &context)
     return p;
 }
 
+// ---------------------------------------------------------------- Ethernet
+//
+// A cable port gets its address from the router (DHCP) or is left alone:
+// ifconfig_<port>="DHCP" in rc.conf, or no line at all. netif restarts the
+// port with it, which starts or stops dhclient. Addresses set by hand are
+// for later; turning DHCP on replaces them. It changes rc.conf, so it asks
+// for the user's password.
+
+Plan ethernetDhcp(const QJsonObject &args, const Context &context)
+{
+    const QJsonValue enabled = args.value(QStringLiteral("enabled"));
+    if (!enabled.isBool())
+        return fail(QStringLiteral("enabled must be true or false"));
+    const QString port = args.value(QStringLiteral("interface")).toString();
+    if (!wiredName(port) || !context.wiredInterfaces.contains(port))
+        return fail(QStringLiteral("no such cable port"));
+    const QString var = QStringLiteral("ifconfig_") + port;
+    QList<Command> commands;
+    if (enabled.toBool())
+        commands.append({{sysrc, var + QStringLiteral("=DHCP")}});
+    else
+        commands.append({{sysrc, QStringLiteral("-x"), var}, true});   // fails when there is no line
+    commands.append({{service, QStringLiteral("netif"), QStringLiteral("restart"), port}});
+    return run(commands);
+}
+
 // ---------------------------------------------------------------- Updates
 //
 // pkg(8) updates the packages and, with pkgbase, FreeBSD itself, in one go.
@@ -410,6 +436,7 @@ const QStringList operations = {
     QStringLiteral("timezone.set"), QStringLiteral("ntp.set"), QStringLiteral("hostname.set"),
     QStringLiteral("wifi.status"), QStringLiteral("wifi.scan"), QStringLiteral("wifi.networks"),
     QStringLiteral("wifi.power"), QStringLiteral("wifi.join"), QStringLiteral("wifi.forget"),
+    QStringLiteral("ethernet.dhcp"),
     QStringLiteral("updates.check"), QStringLiteral("updates.install"),
     QStringLiteral("be.list"), QStringLiteral("be.activate"),
     QStringLiteral("packages.plan"), QStringLiteral("packages.install"), QStringLiteral("packages.remove"),
@@ -440,6 +467,25 @@ bool validHostName(const QString &name)
     const QStringList labels = name.split(u'.');
     for (const QString &part : labels) {
         if (!label.match(part).hasMatch())
+            return false;
+    }
+    return true;
+}
+
+bool wiredName(const QString &name)
+{
+    static const QRegularExpression shape(QStringLiteral("^[a-z][a-z0-9_]*[0-9]+$"));
+    static const QStringList virtualPrefixes = {
+        QStringLiteral("lo"), QStringLiteral("bridge"), QStringLiteral("tap"), QStringLiteral("tun"),
+        QStringLiteral("epair"), QStringLiteral("vlan"), QStringLiteral("lagg"), QStringLiteral("wg"),
+        QStringLiteral("vm-"), QStringLiteral("gif"), QStringLiteral("gre"), QStringLiteral("stf"),
+        QStringLiteral("pflog"), QStringLiteral("pfsync"), QStringLiteral("enc"), QStringLiteral("wlan"),
+        QStringLiteral("ng"), QStringLiteral("vxlan"), QStringLiteral("ovpn"),
+    };
+    if (name.size() > 15 || !shape.match(name).hasMatch())
+        return false;
+    for (const QString &prefix : virtualPrefixes) {
+        if (name.startsWith(prefix))
             return false;
     }
     return true;
@@ -487,6 +533,8 @@ Plan plan(const QString &op, const QJsonObject &args, const Context &context)
         return wifiJoin(args, context);
     if (op == QLatin1String("wifi.forget"))
         return wifiForget(args, context);
+    if (op == QLatin1String("ethernet.dhcp"))
+        return ethernetDhcp(args, context);
     if (op == QLatin1String("updates.check"))
         return updatesCheck();
     if (op == QLatin1String("updates.install"))

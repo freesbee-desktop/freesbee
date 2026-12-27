@@ -5,6 +5,10 @@ menu (Freesbee's mark in the top bar) or from Apps. Changes apply at once;
 there is no Apply button. Type in the search field to find a setting.
 
 - **Wi-Fi**: join and forget networks, turn Wi-Fi off. See [Wi-Fi](topics/wifi.md).
+- **Network**: the computer's cable (Ethernet) ports, and USB network
+  adapters or a phone shared over USB: whether the cable is plugged in, the
+  address, the router and the DNS servers. **Get an address automatically**
+  asks the router for one (DHCP); changing it asks for your password.
 - **Appearance**: light or dark mode.
 - **Wallpaper**: Freesbee's own, or any picture.
 - **Desktop**: whether Home and the Trash show on the desktop.

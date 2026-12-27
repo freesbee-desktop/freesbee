@@ -7,6 +7,10 @@ encontrar um ajuste.
 
 - **Wi-Fi**: entrar em redes e esquecê-las, desligar o Wi-Fi. Veja
   [Wi-Fi](topics/wifi.md).
+- **Rede**: as portas de cabo (Ethernet) do computador, e adaptadores de rede
+  USB ou um celular compartilhado por USB: se o cabo está conectado, o
+  endereço, o roteador e os servidores DNS. **Obter endereço
+  automaticamente** pede um ao roteador (DHCP); mudar isso pede a sua senha.
 - **Aparência**: modo claro ou escuro.
 - **Papel de Parede**: o do Freesbee ou qualquer imagem.
 - **Área de Trabalho**: se a Pasta Pessoal e a Lixeira aparecem na área de

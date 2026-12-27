@@ -1,0 +1,6 @@
+hostname: freebsd-laptop
+ifconfig_em0: DHCP
+ifconfig_em0_ipv6: inet6 accept_rtadv
+wlans_rtw880: wlan0
+ifconfig_wlan0: WPA SYNCDHCP
+zfs_enable: YES

@@ -22,8 +22,8 @@ reach. They get the most care, and reports about them are the most welcome.
 ### freesbee-helperd, the system helper
 
 A root service that makes a fixed list of system changes for the Settings and
-Packages apps: time zone, automatic time, computer name, Wi-Fi, updates, boot
-environments, and installing and removing packages.
+Packages apps: time zone, automatic time, computer name, Wi-Fi, DHCP on cable
+ports, updates, boot environments, and installing and removing packages.
 
 - It listens on `/var/run/freesbee-helperd.sock` (mode 0660, root and the
   helper's group, `wheel` by default) and checks the group again from the

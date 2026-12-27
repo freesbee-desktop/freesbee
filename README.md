@@ -201,8 +201,8 @@ cmake --build build
 sudo cmake --install build
 ```
 
-System settings (Wi-Fi, time zone, automatic time, computer name, updates,
-packages) go through `freesbee-helperd`, a small root service with a fixed
+System settings (Wi-Fi, DHCP on cable ports, time zone, automatic time,
+computer name, updates, packages) go through `freesbee-helperd`, a small root service with a fixed
 list of operations; it lets in members of `wheel` and asks for your password
 (through PAM) before changing the system. Members of the helper's group can
 do what root can, with their own password, as with sudo: keep it for the
@@ -300,7 +300,9 @@ capacity, brightness, when the screen turns off and the computer suspends,
 locking), keyboard layouts
 (and the shortcut that switches them), Caps Lock and key repeat, mouse and
 touchpad (speed, natural scrolling, tap to click, secondary click), default
-apps, Wi-Fi (join, forget, turn off), the time zone and automatic time (Date &
+apps, Wi-Fi (join, forget, turn off), the network's cable ports (whether the
+cable is in, address, router, DNS, and getting an address from the router
+with DHCP), the time zone and automatic time (Date &
 Time), updates and boot environments, and an About page (where the computer can be renamed) with the computer's processor, memory, graphics, storage and
 FreeBSD version. Changes apply at once; there is no Apply button.
 

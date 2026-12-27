@@ -343,8 +343,13 @@ Context Connection::context() const
         context.wifiUp = true;
         return context;
     }
-    // The first wlan(4) interface.
     const QList<QNetworkInterface> interfaces = QNetworkInterface::allInterfaces();
+    // The cable ports.
+    for (const QNetworkInterface &interface : interfaces) {
+        if (interface.type() == QNetworkInterface::Ethernet && wiredName(interface.name()))
+            context.wiredInterfaces.append(interface.name());
+    }
+    // The first wlan(4) interface.
     for (const QNetworkInterface &interface : interfaces) {
         if (interface.name().startsWith(QLatin1String("wlan"))) {
             context.wifiInterface = interface.name();

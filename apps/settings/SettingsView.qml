@@ -16,6 +16,8 @@ Item {
     readonly property var sections: [
         { id: "wifi", label: qsTr("Wi-Fi"), glyph: Icons.wifiHigh,
           keywords: qsTr("wireless network internet wlan join password hotspot") },
+        { id: "network", label: qsTr("Network"), glyph: Icons.network,
+          keywords: qsTr("ethernet cable wired lan internet ip address dhcp router gateway dns usb tethering") },
         { id: "appearance", label: qsTr("Appearance"), glyph: Icons.circleHalf,
           keywords: qsTr("dark light mode theme color accent") },
         { id: "wallpaper", label: qsTr("Wallpaper"), glyph: Icons.image,
@@ -196,6 +198,7 @@ Item {
     Component { id: mousePage; PointerPage {} }
     Component { id: appsPage; DefaultAppsPage {} }
     Component { id: wifiPage; WifiPage {} }
+    Component { id: networkPage; NetworkPage {} }
     Component { id: dateTimePage; DateTimePage {} }
     Component { id: energyPage; EnergyPage {} }
     Component { id: updatesPage; UpdatesPage {} }
@@ -207,6 +210,6 @@ Item {
         anchors { left: sidebar.right; right: parent.right; top: parent.top; bottom: parent.bottom }
         sourceComponent: ({ appearance: appearancePage, wallpaper: wallpaperPage,
                             desktop: desktopPage, displays: displaysPage, keyboard: keyboardPage, language: languagePage,
-                            mouse: mousePage, apps: appsPage, datetime: dateTimePage, wifi: wifiPage, energy: energyPage, updates: updatesPage, freebsd: freebsdPage, about: aboutPage })[root.currentSection.id]
+                            mouse: mousePage, apps: appsPage, datetime: dateTimePage, wifi: wifiPage, network: networkPage, energy: energyPage, updates: updatesPage, freebsd: freebsdPage, about: aboutPage })[root.currentSection.id]
     }
 }

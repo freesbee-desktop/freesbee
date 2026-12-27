@@ -58,10 +58,14 @@ rm -rf "$folder"
 # Settings, one run per page, on a home of its own (it never writes there
 # unless a setting is changed).
 home=$(mktemp -d)
-for page in wifi appearance wallpaper desktop displays energy keyboard language mouse apps datetime updates about freebsd; do
+for page in wifi network appearance wallpaper desktop displays energy keyboard language mouse apps datetime updates about freebsd; do
     run "settings-$page" env HOME="$home" XDG_CONFIG_HOME="$home/.config" \
         "$build/apps/settings/freesbee-settings" "$page"
 done
+# Network with sample ports (a cable connected, a USB adapter without one).
+run settings-network-sample env HOME="$home" XDG_CONFIG_HOME="$home/.config" \
+    FREESBEE_NETWORK_SAMPLE="$PWD/apps/settings/tests/network-sample" \
+    "$build/apps/settings/freesbee-settings" network
 rm -rf "$home"
 # Packages with a stand-in for pkg(8): a few packages, foot installed.
 data=$(mktemp -d)
