@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 591.0,
+  "commit": "bf6494f60e13fe2fbe56ab91c47fe7f03d10a852",
+  "date": "2026-12-27T22:00:08Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 158244,
+    "resident": 158444
+  },
+  "objects": {
+    "items": 1906,
+    "qobjects": 4814
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2409,
+    "freesbee-shell": 1756,
+    "libFreesbeeUI.so": 702,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.14,
+    "engine": 8.12,
+    "first_frame": 186.38,
+    "qml": 168.65
+  },
+  "subject": "feat(session): the session's output in ~/.local/state/freesbee/session.log, and Logs on Discover"
+}
