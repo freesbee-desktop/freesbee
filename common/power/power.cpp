@@ -41,12 +41,31 @@ Battery battery()
 {
     Battery b;
 #ifdef __FreeBSD__
-    b.percent = sysctlInt("hw.acpi.battery.life", -1);
-    b.onAC = b.percent >= 0 && sysctlInt("hw.acpi.acline", 0) == 1;
-    b.charging = b.onAC && b.percent < 100;
-    if (b.percent >= 0 && !b.onAC)
-        b.minutesLeft = sysctlInt("hw.acpi.battery.time", -1);
+    b = batteryFromAcpi(sysctlInt("hw.acpi.battery.life", -1), sysctlInt("hw.acpi.acline", 0),
+                        sysctlInt("hw.acpi.battery.state", -1), sysctlInt("hw.acpi.battery.time", -1));
 #endif
+    return b;
+}
+
+Battery batteryFromAcpi(int life, int acline, int state, int minutes)
+{
+    Battery b;
+    if (life < 0)
+        return b;
+    b.percent = qMin(life, 100);
+    b.onAC = acline == 1;
+    // ACPI's own word (acpi_battery.h: 0x02 charging), not a guess from the
+    // percentage: life is remaining over last full capacity, and most
+    // firmware stops charging a little short of it, at 98 or 99.
+    constexpr int charging = 0x02;
+    b.charging = b.onAC && state >= 0 && (state & charging);
+    // Plugged in, the firmware done charging and that close to full: full.
+    // Further away it is a charge limit (Lenovo's conservation mode stops at
+    // about 60), which stays as it is.
+    if (b.onAC && !b.charging && state >= 0 && b.percent >= 95)
+        b.percent = 100;
+    if (!b.onAC)
+        b.minutesLeft = minutes;
     return b;
 }
 

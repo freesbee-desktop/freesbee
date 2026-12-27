@@ -25,6 +25,38 @@ private slots:
         QCOMPARE(Freesbee::Power::batteryHealth(QString()), -1);
     }
 
+    void batteryFromAcpi()
+    {
+        using Freesbee::Power::batteryFromAcpi;
+        // Charging: as ACPI says, whatever the percentage.
+        auto b = batteryFromAcpi(99, 1, 0x02, -1);
+        QCOMPARE(b.percent, 99);
+        QVERIFY(b.onAC);
+        QVERIFY(b.charging);
+        // The firmware stopped at 99: that is full, not charging.
+        b = batteryFromAcpi(99, 1, 0, -1);
+        QCOMPARE(b.percent, 100);
+        QVERIFY(!b.charging);
+        // A charge limit (conservation mode) stays where it is.
+        b = batteryFromAcpi(60, 1, 0, -1);
+        QCOMPARE(b.percent, 60);
+        QVERIFY(!b.charging);
+        // State unknown: the percentage as it is, never called charging.
+        b = batteryFromAcpi(99, 1, -1, -1);
+        QCOMPARE(b.percent, 99);
+        QVERIFY(!b.charging);
+        // On battery: the time left, never charging nor rounded up.
+        b = batteryFromAcpi(97, 0, 0x01, 245);
+        QCOMPARE(b.percent, 97);
+        QVERIFY(!b.onAC);
+        QVERIFY(!b.charging);
+        QCOMPARE(b.minutesLeft, 245);
+        // No battery.
+        b = batteryFromAcpi(-1, 1, -1, -1);
+        QCOMPARE(b.percent, -1);
+        QVERIFY(!b.onAC);
+    }
+
     void unavailableOutsideFreeBSD()
     {
 #ifndef __FreeBSD__

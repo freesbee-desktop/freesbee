@@ -29,11 +29,14 @@ struct Battery
 {
     int percent = -1;        // charge; -1: no battery (hw.acpi.battery.life)
     bool onAC = false;       // plugged in (hw.acpi.acline)
-    bool charging = false;   // plugged in and not full
+    bool charging = false;   // plugged in and charging, as ACPI says (hw.acpi.battery.state)
     int minutesLeft = -1;    // on battery, as ACPI estimates it; -1: unknown
 };
 
 Battery battery();
+// battery() from the sysctl values: hw.acpi.battery.life, hw.acpi.acline,
+// hw.acpi.battery.state (-1: unknown) and hw.acpi.battery.time.
+Battery batteryFromAcpi(int life, int acline, int state, int minutes);
 
 // Screen brightness in percent, or -1 without a backlight(9) device this
 // user may change (it needs the video group).
