@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 1002.0,
+  "commit": "fcd2068cfea68c27250e8c01b8ca44adb1e63f29",
+  "date": "2026-12-27T03:19:18Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 156280,
+    "resident": 156576
+  },
+  "objects": {
+    "items": 1928,
+    "qobjects": 4960
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2398,
+    "freesbee-shell": 1745,
+    "libFreesbeeUI.so": 702,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.16,
+    "engine": 9.91,
+    "first_frame": 242.71,
+    "qml": 219.07
+  },
+  "subject": "style(apps): app icons on the navy tile with one honey accent, per the guidelines"
+}
