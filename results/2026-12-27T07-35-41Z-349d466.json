@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 558.0,
+  "commit": "349d466655b3538cc40185ee40b90b6104cc93aa",
+  "date": "2026-12-27T07:35:41Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 158820,
+    "resident": 158936
+  },
+  "objects": {
+    "items": 1906,
+    "qobjects": 4814
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2406,
+    "freesbee-shell": 1753,
+    "libFreesbeeUI.so": 702,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.2,
+    "engine": 9.14,
+    "first_frame": 194.71,
+    "qml": 174.3
+  },
+  "subject": "feat(packages): Freesbee's own apps first on Discover, shown once their ports exist"
+}
