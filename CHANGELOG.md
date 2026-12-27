@@ -17,7 +17,10 @@ graphics card, on the labwc Wayland compositor. It installs from the ports in
   Log Out.
 - A bottom bar with the app grid, the apps open on the current workspace, Show
   Desktop and four workspaces: Super+1…4 switches, Super+Ctrl+1…4 moves the
-  focused window.
+  focused window. A popup in the middle of the screen shows the workspace
+  you switch to.
+- Windows with minimize, maximize and close on the right of the title bar,
+  and Alt+Tab with pictures of the open windows.
 - Quick settings: Wi-Fi, Do Not Disturb, dark mode, brightness, volume with
   mute, battery, and the number of pending updates.
 - The desktop shows Home, Trash and the files in `~/Desktop`; the wallpaper is

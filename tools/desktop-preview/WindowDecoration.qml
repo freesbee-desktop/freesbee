@@ -1,8 +1,8 @@
 import QtQuick
 import Freesbee.UI
 
-// Stand-in for the window frame labwc draws: title on the left, minimize and
-// close on the right, no maximize (double-click the title bar instead).
+// Stand-in for the window frame labwc draws: title on the left, minimize,
+// maximize and close on the right.
 // It is also the reference for the freesbee labwc theme.
 Rectangle {
     id: root
@@ -49,6 +49,14 @@ Rectangle {
                 size: Button.Size.Sm
                 variant: Button.Variant.Ghost
                 Accessible.name: qsTr("Minimize")
+            }
+
+            Button {
+                iconName: root.maximized ? Icons.copySimple : Icons.square
+                iconOnly: true
+                size: Button.Size.Sm
+                variant: Button.Variant.Ghost
+                Accessible.name: root.maximized ? qsTr("Restore") : qsTr("Maximize")
             }
 
             Button {

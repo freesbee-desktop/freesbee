@@ -38,7 +38,18 @@ install(PROGRAMS ${_labwc}/autostart
     DESTINATION ${CMAKE_INSTALL_DATADIR}/freesbee/labwc)
 # labwc finds the theme by the name in rc.xml (<theme><name>freesbee</name>)
 # under $XDG_DATA_DIRS/themes, which freesbee-session points at this prefix.
+# The title bar buttons are Phosphor icons (as in the apps), written by
+# tools/labwc-theme-icons.py; Phosphor's MIT license goes beside them.
 install(FILES ${PROJECT_SOURCE_DIR}/config/labwc-theme/themerc
+    ${PROJECT_SOURCE_DIR}/config/labwc-theme/close-active.svg
+    ${PROJECT_SOURCE_DIR}/config/labwc-theme/close-inactive.svg
+    ${PROJECT_SOURCE_DIR}/config/labwc-theme/iconify-active.svg
+    ${PROJECT_SOURCE_DIR}/config/labwc-theme/iconify-inactive.svg
+    ${PROJECT_SOURCE_DIR}/config/labwc-theme/max-active.svg
+    ${PROJECT_SOURCE_DIR}/config/labwc-theme/max-inactive.svg
+    ${PROJECT_SOURCE_DIR}/config/labwc-theme/max_toggled-active.svg
+    ${PROJECT_SOURCE_DIR}/config/labwc-theme/max_toggled-inactive.svg
+    ${PROJECT_SOURCE_DIR}/config/labwc-theme/Phosphor-MIT.txt
     DESTINATION ${CMAKE_INSTALL_DATADIR}/themes/freesbee/labwc)
 
 # Default apps (the file manager) for xdg-open, which looks for

@@ -1,7 +1,7 @@
 # labwc theme for freesbee (light), installed to share/themes/freesbee/labwc/.
 # Colors are FreesbeeTheme's light palette; sizes follow the window frame
 # mocked in tools/desktop-preview/WindowDecoration.qml: a 40 px title bar,
-# title on the left, minimize and close on the right.
+# title on the left, minimize, maximize and close on the right.
 # The title bar layout, corner radius and font are set in rc.xml (<theme>).
 # labwc themes are static, so frames stay light in dark mode for now.
 
@@ -23,6 +23,10 @@ window.inactive.label.text.color: #9AA3AE
 window.label.text.justify: Left
 
 # ---------------------------------------------------------------- Buttons
+# The icons are the SVG files beside this one: Phosphor's minus, square, two
+# squares (restore) and x, as in the apps, in the two colors below. They are
+# written by tools/labwc-theme-icons.py; run it after changing a color or the
+# button size.
 window.button.width: 26
 window.button.height: 26
 window.button.spacing: 2

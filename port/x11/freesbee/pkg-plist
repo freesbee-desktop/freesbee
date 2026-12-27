@@ -63,5 +63,14 @@ share/icons/hicolor/scalable/apps/freesbee-packages.svg
 share/icons/hicolor/scalable/apps/freesbee-screenshot.svg
 share/icons/hicolor/scalable/apps/freesbee-settings.svg
 share/icons/hicolor/scalable/apps/freesbee-text-editor.svg
+share/themes/freesbee/labwc/Phosphor-MIT.txt
+share/themes/freesbee/labwc/close-active.svg
+share/themes/freesbee/labwc/close-inactive.svg
+share/themes/freesbee/labwc/iconify-active.svg
+share/themes/freesbee/labwc/iconify-inactive.svg
+share/themes/freesbee/labwc/max-active.svg
+share/themes/freesbee/labwc/max-inactive.svg
+share/themes/freesbee/labwc/max_toggled-active.svg
+share/themes/freesbee/labwc/max_toggled-inactive.svg
 share/themes/freesbee/labwc/themerc
 share/wayland-sessions/freesbee.desktop

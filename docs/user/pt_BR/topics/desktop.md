@@ -41,6 +41,9 @@ para movê-lo para a Lixeira ou remover um atalho.
 
 ## Janelas
 
+Os botões à direita da barra de título de uma janela a minimizam para a
+barra inferior, maximizam para ocupar a tela toda (clique de novo para
+restaurar) e a fecham.
 Arraste uma janela pela barra de título. Arraste até o alto da tela para ela
 ocupar a tela toda, ou até um lado para ocupar metade. Clique duas vezes na
 barra de título para dar zoom na janela, e clique com o botão direito nela

@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Writes the title bar buttons of Freesbee's labwc theme (config/labwc-theme).
+
+The icons are Phosphor's, as in Freesbee's apps: the glyphs are taken from
+Mahina's Phosphor-Regular.ttf and saved as SVG, one file per button for the
+focused window ("-active") and the others ("-inactive"), in the theme's
+colors. labwc draws an SVG over the whole button (window.button.width ×
+height in themerc), so the glyph is drawn at ICON px in the middle of BUTTON.
+Without hover icons, labwc keeps its hover background (themerc).
+
+Needs fontTools. Run it again after changing a color or size here or in
+themerc, and commit the SVG files:
+
+    python3 tools/labwc-theme-icons.py <mahina>/assets/fonts/Phosphor-Regular.ttf
+"""
+
+import os
+import sys
+
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.ttLib import TTFont
+
+BUTTON = 26          # window.button.width and height in themerc
+ICON = 16            # the glyph's size inside it, as Button.Size.Sm in the apps
+COLORS = {           # window.(in)active.button.unpressed.image.color in themerc
+    "active": "#4A5462",
+    "inactive": "#9AA3AE",
+}
+BUTTONS = {          # labwc's name: Phosphor's code point (Mahina's Icons.qml)
+    "iconify": 0xE32A,      # minus
+    "max": 0xE45E,          # square
+    "max_toggled": 0xE1CC,  # copySimple: the window is maximized, restore it
+    "close": 0xE4F6,        # x
+}
+
+THEME_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "config", "labwc-theme")
+
+
+def glyph_path(font, codepoint):
+    """The glyph's outline as SVG path data, ICON px wide, centered in BUTTON."""
+    name = font.getBestCmap()[codepoint]
+    glyphs = font.getGlyphSet()
+    em = font["head"].unitsPerEm
+    ascent = font["hhea"].ascent
+    descent = font["hhea"].descent
+    scale = ICON / em
+    offset = (BUTTON - ICON) / 2
+    # Font units go up from the baseline; SVG goes down from the top. The em
+    # box spans ascent to descent, which Phosphor sets to exactly one em.
+    top = ascent - (ascent - descent - em) / 2
+    pen = SVGPathPen(glyphs, ntos=lambda v: ("%.3f" % v).rstrip("0").rstrip("."))
+    glyphs[name].draw(TransformPen(pen, (scale, 0, 0, -scale, offset, offset + top * scale)))
+    return pen.getCommands()
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    font = TTFont(sys.argv[1])
+    for button, codepoint in BUTTONS.items():
+        path = glyph_path(font, codepoint)
+        for state, color in COLORS.items():
+            svg = (
+                '<?xml version="1.0" encoding="UTF-8"?>\n'
+                "<!-- Freesbee's labwc theme: written by tools/labwc-theme-icons.py from\n"
+                "     Phosphor Icons (MIT License, Copyright (c) 2020 Phosphor Icons). -->\n"
+                f'<svg xmlns="http://www.w3.org/2000/svg" width="{BUTTON}" height="{BUTTON}" '
+                f'viewBox="0 0 {BUTTON} {BUTTON}">\n'
+                f'  <path fill="{color}" d="{path}"/>\n'
+                "</svg>\n"
+            )
+            out = os.path.join(THEME_DIR, f"{button}-{state}.svg")
+            with open(out, "w") as f:
+                f.write(svg)
+            print(os.path.relpath(out))
+
+
+if __name__ == "__main__":
+    main()

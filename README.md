@@ -117,6 +117,7 @@ freesbee/
 ├── tools/desktop-preview/    # freesbee-preview: the whole desktop in one window, for reviews
 ├── tools/ci/                 # smoke test run by CI
 ├── tools/perf/               # performance measurements (perf.py, DTrace scripts)
+├── tools/labwc-theme-icons.py  # writes the title bar buttons' SVGs from Mahina's Phosphor font
 ├── docs/                     # architecture rules and screenshots
 │   ├── install.md            # installing Freesbee, for users
 │   └── user/<language>/      # the user documentation (Markdown), shown in Help
@@ -126,7 +127,7 @@ freesbee/
 ├── lock/                     # freesbee-lock, the lock screen (ext-session-lock-v1, PAM)
 ├── helper/                   # freesbee-helperd, the privileged helper for system settings
 ├── config/labwc/             # compositor configuration (labwc), installed for freesbee-session
-├── config/labwc-theme/       # labwc theme: window frames, menus, window switcher
+├── config/labwc-theme/       # labwc theme: window frames, title bar buttons (Phosphor SVGs), menus, window switcher
 ├── config/mime/              # the session's default apps (file manager) for xdg-open
 └── port/                     # FreeBSD ports for Freesbee and Mahina (an overlay, for now)
 ```

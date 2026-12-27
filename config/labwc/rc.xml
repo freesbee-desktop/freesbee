@@ -6,11 +6,10 @@
   The title bar layout needs a recent labwc (0.8 or newer).
   The theme (colors, sizes) is config/labwc-theme/themerc.
 
-  There is no maximize button. The ways to maximize are:
-    - double-click the title bar;
-    - drag the window to the top edge (sides: half screen);
-    - Super+Up (Super+Down restores);
-    - right-click the title bar, then Maximize.
+  Minimize, maximize and close are on the right of the title bar. Windows
+  also maximize with a double-click on the title bar, by dragging to the top
+  edge (sides: half screen), with Super+Up (Super+Down restores), or from
+  the title bar's right-click menu.
 -->
 <labwc_config>
   <core>
@@ -42,8 +41,8 @@
       <weight>medium</weight>
     </font>
     <titlebar>
-      <!-- Minimize and close only, on the right. -->
-      <layout>:iconify,close</layout>
+      <!-- Minimize, maximize and close, on the right. -->
+      <layout>:iconify,max,close</layout>
     </titlebar>
   </theme>
 

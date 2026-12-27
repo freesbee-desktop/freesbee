@@ -38,6 +38,8 @@ move it to the Trash or remove a shortcut.
 
 ## Windows
 
+The buttons on the right of a window's title bar minimize it to the bottom
+bar, maximize it to fill the screen (click again to restore it) and close it.
 Drag a window by its title bar. Drag it to the top of the screen to fill the
 screen, or to a side to fill half of it. Double-click the title bar to zoom
 the window, and right-click it for more, such as moving the window to

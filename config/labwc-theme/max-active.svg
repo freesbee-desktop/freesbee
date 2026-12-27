@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Freesbee's labwc theme: written by tools/labwc-theme-icons.py from
+     Phosphor Icons (MIT License, Copyright (c) 2020 Phosphor Icons). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26">
+  <path fill="#4A5462" d="M18 7H8Q7.578 7 7.289 7.289Q7 7.578 7 8V18Q7 18.422 7.289 18.711Q7.578 19 8 19H18Q18.422 19 18.711 18.711Q19 18.422 19 18V8Q19 7.578 18.711 7.289Q18.422 7 18 7ZM18 18H8V8H18Z"/>
+</svg>
