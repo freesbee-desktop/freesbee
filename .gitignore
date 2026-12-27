@@ -6,6 +6,8 @@ CMakeLists.txt.user*
 compile_commands.json
 *.qmlc
 *.jsc
+__pycache__/
+*.pyc
 
 # Private notes (a clone of a separate private repository)
 notes/
