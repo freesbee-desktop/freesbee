@@ -281,6 +281,163 @@
     </message>
 </context>
 <context>
+    <name>ArchiveOps</name>
+    <message>
+        <location filename="../apps/filemanager/archiveops.cpp" line="+180"/>
+        <source>“%1” is empty.</source>
+        <translation>“%1” está vazio.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Could not move extracted folder into %1.</source>
+        <translation>Não foi possível mover a pasta extraída para %1.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Could not create folder for “%1”.</source>
+        <translation>Não foi possível criar pasta para “%1”.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Extracted “%1” to “%2”</source>
+        <translation>“%1” extraído para “%2”</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Could not initialize archive reader.</source>
+        <translation>Não foi possível inicializar o leitor de arquivos compactados.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Could not open “%1”: %2</source>
+        <translation>Não foi possível abrir “%1”: %2</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>“%1” exceeds the maximum entry limit.</source>
+        <translation>“%1” excede o limite máximo de itens.</translation>
+    </message>
+    <message>
+        <location line="-33"/>
+        <source>Blocked unsafe path inside “%1”.</source>
+        <translation>Caminho inseguro bloqueado dentro de “%1”.</translation>
+    </message>
+    <message>
+        <location line="+43"/>
+        <source>Blocked unsafe hardlink inside “%1”.</source>
+        <translation>Hardlink inseguro bloqueado dentro de “%1”.</translation>
+    </message>
+    <message>
+        <location line="-40"/>
+        <source>Could not create directory while extracting “%1”.</source>
+        <translation>Não foi possível criar diretório ao extrair “%1”.</translation>
+    </message>
+    <message>
+        <location line="+71"/>
+        <location line="+375"/>
+        <source>Blocked unsafe symbolic link inside “%1”.</source>
+        <translation>Link simbólico inseguro bloqueado dentro de “%1”.</translation>
+    </message>
+    <message>
+        <location line="-443"/>
+        <source>Could not write “%1” while extracting.</source>
+        <translation>Não foi possível gravar “%1” durante a extração.</translation>
+    </message>
+    <message>
+        <location line="+25"/>
+        <location line="+58"/>
+        <location line="+51"/>
+        <location line="+59"/>
+        <source>Cancelled.</source>
+        <translation>Cancelado.</translation>
+    </message>
+    <message>
+        <location line="-105"/>
+        <source>Corrupt data while extracting “%1”.</source>
+        <translation>Dados corrompidos ao extrair “%1”.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>“%1” exceeds the 4 GiB extraction safety limit.</source>
+        <translation>“%1” excede o limite de segurança de extração de 4 GiB.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Disk write failed while extracting “%1”.</source>
+        <translation>Falha de gravação em disco ao extrair “%1”.</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Extraction failed for “%1”: %2</source>
+        <translation>Falha ao extrair “%1”: %2</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Too many files selected to compress.</source>
+        <translation>Muitos arquivos selecionados para compactar.</translation>
+    </message>
+    <message>
+        <location line="+37"/>
+        <source>Could not read “%1”.</source>
+        <translation>Não foi possível ler “%1”.</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>Read error on “%1”.</source>
+        <translation>Erro de leitura em “%1”.</translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>Could not initialize archive writer.</source>
+        <translation>Não foi possível inicializar o gravador de arquivos compactados.</translation>
+    </message>
+    <message>
+        <location line="+47"/>
+        <source>Could not save archive to disk.</source>
+        <translation>Não foi possível salvar o arquivo compactado no disco.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Created “%1”</source>
+        <translation>“%1” criado</translation>
+    </message>
+    <message>
+        <location line="+192"/>
+        <source>Nothing selected to compress.</source>
+        <translation>Nenhum item selecionado para compactar.</translation>
+    </message>
+    <message>
+        <location line="-34"/>
+        <source>Archive file not found.</source>
+        <translation>Arquivo compactado não encontrado.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Destination folder does not exist.</source>
+        <translation>A pasta de destino não existe.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Could not create temporary extraction folder.</source>
+        <translation>Não foi possível criar pasta temporária de extração.</translation>
+    </message>
+    <message>
+        <location line="+58"/>
+        <source>Extracting “%1”…</source>
+        <translation>Extraindo “%1”…</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Compressing “%1”…</source>
+        <translation>Compactando “%1”…</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Compressing %1 items…</source>
+        <translation>Compactando %1 itens…</translation>
+    </message>
+</context>
+<context>
     <name>AuthSheet</name>
     <message>
         <location filename="../common/helperclient/AuthSheet.qml" line="+79"/>
@@ -1400,7 +1557,13 @@
 <context>
     <name>FilesView</name>
     <message>
-        <location filename="../apps/filemanager/FilesView.qml" line="+87"/>
+        <location filename="../apps/filemanager/FilesView.qml" line="+88"/>
+        <location line="+621"/>
+        <source>Archive</source>
+        <translation>Arquivo</translation>
+    </message>
+    <message>
+        <location line="-600"/>
         <source>Moved “%1” to the Trash</source>
         <translation>“%1” movido para a Lixeira</translation>
     </message>
@@ -1421,18 +1584,18 @@
     </message>
     <message>
         <location line="+25"/>
-        <location line="+24"/>
-        <location line="+307"/>
+        <location line="+28"/>
+        <location line="+348"/>
         <source>New Folder</source>
         <translation>Nova Pasta</translation>
     </message>
     <message>
-        <location line="-331"/>
+        <location line="-376"/>
         <source>New Text File.txt</source>
         <translation>Novo Arquivo de Texto.txt</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+17"/>
         <location line="+9"/>
         <source>File</source>
         <translation>Arquivo</translation>
@@ -1445,59 +1608,71 @@
     </message>
     <message>
         <location line="-7"/>
-        <location line="+297"/>
+        <location line="+317"/>
         <source>Put Back</source>
         <translation>Devolver</translation>
     </message>
     <message>
-        <location line="-296"/>
-        <location line="+298"/>
+        <location line="-316"/>
+        <location line="+318"/>
         <source>Delete Immediately…</source>
         <translation>Apagar Imediatamente…</translation>
     </message>
     <message>
-        <location line="-296"/>
-        <location line="+298"/>
+        <location line="-316"/>
+        <location line="+318"/>
         <source>Empty Trash…</source>
         <translation>Esvaziar Lixeira…</translation>
     </message>
     <message>
-        <location line="-296"/>
-        <location line="+11"/>
+        <location line="-316"/>
+        <location line="+17"/>
         <source>Close Window</source>
         <translation>Fechar Janela</translation>
     </message>
     <message>
-        <location line="-7"/>
-        <location line="+307"/>
+        <location line="-13"/>
+        <location line="+348"/>
         <source>New Text File</source>
         <translation>Novo Arquivo de Texto</translation>
     </message>
     <message>
-        <location line="-305"/>
-        <location line="+297"/>
+        <location line="-346"/>
+        <location line="+319"/>
         <source>Open</source>
         <translation>Abrir</translation>
     </message>
     <message>
-        <location line="-295"/>
-        <location line="+300"/>
+        <location line="-317"/>
+        <location line="+321"/>
+        <source>Extract Here</source>
+        <translation>Extrair aqui</translation>
+    </message>
+    <message>
+        <location line="-318"/>
+        <location line="+326"/>
+        <source>Compress…</source>
+        <translation>Compactar…</translation>
+    </message>
+    <message>
+        <location line="-323"/>
+        <location line="+332"/>
         <source>Move to Trash</source>
         <translation>Mover para a Lixeira</translation>
     </message>
     <message>
-        <location line="-295"/>
+        <location line="-327"/>
         <source>Edit</source>
         <translation>Editar</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+291"/>
+        <location line="+323"/>
         <source>Rename…</source>
         <translation>Renomear…</translation>
     </message>
     <message>
-        <location line="-289"/>
+        <location line="-321"/>
         <source>Select All</source>
         <translation>Selecionar Tudo</translation>
     </message>
@@ -1508,53 +1683,53 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+217"/>
+        <location line="+229"/>
         <source>as Icons</source>
         <translation>como Ícones</translation>
     </message>
     <message>
-        <location line="-216"/>
-        <location line="+220"/>
+        <location line="-228"/>
+        <location line="+232"/>
         <source>as List</source>
         <translation>como Lista</translation>
     </message>
     <message>
-        <location line="-218"/>
-        <location line="+291"/>
+        <location line="-230"/>
+        <location line="+326"/>
         <source>Hide Hidden Files</source>
         <translation>Ocultar Arquivos Ocultos</translation>
     </message>
     <message>
-        <location line="-291"/>
-        <location line="+291"/>
+        <location line="-326"/>
+        <location line="+326"/>
         <source>Show Hidden Files</source>
         <translation>Mostrar Arquivos Ocultos</translation>
     </message>
     <message>
-        <location line="-289"/>
-        <location line="+291"/>
+        <location line="-324"/>
+        <location line="+326"/>
         <source>Refresh</source>
         <translation>Atualizar</translation>
     </message>
     <message>
-        <location line="-289"/>
+        <location line="-324"/>
         <source>Go</source>
         <translation>Ir</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+179"/>
+        <location line="+191"/>
         <source>Back</source>
         <translation>Voltar</translation>
     </message>
     <message>
-        <location line="-178"/>
-        <location line="+179"/>
+        <location line="-190"/>
+        <location line="+191"/>
         <source>Forward</source>
         <translation>Avançar</translation>
     </message>
     <message>
-        <location line="-178"/>
+        <location line="-190"/>
         <source>Enclosing Folder</source>
         <translation>Pasta Superior</translation>
     </message>
@@ -1565,13 +1740,13 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+118"/>
+        <location line="+130"/>
         <source>Computer</source>
         <translation>Computador</translation>
     </message>
     <message>
-        <location line="-117"/>
-        <location line="+123"/>
+        <location line="-129"/>
+        <location line="+135"/>
         <source>Trash</source>
         <translation>Lixeira</translation>
     </message>
@@ -1587,12 +1762,12 @@
     </message>
     <message>
         <location line="+79"/>
-        <location line="+224"/>
+        <location line="+251"/>
         <source>Empty Trash</source>
         <translation>Esvaziar Lixeira</translation>
     </message>
     <message>
-        <location line="-179"/>
+        <location line="-206"/>
         <source>Put the folder back to open it.</source>
         <translation>Devolva a pasta para abri-la.</translation>
     </message>
@@ -1602,12 +1777,12 @@
         <translation>Devolva “%1” para abri-lo.</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+57"/>
         <source>Open in New Window</source>
         <translation>Abrir em Nova Janela</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+24"/>
         <source>The Trash is empty</source>
         <translation>A Lixeira está vazia</translation>
     </message>
@@ -1617,7 +1792,7 @@
         <translation>Esta pasta está vazia</translation>
     </message>
     <message>
-        <location line="+77"/>
+        <location line="+80"/>
         <source>1 item</source>
         <translation>1 item</translation>
     </message>
@@ -1678,8 +1853,35 @@
     </message>
     <message>
         <location line="+2"/>
+        <location line="+75"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
+    </message>
+    <message>
+        <location line="-57"/>
+        <location line="+64"/>
+        <source>Compress</source>
+        <translation>Compactar</translation>
+    </message>
+    <message>
+        <location line="-53"/>
+        <source>Create an archive from “%1”.</source>
+        <translation>Criar um arquivo compactado a partir de “%1”.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Create an archive from %1 selected items.</source>
+        <translation>Criar um arquivo compactado a partir de %1 itens selecionados.</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Archive name</source>
+        <translation>Nome do arquivo</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Format</source>
+        <translation>Formato</translation>
     </message>
 </context>
 <context>

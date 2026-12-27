@@ -58,6 +58,21 @@ takes over. The password is checked through PAM (`freesbee-lock`, using
 `unix-selfauth-helper`, so freesbee-lock needs no setuid). Each wrong password
 costs a second, and an empty password never unlocks.
 
+### Files, archives
+
+An archive from the internet may be hostile. Files extracts it with libarchive
+into a hidden folder next to it and only moves the result into place once
+every check passed; on any failure, nothing is left behind.
+
+- Absolute paths, `..`, hard links, devices and FIFOs are refused or skipped;
+  no setuid, setgid or sticky bit is ever set.
+- Nothing is created or written through a symbolic link: folders are made one
+  level at a time and refuse an existing link, and files are created new with
+  `O_NOFOLLOW`.
+- Every symbolic link in the result must point inside it, following the links
+  on the way, so a chain such as `s -> .`, `t -> s/..` cannot reach outside.
+- At most 50,000 entries and 4 GiB.
+
 ### Out of scope
 
 - **Programs running as the same user.** Freesbee cannot protect a user from

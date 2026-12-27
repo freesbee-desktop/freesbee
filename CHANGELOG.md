@@ -32,8 +32,10 @@ graphics card, on the labwc Wayland compositor. It installs from the ports in
 
 ### Apps
 
-- **Files**: browse folders, create folders and text files, and the Trash with
-  Put Back, Delete Immediately and Empty Trash.
+- **Files**: browse folders, create folders and text files, the Trash with
+  Put Back, Delete Immediately and Empty Trash, and archives: double-click to
+  extract (`.zip`, `.tar.*`, `.7z`), Compress… to `.zip`, `.tar.gz` or
+  `.tar.zst`.
 - **Text Editor**: tabs, syntax coloring, word wrap, find, and the File, Edit
   and View menus in the top bar.
 - **Calculator**.

@@ -23,6 +23,15 @@ de arquivo é escolhido em [Configurações](settings.md) → Apps Padrão.
 - F2 renomeia o item selecionado.
 - Delete move o item para a Lixeira.
 
+## Arquivos compactados
+
+- Clique duas vezes num arquivo compactado (`.zip`, `.tar.gz`, `.tar.xz`,
+  `.tar.zst`, `.tar.bz2`, `.tar`, `.7z`), ou clique com o botão direito em
+  **Extrair aqui**, para descompactar na pasta atual sem sobrescrever arquivos
+  existentes.
+- Selecione um ou mais arquivos ou pastas, clique com o botão direito e escolha
+  **Compactar…** para criar um arquivo `.zip`, `.tar.gz` ou `.tar.zst`.
+
 ## A Lixeira
 
 Os itens movidos para a Lixeira ficam lá até você esvaziá-la. Abra a

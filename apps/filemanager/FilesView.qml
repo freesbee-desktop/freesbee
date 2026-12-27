@@ -64,15 +64,37 @@ Item {
         browser.forceActiveFocus()
     }
 
-    // Open: folders here, files in their default app.
+    // Open: folders here, archives extract here, other files open in their default app.
     function openNames(names) {
         for (const name of names) {
             if (folder.isDir(name)) {
                 root.go(folder.filePath(name))
                 return
             }
+            if (archives.isArchive(name)) {
+                archives.extractHere(folder.filePath(name))
+                return
+            }
             Files.open(folder.filePath(name))
         }
+    }
+
+    function askCompress(names) {
+        if (root.inTrash || names.length === 0 || archives.busy)
+            return
+        compressDialog.items = names.slice()
+        // A folder keeps its whole name ("My.Project"); a file loses its
+        // extension ("notes.txt" -> "notes").
+        compressDialog.archiveName = names.length !== 1 ? qsTr("Archive")
+            : folder.isDir(names[0]) ? names[0]
+            : archives.baseNameFor(names[0])
+        compressDialog.formatIndex = 0
+        archiveInput.text = compressDialog.archiveName
+        compressDialog.open()
+        Qt.callLater(() => {
+            archiveInput.forceActiveFocus()
+            archiveInput.selectAll()
+        })
     }
 
     function trash(names) {
@@ -127,6 +149,10 @@ Item {
 
     readonly property var selection: browser.selectedFiles
     readonly property bool iconView: browser.viewMode === FileManager.ViewMode.Icons
+    readonly property bool singleArchiveSelected: !root.inTrash
+        && root.selection.length === 1
+        && !folder.isDir(root.selection[0])
+        && archives.isArchive(root.selection[0])
 
     // ----------------------------------------------------------------- Menus
     // In Mahina MenuBar's format; freesbee's top bar shows them. Keys that
@@ -149,6 +175,12 @@ Item {
             { separator: true },
             { label: qsTr("Open"), shortcut: "Enter",
               action: () => root.openNames(root.selection) },
+            { label: qsTr("Extract Here"),
+              enabled: root.singleArchiveSelected && !archives.busy,
+              action: () => archives.extractHere(folder.filePath(root.selection[0])) },
+            { label: qsTr("Compress…"),
+              enabled: root.selection.length > 0 && !archives.busy,
+              action: () => root.askCompress(root.selection) },
             { label: qsTr("Move to Trash"), shortcut: "Delete",
               action: () => root.trash(root.selection) },
             { separator: true },
@@ -204,6 +236,18 @@ Item {
         sortField: browser.sortField
         sortAscending: browser.sortAscending
         onFailed: message => toaster.show(message, Toaster.Type.Error)
+    }
+
+    ArchiveOps {
+        id: archives
+        onFinished: (ok, message, outputPath) => {
+            if (!root.inTrash)
+                folder.refresh()
+            if (ok)
+                toaster.show(message)
+            else
+                toaster.show(message, Toaster.Type.Error)
+        }
     }
 
     // --------------------------------------------------------------- Sidebar
@@ -425,6 +469,8 @@ Item {
         onFileActivated: name => {
             if (root.inTrash)
                 toaster.show(qsTr("Put “%1” back to open it.").arg(name))
+            else if (archives.isArchive(name))
+                archives.extractHere(folder.filePath(name))
             else
                 Files.open(folder.filePath(name))
         }
@@ -443,23 +489,45 @@ Item {
                 itemMenu.popup(x, y)
                 return
             }
-            itemMenu.model = names.length > 0 ? [
-                { label: qsTr("Open"), action: () => root.openNames(names) },
-                null,
-                { label: qsTr("Rename…"), icon: Icons.pencilSimple, disabled: names.length !== 1,
-                  action: () => browser.startRename(names[0]) },
-                null,
-                { label: qsTr("Move to Trash"), icon: Icons.trash, danger: true, action: () => root.trash(names) }
-            ] : [
-                { label: qsTr("New Folder"), icon: Icons.folderPlus, action: () => root.createNew(true) },
-                { label: qsTr("New Text File"), icon: Icons.filePlus, action: () => root.createNew(false) },
-                null,
-                { label: root.showHidden ? qsTr("Hide Hidden Files") : qsTr("Show Hidden Files"),
-                  action: () => root.showHidden = !root.showHidden },
-                { label: qsTr("Refresh"), action: () => folder.refresh() },
-                null,
-                { label: qsTr("Open in New Window"), icon: Icons.appWindow, action: () => Files.newWindow(root.path) }
-            ]
+            if (names.length > 0) {
+                const isSingleArchive = names.length === 1 && !folder.isDir(names[0]) && archives.isArchive(names[0])
+                const entries = [
+                    { label: qsTr("Open"), action: () => root.openNames(names) }
+                ]
+                if (isSingleArchive) {
+                    entries.push({
+                        label: qsTr("Extract Here"),
+                        icon: Icons.archive,
+                        disabled: archives.busy,
+                        action: () => archives.extractHere(folder.filePath(names[0]))
+                    })
+                }
+                entries.push(
+                    {
+                        label: qsTr("Compress…"),
+                        icon: Icons.packageIcon,
+                        disabled: archives.busy,
+                        action: () => root.askCompress(names)
+                    },
+                    null,
+                    { label: qsTr("Rename…"), icon: Icons.pencilSimple, disabled: names.length !== 1,
+                      action: () => browser.startRename(names[0]) },
+                    null,
+                    { label: qsTr("Move to Trash"), icon: Icons.trash, danger: true, action: () => root.trash(names) }
+                )
+                itemMenu.model = entries
+            } else {
+                itemMenu.model = [
+                    { label: qsTr("New Folder"), icon: Icons.folderPlus, action: () => root.createNew(true) },
+                    { label: qsTr("New Text File"), icon: Icons.filePlus, action: () => root.createNew(false) },
+                    null,
+                    { label: root.showHidden ? qsTr("Hide Hidden Files") : qsTr("Show Hidden Files"),
+                      action: () => root.showHidden = !root.showHidden },
+                    { label: qsTr("Refresh"), action: () => folder.refresh() },
+                    null,
+                    { label: qsTr("Open in New Window"), icon: Icons.appWindow, action: () => Files.newWindow(root.path) }
+                ]
+            }
             itemMenu.popup(x, y)
         }
     }
@@ -554,10 +622,13 @@ Item {
             id: status
 
             anchors { right: parent.right; rightMargin: Theme.sp3; verticalCenter: parent.verticalCenter }
-            color: Theme.textDisabled
+            color: archives.busy ? Theme.primary : Theme.textDisabled
             font.family: Theme.fontFamily
             font.pixelSize: 12
+            textFormat: Text.PlainText
             text: {
+                if (archives.busy)
+                    return archives.statusText
                 const count = root.inTrash ? trashModel.count : folder.count
                 const items = count === 1 ? qsTr("1 item") : qsTr("%1 items").arg(count)
                 const selected = root.selection.length > 0 ? qsTr(", %1 selected").arg(root.selection.length) : ""
@@ -600,6 +671,91 @@ Item {
                 trashModel.empty()
             else
                 trashModel.remove(names)
+        }
+    }
+
+    Dialog {
+        id: compressDialog
+
+        property var items: []
+        property string archiveName: ""
+        property int formatIndex: 0
+        readonly property var formats: ["zip", "tar.gz", "tar.zst"]
+        readonly property string chosenFormat: formats[formatIndex] ?? "zip"
+
+        title: qsTr("Compress")
+        preferredWidth: 380
+
+        ColumnLayout {
+            width: parent.width
+            spacing: 12
+
+            Text {
+                Layout.fillWidth: true
+                textFormat: Text.PlainText
+                text: compressDialog.items.length === 1
+                    ? qsTr("Create an archive from “%1”.").arg(compressDialog.items[0] ?? "")
+                    : qsTr("Create an archive from %1 selected items.").arg(compressDialog.items.length)
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.textSm
+                color: Theme.textSecondary
+                elide: Text.ElideRight
+            }
+
+            Input {
+                id: archiveInput
+                Layout.fillWidth: true
+                label: qsTr("Archive name")
+                placeholderText: qsTr("Archive")
+                onAccepted: {
+                    if (archiveInput.text.trim() !== "") {
+                        archives.compress(root.folderPath, compressDialog.items, archiveInput.text, compressDialog.chosenFormat)
+                        compressDialog.close()
+                    }
+                }
+            }
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 6
+
+                Text {
+                    text: qsTr("Format")
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.textSm
+                    font.weight: Font.Medium
+                    color: Theme.textSecondary
+                }
+
+                SegmentedControl {
+                    Layout.fillWidth: true
+                    model: ["ZIP", "TAR.GZ", "TAR.ZST"]
+                    currentIndex: compressDialog.formatIndex
+                    onSelectionChanged: idx => compressDialog.formatIndex = idx
+                }
+            }
+        }
+
+        footer: Row {
+            spacing: Theme.sp2
+
+            Button {
+                text: qsTr("Cancel")
+                variant: Button.Variant.Ghost
+                size: Button.Size.Sm
+                onClicked: compressDialog.close()
+            }
+
+            Button {
+                text: qsTr("Compress")
+                variant: Button.Variant.Filled
+                size: Button.Size.Sm
+                enabled: archiveInput.text.trim() !== "" && !archives.busy
+                onClicked: {
+                    archives.compress(root.folderPath, compressDialog.items, archiveInput.text, compressDialog.chosenFormat)
+                    compressDialog.close()
+                }
+            }
         }
     }
 

@@ -23,6 +23,14 @@ is chosen in [Settings](settings.md) → Default Apps.
 - F2 renames the selected item.
 - Delete moves it to the Trash.
 
+## Archives
+
+- Double-click an archive (`.zip`, `.tar.gz`, `.tar.xz`, `.tar.zst`, `.tar.bz2`,
+  `.tar`, `.7z`), or right-click and choose **Extract Here**, to unpack it into
+  the current folder without overwriting existing files.
+- Select one or more files or folders, right-click and choose **Compress…** to
+  create a `.zip`, `.tar.gz`, or `.tar.zst` archive.
+
 ## The Trash
 
 Items moved to the Trash stay there until you empty it. Open **Trash** in the
