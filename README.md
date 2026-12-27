@@ -511,6 +511,10 @@ After 0.45:
 - Release upgrades of FreeBSD from Settings, booting the new release once on
   trial before keeping it.
 - Bluetooth, and NVIDIA graphics tested.
+- Shake the mouse to find the pointer, as on macOS: it grows for a moment
+  when moved back and forth quickly. labwc draws the pointer, so this is a
+  contribution to labwc (an option in rc.xml), turned on by Freesbee with a
+  switch in Settings → Mouse; along with it, a pointer size setting.
 - A control API for Settings and scripts, designed for security first.
 - More languages: translations are welcome (see [Translations](#translations)).
 - Apps in repositories of their own, in the
