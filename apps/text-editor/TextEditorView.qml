@@ -245,7 +245,7 @@ Item {
             + "## Shell\n"
             + "- Top bar with the focused app's menus\n"
             + "- Bottom bar: Apps, open apps, workspaces\n"
-            + "- Windows only minimize and close\n\n"
+            + "- Windows with minimize, maximize and close\n\n"
             + "## FreeBSD integration\n"
             + "- Automatic boot environment before every update\n"
             + "- Services panel on top of sysrc\n"

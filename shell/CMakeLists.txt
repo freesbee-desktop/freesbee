@@ -5,6 +5,25 @@ qt_add_library(FreesbeeShell STATIC)
 
 set_source_files_properties(Apps.qml ShellState.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
+# The app icons the preview's app list shows (Apps.qml): Freesbee's own, from
+# apps/, and the official apps from their repositories, copied into
+# preview-icons/ (update them there when an app's icon changes).
+set(_preview_icons)
+foreach(_icon IN ITEMS
+        calculator/freesbee-calculator filemanager/freesbee-filemanager
+        help/freesbee-help packages/freesbee-packages
+        screenshot/freesbee-screenshot settings/freesbee-settings
+        text-editor/freesbee-text-editor)
+    get_filename_component(_name ${_icon} NAME)
+    set(_file ${PROJECT_SOURCE_DIR}/apps/${_icon}.svg)
+    set_source_files_properties(${_file} PROPERTIES QT_RESOURCE_ALIAS preview-icons/${_name}.svg)
+    list(APPEND _preview_icons ${_file})
+endforeach()
+list(APPEND _preview_icons
+    preview-icons/freesbee-terminal.svg
+    preview-icons/freesbee-weather.svg
+    preview-icons/freesbee-monitor.svg)
+
 qt_add_qml_module(FreesbeeShell
     URI Freesbee.Shell
     VERSION 1.0
@@ -37,6 +56,8 @@ qt_add_qml_module(FreesbeeShell
         NotificationList.qml
         BatteryWarningCard.qml
         WorkspacePopup.qml
+    RESOURCES
+        ${_preview_icons}
     SOURCES
         system.h
         system.cpp

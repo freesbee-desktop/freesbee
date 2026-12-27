@@ -18,7 +18,8 @@ QtObject {
         green:  "#2E8540",
         pink:   "#C2417A",
         coral:  "#D9472F",
-        gray:   "#56626F"
+        gray:   "#56626F",
+        navy:   "#1B3552"  // the official apps' tile
     })
 
     readonly property var categories: [
@@ -30,25 +31,26 @@ QtObject {
         { id: "system",      name: qsTr("System") }
     ]
 
-    // The preview's apps. icon is a Phosphor glyph drawn on a tile in tint.
+    // The preview's apps: Freesbee's own and the official apps with their
+    // real icons (iconSource; icon and tint only stand in if the image fails), in the grid category their .desktop files give
+    // them; third-party apps as a Phosphor glyph on a tile in tint.
+    readonly property string _icons: "qrc:/qt/qml/Freesbee/Shell/preview-icons/"
     readonly property var sample: [
-        { id: "browser",    name: qsTr("Browser"),           category: "internet",    icon: Icons.globe,          tint: tints.blue,   command: "firefox" },
-        { id: "mail",       name: qsTr("Mail"),              category: "internet",    icon: Icons.envelopeSimple, tint: tints.teal,   command: "thunderbird" },
-        { id: "terminal",   name: qsTr("Terminal"),          category: "development", icon: Icons.terminalWindow, tint: tints.slate,  command: "foot" },
-        { id: "code",       name: qsTr("Code Editor"),       category: "development", icon: Icons.code,           tint: tints.violet, command: "code-oss" },
-        { id: "text",       name: qsTr("Text Editor"),       category: "office",      icon: Icons.fileText,       tint: tints.amber,  command: "freesbee-text-editor" },
-        { id: "calendar",   name: qsTr("Calendar"),          category: "office",      icon: Icons.calendarBlank,  tint: tints.coral,  command: "freesbee-calendar" },
-        { id: "calculator", name: qsTr("Calculator"),        category: "office",      icon: Icons.calculator,     tint: tints.slate,  command: "freesbee-calculator" },
-        { id: "music",      name: qsTr("Music"),             category: "multimedia",  icon: Icons.musicNotes,     tint: tints.pink,   command: "freesbee-music" },
-        { id: "photos",     name: qsTr("Photos"),            category: "multimedia",  icon: Icons.image,          tint: tints.green,  command: "freesbee-photos" },
-        { id: "screenshot", name: qsTr("Screenshot"),        category: "multimedia",  icon: Icons.camera,         tint: tints.teal,   command: "freesbee-screenshot" },
-        { id: "files",      name: qsTr("Files"),             category: "system",      icon: Icons.folder,         tint: tints.blue,   command: "freesbee-filemanager" },
-        { id: "settings",   name: qsTr("Settings"),          category: "system",      icon: Icons.gear,           tint: tints.gray,   command: "freesbee-settings" },
-        { id: "packages",   name: qsTr("Packages"),          category: "system",      icon: Icons.cube,           tint: tints.amber,  command: "freesbee-packages" },
-        { id: "bootenvs",   name: qsTr("Boot Environments"), category: "system",      icon: Icons.stack,          tint: tints.violet, command: "freesbee-bootenvs" },
-        { id: "jails",      name: qsTr("Jails"),             category: "system",      icon: Icons.shieldCheck,    tint: tints.green,  command: "freesbee-jails" },
-        { id: "disks",      name: qsTr("ZFS Disks"),         category: "system",      icon: Icons.hardDrives,     tint: tints.coral,  command: "freesbee-disks" },
-        { id: "monitor",    name: qsTr("System Monitor"),    category: "system",      icon: Icons.pulse,          tint: tints.pink,   command: "freesbee-monitor" }
+        { id: "browser",    name: qsTr("Browser"),        category: "internet",    icon: Icons.globe,          tint: tints.blue,   command: "firefox" },
+        { id: "mail",       name: qsTr("Mail"),           category: "internet",    icon: Icons.envelopeSimple, tint: tints.teal,   command: "thunderbird" },
+        { id: "weather",    name: qsTr("Weather"),        category: "internet",    icon: Icons.cloudSun, tint: tints.navy, iconSource: _icons + "freesbee-weather.svg",      command: "freesbee-weather" },
+        { id: "code",       name: qsTr("Code Editor"),    category: "development", icon: Icons.code,           tint: tints.violet, command: "code-oss" },
+        { id: "text",       name: qsTr("Text Editor"),    category: "office",      icon: Icons.fileText, tint: tints.navy, iconSource: _icons + "freesbee-text-editor.svg",  command: "freesbee-text-editor" },
+        { id: "calculator", name: qsTr("Calculator"),     category: "office",      icon: Icons.calculator, tint: tints.navy, iconSource: _icons + "freesbee-calculator.svg",   command: "freesbee-calculator" },
+        { id: "screenshot", name: qsTr("Screenshot"),     category: "office",      icon: Icons.camera, tint: tints.navy, iconSource: _icons + "freesbee-screenshot.svg",   command: "freesbee-screenshot" },
+        { id: "help",       name: qsTr("Help"),           category: "office",      icon: Icons.question, tint: tints.navy, iconSource: _icons + "freesbee-help.svg",         command: "freesbee-help" },
+        { id: "video",      name: qsTr("Media Player"),   category: "multimedia",  icon: Icons.playCircle,     tint: tints.coral,  command: "vlc" },
+        { id: "image",      name: qsTr("Image Editor"),   category: "multimedia",  icon: Icons.paintBrush,     tint: tints.green,  command: "gimp" },
+        { id: "files",      name: qsTr("Files"),          category: "system",      icon: Icons.folder, tint: tints.navy, iconSource: _icons + "freesbee-filemanager.svg",  command: "freesbee-filemanager" },
+        { id: "terminal",   name: qsTr("Terminal"),       category: "system",      icon: Icons.terminalWindow, tint: tints.navy, iconSource: _icons + "freesbee-terminal.svg",     command: "freesbee-terminal" },
+        { id: "monitor",    name: qsTr("System Monitor"), category: "system",      icon: Icons.pulse, tint: tints.navy, iconSource: _icons + "freesbee-monitor.svg",      command: "freesbee-monitor" },
+        { id: "packages",   name: qsTr("Packages"),       category: "system",      icon: Icons.cube, tint: tints.navy, iconSource: _icons + "freesbee-packages.svg",     command: "freesbee-packages" },
+        { id: "settings",   name: qsTr("Settings"),       category: "system",      icon: Icons.gear, tint: tints.navy, iconSource: _icons + "freesbee-settings.svg",     command: "freesbee-settings" }
     ]
 
     // Glyph and tint for installed apps without an icon file, by category.

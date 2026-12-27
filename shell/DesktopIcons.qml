@@ -21,8 +21,8 @@ Item {
         { key: ":home",        name: qsTr("Home"),      kind: "home",   column: 0, row: 0 },
         { key: ":trash",       name: qsTr("Trash"),     kind: "trash",  column: 0, row: 1 },
         { key: "Documents",    name: qsTr("Documents"), kind: "folder", column: 0, row: 2 },
-        { key: "foot.desktop", name: qsTr("Terminal"),  kind: "app",    column: 0, row: 3, trusted: true,
-          icon: Icons.terminalWindow, link: true },
+        { key: "freesbee-terminal.desktop", name: qsTr("Terminal"), kind: "app", column: 0, row: 3, trusted: true,
+          icon: Icons.terminalWindow, link: true, iconSource: Apps._icons + "freesbee-terminal.svg" },
         { key: "Notes.txt",    name: "Notes.txt",       kind: "file",   column: 0, row: 4, fileType: "text" }
     ]
 
