@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 527.0,
+  "commit": "a603ee88b3ec2ac026c4e4a30afb8d4a99b7b738",
+  "date": "2026-12-27T17:29:48Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 158496,
+    "resident": 158832
+  },
+  "objects": {
+    "items": 1906,
+    "qobjects": 4814
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2406,
+    "freesbee-shell": 1753,
+    "libFreesbeeUI.so": 702,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.0,
+    "engine": 8.19,
+    "first_frame": 177.35,
+    "qml": 160.27
+  },
+  "subject": "fix(power): charging as ACPI reports it, and a battery the firmware stopped at 99% shows full"
+}
