@@ -3,12 +3,12 @@ bin/freesbee-filemanager
 bin/freesbee-help
 bin/freesbee-labwc-config
 bin/freesbee-lock
+bin/freesbee-open-terminal
 bin/freesbee-packages
 bin/freesbee-screenshot
 bin/freesbee-session
 bin/freesbee-settings
 bin/freesbee-shell
-bin/freesbee-terminal
 bin/freesbee-text-editor
 etc/pam.d/freesbee-helper
 etc/pam.d/freesbee-lock

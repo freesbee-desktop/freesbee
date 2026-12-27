@@ -24,7 +24,7 @@ const QString showTrashKey = QStringLiteral("desktop/showTrash");
 QStringList Settings::runOption(const QString &program)
 {
     // Most terminals take `-e program args…`; these differ. Keep in step with
-    // session/freesbee-terminal.
+    // session/freesbee-open-terminal.
     const QString name = QFileInfo(program).fileName();
     if (name == QLatin1String("gnome-terminal") || name == QLatin1String("kgx")
         || name == QLatin1String("ptyxis"))

@@ -75,7 +75,7 @@
 
     <!-- The terminal chosen in settings (foot by default). -->
     <keybind key="W-Return">
-      <action name="Execute" command="freesbee-terminal" />
+      <action name="Execute" command="freesbee-open-terminal" />
     </keybind>
 
     <!-- Lock the screen. -->

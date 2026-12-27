@@ -123,7 +123,7 @@ freesbee/
 │   └── user/<language>/      # the user documentation (Markdown), shown in Help
 ├── translations/             # the apps' translations (Qt Linguist .ts files)
 ├── examples/hello-freesbee/  # the smallest Freesbee app: copy it to start one
-├── session/                  # freesbee-session, freesbee-labwc-config, freesbee-terminal, display manager entry
+├── session/                  # freesbee-session, freesbee-labwc-config, freesbee-open-terminal, display manager entry
 ├── lock/                     # freesbee-lock, the lock screen (ext-session-lock-v1, PAM)
 ├── helper/                   # freesbee-helperd, the privileged helper for system settings
 ├── config/labwc/             # compositor configuration (labwc), installed for freesbee-session
@@ -333,7 +333,7 @@ showHome=false
 terminal=alacritty
 ```
 
-foot is the default terminal. Super+Return (`freesbee-terminal`) and apps
+foot is the default terminal. Super+Return (`freesbee-open-terminal`) and apps
 marked `Terminal=true` open in it, running a program with `-e program args…`
 (`--` for gnome-terminal, kgx and ptyxis, `-x` for xfce4-terminal,
 `start --` for wezterm). Only the

@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#2F6FDE"/>
+  <rect width="64" height="64" rx="16" fill="#1B3552"/>
+  <!-- A folder in white, with a honey tab -->
   <path d="M14 22a4 4 0 0 1 4-4h9l4 5h15a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M15.5 21.5a2.5 2.5 0 0 1 2.5-2.5h8.3l3.2 4H15.5z" fill="#F5B700"/>
   <path d="M14 28h36" stroke="#FFFFFF" stroke-width="3"/>
 </svg>

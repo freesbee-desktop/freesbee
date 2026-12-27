@@ -1,5 +1,5 @@
 #!/bin/sh
-# freesbee-terminal [program [args...]]
+# freesbee-open-terminal [program [args...]]
 #
 # Opens the terminal chosen in freesbee's settings (apps/terminal in
 # ~/.config/freesbee/settings.ini, written by Settings; foot when unset),
