@@ -52,7 +52,7 @@ Rectangle {
             }
 
             Button {
-                iconName: root.maximized ? Icons.copySimple : Icons.square
+                iconName: root.maximized ? Icons.arrowsInSimple : Icons.arrowsOutSimple
                 iconOnly: true
                 size: Button.Size.Sm
                 variant: Button.Variant.Ghost

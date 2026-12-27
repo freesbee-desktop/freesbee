@@ -23,8 +23,9 @@ window.inactive.label.text.color: #9AA3AE
 window.label.text.justify: Left
 
 # ---------------------------------------------------------------- Buttons
-# The icons are the SVG files beside this one: Phosphor's minus, square, two
-# squares (restore) and x, as in the apps, in the two colors below. They are
+# The icons are the SVG files beside this one, from Phosphor as in the apps:
+# a bar at the bottom (minimize, down to the bottom bar), arrows out
+# (maximize), arrows in (restore) and an x, in the two colors below. They are
 # written by tools/labwc-theme-icons.py; run it after changing a color or the
 # button size.
 window.button.width: 26

@@ -27,18 +27,21 @@ COLORS = {           # window.(in)active.button.unpressed.image.color in themerc
     "active": "#4A5462",
     "inactive": "#9AA3AE",
 }
-BUTTONS = {          # labwc's name: Phosphor's code point (Mahina's Icons.qml)
-    "iconify": 0xE32A,      # minus
-    "max": 0xE45E,          # square
-    "max_toggled": 0xE1CC,  # copySimple: the window is maximized, restore it
-    "close": 0xE4F6,        # x
+BUTTONS = {          # labwc's name: (Phosphor's code point in Mahina's Icons.qml,
+                     #                downward shift in font units)
+    "iconify": (0xE32A, 352),     # minus, moved down to the bottom: the window
+                                  # goes down to the bottom bar
+    "max": (0xE0A6, 0),           # arrowsOutSimple: the window grows to the screen
+    "max_toggled": (0xE09E, 0),   # arrowsInSimple: maximized, shrink it back
+    "close": (0xE4F6, 0),         # x
 }
 
 THEME_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "config", "labwc-theme")
 
 
-def glyph_path(font, codepoint):
-    """The glyph's outline as SVG path data, ICON px wide, centered in BUTTON."""
+def glyph_path(font, codepoint, shift=0):
+    """The glyph's outline as SVG path data, ICON px wide, centered in BUTTON
+    (moved down by shift font units)."""
     name = font.getBestCmap()[codepoint]
     glyphs = font.getGlyphSet()
     em = font["head"].unitsPerEm
@@ -50,7 +53,7 @@ def glyph_path(font, codepoint):
     # box spans ascent to descent, which Phosphor sets to exactly one em.
     top = ascent - (ascent - descent - em) / 2
     pen = SVGPathPen(glyphs, ntos=lambda v: ("%.3f" % v).rstrip("0").rstrip("."))
-    glyphs[name].draw(TransformPen(pen, (scale, 0, 0, -scale, offset, offset + top * scale)))
+    glyphs[name].draw(TransformPen(pen, (scale, 0, 0, -scale, offset, offset + (top + shift) * scale)))
     return pen.getCommands()
 
 
@@ -58,8 +61,8 @@ def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     font = TTFont(sys.argv[1])
-    for button, codepoint in BUTTONS.items():
-        path = glyph_path(font, codepoint)
+    for button, (codepoint, shift) in BUTTONS.items():
+        path = glyph_path(font, codepoint, shift)
         for state, color in COLORS.items():
             svg = (
                 '<?xml version="1.0" encoding="UTF-8"?>\n'
