@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 542.0,
+  "commit": "d463eeccf9a1865b4ac7b03807bda360f1f1e1ff",
+  "date": "2026-12-27T18:08:18Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 158836,
+    "resident": 158916
+  },
+  "objects": {
+    "items": 1906,
+    "qobjects": 4814
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2409,
+    "freesbee-shell": 1756,
+    "libFreesbeeUI.so": 702,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.13,
+    "engine": 8.66,
+    "first_frame": 187.04,
+    "qml": 168.34
+  },
+  "subject": "style(shell): Home and Trash on the desktop in the app icon style, and a full Trash shows it"
+}
