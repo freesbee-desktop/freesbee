@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#1B3552"/>
+  <!-- A bin in white with paper over the rim, and its honey lid set aside -->
+  <path d="M19 27l2.2 19.4a4 4 0 0 0 4 3.6h13.6a4 4 0 0 0 4-3.6L45 27" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M17 27h30" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M23 26l3-6 5 3 3-5 4 4 4-1 1 5" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(-24 22 14)">
+    <rect x="9" y="12" width="26" height="4.5" rx="2.25" fill="#F5B700"/>
+    <path d="M18.5 12v-1a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1" fill="none" stroke="#F5B700" stroke-width="2.5"/>
+  </g>
+</svg>

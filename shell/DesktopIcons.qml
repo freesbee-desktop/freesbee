@@ -45,6 +45,20 @@ Item {
         file:    { icon: Icons.file,           tint: Apps.tints.slate }
     })
 
+    // Home and Trash in the app icon grammar (navy tile, one honey accent),
+    // like Files beside them in the app grid.
+    readonly property string _icons: "qrc:/qt/qml/Freesbee/Shell/desktop-icons/"
+
+    function source(item) {
+        if (item.iconSource)
+            return item.iconSource
+        if (item.kind === "home")
+            return _icons + "home.svg"
+        if (item.kind === "trash")
+            return _icons + (DesktopFolder.active && DesktopFolder.trashFull ? "trash-full.svg" : "trash.svg")
+        return ""
+    }
+
     function look(item) {
         return looks[item.kind === "file" ? item.fileType : item.kind] ?? looks.file
     }
@@ -155,7 +169,7 @@ Item {
             name: modelData.name
             icon: modelData.icon ?? root.look(modelData).icon
             tint: root.look(modelData).tint
-            source: modelData.iconSource ?? ""
+            source: root.source(modelData)
             faded: modelData.kind === "broken"
             warning: modelData.kind === "broken" || (modelData.kind === "app" && !modelData.trusted)
             onLight: root.onLight

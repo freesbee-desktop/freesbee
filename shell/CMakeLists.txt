@@ -58,6 +58,9 @@ qt_add_qml_module(FreesbeeShell
         WorkspacePopup.qml
     RESOURCES
         ${_preview_icons}
+        desktop-icons/home.svg
+        desktop-icons/trash.svg
+        desktop-icons/trash-full.svg
     SOURCES
         system.h
         system.cpp
