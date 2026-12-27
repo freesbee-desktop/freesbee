@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 692.0,
+  "commit": "d11653baa953547599a135e315687de4bb34cb6b",
+  "date": "2026-12-27T04:26:52Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 158284,
+    "resident": 158484
+  },
+  "objects": {
+    "items": 1906,
+    "qobjects": 4814
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2406,
+    "freesbee-shell": 1753,
+    "libFreesbeeUI.so": 702,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.02,
+    "engine": 8.32,
+    "first_frame": 186.92,
+    "qml": 168.32
+  },
+  "subject": "feat(settings): Network page for cable ports, with DHCP through the helper"
+}
