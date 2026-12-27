@@ -31,7 +31,10 @@ window.label.text.justify: Left
 window.button.width: 26
 window.button.height: 26
 window.button.spacing: 2
-window.button.hover.bg.color: #D5DAE1
+# The hover background is in the _hover SVG files, behind the icon; labwc
+# paints this color over icons only for buttons without one, so it is
+# see-through.
+window.button.hover.bg.color: #0E1A2722
 window.button.hover.bg.corner-radius: 6
 window.active.button.unpressed.image.color: #2E3846
 window.inactive.button.unpressed.image.color: #9AA3AE

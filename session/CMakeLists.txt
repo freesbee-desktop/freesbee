@@ -42,13 +42,21 @@ install(PROGRAMS ${_labwc}/autostart
 # tools/labwc-theme-icons.py; Phosphor's MIT license goes beside them.
 install(FILES ${PROJECT_SOURCE_DIR}/config/labwc-theme/themerc
     ${PROJECT_SOURCE_DIR}/config/labwc-theme/close-active.svg
+    ${PROJECT_SOURCE_DIR}/config/labwc-theme/close_hover-active.svg
     ${PROJECT_SOURCE_DIR}/config/labwc-theme/close-inactive.svg
+    ${PROJECT_SOURCE_DIR}/config/labwc-theme/close_hover-inactive.svg
     ${PROJECT_SOURCE_DIR}/config/labwc-theme/iconify-active.svg
+    ${PROJECT_SOURCE_DIR}/config/labwc-theme/iconify_hover-active.svg
     ${PROJECT_SOURCE_DIR}/config/labwc-theme/iconify-inactive.svg
+    ${PROJECT_SOURCE_DIR}/config/labwc-theme/iconify_hover-inactive.svg
     ${PROJECT_SOURCE_DIR}/config/labwc-theme/max-active.svg
+    ${PROJECT_SOURCE_DIR}/config/labwc-theme/max_hover-active.svg
     ${PROJECT_SOURCE_DIR}/config/labwc-theme/max-inactive.svg
+    ${PROJECT_SOURCE_DIR}/config/labwc-theme/max_hover-inactive.svg
     ${PROJECT_SOURCE_DIR}/config/labwc-theme/max_toggled-active.svg
+    ${PROJECT_SOURCE_DIR}/config/labwc-theme/max_toggled_hover-active.svg
     ${PROJECT_SOURCE_DIR}/config/labwc-theme/max_toggled-inactive.svg
+    ${PROJECT_SOURCE_DIR}/config/labwc-theme/max_toggled_hover-inactive.svg
     ${PROJECT_SOURCE_DIR}/config/labwc-theme/Phosphor-MIT.txt
     DESTINATION ${CMAKE_INSTALL_DATADIR}/themes/freesbee/labwc)
 

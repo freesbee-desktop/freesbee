@@ -7,7 +7,10 @@ white title bar) and saved as SVG, one file per button for the
 focused window ("-active") and the others ("-inactive"), in the theme's
 colors. labwc draws an SVG over the whole button (window.button.width ×
 height in themerc), so the glyph is drawn at ICON px in the middle of BUTTON.
-Without hover icons, labwc keeps its hover background (themerc).
+
+The hover icons ("_hover") have the hover background behind the glyph. Without
+them labwc paints window.button.hover.bg.color over the icon, which hides it
+unless that color is see-through.
 
 Needs fontTools. Run it again after changing a color or size here or in
 themerc, and commit the SVG files:
@@ -28,6 +31,8 @@ COLORS = {           # window.(in)active.button.unpressed.image.color in themerc
     "active": "#2E3846",
     "inactive": "#9AA3AE",
 }
+HOVER = "#D5DAE1"    # the hover background (window.button.hover.bg.color)
+HOVER_RADIUS = 6     # window.button.hover.bg.corner-radius
 BUTTONS = {          # labwc's name: (Phosphor's code point in Mahina's Icons.qml,
                      #                downward shift in font units)
     "iconify": (0xE32A, 352),     # minus, moved down to the bottom: the window
@@ -65,19 +70,28 @@ def main():
     for button, (codepoint, shift) in BUTTONS.items():
         path = glyph_path(font, codepoint, shift)
         for state, color in COLORS.items():
-            svg = (
-                '<?xml version="1.0" encoding="UTF-8"?>\n'
-                "<!-- Freesbee's labwc theme: written by tools/labwc-theme-icons.py from\n"
-                "     Phosphor Icons (MIT License, Copyright (c) 2020 Phosphor Icons). -->\n"
-                f'<svg xmlns="http://www.w3.org/2000/svg" width="{BUTTON}" height="{BUTTON}" '
-                f'viewBox="0 0 {BUTTON} {BUTTON}">\n'
-                f'  <path fill="{color}" d="{path}"/>\n'
-                "</svg>\n"
-            )
-            out = os.path.join(THEME_DIR, f"{button}-{state}.svg")
-            with open(out, "w") as f:
-                f.write(svg)
-            print(os.path.relpath(out))
+            for hover in (False, True):
+                background = (
+                    f'  <rect width="{BUTTON}" height="{BUTTON}" rx="{HOVER_RADIUS}" fill="{HOVER}"/>\n'
+                    if hover else ""
+                )
+                svg = (
+                    '<?xml version="1.0" encoding="UTF-8"?>\n'
+                    "<!-- Freesbee's labwc theme: written by tools/labwc-theme-icons.py from\n"
+                    "     Phosphor Icons (MIT License, Copyright (c) 2020 Phosphor Icons). -->\n"
+                    f'<svg xmlns="http://www.w3.org/2000/svg" width="{BUTTON}" height="{BUTTON}" '
+                    f'viewBox="0 0 {BUTTON} {BUTTON}">\n'
+                    f"{background}"
+                    # On hover the glyph is dark in either window, so it shows
+                    # on the hover background.
+                    f'  <path fill="{COLORS["active"] if hover else color}" d="{path}"/>\n'
+                    "</svg>\n"
+                )
+                name = f"{button}_hover-{state}.svg" if hover else f"{button}-{state}.svg"
+                out = os.path.join(THEME_DIR, name)
+                with open(out, "w") as f:
+                    f.write(svg)
+                print(os.path.relpath(out))
 
 
 if __name__ == "__main__":
