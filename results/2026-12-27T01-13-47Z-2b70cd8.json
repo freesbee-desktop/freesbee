@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 781.0,
+  "commit": "2b70cd8fa0cce14e21759ae2c488d5d7db9bdb4e",
+  "date": "2026-12-27T01:13:47Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 156764,
+    "resident": 157060
+  },
+  "objects": {
+    "items": 1928,
+    "qobjects": 4960
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2398,
+    "freesbee-shell": 1745,
+    "libFreesbeeUI.so": 702,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.2,
+    "engine": 10.34,
+    "first_frame": 225.59,
+    "qml": 203.62
+  },
+  "subject": "chore: ignore Python bytecode caches and drop the one committed"
+}
