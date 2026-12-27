@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 546.0,
+  "commit": "5e305380493cb3eae727c55db2ade30c59f7b5c5",
+  "date": "2026-12-27T07:51:58Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 158720,
+    "resident": 158856
+  },
+  "objects": {
+    "items": 1906,
+    "qobjects": 4814
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2406,
+    "freesbee-shell": 1753,
+    "libFreesbeeUI.so": 702,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.12,
+    "engine": 8.64,
+    "first_frame": 179.91,
+    "qml": 162.19
+  },
+  "subject": "fix(packages): the player on Discover is Media (freesbee-media)"
+}
