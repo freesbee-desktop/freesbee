@@ -5,6 +5,7 @@ project(freesbee VERSION 0.45.0
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
 # When an app pulls freesbee into its own build (FetchContent), only FreesbeeUI
 # is built: the shell and the examples are skipped.

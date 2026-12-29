@@ -28,7 +28,7 @@ struct Command
 {
     QStringList argv;
     bool mayFail = false;            // its failure does not stop the operation
-    QStringList fallback;            // run instead when it fails
+    QStringList fallback = {};       // run instead when it fails
     QList<int> okCodes = {};         // exit codes that also mean success (0 always does)
     int timeoutMinutes = 10;
     bool streams = false;            // its output goes to the client line by line, as it comes

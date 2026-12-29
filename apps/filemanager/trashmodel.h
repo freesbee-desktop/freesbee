@@ -88,7 +88,7 @@ private:
     void apply(const QList<Entry> &next);
     const Entry *find(const QString &name) const;
     void watch();
-    void sort(QList<Entry> &entries) const;
+    void sortEntries(QList<Entry> &entries) const;
 
     bool m_active = false;
     QString m_sortField = QStringLiteral("name");

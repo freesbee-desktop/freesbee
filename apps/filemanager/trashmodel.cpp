@@ -191,11 +191,11 @@ QList<TrashModel::Entry> TrashModel::list() const
             out << e;
         }
     }
-    sort(out);
+    sortEntries(out);
     return out;
 }
 
-void TrashModel::sort(QList<Entry> &entries) const
+void TrashModel::sortEntries(QList<Entry> &entries) const
 {
     QCollator collator;
     collator.setNumericMode(true);

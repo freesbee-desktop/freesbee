@@ -24,8 +24,8 @@ private slots:
         QCOMPARE(packages.at(0).version, QStringLiteral("3.0.21_6,4"));
 
         QHash<QString, PackageCatalog::Package> installed;
-        installed.insert(QStringLiteral("py311-foo-bar"), {QStringLiteral("py311-foo-bar"), QStringLiteral("1.2_1")});
-        installed.insert(QStringLiteral("py311-foo"), {QStringLiteral("py311-foo"), QStringLiteral("9")});
+        installed.insert(QStringLiteral("py311-foo-bar"), {.name = QStringLiteral("py311-foo-bar"), .version = QStringLiteral("1.2_1")});
+        installed.insert(QStringLiteral("py311-foo"), {.name = QStringLiteral("py311-foo"), .version = QStringLiteral("9")});
         const auto owners = PackageCatalog::parseWhich(QStringLiteral(
             "/usr/local/share/applications/a.desktop was installed by package py311-foo-bar-1.2_1\n"
             "/usr/local/share/applications/b.desktop was not found in the database\n"), installed);

@@ -28,12 +28,6 @@ QString keyFor(const QVariantList &outputs)
     return ids.join(u'|');
 }
 
-bool isBuiltin(const QString &name)
-{
-    return name.startsWith(QLatin1String("eDP")) || name.startsWith(QLatin1String("LVDS"))
-        || name.startsWith(QLatin1String("DSI"));
-}
-
 // Two setups the same, within rounding (refresh in Hz, scale).
 bool sameSetup(const QVariantList &a, const QVariantList &b)
 {
@@ -156,6 +150,14 @@ bool Displays::restore()
 namespace Freesbee {
 
 namespace {
+
+// A laptop's own panel, by the connector names drivers give it. Only the
+// Wayland backend needs it, so it lives here.
+bool isBuiltin(const QString &name)
+{
+    return name.startsWith(QLatin1String("eDP")) || name.startsWith(QLatin1String("LVDS"))
+        || name.startsWith(QLatin1String("DSI"));
+}
 
 class Mode : public QtWayland::zwlr_output_mode_v1
 {

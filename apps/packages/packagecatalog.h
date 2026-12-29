@@ -37,7 +37,8 @@ class PackageCatalog : public QObject
 public:
     struct Package
     {
-        QString name, version, size, origin, comment;
+        QString name, version;
+        QString size = {}, origin = {}, comment = {};   // may be left out
     };
 
     explicit PackageCatalog(QObject *parent = nullptr);
