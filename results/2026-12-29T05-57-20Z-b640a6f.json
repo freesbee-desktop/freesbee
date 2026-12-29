@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 573.0,
+  "commit": "b640a6fe3eb383e43a9575499614cfe439e577d4",
+  "date": "2026-12-29T05:57:20Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 158016,
+    "resident": 158900
+  },
+  "objects": {
+    "items": 1906,
+    "qobjects": 4814
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2406,
+    "freesbee-shell": 1754,
+    "libFreesbeeUI.so": 702,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.02,
+    "engine": 8.28,
+    "first_frame": 180.38,
+    "qml": 163.26
+  },
+  "subject": "build: C++20, and FreesbeeUI requires it of the apps that link it"
+}
