@@ -162,6 +162,9 @@ qt_add_qml_module(FreesbeeUI
 )
 
 target_link_libraries(FreesbeeUI PUBLIC Qt6::Gui Qt6::Qml Qt6::Quick ${FREESBEE_MAHINA_LIBS})
+# Part of FreesbeeUI's public contract: whatever links it builds as C++20 at
+# least, even if it asks for less.
+target_compile_features(FreesbeeUI PUBLIC cxx_std_20)
 
 # The one target apps link against: the library and Mahina, plus the static
 # QML plugin when static. Shared, the plugin is optional and the types register

@@ -3,7 +3,7 @@ project(freesbee VERSION 0.45.0
     HOMEPAGE_URL "https://github.com/freesbee-desktop/freesbee"
     LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # When an app pulls freesbee into its own build (FetchContent), only FreesbeeUI
