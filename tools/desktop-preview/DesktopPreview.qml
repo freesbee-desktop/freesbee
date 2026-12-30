@@ -69,6 +69,12 @@ FreesbeeWindow {
         }
     }
 
+    BarShadows {
+        anchors.fill: parent
+        topInset: topPanel.height
+        bottomInset: bottomPanel.height
+    }
+
     // ------------------------------------------------------- Desktop icons
     // --desktop-folder shows the real desktop folder instead of the samples.
     DesktopIcons {

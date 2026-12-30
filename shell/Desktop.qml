@@ -25,6 +25,12 @@ Window {
         source: FreesbeeSettings.wallpaperUrl
     }
 
+    BarShadows {
+        anchors.fill: parent
+        topInset: desktop.topInset
+        bottomInset: desktop.bottomInset
+    }
+
     DesktopIcons {
         anchors.fill: parent
         anchors.topMargin: desktop.topInset

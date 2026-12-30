@@ -38,6 +38,7 @@ qt_add_qml_module(FreesbeeShell
         DesktopIcon.qml
         DesktopIcons.qml
         Desktop.qml
+        BarShadows.qml
         TopPanel.qml
         BottomPanel.qml
         WorkspaceSwitcher.qml
