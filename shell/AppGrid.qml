@@ -130,8 +130,9 @@ Rectangle {
                             anchors.horizontalCenter: parent.horizontalCenter
                             size: 72
                             icon: tile.modelData.icon
-                            tint: tile.modelData.tint
                             source: tile.modelData.iconSource ?? ""
+                            plate: tile.modelData.plate ?? true
+                            square: tile.modelData.square ?? false
                         }
 
                         Text {

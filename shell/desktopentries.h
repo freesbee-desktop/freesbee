@@ -21,9 +21,12 @@ class DesktopEntries : public QObject
 
     // One map per app, sorted by name: id, name, comment, keywords,
     // category (Apps.categories id, or "" when none fits), iconSource (file
-    // URL, or empty when no icon was found), wmClass (StartupWMClass, which
-    // some apps use as their window's app id), command and argv (program and
-    // arguments, field codes removed), path (the .desktop file).
+    // URL, or empty when no icon was found), plate (true unless the icon is
+    // Freesbee's own, freesbee-*, or X-Freesbee-Plate=false), square (the
+    // icon file is already a square, so it is clipped rather than plated),
+    // wmClass (StartupWMClass, which some apps use as their window's app id),
+    // command and argv (program and arguments, field codes removed), path
+    // (the .desktop file).
     Q_PROPERTY(QVariantList apps READ apps NOTIFY appsChanged)
 
 public:

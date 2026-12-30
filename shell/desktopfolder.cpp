@@ -53,6 +53,28 @@ bool isTrusted(const QFileInfo &info)
     return QFileInfo(target).isExecutable();
 }
 
+// The user folder (XDG user dir) a folder is, or "" for any other: these
+// get the full honey folder with their emblem, as Files' sidebar has them.
+QString place(const QFileInfo &info)
+{
+    static const QList<QPair<QStandardPaths::StandardLocation, const char *>> places = {
+        {QStandardPaths::DocumentsLocation, "documents"},
+        {QStandardPaths::DownloadLocation, "downloads"},
+        {QStandardPaths::MusicLocation, "music"},
+        {QStandardPaths::PicturesLocation, "pictures"},
+        {QStandardPaths::MoviesLocation, "videos"},
+    };
+    const QString target = info.canonicalFilePath();
+    const QString home = QDir::home().canonicalPath();
+    for (const auto &[location, id] : places) {
+        const QString dir = QFileInfo(QStandardPaths::writableLocation(location)).canonicalFilePath();
+        // Unset XDG dirs fall back to Home, which is not one of them.
+        if (!dir.isEmpty() && dir != home && dir == target)
+            return QLatin1String(id);
+    }
+    return {};
+}
+
 // A broad kind of file, for its icon.
 QString fileType(const QFileInfo &info)
 {
@@ -259,10 +281,13 @@ void DesktopFolder::scan()
                 item[QStringLiteral("kind")] = QStringLiteral("app");
                 item[QStringLiteral("name")] = app.value(QStringLiteral("name"));
                 item[QStringLiteral("iconSource")] = app.value(QStringLiteral("iconSource"));
+                item[QStringLiteral("plate")] = app.value(QStringLiteral("plate"));
+                item[QStringLiteral("square")] = app.value(QStringLiteral("square"));
                 item[QStringLiteral("trusted")] = isTrusted(info);
             }
         } else if (info.isDir()) {
             item[QStringLiteral("kind")] = QStringLiteral("folder");
+            item[QStringLiteral("place")] = place(info);
         } else {
             item[QStringLiteral("kind")] = QStringLiteral("file");
             item[QStringLiteral("fileType")] = fileType(info);

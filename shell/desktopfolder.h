@@ -32,8 +32,10 @@ class DesktopFolder : public QObject
     // One map per item: key (file name, or ":home" / ":trash"), name, kind
     // ("home", "trash", "app", "broken", "folder", "file"), fileType for
     // files ("text", "image", "audio", "video", "pdf", "archive", "code" or
-    // "file"), iconSource (apps), trusted (apps), link (a symbolic link),
-    // column and row.
+    // "file"), place for folders (the user folder it is: "documents",
+    // "downloads", "music", "pictures", "videos", or ""), iconSource, plate
+    // and square (apps, as in DesktopEntries), trusted (apps), link (a
+    // symbolic link), column and row.
     Q_PROPERTY(QVariantList items READ items NOTIFY changed)
     // Rows of cells that fit on the screen; new items fill a column, then the
     // next one. Set by DesktopIcons from its height.

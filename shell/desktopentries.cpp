@@ -4,8 +4,12 @@
 #include <freesbee/freesbeesettings.h>
 
 #include <QCollator>
+#include <QDateTime>
 #include <QDir>
 #include <QFileInfo>
+#include <QHash>
+#include <QImage>
+#include <QImageReader>
 #include <QStandardPaths>
 #include <QUrl>
 
@@ -39,6 +43,38 @@ QString category(const QStringList &categories)
     return {};
 }
 
+// Whether an icon file is already a square: more than 82% of its canvas
+// opaque. A disc covers at most 78.5% (pi / 4), so no round icon passes. Such
+// an icon is clipped to the plate's shape instead of set on it, which would
+// make a square inside a square.
+bool isSquare(const QString &file)
+{
+    // Rescans come with every package install: measure each icon once.
+    static QHash<QString, QPair<QDateTime, bool>> known;
+    const QDateTime modified = QFileInfo(file).lastModified();
+    const auto it = known.constFind(file);
+    if (it != known.cend() && it->first == modified)
+        return it->second;
+
+    QImageReader reader(file);
+    const QSize size(128, 128);
+    reader.setScaledSize(size);
+    const QImage image = reader.read().convertToFormat(QImage::Format_ARGB32);
+    if (image.size() != size) {
+        known.insert(file, {modified, false});
+        return false;
+    }
+    qsizetype opaque = 0;
+    for (int y = 0; y < image.height(); ++y) {
+        const auto *line = reinterpret_cast<const QRgb *>(image.constScanLine(y));
+        for (int x = 0; x < image.width(); ++x)
+            opaque += qAlpha(line[x]) > 128;
+    }
+    const bool square = opaque > qsizetype(0.82 * size.width() * size.height());
+    known.insert(file, {modified, square});
+    return square;
+}
+
 // The app map for an entry, or an empty map when it cannot run (no name, no
 // program, TryExec missing).
 QVariantMap appMap(const Group &entry, const QString &id, const QString &path, const QStringList &dataDirs)
@@ -58,7 +94,12 @@ QVariantMap appMap(const Group &entry, const QString &id, const QString &path, c
     if (name.isEmpty())
         return {};
 
-    const QString icon = findIcon(entry.value(QStringLiteral("Icon")), dataDirs);
+    const QString iconName = entry.value(QStringLiteral("Icon"));
+    const QString icon = findIcon(iconName, dataDirs);
+    // Freesbee's own icons are drawn on their plate; every other app's icon
+    // is set on a neutral one, so the grid has one shape.
+    const bool plate = !iconName.startsWith(QLatin1String("freesbee-"))
+        && entry.value(QStringLiteral("X-Freesbee-Plate")) != QLatin1String("false");
     return QVariantMap{
         {QStringLiteral("id"), id},
         {QStringLiteral("name"), name},
@@ -66,6 +107,8 @@ QVariantMap appMap(const Group &entry, const QString &id, const QString &path, c
         {QStringLiteral("keywords"), splitList(localized(entry, QStringLiteral("Keywords")))},
         {QStringLiteral("category"), category(splitList(entry.value(QStringLiteral("Categories"))))},
         {QStringLiteral("iconSource"), icon.isEmpty() ? QString() : QUrl::fromLocalFile(icon).toString()},
+        {QStringLiteral("plate"), plate},
+        {QStringLiteral("square"), plate && !icon.isEmpty() && isSquare(icon)},
         {QStringLiteral("wmClass"), entry.value(QStringLiteral("StartupWMClass"))},
         {QStringLiteral("command"), argv.join(u' ')},
         {QStringLiteral("argv"), argv},

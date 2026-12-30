@@ -20,47 +20,37 @@ Item {
     readonly property var sample: [
         { key: ":home",        name: qsTr("Home"),      kind: "home",   column: 0, row: 0 },
         { key: ":trash",       name: qsTr("Trash"),     kind: "trash",  column: 0, row: 1 },
-        { key: "Documents",    name: qsTr("Documents"), kind: "folder", column: 0, row: 2 },
+        { key: "Documents",    name: qsTr("Documents"), kind: "folder", column: 0, row: 2, place: "documents" },
         { key: "freesbee-terminal.desktop", name: qsTr("Terminal"), kind: "app", column: 0, row: 3, trusted: true,
-          icon: Icons.terminalWindow, link: true, iconSource: Apps._icons + "freesbee-terminal.svg" },
+          icon: Icons.terminalWindow, link: true, iconSource: Apps._icons + "freesbee-terminal.svg", plate: false },
         { key: "Notes.txt",    name: "Notes.txt",       kind: "file",   column: 0, row: 4, fileType: "text" }
     ]
 
     readonly property var items: DesktopFolder.active ? DesktopFolder.items : sample
 
-    // Glyph and tint by kind and file type.
-    readonly property var looks: ({
-        home:    { icon: Icons.house,          tint: Apps.tints.blue },
-        trash:   { icon: Icons.trash,          tint: Apps.tints.gray },
-        folder:  { icon: Icons.folder,         tint: Apps.tints.blue },
-        app:     { icon: Icons.cube,           tint: Apps.tints.slate },
-        broken:  { icon: Icons.linkSimple,     tint: Apps.tints.gray },
-        text:    { icon: Icons.fileText,       tint: Apps.tints.amber },
-        image:   { icon: Icons.fileImage,      tint: Apps.tints.green },
-        audio:   { icon: Icons.fileAudio,      tint: Apps.tints.pink },
-        video:   { icon: Icons.fileVideo,      tint: Apps.tints.coral },
-        pdf:     { icon: Icons.filePdf,        tint: Apps.tints.coral },
-        archive: { icon: Icons.fileZip,        tint: Apps.tints.gray },
-        code:    { icon: Icons.fileCode,       tint: Apps.tints.violet },
-        file:    { icon: Icons.file,           tint: Apps.tints.slate }
+    // Files: the type's glyph and badge colour on the sheet.
+    readonly property var fileLooks: ({
+        text:    { glyph: Icons.fileText,  colour: "#4A5462" },
+        image:   { glyph: Icons.fileImage, colour: "#2E7D3E" },
+        audio:   { glyph: Icons.fileAudio, colour: "#C2417A" },
+        video:   { glyph: Icons.fileVideo, colour: "#D9472F" },
+        pdf:     { glyph: Icons.filePdf,   colour: "#C4391F" },
+        archive: { glyph: Icons.fileZip,   colour: "#B86E08" },
+        code:    { glyph: Icons.fileCode,  colour: "#6E48D8" },
+        file:    { glyph: Icons.file,      colour: "#4A5462" }
     })
 
-    // Home and Trash in the app icon grammar (navy tile, one honey accent),
-    // like Files beside them in the app grid.
-    readonly property string _icons: "qrc:/qt/qml/Freesbee/Shell/desktop-icons/"
+    // The user folders' emblems, as Files' sidebar has them.
+    readonly property var emblems: ({
+        home: Icons.house, documents: Icons.fileText, downloads: Icons.downloadSimple,
+        music: Icons.musicNotes, pictures: Icons.image, videos: Icons.filmStrip
+    })
 
-    function source(item) {
-        if (item.iconSource)
-            return item.iconSource
-        if (item.kind === "home")
-            return _icons + "home.svg"
-        if (item.kind === "trash")
-            return _icons + (DesktopFolder.active && DesktopFolder.trashFull ? "trash-full.svg" : "trash.svg")
-        return ""
-    }
-
-    function look(item) {
-        return looks[item.kind === "file" ? item.fileType : item.kind] ?? looks.file
+    // A file's extension for its badge, up to four letters, or "".
+    function extension(name) {
+        const dot = name.lastIndexOf(".")
+        const ext = dot > 0 ? name.slice(dot + 1) : ""
+        return ext.length > 0 && ext.length <= 4 ? ext.toUpperCase() : ""
     }
 
     function menuFor(item) {
@@ -167,9 +157,18 @@ Item {
             x: root.margin + modelData.column * root.cellWidth + (root.cellWidth - width) / 2
             y: root.margin + modelData.row * root.cellHeight
             name: modelData.name
-            icon: modelData.icon ?? root.look(modelData).icon
-            tint: root.look(modelData).tint
-            source: root.source(modelData)
+            kind: modelData.kind === "home" ? "folder" : modelData.kind === "broken" ? "app" : modelData.kind
+            // Apps (a broken shortcut is a quiet stand-in with a broken link).
+            icon: modelData.kind === "broken" ? Icons.linkSimple : modelData.icon ?? Icons.cube
+            source: modelData.iconSource ?? ""
+            plate: modelData.plate ?? true
+            square: modelData.square ?? false
+            // Folders, files and the trash.
+            emblem: root.emblems[modelData.kind === "home" ? "home" : modelData.place ?? ""] ?? ""
+            glyph: (root.fileLooks[modelData.fileType] ?? root.fileLooks.file).glyph
+            badge: root.extension(modelData.name)
+            badgeColor: (root.fileLooks[modelData.fileType] ?? root.fileLooks.file).colour
+            full: DesktopFolder.active && DesktopFolder.trashFull
             faded: modelData.kind === "broken"
             warning: modelData.kind === "broken" || (modelData.kind === "app" && !modelData.trusted)
             onLight: root.onLight

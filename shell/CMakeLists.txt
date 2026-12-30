@@ -37,6 +37,7 @@ qt_add_qml_module(FreesbeeShell
         AppGrid.qml
         DesktopIcon.qml
         DesktopIcons.qml
+        PlaceIcon.qml
         Desktop.qml
         BarShadows.qml
         TopPanel.qml
@@ -59,7 +60,9 @@ qt_add_qml_module(FreesbeeShell
         WorkspacePopup.qml
     RESOURCES
         ${_preview_icons}
-        desktop-icons/home.svg
+        desktop-icons/document.svg
+        desktop-icons/folder.svg
+        desktop-icons/folder-place.svg
         desktop-icons/trash.svg
         desktop-icons/trash-full.svg
     SOURCES

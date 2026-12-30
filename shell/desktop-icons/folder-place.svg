@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A user folder (Home, Documents, Downloads...): full honey, no plate.
+       Its emblem, a navy Phosphor glyph, is drawn on the front by the shell -->
+  <path d="M6 16a4 4 0 0 1 4-4h13.2a4 4 0 0 1 2.9 1.2l3.3 3.3a4 4 0 0 0 2.9 1.2H54a4 4 0 0 1 4 4V50a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#C98F00"/>
+  <rect x="6" y="22" width="52" height="32" rx="5" fill="#F5B700"/>
+  <rect x="6.5" y="22.5" width="51" height="31" rx="4.5" fill="none" stroke="#14283D" stroke-opacity=".18"/>
+  <path d="M11 23.5h42" stroke="#FFFFFF" stroke-opacity=".45" stroke-linecap="round"/>
+</svg>

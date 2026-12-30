@@ -66,8 +66,9 @@ Rectangle {
                 AppIcon {
                     size: 40
                     icon: pin.modelData.icon
-                    tint: pin.modelData.tint
                     source: pin.modelData.iconSource ?? ""
+                    plate: pin.modelData.plate ?? true
+                    square: pin.modelData.square ?? false
                 }
 
                 HoverHandler { id: hover }

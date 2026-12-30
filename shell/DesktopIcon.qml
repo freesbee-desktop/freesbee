@@ -1,15 +1,24 @@
 import QtQuick
 import Freesbee.UI
 
-// An item on the desktop: its icon with the name underneath. An image from
-// a .desktop file when there is one (source), otherwise a glyph on a tile.
+// An item on the desktop: its icon with the name underneath. An app (kind
+// "app") is an AppIcon; a folder, file or the trash a PlaceIcon.
 Item {
     id: root
 
     property string name: ""
+    property string kind: "app"       // "app", "folder", "file" or "trash"
+    // Apps: as AppIcon.
     property string icon: ""
-    property color tint: "#3D4B5C"
     property url source: ""
+    property bool plate: true
+    property bool square: false
+    // The rest: as PlaceIcon.
+    property string emblem: ""
+    property string glyph: ""
+    property string badge: ""
+    property color badgeColor: "#4A5462"
+    property bool full: false
     property bool faded: false        // a shortcut whose app is gone
     property bool warning: false      // badge: broken, or not trusted yet
     property bool onLight: false      // dark label for light backgrounds
@@ -45,11 +54,26 @@ Item {
             }
 
             AppIcon {
+                visible: root.kind === "app"
                 anchors.centerIn: parent
                 size: 54
                 icon: root.icon
-                tint: root.tint
-                source: root.source
+                source: visible ? root.source : ""
+                plate: root.plate
+                square: root.square
+            }
+
+            PlaceIcon {
+                visible: root.kind !== "app"
+                anchors.centerIn: parent
+                size: 54
+                kind: root.kind === "file" ? PlaceIcon.Kind.File
+                    : root.kind === "trash" ? PlaceIcon.Kind.Trash : PlaceIcon.Kind.Folder
+                emblem: root.emblem
+                glyph: root.glyph
+                badge: root.badge
+                badgeColor: root.badgeColor
+                full: root.full
             }
 
             Rectangle {
