@@ -25,7 +25,7 @@ USES=		cmake compiler:c++20-lang gl pkgconfig qt:6
 USE_GITHUB=	yes
 GH_ACCOUNT=	freesbee-desktop
 USE_GL=		gl opengl
-USE_QT=		base declarative tools:build wayland
+USE_QT=		base declarative svg:run tools:build wayland
 
 CMAKE_ON=	FREESBEE_USE_SYSTEM_MAHINA
 CMAKE_OFF=	FREESBEE_BUILD_EXAMPLES
