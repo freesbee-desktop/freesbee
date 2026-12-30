@@ -1,12 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A paper camera inside the honey corners of the region it captures -->
   <rect width="64" height="64" rx="16" fill="#1B3552"/>
-  <!-- The corners of a selection in white around a honey camera -->
-  <g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M13 22 V14 H21"/>
-    <path d="M43 14 H51 V22"/>
-    <path d="M51 42 V50 H43"/>
-    <path d="M21 50 H13 V42"/>
-  </g>
-  <rect x="21" y="23" width="22" height="16" rx="2.5" fill="#F5B700"/>
-  <circle cx="32" cy="31" r="4" fill="none" stroke="#1B3552" stroke-width="2.5"/>
+  <path d="M11 22v-5a3 3 0 0 1 3-3h5M45 14h5a3 3 0 0 1 3 3v5M53 42v5a3 3 0 0 1-3 3h-5M19 50h-5a3 3 0 0 1-3-3v-5" fill="none" stroke="#F5B700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 27a3 3 0 0 1 3-3h4.5l2.2-3.5h8.6l2.2 3.5H43a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H21a3 3 0 0 1-3-3z" fill="#EEF1F4"/>
+  <circle cx="32" cy="33.5" r="6" fill="#14283D"/>
 </svg>

@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A box in three faces, with a honey tape across its lid -->
   <rect width="64" height="64" rx="16" fill="#1B3552"/>
-  <!-- A box in white, with honey tape across the lid -->
-  <path d="M32 13 L50 22 V42 L32 51 L14 42 V22 Z" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M14 22 L32 31 L50 22 M32 31 V51" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M23 17.5 L41 26.5" fill="none" stroke="#F5B700" stroke-width="3" stroke-linecap="round"/>
+  <path d="M32 12l18 9v22l-18 9-18-9V21z" fill="#EEF1F4"/>
+  <path d="M14 21l18 9 18-9-18-9z" fill="#FFFFFF"/>
+  <path d="M32 30v22M14 21l18 9 18-9" fill="none" stroke="#1B3552" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M23 16.5l18 9v7" fill="none" stroke="#F5B700" stroke-width="3" stroke-linejoin="round"/>
 </svg>

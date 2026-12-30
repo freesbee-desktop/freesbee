@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A paper cloud in front of a honey sun -->
   <rect width="64" height="64" rx="16" fill="#1B3552"/>
-  <!-- Honey sun peeking from top-right -->
-  <circle cx="40" cy="24" r="11" fill="#F5B700"/>
-  <!-- Crisp geometric white cloud in foreground -->
-  <path d="M 20 46 H 44 A 9 9 0 0 0 44.5 28.2 A 12 12 0 0 0 21.8 25.4 A 9.5 9.5 0 0 0 20 46 Z" fill="#FFFFFF"/>
+  <circle cx="42" cy="23" r="9" fill="#F5B700"/>
+  <path d="M19 48a9 9 0 0 1-1.5-17.9A11.5 11.5 0 0 1 39.6 27a8.5 8.5 0 0 1 6.4 15.9A6 6 0 0 1 44 48z" fill="#EEF1F4"/>
 </svg>

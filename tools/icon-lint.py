@@ -6,9 +6,10 @@ guidelines' design.md, "App icons".
 
 With no paths it checks every freesbee-*.svg under the current directory.
 
-Errors fail the run: the 64 viewBox, the plate, the palette. The drawing
-rules (strokes, keylines, ink and honey) are warnings until every icon is
-redrawn on the grid; --strict makes them errors too.
+With --strict, as CI runs it, any broken rule fails the run. Without it only
+the 64 viewBox, the plate and the palette fail, and the drawing rules
+(strokes, keylines, ink and honey) are warnings: for an icon still being
+drawn.
 
 The drawing rules are measured on a 256 px render, with rsvg-convert
 (librsvg) or ImageMagick, whichever is installed; without either they are

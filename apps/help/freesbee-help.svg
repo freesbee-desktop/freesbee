@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A question mark in a paper ring; its dot is honey -->
   <rect width="64" height="64" rx="16" fill="#1B3552"/>
-  <!-- A question mark in a circle, its dot in honey -->
-  <circle cx="32" cy="32" r="19" fill="none" stroke="#FFFFFF" stroke-width="3"/>
-  <path d="M25.5 26.5a6.5 6.5 0 1 1 9.6 5.7c-2 1.1-3.1 2.4-3.1 4.6v1.2" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
-  <circle cx="32" cy="44.5" r="2.8" fill="#F5B700"/>
+  <circle cx="32" cy="32" r="20.5" fill="#14283D" stroke="#EEF1F4" stroke-width="3"/>
+  <path d="M23.5 24.5a8.5 8.5 0 1 1 12.8 7.3c-2.6 1.6-4.3 3.1-4.3 5.9v1.3" fill="none" stroke="#EEF1F4" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="32" cy="46" r="3.5" fill="#F5B700"/>
 </svg>

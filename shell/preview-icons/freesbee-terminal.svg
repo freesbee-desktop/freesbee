@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A window: a paper frame and title bar, the prompt and a honey cursor on its inset screen -->
   <rect width="64" height="64" rx="16" fill="#1B3552"/>
-  <!-- Inner terminal screen frame (option 2) -->
-  <rect x="10" y="12" width="44" height="40" rx="7" fill="#14283D" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
-  <!-- Crisp prompt chevron '>' -->
-  <polyline points="18,24 28,32 18,40" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Underscore cursor '_' in Freesbee Honey (option 1) -->
-  <line x1="32" y1="40" x2="45" y2="40" stroke="#F5B700" stroke-width="4.4" stroke-linecap="round"/>
+  <rect x="11.5" y="15.5" width="41" height="33" rx="4.5" fill="#14283D" stroke="#EEF1F4" stroke-width="3"/>
+  <path d="M13 20a3 3 0 0 1 3-3h32a3 3 0 0 1 3 3v3H13z" fill="#EEF1F4"/>
+  <path d="M19 30l5 4-5 4" fill="none" stroke="#EEF1F4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 40h9" stroke="#F5B700" stroke-width="3" stroke-linecap="round"/>
 </svg>

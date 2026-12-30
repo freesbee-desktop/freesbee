@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A paper frame round an inset screen, and a honey pulse across it -->
   <rect width="64" height="64" rx="16" fill="#1B3552"/>
-  <rect x="10" y="12" width="44" height="40" rx="7" fill="#14283D" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
-  <line x1="15" y1="34" x2="49" y2="34" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5"/>
-  <polyline points="15,34 23,34 27,21 33,43 38,28 42,34 49,34" fill="none" stroke="#F5B700" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="12.5" y="12.5" width="39" height="39" rx="6.5" fill="#14283D" stroke="#EEF1F4" stroke-width="3"/>
+  <path d="M18 33h6l3-9 5 16 4-12 2.5 5H46" fill="none" stroke="#F5B700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

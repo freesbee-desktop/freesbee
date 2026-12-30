@@ -58,7 +58,7 @@ jobs:
               QT_QPA_PLATFORM=offscreen "$test"
             done
             sh tools/ci/smoke.sh build shots
-            python3 tools/icon-lint.py apps shell/preview-icons
+            python3 tools/icon-lint.py --strict apps shell/preview-icons
             sh tools/ci/capture.sh build capture
             sh tools/ci/dtrace.sh build
             python3 tools/perf/perf.py measure --build build --runs 5 \
