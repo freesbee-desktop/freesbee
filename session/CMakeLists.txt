@@ -26,8 +26,9 @@ configure_file(freesbee.desktop.in freesbee.desktop @ONLY)
 
 install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/freesbee-session
     DESTINATION ${CMAKE_INSTALL_BINDIR})
-# The terminal chosen in settings, for labwc's Super+Return.
-install(PROGRAMS freesbee-open-terminal
+# The terminal chosen in settings, for labwc's Super+Return; Freesbee's look
+# in GSettings, for other apps (the shell runs it).
+install(PROGRAMS freesbee-open-terminal freesbee-gtk-settings
     DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/freesbee.desktop
     DESTINATION ${CMAKE_INSTALL_DATADIR}/wayland-sessions)
@@ -59,7 +60,7 @@ endforeach()
 
 # The icon theme, freesbee: the desktop's folders, files and trash for GTK
 # and Qt apps and their file dialogs, over Adwaita (tools/icon-theme.py).
-# freesbee-session points GTK at it, and Qt apps through GTK.
+# freesbee-gtk-settings points GTK at it, and Qt apps follow GTK.
 install(DIRECTORY ${PROJECT_SOURCE_DIR}/config/icon-theme/
     DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/freesbee)
 

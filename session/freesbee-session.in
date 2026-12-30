@@ -73,8 +73,8 @@ export XDG_SESSION_DESKTOP=freesbee
 export XDG_CURRENT_DESKTOP=freesbee:wlroots
 export QT_QPA_PLATFORM=wayland
 # Qt apps built without Mahina take their icons (and, through GTK, the rest
-# of their look) from GTK's settings, so they get Freesbee's icon theme,
-# which labwc's autostart sets. qt6-base ships the gtk3 platform theme.
+# of their look) from GTK's settings, so they get Freesbee's icon theme and
+# light or dark, which freesbee-gtk-settings sets. qt6-base ships the gtk3 platform theme.
 # Freesbee's own apps look the same either way. A theme already set wins.
 export QT_QPA_PLATFORMTHEME="${QT_QPA_PLATFORMTHEME:-gtk3}"
 

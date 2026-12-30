@@ -1,16 +1,4 @@
 # Run by labwc when the session starts (freesbee-session).
 # Starts the freesbee shell: desktop, top bar and bottom bar.
 # Its messages go to labwc's log.
-
-# GTK apps (and Qt apps, through GTK) take their icons from GSettings: use
-# Freesbee's theme (share/icons/freesbee), unless the user chose another one,
-# that is anything but GTK's default, Adwaita. GSettings keeps it in dconf,
-# so it stays set for this user under other desktops too.
-if command -v gsettings >/dev/null 2>&1; then
-    case "$(gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null)" in
-    "'Adwaita'" | "'hicolor'" | "''")
-        gsettings set org.gnome.desktop.interface icon-theme freesbee ;;
-    esac
-fi
-
 freesbee-shell &

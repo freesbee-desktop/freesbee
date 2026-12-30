@@ -1,0 +1,60 @@
+#!/bin/sh
+# freesbee-gtk-settings: Freesbee's look for apps that are not Freesbee's.
+# GTK 3/4 and libadwaita apps read these from GSettings, Firefox follows GTK,
+# the Settings portal passes the colour scheme on to apps that ask it, and Qt
+# apps built without Mahina follow GTK through the gtk3 platform theme
+# (freesbee-session). freesbee-shell runs it at login and whenever dark mode
+# changes.
+#
+#   freesbee-gtk-settings light|dark
+#
+# A key is only changed while it holds GTK's default or the value Freesbee
+# sets, so something chosen elsewhere (another icon theme, say) is kept.
+# GSettings keeps the values in dconf, for this user under other desktops too.
+# ~/.config/gtk-3.0/settings.ini is left alone: on Wayland GSettings wins
+# over it.
+set -u
+
+case "${1:-}" in
+dark) dark=yes ;;
+light) dark="" ;;
+*) echo "usage: freesbee-gtk-settings light|dark" >&2; exit 2 ;;
+esac
+
+command -v gsettings >/dev/null 2>&1 || exit 0
+gsettings list-schemas 2>/dev/null | grep -qx org.gnome.desktop.interface || exit 0
+
+# set_key <schema> <key> <value> <values it may replace>...
+set_key() {
+    schema=$1 key=$2 value=$3
+    shift 3
+    current=$(gsettings get "$schema" "$key" 2>/dev/null) || return 0
+    for replaceable in "$value" "$@"; do
+        if [ "$current" = "'$replaceable'" ]; then
+            [ "$current" = "'$value'" ] || gsettings set "$schema" "$key" "$value"
+            return 0
+        fi
+    done
+}
+
+ui=org.gnome.desktop.interface
+
+# Freesbee's folders, files and trash (share/icons/freesbee), over Adwaita.
+set_key $ui icon-theme freesbee Adwaita hicolor ""
+
+# Light or dark, as in Settings → Appearance. gtk-theme is for GTK 3 apps
+# that ignore color-scheme.
+if [ -n "$dark" ]; then
+    set_key $ui color-scheme prefer-dark default
+    set_key $ui gtk-theme Adwaita-dark Adwaita
+else
+    set_key $ui color-scheme default prefer-dark
+    set_key $ui gtk-theme Adwaita Adwaita-dark
+fi
+
+# Freesbee's UI font (Theme.fontFamily), at its text size: 13 px is 10 pt.
+set_key $ui font-name "Inter Variable 10" "Cantarell 11"
+
+# labwc's title bar buttons, for apps that draw their own title bar
+# (Firefox, libadwaita, Electron); GTK's default is a close button only.
+set_key org.gnome.desktop.wm.preferences button-layout ":minimize,maximize,close" "appmenu:close"

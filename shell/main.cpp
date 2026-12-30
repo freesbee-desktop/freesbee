@@ -1,4 +1,5 @@
 #include <QGuiApplication>
+#include <QProcess>
 #include <QQmlApplicationEngine>
 #include <QQuickWindow>
 #include <QScreen>
@@ -181,6 +182,18 @@ int main(int argc, char *argv[])
         });
         QObject::connect(Freesbee::Settings::instance(), &Freesbee::Settings::changed, &labwcConfig,
                          qOverload<>(&QTimer::start));
+
+        // Apps that are not Freesbee's take light or dark, the icon theme and
+        // the font from GSettings (freesbee-gtk-settings): set at login, and
+        // again when dark mode changes. Detached: it runs gsettings a few times.
+        const auto gtkSettings = [] {
+            QProcess::startDetached(QStringLiteral("freesbee-gtk-settings"),
+                                    {Freesbee::Settings::instance()->darkMode() ? QStringLiteral("dark")
+                                                                                : QStringLiteral("light")});
+        };
+        gtkSettings();
+        QObject::connect(Freesbee::Settings::instance(), &Freesbee::Settings::darkModeChanged, &labwcConfig,
+                         gtkSettings);
     }
 
     // Screens: apply the setup saved in Settings → Displays for the screens

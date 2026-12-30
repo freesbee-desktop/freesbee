@@ -1,5 +1,6 @@
 bin/freesbee-calculator
 bin/freesbee-filemanager
+bin/freesbee-gtk-settings
 bin/freesbee-help
 bin/freesbee-labwc-config
 bin/freesbee-lock

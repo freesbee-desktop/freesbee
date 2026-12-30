@@ -175,10 +175,12 @@ other programs.
 otherwise labwc's small built-in ones. Set `XCURSOR_THEME` and `XCURSOR_SIZE`
 before `freesbee-session` to pick another.
 
-Other apps get Freesbee's folders, files and trash from its icon theme
-(`share/icons/freesbee`), with the rest from `adwaita-icon-theme`. GTK apps
-read it from GSettings, which `dconf` keeps: the session sets it unless you
-chose another theme. Qt apps built without Mahina follow GTK
+Other apps follow Freesbee's light or dark mode, its font and its title bar
+buttons, and get Freesbee's folders, files and trash from its icon theme
+(`share/icons/freesbee`, with the rest from `adwaita-icon-theme`). GTK apps
+read all of it from GSettings, which `dconf` keeps: `freesbee-gtk-settings`
+sets it at login and when dark mode changes, and leaves alone anything you
+chose yourself. Qt apps built without Mahina follow GTK
 (`QT_QPA_PLATFORMTHEME=gtk3`, unless you set your own).
 
 CMake fetches Mahina automatically (FetchContent). To use an installed Mahina,
