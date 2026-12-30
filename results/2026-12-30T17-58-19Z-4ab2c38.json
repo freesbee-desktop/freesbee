@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 579.0,
+  "commit": "4ab2c381c4adacccbcb41ce3a946918a29fa5588",
+  "date": "2026-12-30T17:58:19Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 221864,
+    "resident": 222232
+  },
+  "objects": {
+    "items": 2191,
+    "qobjects": 5730
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2594,
+    "freesbee-shell": 1912,
+    "libFreesbeeUI.so": 879,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 1.06,
+    "engine": 8.45,
+    "first_frame": 218.47,
+    "qml": 186.89
+  },
+  "subject": "build(port): qt6-svg at run time, for the shell's SVG icons"
+}
