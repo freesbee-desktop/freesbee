@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 593.0,
+  "commit": "01b048a37c039f597059fda5c1e038767a3e13a4",
+  "date": "2026-12-30T20:04:44Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 218732,
+    "resident": 222328
+  },
+  "objects": {
+    "items": 2191,
+    "qobjects": 5730
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2596,
+    "freesbee-shell": 1914,
+    "libFreesbeeUI.so": 884,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 1.08,
+    "engine": 8.44,
+    "first_frame": 216.83,
+    "qml": 185.35
+  },
+  "subject": "feat(session): Freesbee's icon theme, so GTK and Qt apps draw the desktop's folders, files and trash"
+}
