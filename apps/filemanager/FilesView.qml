@@ -275,7 +275,7 @@ Item {
             Icon {
                 anchors.verticalCenter: parent.verticalCenter
                 name: item.glyph
-                size: 16
+                size: FreesbeeTheme.iconSm
                 color: item.selected ? Theme.primary : Theme.textSecondary
             }
             Text {
@@ -370,7 +370,7 @@ Item {
         Icon {
             anchors.centerIn: parent
             name: button.glyph
-            size: 16
+            size: FreesbeeTheme.iconSm
             color: button.checked ? Theme.textPrimary : Theme.textSecondary
         }
 
@@ -542,7 +542,7 @@ Item {
         Icon {
             anchors.horizontalCenter: parent.horizontalCenter
             name: root.inTrash ? Icons.trash : folder.error !== "" ? Icons.warning : Icons.folderOpen
-            size: 40
+            size: FreesbeeTheme.iconHero
             color: Theme.textDisabled
         }
         Text {
@@ -601,7 +601,7 @@ Item {
                         visible: crumb.index > 0
                         anchors.verticalCenter: parent.verticalCenter
                         name: Icons.caretRight
-                        size: 10
+                        size: FreesbeeTheme.iconXs
                         color: Theme.textDisabled
                     }
                     Text {

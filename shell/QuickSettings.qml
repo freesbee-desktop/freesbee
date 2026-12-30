@@ -157,7 +157,7 @@ Rectangle {
                 Icon {
                     anchors.centerIn: parent
                     name: Icons.sun
-                    size: 18
+                    size: FreesbeeTheme.iconMd
                     color: Theme.textSecondary
                 }
             }
@@ -205,7 +205,7 @@ Rectangle {
                 Icon {
                     anchors.centerIn: parent
                     name: root.speakerIcon(root.volume, root.muted)
-                    size: 18
+                    size: FreesbeeTheme.iconMd
                     color: root.muted ? Theme.textSecondary : Theme.textPrimary
                 }
 
@@ -262,7 +262,7 @@ Rectangle {
                     Icon {
                         anchors.centerIn: parent
                         name: Icons.downloadSimple
-                        size: 18
+                        size: FreesbeeTheme.iconMd
                         color: "#FFFFFF"
                     }
                 }

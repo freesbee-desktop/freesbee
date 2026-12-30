@@ -181,7 +181,7 @@ QQC.Popup {
                             anchors.verticalCenter: parent.verticalCenter
                             name: Icons.caretLeft
                             rotation: 180
-                            size: 10
+                            size: FreesbeeTheme.iconXs
                             color: Theme.textDisabled
                         }
                     }
@@ -227,7 +227,7 @@ QQC.Popup {
                             Icon {
                                 anchors.verticalCenter: parent.verticalCenter
                                 name: side.glyphs[place.modelData.key] ?? Icons.hardDrives
-                                size: 16
+                                size: FreesbeeTheme.iconSm
                                 color: place.selected ? Theme.primary : Theme.textSecondary
                             }
                             Text {

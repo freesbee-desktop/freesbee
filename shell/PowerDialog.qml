@@ -85,7 +85,7 @@ Item {
 
             Icon {
                 name: root.action === "logOut" ? Icons.signOut : Icons.power
-                size: 28
+                size: FreesbeeTheme.iconXl
                 color: Theme.textPrimary
             }
             Text {

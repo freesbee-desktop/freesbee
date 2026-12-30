@@ -127,7 +127,7 @@ Item {
             Icon {
                 anchors.verticalCenter: parent.verticalCenter
                 name: item.glyph
-                size: 16
+                size: FreesbeeTheme.iconSm
                 color: item.selected ? Theme.primary : Theme.textSecondary
             }
             Text {

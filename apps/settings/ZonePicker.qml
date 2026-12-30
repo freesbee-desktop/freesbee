@@ -132,7 +132,7 @@ QQC.Popup {
                         visible: row.modelData.id === DateTimeSettings.zone
                         anchors { right: parent.right; rightMargin: Theme.sp3; verticalCenter: parent.verticalCenter }
                         name: Icons.check
-                        size: 16
+                        size: FreesbeeTheme.iconSm
                         color: Theme.primary
                     }
 

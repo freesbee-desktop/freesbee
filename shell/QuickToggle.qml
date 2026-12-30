@@ -42,7 +42,7 @@ Rectangle {
 
         Icon {
             name: root.icon
-            size: 20
+            size: FreesbeeTheme.iconMd
             color: root.checked ? Theme.textOnPrimary : Theme.textPrimary
             anchors.verticalCenter: parent.verticalCenter
         }
@@ -103,7 +103,7 @@ Rectangle {
         Icon {
             anchors.centerIn: parent
             name: Icons.caretRight
-            size: 14
+            size: FreesbeeTheme.iconSm
             color: root.checked ? Theme.textOnPrimary : Theme.textSecondary
         }
 

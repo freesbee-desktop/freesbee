@@ -23,6 +23,16 @@ QtObject {
     // tiles inside them are Theme.surfaceVariant, and must stay apart.
     readonly property color raised: Theme.dark ? "#1D2838" : Theme.surface
 
+    // Glyph sizes (Icon { size }), one job each. Any other number fails
+    // tools/ci/icon-sizes.py. App, folder and file icons are art, drawn in
+    // proportion to their own size, and are not glyphs.
+    readonly property int iconXs: 12    // badges, breadcrumb separators
+    readonly property int iconSm: 16    // menus, lists, sidebars, the bar's status
+    readonly property int iconMd: 20    // buttons, title bar buttons
+    readonly property int iconLg: 24    // toolbars, empty states
+    readonly property int iconXl: 32    // dialogs, headers
+    readonly property int iconHero: 40  // an empty page's one big glyph
+
     readonly property var tokens: ({
         primary: "#14283D",
         primaryHover: "#1D3B5C",

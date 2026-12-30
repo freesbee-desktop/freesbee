@@ -48,6 +48,7 @@ jobs:
             freebsd-version
             pkg query '%n %v' qt6-base qt6-declarative
             git config --global --add safe.directory "$PWD"
+            python3 tools/ci/icon-sizes.py
             cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
             start=$(date +%s)
             cmake --build build

@@ -26,7 +26,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 BUTTON = 26          # window.button.width and height in themerc
-ICON = 18            # the glyph's size inside it: Regular thins out below 18
+ICON = 20            # the glyph's size inside it: FreesbeeTheme.iconMd, as for any button
 HOVER_RADIUS = 6     # window.button.hover.bg.corner-radius in the themercs
 THEMES = {           # directory under config/: the theme's colors
     "labwc-theme": {

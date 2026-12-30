@@ -183,7 +183,7 @@ Window {
             Icon {
                 anchors.horizontalCenter: parent.horizontalCenter
                 name: button.glyph
-                size: 22
+                size: FreesbeeTheme.iconLg
                 color: Theme.textPrimary
             }
             Text {

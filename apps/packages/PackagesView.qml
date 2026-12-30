@@ -182,7 +182,7 @@ Item {
             Icon {
                 anchors.verticalCenter: parent.verticalCenter
                 name: item.glyph
-                size: 16
+                size: FreesbeeTheme.iconSm
                 color: item.selected ? Theme.primary : Theme.textSecondary
             }
             Text {
@@ -264,7 +264,7 @@ Item {
             Icon {
                 anchors.horizontalCenter: parent.horizontalCenter
                 name: Icons.packageIcon
-                size: 40
+                size: FreesbeeTheme.iconHero
                 color: Theme.textSecondary
             }
             Text {

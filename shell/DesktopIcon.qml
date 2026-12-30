@@ -90,7 +90,7 @@ Item {
                 Icon {
                     anchors.centerIn: parent
                     name: Icons.warning
-                    size: 12
+                    size: FreesbeeTheme.iconXs
                     color: "#FFFFFF"
                 }
             }

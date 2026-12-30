@@ -87,7 +87,7 @@ SettingsPage {
                                 visible: choice.modelData !== "" && !SettingsSystem.exists(choice.modelData)
                                 anchors.centerIn: parent
                                 name: Icons.warning
-                                size: 22
+                                size: FreesbeeTheme.iconLg
                                 color: Theme.warning
                             }
 
@@ -124,7 +124,7 @@ SettingsPage {
                         Icon {
                             anchors.centerIn: parent
                             name: Icons.plus
-                            size: 22
+                            size: FreesbeeTheme.iconLg
                             color: Theme.textSecondary
                         }
 

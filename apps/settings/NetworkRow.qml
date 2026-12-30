@@ -42,7 +42,7 @@ Rectangle {
         anchors { left: parent.left; leftMargin: Theme.sp4; verticalCenter: parent.verticalCenter }
         name: row.signal >= 3 ? Icons.wifiHigh : row.signal === 2 ? Icons.wifiMedium
             : row.signal === 1 ? Icons.wifiLow : Icons.wifiNone
-        size: 18
+        size: FreesbeeTheme.iconSm
         color: row.signal >= 0 && row.supported ? Theme.textPrimary : Theme.textDisabled
     }
 
@@ -85,7 +85,7 @@ Rectangle {
             visible: row.secure
             anchors.verticalCenter: parent.verticalCenter
             name: Icons.lockSimple
-            size: 14
+            size: FreesbeeTheme.iconSm
             color: Theme.textSecondary
         }
         Button {

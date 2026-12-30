@@ -4,8 +4,9 @@ import Freesbee.UI
 // Stand-in for the window frame labwc draws: title on the left, minimize,
 // maximize and close on the right.
 // It is also the reference for the freesbee labwc theme, and matches it:
-// 26 px buttons 2 px apart with Phosphor Regular at 18 px, in the colours
-// tools/labwc-theme-icons.py gives the focused window's buttons.
+// 26 px buttons 2 px apart with Phosphor Regular at FreesbeeTheme.iconMd
+// (20 px), in the colours tools/labwc-theme-icons.py gives the focused
+// window's buttons.
 Item {
     id: root
 
@@ -26,7 +27,7 @@ Item {
             anchors.centerIn: parent
             anchors.verticalCenterOffset: button.glyphOffset
             name: button.glyph
-            size: 18
+            size: FreesbeeTheme.iconMd
             color: button.hovered ? (Theme.dark ? "#EEF1F4" : "#2E3846")
                                   : (Theme.dark ? "#C3CBD5" : "#2E3846")
         }
@@ -84,7 +85,7 @@ Item {
                     glyph: Icons.minus
                     // As in labwc's theme: down at the bottom, where the
                     // window goes.
-                    glyphOffset: 6  // 352 font units at 18 px
+                    glyphOffset: 7  // 352 font units at 20 px
                     Accessible.name: qsTr("Minimize")
                 }
 

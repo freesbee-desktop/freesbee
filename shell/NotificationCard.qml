@@ -89,7 +89,7 @@ Rectangle {
                 Icon {
                     anchors.centerIn: parent
                     name: root.critical ? Icons.warning : Icons.bell
-                    size: 18
+                    size: FreesbeeTheme.iconMd
                     color: root.critical ? Theme.error : Theme.textSecondary
                 }
             }

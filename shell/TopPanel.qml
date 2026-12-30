@@ -142,7 +142,7 @@ Rectangle {
 
                 Icon {
                     name: Icons.clockCounterClockwise
-                    size: 16
+                    size: FreesbeeTheme.iconSm
                     color: "#B86E08"
                     anchors.verticalCenter: parent.verticalCenter
                 }
@@ -183,7 +183,7 @@ Rectangle {
                 Icon {
                     visible: root.doNotDisturb
                     name: Icons.bellSlash
-                    size: 16
+                    size: FreesbeeTheme.iconSm
                     anchors.verticalCenter: parent.verticalCenter
                     Accessible.name: qsTr("Do Not Disturb")
                 }
@@ -193,7 +193,7 @@ Rectangle {
                     name: !root.wifiOn ? Icons.wifiSlash
                         : root.wifiConnected ? Icons.wifiHigh
                         : Icons.wifiNone
-                    size: 17
+                    size: FreesbeeTheme.iconSm
                     anchors.verticalCenter: parent.verticalCenter
                     Accessible.name: !root.wifiOn ? qsTr("Wi-Fi: off")
                                    : root.wifiConnected ? qsTr("Wi-Fi: connected")
@@ -203,7 +203,7 @@ Rectangle {
                 Icon {
                     visible: root.volume >= 0
                     name: root.speakerIcon(root.volume, root.muted)
-                    size: 17
+                    size: FreesbeeTheme.iconSm
                     anchors.verticalCenter: parent.verticalCenter
                     Accessible.name: root.muted ? qsTr("Volume: muted") : qsTr("Volume: %1%").arg(root.volume)
                 }
@@ -218,7 +218,7 @@ Rectangle {
                             : root.battery > 60 ? Icons.batteryHigh
                             : root.battery > 25 ? Icons.batteryMedium
                             : Icons.batteryLow
-                        size: 18
+                        size: FreesbeeTheme.iconSm
                         anchors.verticalCenter: parent.verticalCenter
                     }
 

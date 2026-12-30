@@ -65,7 +65,7 @@ Rectangle {
         Icon {
             visible: root.entry.installed === true
             name: Icons.checkCircle
-            size: 16
+            size: FreesbeeTheme.iconSm
             color: Theme.success
             Accessible.name: qsTr("Installed")
         }

@@ -54,7 +54,7 @@ QQC.Popup {
 
         Icon {
             name: Icons.wifiHigh
-            size: 28
+            size: FreesbeeTheme.iconXl
             color: Theme.textSecondary
         }
         Text {

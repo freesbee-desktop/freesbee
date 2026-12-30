@@ -53,7 +53,7 @@ Rectangle {
             Icon {
                 anchors.centerIn: parent
                 name: root.critical ? Icons.batteryWarning : Icons.batteryLow
-                size: 20
+                size: FreesbeeTheme.iconMd
                 color: root.critical ? Theme.error : Theme.warning
             }
         }
