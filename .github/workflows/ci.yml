@@ -42,7 +42,7 @@ jobs:
           release: ${{ matrix.release }}
           usesh: true
           prepare: |
-            pkg install -y cmake ninja git python3 qt6-base qt6-declarative qt6-tools qt6-wayland plasma6-layer-shell-qt pkgconf wayland labwc dejavu
+            pkg install -y cmake ninja git python3 qt6-base qt6-declarative qt6-tools qt6-wayland plasma6-layer-shell-qt pkgconf wayland labwc dejavu librsvg2-rust
           run: |
             set -e
             freebsd-version
@@ -58,6 +58,7 @@ jobs:
               QT_QPA_PLATFORM=offscreen "$test"
             done
             sh tools/ci/smoke.sh build shots
+            python3 tools/icon-lint.py apps shell/preview-icons
             sh tools/ci/capture.sh build capture
             sh tools/ci/dtrace.sh build
             python3 tools/perf/perf.py measure --build build --runs 5 \
