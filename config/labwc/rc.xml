@@ -20,6 +20,7 @@
   <theme>
     <name>freesbee</name>
     <cornerRadius>12</cornerRadius>
+    <dropShadows>yes</dropShadows>
     <!-- Inter, the interface font, installed by freesbee (share/fonts/freesbee). -->
     <font>
       <name>Inter Variable</name>

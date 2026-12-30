@@ -20,9 +20,19 @@ Rectangle {
     width: 360
     height: content.implicitHeight + Theme.sp4 * 2
     radius: Theme.radiusLg
-    color: Theme.surface
-    border.color: critical ? Theme.error : Theme.border
+    color: FreesbeeTheme.raised
+    border.color: critical ? Theme.error : FreesbeeTheme.edge
     border.width: 1
+
+    // A banner, like the notifications below it: level 1.
+    ElevationShadow {
+        level: 1
+        radius: root.radius
+    }
+
+    LitEdge {
+        cornerRadius: root.radius
+    }
 
     Accessible.role: Accessible.AlertMessage
     Accessible.name: title.text + ". " + body.text

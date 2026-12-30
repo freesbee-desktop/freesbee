@@ -31,9 +31,19 @@ Rectangle {
     width: 260
     height: column.implicitHeight + Theme.sp1 * 2
     radius: Theme.radiusMd
-    color: Theme.surface
-    border.color: Theme.border
+    color: FreesbeeTheme.raised
+    border.color: FreesbeeTheme.edge
     border.width: 1
+
+    // A menu: the lowest raised level.
+    ElevationShadow {
+        level: 1
+        radius: root.radius
+    }
+
+    LitEdge {
+        cornerRadius: root.radius
+    }
 
     // Clicks on the menu itself must not reach TopMenus' close-on-click area.
     MouseArea { anchors.fill: parent }

@@ -57,12 +57,23 @@ Item {
     }
 
     Rectangle {
+        id: dialogCard
         anchors.centerIn: parent
         width: 380
         height: content.implicitHeight + Theme.sp5 * 2
         radius: Theme.radiusLg
-        color: Theme.surface
-        border.color: Theme.border
+        color: FreesbeeTheme.raised
+        border.color: FreesbeeTheme.edge
+        border.width: 1
+
+        ElevationShadow {
+            level: 3
+            radius: dialogCard.radius
+        }
+
+        LitEdge {
+            cornerRadius: dialogCard.radius
+        }
 
         MouseArea { anchors.fill: parent }
 

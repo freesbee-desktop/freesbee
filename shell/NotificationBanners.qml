@@ -35,8 +35,10 @@ Window {
         }
     }
 
-    width: 360
-    height: Math.max(1, stack.implicitHeight)
+    readonly property int shadowSpace: 22
+
+    width: 360 + shadowSpace * 2
+    height: Math.max(1, stack.implicitHeight + shadowSpace * 2)
     // Hidden while a top bar panel is open (the calendar with the notification
     // center, quick settings): it sits in the same corner and would
     // peek out from under the panel. The warning and the banners come back
@@ -59,7 +61,9 @@ Window {
 
     Column {
         id: stack
-        width: parent.width
+        x: win.shadowSpace
+        y: win.shadowSpace
+        width: 360
         spacing: Theme.sp2
 
         BatteryWarningCard {

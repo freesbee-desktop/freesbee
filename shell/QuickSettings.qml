@@ -50,9 +50,18 @@ Rectangle {
     }
     implicitHeight: layout.implicitHeight + 32
     radius: 14
-    color: Theme.surface
-    border.color: "#0E1A27"
+    color: FreesbeeTheme.raised
+    border.color: FreesbeeTheme.edge
     border.width: 1
+
+    ElevationShadow {
+        level: 2
+        radius: root.radius
+    }
+
+    LitEdge {
+        cornerRadius: root.radius
+    }
 
     Accessible.role: Accessible.Dialog
     Accessible.name: qsTr("Quick settings")

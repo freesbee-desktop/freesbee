@@ -156,9 +156,11 @@ qt_add_qml_module(FreesbeeUI
     IMPORTS Mahina
     DEPENDENCIES ${freesbee_mahina_dependency}
     QML_FILES
+        ElevationShadow.qml
         FreesbeeTheme.qml
         FreesbeeWindow.qml
         HiveBackdrop.qml
+        LitEdge.qml
         Logo.qml
         LogoMark.qml
         Tagline.qml

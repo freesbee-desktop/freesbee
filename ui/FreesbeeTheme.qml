@@ -12,6 +12,17 @@ QtObject {
     readonly property color coral: "#E5533D"
     readonly property color offWhite: "#F5F5F2"
 
+    // Depth: what lifts menus, popovers and dialogs off what is behind them,
+    // with ElevationShadow.
+    // The hairline round a raised surface stays quiet: the shadow separates
+    // the layers, the edge only finishes them.
+    readonly property color edge: Theme.dark ? Qt.rgba(1, 1, 1, 0.12)
+                                             : Qt.rgba(14 / 255, 26 / 255, 39 / 255, 0.10)
+    // A shadow barely shows on navy, so in dark mode a raised surface is also
+    // a half step lighter than Theme.surface (with LitEdge). Only half: the
+    // tiles inside them are Theme.surfaceVariant, and must stay apart.
+    readonly property color raised: Theme.dark ? "#1D2838" : Theme.surface
+
     readonly property var tokens: ({
         primary: "#14283D",
         primaryHover: "#1D3B5C",

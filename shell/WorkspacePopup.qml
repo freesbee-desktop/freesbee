@@ -77,23 +77,11 @@ Window {
         ScriptAction { script: win.visible = false }
     }
 
-    // A soft shadow under the panel: many thin rings, each a little wider
-    // and fainter (drawn, not a shader effect, so it shows with software
-    // rendering too).
-    Repeater {
-        model: 14
-        Rectangle {
-            required property int index
-            readonly property real grow: index * 1.5
-            x: panel.x - grow
-            y: panel.y - grow + 5
-            width: panel.width + grow * 2
-            height: panel.height + grow * 2
-            radius: panel.radius + grow
-            color: "#0E1A27"
-            opacity: panel.opacity * (Theme.dark ? 0.06 : 0.018) * (1 - index / 14)
-            scale: panel.scale
-        }
+    ElevationShadow {
+        target: panel
+        level: 2
+        radius: panel.radius
+        opacityScale: panel.opacity
     }
 
     Rectangle {
@@ -106,11 +94,15 @@ Window {
         width: Math.max(tiles.width, label.implicitWidth) + 2 * 28
         height: tiles.height + label.implicitHeight + 16 + 2 * 24
         radius: 20
-        color: Theme.surface
-        border.color: Theme.border
+        color: FreesbeeTheme.raised
+        border.color: FreesbeeTheme.edge
         border.width: 1
         opacity: 0
         scale: 0.96 + 0.04 * opacity
+
+        LitEdge {
+            cornerRadius: panel.radius
+        }
 
 
         Accessible.role: Accessible.StatusBar

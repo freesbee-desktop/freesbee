@@ -7,8 +7,9 @@
 
 # ---------------------------------------------------------------- Frame
 border.width: 1
-window.active.border.color: #0E1A27
-window.inactive.border.color: #C9CED6
+# Quiet: the shadow separates the window, the edge only finishes it (10% navy).
+window.active.border.color: #14283D1A
+window.inactive.border.color: #14283D12
 window.active.indicator.toggled-keybind.color: #0E1A27
 
 # Title bar: 26 px buttons + 2 × 7 px padding = 40 px.
@@ -40,11 +41,15 @@ window.active.button.unpressed.image.color: #2E3846
 window.inactive.button.unpressed.image.color: #9AA3AE
 
 # ---------------------------------------------------------------- Shadows
-# Shown only with <theme><dropShadows>yes</dropShadows> in rc.xml.
-window.active.shadow.size: 40
+# Shown with <theme><dropShadows>yes</dropShadows> in rc.xml. Windows are the
+# highest layer, so the biggest shadow, but 15% lighter than the scale would
+# give (#48): a big window casts a lot of it, and should not outweigh the
+# menus and popovers above. An inactive window steps back with half of it.
+# To calibrate on a real screen: these were not seen on labwc yet.
+window.active.shadow.size: 48
 window.inactive.shadow.size: 24
-window.active.shadow.color: #0E1A2733
-window.inactive.shadow.color: #0E1A271F
+window.active.shadow.color: #08121E3D
+window.inactive.shadow.color: #08121E1F
 
 # ---------------------------------------------------------------- Menus
 menu.border.width: 1

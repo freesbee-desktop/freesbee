@@ -29,9 +29,20 @@ Rectangle {
     width: 360
     height: content.implicitHeight + (compact ? Theme.sp3 : Theme.sp4) * 2
     radius: Theme.radiusLg
-    color: hover.hovered && hasDefault ? Theme.hover : Theme.surface
-    border.color: critical ? Theme.error : Theme.border
+    color: hover.hovered && hasDefault ? Theme.hover : FreesbeeTheme.raised
+    border.color: critical ? Theme.error : FreesbeeTheme.edge
     border.width: 1
+
+    ElevationShadow {
+        visible: !root.compact
+        level: 1
+        radius: root.radius
+    }
+
+    LitEdge {
+        visible: Theme.dark && !root.compact
+        cornerRadius: root.radius
+    }
 
     Accessible.role: Accessible.AlertMessage
     Accessible.name: (appName !== "" ? appName + ": " : "") + summary + (body !== "" ? ". " + body : "")
