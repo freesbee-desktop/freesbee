@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 1118.0,
+  "commit": "db84c710abdec18572a8a6fb0acf23bc984132c6",
+  "date": "2026-12-30T09:04:18Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 215480,
+    "resident": 215736
+  },
+  "objects": {
+    "items": 2068,
+    "qobjects": 5047
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2472,
+    "freesbee-shell": 1798,
+    "libFreesbeeUI.so": 879,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.19,
+    "engine": 10.18,
+    "first_frame": 279.0,
+    "qml": 237.14
+  },
+  "subject": "feat(shell): soft shadows by elevation on menus, popovers, dialogs and windows"
+}
