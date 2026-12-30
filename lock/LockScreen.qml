@@ -67,6 +67,10 @@ Item {
         dark: true
         animated: !root.sample && FreesbeeSettings.lockAnimate
         sample: root.sample
+        // No lit cell behind the clock, the avatar or the password field.
+        // Rounded up, so the clock's width changing by the minute does not
+        // redraw the backdrop.
+        clearWidth: Math.ceil(Math.max(clock.width, login.width) / 64) * 64 + 48
     }
     Wallpaper {
         id: wallpaper
@@ -94,6 +98,8 @@ Item {
 
     // --------------------------------------------------------- Time, date
     Column {
+        id: clock
+
         anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: parent.height * 0.12 }
         spacing: 4
 

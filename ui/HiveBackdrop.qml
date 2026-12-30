@@ -12,6 +12,9 @@ Item {
     property bool animated: true
     property string pattern: "wave" // "wave" | "corners"
     property bool sample: false
+    // Lit cells, still or breathing, stay out of a column this wide in the
+    // center, where the lock screen's clock and password field sit (0: none).
+    property real clearWidth: 0
 
     property var _candidateCells: []
     property var _occupied: ({})
@@ -50,6 +53,7 @@ Item {
     onPatternChanged: _rebuild()
     onAnimatedChanged: _rebuild()
     onSampleChanged: _rebuild()
+    onClearWidthChanged: _rebuild()
     onWidthChanged: _rebuild()
     onHeightChanged: _rebuild()
 
@@ -109,6 +113,10 @@ Item {
                 const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453
                 return s - Math.floor(s)
             }
+            // A cell is clear when no part of it reaches into the center column.
+            function inClearColumn(cx) {
+                return root.clearWidth > 0 && Math.abs(cx - w / 2) < root.clearWidth / 2 + r
+            }
             function traceHex(cx, cy, rad) {
                 ctx.beginPath()
                 for (let k = 0; k < 6; ++k) {
@@ -133,7 +141,7 @@ Item {
                         continue
 
                     traceHex(cx, cy, r * 0.94)
-                    const staticLit = drawStaticLit && (
+                    const staticLit = drawStaticLit && !inClearColumn(cx) && (
                         isWave
                         ? (hash(i, j) < 0.16 * f * f && f > 0.45 && hash(i - 1, j) >= 0.16)
                         : (hash(i, j) < 0.07 && f > 0.25)
@@ -161,7 +169,7 @@ Item {
                     }
                     ctx.stroke()
 
-                    if (f > 0.28 && cx > r && cx < w - r && cy > r && cy < h - r)
+                    if (f > 0.28 && cx > r && cx < w - r && cy > r && cy < h - r && !inClearColumn(cx))
                         cells.push({ cx: cx, cy: cy, fade: f })
                 }
             }
