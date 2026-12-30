@@ -143,6 +143,7 @@ the system helper and the session entry. To build from the sources:
 ```sh
 pkg install cmake ninja git qt6-base qt6-declarative qt6-tools labwc seatd foot dejavu xdg-utils pcmanfm-qt bibata-cursor-theme
 pkg install qt6-wayland plasma6-layer-shell-qt unix-selfauth-helper pkgconf wayland
+pkg install adwaita-icon-theme dconf
 ```
 
 To run the session on real hardware, set up the graphics driver and seatd
@@ -173,6 +174,12 @@ other programs.
 24 px); without it `freesbee-session` uses Adwaita's cursors if installed, and
 otherwise labwc's small built-in ones. Set `XCURSOR_THEME` and `XCURSOR_SIZE`
 before `freesbee-session` to pick another.
+
+Other apps get Freesbee's folders, files and trash from its icon theme
+(`share/icons/freesbee`), with the rest from `adwaita-icon-theme`. GTK apps
+read it from GSettings, which `dconf` keeps: the session sets it unless you
+chose another theme. Qt apps built without Mahina follow GTK
+(`QT_QPA_PLATFORMTHEME=gtk3`, unless you set your own).
 
 CMake fetches Mahina automatically (FetchContent). To use an installed Mahina,
 pass `-DFREESBEE_USE_SYSTEM_MAHINA=ON`. To build against a Mahina checkout you

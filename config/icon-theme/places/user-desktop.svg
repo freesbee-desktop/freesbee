@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<!-- Freesbee's icon theme: written by tools/icon-theme.py from the desktop's art
+     and Phosphor Icons (MIT License, Copyright (c) 2020 Phosphor Icons). -->
+  <path d="M6 16a4 4 0 0 1 4-4h13.2a4 4 0 0 1 2.9 1.2l3.3 3.3a4 4 0 0 0 2.9 1.2H54a4 4 0 0 1 4 4V50a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#C98F00"/>
+  <rect x="6" y="22" width="52" height="32" rx="5" fill="#F5B700"/>
+  <rect x="6.5" y="22.5" width="51" height="31" rx="4.5" fill="none" stroke="#14283D" stroke-opacity=".18"/>
+  <path d="M11 23.5h42" stroke="#FFFFFF" stroke-opacity=".45" stroke-linecap="round"/>
+  <path fill="#14283D" d="M38 30.9H26Q25.14 30.9 24.52 31.52Q23.9 32.14 23.9 33V41.1Q23.9 41.96 24.52 42.58Q25.14 43.2 26 43.2H31.1V44.1H29.6Q29.22 44.1 28.96 44.36Q28.7 44.62 28.7 45Q28.7 45.37 28.96 45.64Q29.22 45.9 29.6 45.9H34.4Q34.77 45.9 35.04 45.64Q35.3 45.37 35.3 45Q35.3 44.62 35.04 44.36Q34.77 44.1 34.4 44.1H32.9V43.2H38Q38.86 43.2 39.48 42.58Q40.1 41.96 40.1 41.1V33Q40.1 32.14 39.48 31.52Q38.86 30.9 38 30.9ZM26 32.7H38Q38.13 32.7 38.22 32.78Q38.3 32.87 38.3 33V38.4H25.7V33Q25.7 32.87 25.78 32.78Q25.87 32.7 26 32.7ZM38 41.4H26Q25.87 41.4 25.78 41.32Q25.7 41.23 25.7 41.1V40.2H38.3V41.1Q38.3 41.23 38.22 41.32Q38.13 41.4 38 41.4Z"/>
+</svg>

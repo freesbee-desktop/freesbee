@@ -1,0 +1,22 @@
+[Icon Theme]
+Name=Freesbee
+Comment=Freesbee's folders, files and trash, over Adwaita
+# Freesbee draws only what makes the desktop its own; every other icon
+# (toolbars, devices, actions) comes from Adwaita, then hicolor, where apps
+# install theirs. Written by tools/icon-theme.py.
+Inherits=Adwaita,hicolor
+Directories=places,mimetypes
+
+[places]
+Context=Places
+Size=64
+MinSize=16
+MaxSize=512
+Type=Scalable
+
+[mimetypes]
+Context=MimeTypes
+Size=64
+MinSize=16
+MaxSize=512
+Type=Scalable

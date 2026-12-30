@@ -13,12 +13,14 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 LIB_DEPENDS=	libLayerShellQtInterface.so:x11/plasma6-layer-shell-qt \
 		libMahina.so:x11-toolkits/mahina \
 		libwayland-client.so:graphics/wayland
-RUN_DEPENDS=	foot:x11/foot \
+RUN_DEPENDS=	dconf:devel/dconf \
+		foot:x11/foot \
 		labwc:x11-wm/labwc \
 		seatd:sysutils/seatd \
 		xdg-open:devel/xdg-utils \
 		${LOCALBASE}/libexec/unix-selfauth-helper:security/unix-selfauth-helper \
 		${LOCALBASE}/share/fonts/dejavu/DejaVuSans.ttf:x11-fonts/dejavu \
+		${LOCALBASE}/share/icons/Adwaita/index.theme:x11-themes/adwaita-icon-theme \
 		${LOCALBASE}/share/icons/Bibata-Modern-Classic/index.theme:x11-themes/bibata-cursor-theme
 
 USES=		cmake compiler:c++20-lang gl pkgconfig qt:6

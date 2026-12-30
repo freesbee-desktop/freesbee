@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<!-- Freesbee's icon theme: written by tools/icon-theme.py from the desktop's art
+     and Phosphor Icons (MIT License, Copyright (c) 2020 Phosphor Icons). -->
+  <path d="M6 16a4 4 0 0 1 4-4h13.2a4 4 0 0 1 2.9 1.2l3.3 3.3a4 4 0 0 0 2.9 1.2H54a4 4 0 0 1 4 4V50a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#D9AE4A"/>
+  <rect x="6" y="22" width="52" height="32" rx="5" fill="#F7CF66"/>
+  <rect x="6.5" y="22.5" width="51" height="31" rx="4.5" fill="none" stroke="#14283D" stroke-opacity=".18"/>
+  <path d="M11 23.5h42" stroke="#FFFFFF" stroke-opacity=".45" stroke-linecap="round"/>
+</svg>

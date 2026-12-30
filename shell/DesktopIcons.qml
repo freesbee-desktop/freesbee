@@ -28,16 +28,17 @@ Item {
 
     readonly property var items: DesktopFolder.active ? DesktopFolder.items : sample
 
-    // Files: the type's glyph and badge colour on the sheet.
+    // Files: the type's glyph and badge colour on the sheet, as in the icon
+    // theme (tools/icon-theme.py).
     readonly property var fileLooks: ({
-        text:    { glyph: Icons.fileText,  colour: "#4A5462" },
-        image:   { glyph: Icons.fileImage, colour: "#2E7D3E" },
-        audio:   { glyph: Icons.fileAudio, colour: "#C2417A" },
-        video:   { glyph: Icons.fileVideo, colour: "#D9472F" },
-        pdf:     { glyph: Icons.filePdf,   colour: "#C4391F" },
-        archive: { glyph: Icons.fileZip,   colour: "#B86E08" },
-        code:    { glyph: Icons.fileCode,  colour: "#6E48D8" },
-        file:    { glyph: Icons.file,      colour: "#4A5462" }
+        text:    { glyph: Icons.textAlignLeft, colour: "#4A5462" },
+        image:   { glyph: Icons.image,         colour: "#2E7D3E" },
+        audio:   { glyph: Icons.musicNotes,    colour: "#C2417A" },
+        video:   { glyph: Icons.filmStrip,     colour: "#D9472F" },
+        pdf:     { glyph: Icons.filePdf,       colour: "#C4391F" },
+        archive: { glyph: Icons.archive,       colour: "#B86E08" },
+        code:    { glyph: Icons.code,          colour: "#6E48D8" },
+        file:    { glyph: "",                  colour: "#4A5462" }
     })
 
     // The user folders' emblems, as Files' sidebar has them.

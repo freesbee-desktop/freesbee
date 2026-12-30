@@ -1,6 +1,7 @@
 # The freesbee session: freesbee-session (starts labwc with freesbee's
 # configuration), freesbee-open-terminal, its entry for display managers, the labwc
-# configuration, the labwc theme, the default apps and the Inter font.
+# configuration, the labwc theme, the icon theme, the default apps and the
+# Inter font.
 
 include(GNUInstallDirs)
 
@@ -55,6 +56,12 @@ foreach(_theme freesbee:labwc-theme freesbee-dark:labwc-theme-dark)
     list(TRANSFORM _labwc_theme_files PREPEND ${PROJECT_SOURCE_DIR}/config/${_dir}/ OUTPUT_VARIABLE _files)
     install(FILES ${_files} DESTINATION ${CMAKE_INSTALL_DATADIR}/themes/${_name}/labwc)
 endforeach()
+
+# The icon theme, freesbee: the desktop's folders, files and trash for GTK
+# and Qt apps and their file dialogs, over Adwaita (tools/icon-theme.py).
+# freesbee-session points GTK at it, and Qt apps through GTK.
+install(DIRECTORY ${PROJECT_SOURCE_DIR}/config/icon-theme/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/freesbee)
 
 # Default apps (the file manager) for xdg-open, which looks for
 # freesbee-mimeapps.list under $XDG_DATA_DIRS/applications.
