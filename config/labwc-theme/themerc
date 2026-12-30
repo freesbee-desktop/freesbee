@@ -45,11 +45,13 @@ window.inactive.button.unpressed.image.color: #9AA3AE
 # highest layer, so the biggest shadow, but 15% lighter than the scale would
 # give (#48): a big window casts a lot of it, and should not outweigh the
 # menus and popovers above. An inactive window steps back with half of it.
-# To calibrate on a real screen: these were not seen on labwc yet.
-window.active.shadow.size: 48
+# labwc draws the same shadow on every side, where Freesbee's own surfaces
+# cast more below than above: these match their average around the window,
+# measured on labwc 0.20 against ElevationShadow level 3 (light).
+window.active.shadow.size: 44
 window.inactive.shadow.size: 24
-window.active.shadow.color: #08121E3D
-window.inactive.shadow.color: #08121E1F
+window.active.shadow.color: #08121E2F
+window.inactive.shadow.color: #08121E25
 
 # ---------------------------------------------------------------- Menus
 menu.border.width: 1
