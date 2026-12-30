@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 809.0,
+  "commit": "b4263ac7355b1a683970e724606d23078b94b69a",
+  "date": "2026-12-30T09:43:20Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 216116,
+    "resident": 216308
+  },
+  "objects": {
+    "items": 2071,
+    "qobjects": 5056
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2498,
+    "freesbee-shell": 1821,
+    "libFreesbeeUI.so": 879,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.44,
+    "engine": 11.12,
+    "first_frame": 275.0,
+    "qml": 231.48
+  },
+  "subject": "fix(labwc): window shadows measured on labwc 0.20 and matched to the shell's own"
+}
