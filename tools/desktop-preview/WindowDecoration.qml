@@ -3,9 +3,36 @@ import Freesbee.UI
 
 // Stand-in for the window frame labwc draws: title on the left, minimize,
 // maximize and close on the right.
-// It is also the reference for the freesbee labwc theme.
+// It is also the reference for the freesbee labwc theme, and matches it:
+// 26 px buttons 2 px apart with Phosphor Regular at 18 px, in the colours
+// tools/labwc-theme-icons.py gives the focused window's buttons.
 Item {
     id: root
+
+    component TitleButton: Rectangle {
+        id: button
+
+        property string glyph: ""
+        property real glyphOffset: 0
+        readonly property bool hovered: hover.hovered
+
+        width: 26
+        height: 26
+        radius: 6
+        color: button.hovered ? (Theme.dark ? "#2A3A50" : "#D5DAE1") : "transparent"
+        Accessible.role: Accessible.Button
+
+        Icon {
+            anchors.centerIn: parent
+            anchors.verticalCenterOffset: button.glyphOffset
+            name: button.glyph
+            size: 18
+            color: button.hovered ? (Theme.dark ? "#EEF1F4" : "#2E3846")
+                                  : (Theme.dark ? "#C3CBD5" : "#2E3846")
+        }
+
+        HoverHandler { id: hover }
+    }
 
     property string title: ""
     // Maximized windows fill the space between the bars: square corners, no border.
@@ -53,27 +80,21 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 2
 
-                Button {
-                    iconName: Icons.minus
-                    iconOnly: true
-                    size: Button.Size.Sm
-                    variant: Button.Variant.Ghost
+                TitleButton {
+                    glyph: Icons.minus
+                    // As in labwc's theme: down at the bottom, where the
+                    // window goes.
+                    glyphOffset: 6  // 352 font units at 18 px
                     Accessible.name: qsTr("Minimize")
                 }
 
-                Button {
-                    iconName: root.maximized ? Icons.arrowsInSimple : Icons.arrowsOutSimple
-                    iconOnly: true
-                    size: Button.Size.Sm
-                    variant: Button.Variant.Ghost
+                TitleButton {
+                    glyph: root.maximized ? Icons.arrowsInSimple : Icons.arrowsOutSimple
                     Accessible.name: root.maximized ? qsTr("Restore") : qsTr("Maximize")
                 }
 
-                Button {
-                    iconName: Icons.x
-                    iconOnly: true
-                    size: Button.Size.Sm
-                    variant: Button.Variant.Ghost
+                TitleButton {
+                    glyph: Icons.x
                     Accessible.name: qsTr("Close")
                 }
             }

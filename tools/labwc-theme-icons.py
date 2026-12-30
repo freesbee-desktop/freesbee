@@ -3,8 +3,8 @@
 (config/labwc-theme) and freesbee-dark (config/labwc-theme-dark).
 
 The icons are Phosphor's, as in Freesbee's apps: the glyphs are taken from
-Mahina's Phosphor-Bold.ttf (the bold weight reads at this small size) and
-saved as SVG, one file per button for the focused window ("-active") and the
+Mahina's Phosphor-Regular.ttf, the weight of every other glyph in a window,
+and saved as SVG, one file per button for the focused window ("-active") and the
 others ("-inactive"), in each theme's colors. labwc draws an SVG over the whole button (window.button.width ×
 height in themerc), so the glyph is drawn at ICON px in the middle of BUTTON.
 
@@ -15,7 +15,7 @@ unless that color is see-through.
 Needs fontTools. Run it again after changing a color or size here or in
 the themercs, and commit the SVG files:
 
-    python3 tools/labwc-theme-icons.py <mahina>/assets/fonts/Phosphor-Bold.ttf
+    python3 tools/labwc-theme-icons.py <mahina>/assets/fonts/Phosphor-Regular.ttf
 """
 
 import os
@@ -26,7 +26,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 BUTTON = 26          # window.button.width and height in themerc
-ICON = 16            # the glyph's size inside it, as Button.Size.Sm in the apps
+ICON = 18            # the glyph's size inside it: Regular thins out below 18
 HOVER_RADIUS = 6     # window.button.hover.bg.corner-radius in the themercs
 THEMES = {           # directory under config/: the theme's colors
     "labwc-theme": {
