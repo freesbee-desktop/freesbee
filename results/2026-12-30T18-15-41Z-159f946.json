@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 750.0,
+  "commit": "159f9469d820841d027ac58f5b0a606f20d1537a",
+  "date": "2026-12-30T18:15:41Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 221384,
+    "resident": 221772
+  },
+  "objects": {
+    "items": 2191,
+    "qobjects": 5730
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2597,
+    "freesbee-shell": 1914,
+    "libFreesbeeUI.so": 884,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 0.95,
+    "engine": 8.25,
+    "first_frame": 226.26,
+    "qml": 192.78
+  },
+  "subject": "feat(ui): six glyph sizes as tokens, one job each, and a CI check that holds every glyph to them"
+}
