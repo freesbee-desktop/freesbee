@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 1107.0,
+  "commit": "55492e865ea309950ead50749dfea3c6e14c8a76",
+  "date": "2026-12-30T08:08:28Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 212512,
+    "resident": 212788
+  },
+  "objects": {
+    "items": 1911,
+    "qobjects": 4826
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2422,
+    "freesbee-shell": 1754,
+    "libFreesbeeUI.so": 809,
+    "libMahina.so": 32564
+  },
+  "startup_ms": {
+    "app": 1.16,
+    "engine": 10.05,
+    "first_frame": 261.66,
+    "qml": 225.76
+  },
+  "subject": "fix(lock): no lit honeycomb cell behind the clock or the password field"
+}
