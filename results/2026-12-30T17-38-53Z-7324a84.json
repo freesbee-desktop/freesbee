@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 542.0,
+  "commit": "7324a84c79faf116b14be7b545669e2eeb20e065",
+  "date": "2026-12-30T17:38:53Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 220976,
+    "resident": 221844
+  },
+  "objects": {
+    "items": 2191,
+    "qobjects": 5730
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2594,
+    "freesbee-shell": 1912,
+    "libFreesbeeUI.so": 879,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 0.97,
+    "engine": 6.87,
+    "first_frame": 191.83,
+    "qml": 165.06
+  },
+  "subject": "fix(labwc): title bar buttons in Phosphor Regular, the weight of the apps, and the preview's frame drawn the same"
+}
