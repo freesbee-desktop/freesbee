@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 600.0,
+  "commit": "4ab4875b970da906d52b75edc6829ef7a2c49386",
+  "date": "2026-12-30T11:44:26Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 218760,
+    "resident": 219060
+  },
+  "objects": {
+    "items": 2103,
+    "qobjects": 5656
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2498,
+    "freesbee-shell": 1821,
+    "libFreesbeeUI.so": 879,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 1.14,
+    "engine": 8.86,
+    "first_frame": 217.56,
+    "qml": 184.74
+  },
+  "subject": "build: Mahina 0.45.33, whose menus cast a shadow"
+}
