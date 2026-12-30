@@ -185,8 +185,14 @@ QStringList SettingsSystem::wallpapers() const
             {QStringLiteral("*.jpg"), QStringLiteral("*.jpeg"), QStringLiteral("*.png"),
              QStringLiteral("*.webp")},
             QDir::Files, QDir::Name);
-        for (const QFileInfo &entry : entries)
+        for (const QFileInfo &entry : entries) {
+            const QString name = entry.fileName();
+            if (name == QLatin1String("freesbee-signature-dark.png")
+                || name == QLatin1String("freesbee-signature-light.png")) {
+                continue;
+            }
             files << entry.absoluteFilePath();
+        }
     }
     return files;
 }

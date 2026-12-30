@@ -145,6 +145,30 @@ SettingsPage {
         }
     }
 
+    SettingsGroup {
+        heading: qsTr("Lock & Login Screen")
+
+        ChoiceRow {
+            label: qsTr("Background")
+            description: qsTr("What appears behind the clock and password prompt.")
+            current: FreesbeeSettings.lockBackdrop
+            choices: [
+                { value: "hive",      label: qsTr("Hive") },
+                { value: "wallpaper", label: qsTr("Current Wallpaper") },
+                { value: "solid",     label: qsTr("Solid Color") }
+            ]
+            onChosen: value => FreesbeeSettings.lockBackdrop = value
+        }
+
+        SettingToggle {
+            visible: FreesbeeSettings.lockBackdrop === "hive"
+            label: qsTr("Animate honeycomb")
+            description: qsTr("Gently light up individual cells at random.")
+            checked: FreesbeeSettings.lockAnimate
+            onToggled: checked => FreesbeeSettings.lockAnimate = checked
+        }
+    }
+
     FileDialog {
         id: dialog
         title: qsTr("Choose a Picture")

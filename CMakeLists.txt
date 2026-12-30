@@ -124,6 +124,11 @@ if(FREESBEE_BUILD_SHELL)
     add_subdirectory(lock)
     add_subdirectory(helper)
 
+    install(FILES
+        assets/wallpapers/freesbee-signature-dark.png
+        assets/wallpapers/freesbee-signature-light.png
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/freesbee/wallpapers)
+
     # Desktop preview: needs both the shell and the apps it shows.
     if(FREESBEE_BUILD_APPS)
         add_subdirectory(tools/desktop-preview)

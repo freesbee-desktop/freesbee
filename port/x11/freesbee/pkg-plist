@@ -56,6 +56,8 @@ share/freesbee/labwc/autostart
 share/freesbee/labwc/menu.xml
 share/freesbee/labwc/rc.xml
 share/freesbee/translations/freesbee_pt_BR.qm
+share/freesbee/wallpapers/freesbee-signature-dark.png
+share/freesbee/wallpapers/freesbee-signature-light.png
 share/icons/hicolor/scalable/apps/freesbee-calculator.svg
 share/icons/hicolor/scalable/apps/freesbee-filemanager.svg
 share/icons/hicolor/scalable/apps/freesbee-help.svg

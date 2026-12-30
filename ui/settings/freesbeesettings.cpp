@@ -15,9 +15,33 @@ namespace {
 
 const QString darkKey = QStringLiteral("appearance/dark");
 const QString wallpaperKey = QStringLiteral("wallpaper/source");
+const QString lockBackdropKey = QStringLiteral("lock/backdrop");
+const QString lockAnimateKey = QStringLiteral("lock/animate");
 const QString terminalKey = QStringLiteral("apps/terminal");
 const QString showHomeKey = QStringLiteral("desktop/showHome");
 const QString showTrashKey = QStringLiteral("desktop/showTrash");
+
+QUrl locateDefaultWallpaper(const QString &fileName)
+{
+    const QStringList candidates = {
+#ifdef FREESBEE_BUILD_WALLPAPERS
+        QStringLiteral(FREESBEE_BUILD_WALLPAPERS "/") + fileName,
+#endif
+        QStandardPaths::locate(QStandardPaths::GenericDataLocation,
+                               QStringLiteral("freesbee/wallpapers/") + fileName),
+#ifdef FREESBEE_INSTALL_WALLPAPERS
+        QStringLiteral(FREESBEE_INSTALL_WALLPAPERS "/") + fileName,
+#endif
+    };
+    for (const QString &path : candidates) {
+        if (path.isEmpty())
+            continue;
+        const QFileInfo fi(path);
+        if (fi.exists() && fi.isFile() && !fi.isSymLink())
+            return QUrl::fromLocalFile(fi.absoluteFilePath());
+    }
+    return {};
+}
 
 } // namespace
 
@@ -100,6 +124,12 @@ void Settings::reload()
 
     const bool dark = file.value(darkKey, false).toBool();
     const QString wallpaper = file.value(wallpaperKey).toString();
+    QString lockBackdrop = file.value(lockBackdropKey, QStringLiteral("hive")).toString().trimmed().toLower();
+    if (lockBackdrop != QLatin1String("hive") && lockBackdrop != QLatin1String("wallpaper")
+        && lockBackdrop != QLatin1String("solid")) {
+        lockBackdrop = QStringLiteral("hive");
+    }
+    const bool lockAnimate = file.value(lockAnimateKey, true).toBool();
     QString terminal = file.value(terminalKey).toString().trimmed();
     if (terminal.isEmpty())
         terminal = QString::fromLatin1(defaultTerminal);
@@ -113,6 +143,11 @@ void Settings::reload()
     if (wallpaper != m_wallpaper) {
         m_wallpaper = wallpaper;
         Q_EMIT wallpaperChanged();
+    }
+    if (lockBackdrop != m_lockBackdrop || lockAnimate != m_lockAnimate) {
+        m_lockBackdrop = lockBackdrop;
+        m_lockAnimate = lockAnimate;
+        Q_EMIT lockScreenChanged();
     }
     if (terminal != m_terminal) {
         m_terminal = terminal;
@@ -217,6 +252,39 @@ void Settings::setWallpaper(const QString &path)
 QUrl Settings::wallpaperUrl() const
 {
     return m_wallpaper.isEmpty() ? QUrl() : QUrl::fromLocalFile(m_wallpaper);
+}
+
+QUrl Settings::defaultWallpaperLightUrl() const
+{
+    return locateDefaultWallpaper(QStringLiteral("freesbee-signature-light.png"));
+}
+
+QUrl Settings::defaultWallpaperDarkUrl() const
+{
+    return locateDefaultWallpaper(QStringLiteral("freesbee-signature-dark.png"));
+}
+
+void Settings::setLockBackdrop(const QString &backdrop)
+{
+    QString norm = backdrop.trimmed().toLower();
+    if (norm != QLatin1String("hive") && norm != QLatin1String("wallpaper")
+        && norm != QLatin1String("solid")) {
+        norm = QStringLiteral("hive");
+    }
+    if (norm == m_lockBackdrop)
+        return;
+    m_lockBackdrop = norm;
+    write(lockBackdropKey, norm, QStringLiteral("hive"));
+    Q_EMIT lockScreenChanged();
+}
+
+void Settings::setLockAnimate(bool animate)
+{
+    if (animate == m_lockAnimate)
+        return;
+    m_lockAnimate = animate;
+    write(lockAnimateKey, animate, true);
+    Q_EMIT lockScreenChanged();
 }
 
 void Settings::setTerminal(const QString &command)

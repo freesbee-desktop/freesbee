@@ -63,8 +63,12 @@ else()
     message(STATUS "freesbee: Qt D-Bus NOT found, app menus stay out of the top bar")
 endif()
 
-# Run from the build tree, programs find the translations there.
-target_compile_definitions(FreesbeeUI PRIVATE FREESBEE_BUILD_TRANSLATIONS="${CMAKE_BINARY_DIR}/translations")
+# Run from the build tree, programs find the translations and default wallpapers there.
+target_compile_definitions(FreesbeeUI PRIVATE
+    FREESBEE_BUILD_TRANSLATIONS="${CMAKE_BINARY_DIR}/translations"
+    FREESBEE_BUILD_WALLPAPERS="${CMAKE_SOURCE_DIR}/assets/wallpapers"
+    FREESBEE_INSTALL_WALLPAPERS="${CMAKE_INSTALL_FULL_DATADIR}/freesbee/wallpapers"
+)
 
 # Only FREESBEE_UI_EXPORT functions and the QML registration are exported, as in
 # Mahina: the QML compiled to C++ would otherwise export thousands of symbols
@@ -154,6 +158,7 @@ qt_add_qml_module(FreesbeeUI
     QML_FILES
         FreesbeeTheme.qml
         FreesbeeWindow.qml
+        HiveBackdrop.qml
         Logo.qml
         LogoMark.qml
         Tagline.qml

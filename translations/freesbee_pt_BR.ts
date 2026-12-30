@@ -2442,7 +2442,7 @@
 <context>
     <name>LockScreen</name>
     <message>
-        <location filename="../lock/LockScreen.qml" line="+156"/>
+        <location filename="../lock/LockScreen.qml" line="+167"/>
         <source>Enter Password</source>
         <translation>Digitar Senha</translation>
     </message>
@@ -4397,7 +4397,47 @@
         <translation>Escolher…</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+11"/>
+        <source>Lock &amp; Login Screen</source>
+        <translation>Tela de Bloqueio e Login</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Background</source>
+        <translation>Fundo</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>What appears behind the clock and password prompt.</source>
+        <translation>O que aparece atrás do relógio e do campo de senha.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Hive</source>
+        <translation>Colmeia</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Current Wallpaper</source>
+        <translation>Papel de parede atual</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Solid Color</source>
+        <translation>Cor sólida</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Animate honeycomb</source>
+        <translation>Animar colmeia</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Gently light up individual cells at random.</source>
+        <translation>Ilumina suavemente células individuais de forma aleatória.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
         <source>Choose a Picture</source>
         <translation>Escolher uma Imagem</translation>
     </message>

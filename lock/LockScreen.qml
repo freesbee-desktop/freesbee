@@ -53,22 +53,32 @@ Item {
 
     // --------------------------------------------------------- Background
     // Opaque on its own: nothing of the desktop may show through.
+    readonly property string backdropMode: root.sample ? "hive" : FreesbeeSettings.lockBackdrop
+    readonly property bool useHive: backdropMode === "hive"
+    readonly property bool useWallpaper: backdropMode === "wallpaper"
+
     Rectangle {
         anchors.fill: parent
         color: FreesbeeTheme.navy
     }
+    HiveBackdrop {
+        anchors.fill: parent
+        visible: root.useHive
+        dark: true
+        animated: !root.sample && FreesbeeSettings.lockAnimate
+        sample: root.sample
+    }
     Wallpaper {
         id: wallpaper
         anchors.fill: parent
-        source: root.sample ? "" : FreesbeeSettings.wallpaperUrl
+        source: root.useWallpaper ? FreesbeeSettings.wallpaperUrl : ""
         dark: true
         visible: false
     }
-    // A picture, blurred. freesbee's own art (the tagline) would only blur
-    // into a smudge: the plain background then.
+    // A blurred wallpaper when the user prefers their current wallpaper.
     MultiEffect {
         anchors.fill: parent
-        visible: !wallpaper.ownArt
+        visible: root.useWallpaper && !wallpaper.ownArt
         source: wallpaper
         blurEnabled: true
         blur: 1.0
@@ -77,6 +87,7 @@ Item {
     }
     Rectangle {
         anchors.fill: parent
+        visible: root.useWallpaper
         color: "#0E1A27"
         opacity: 0.55
     }

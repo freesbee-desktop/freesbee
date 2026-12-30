@@ -40,6 +40,13 @@ class FREESBEE_UI_EXPORT Settings : public QObject
     Q_PROPERTY(QString wallpaper READ wallpaper WRITE setWallpaper NOTIFY wallpaperChanged)
     // The same as a URL for Image (empty for freesbee's own).
     Q_PROPERTY(QUrl wallpaperUrl READ wallpaperUrl NOTIFY wallpaperChanged)
+    // Built-in signature wallpaper URLs (4K 16:9, light and dark pair).
+    Q_PROPERTY(QUrl defaultWallpaperLightUrl READ defaultWallpaperLightUrl CONSTANT)
+    Q_PROPERTY(QUrl defaultWallpaperDarkUrl READ defaultWallpaperDarkUrl CONSTANT)
+    // Lock & login screen backdrop: "hive" (default), "wallpaper", or "solid".
+    Q_PROPERTY(QString lockBackdrop READ lockBackdrop WRITE setLockBackdrop NOTIFY lockScreenChanged)
+    // Whether the Hive backdrop animates individual glowing cells.
+    Q_PROPERTY(bool lockAnimate READ lockAnimate WRITE setLockAnimate NOTIFY lockScreenChanged)
     // Default apps: the terminal, as a command line ("foot"; double quotes
     // group words with spaces). Programs run in it with `-e program args…`,
     // or the option runOption() knows for terminals that differ.
@@ -66,6 +73,13 @@ public:
     QString wallpaper() const { return m_wallpaper; }
     void setWallpaper(const QString &path);
     QUrl wallpaperUrl() const;
+    QUrl defaultWallpaperLightUrl() const;
+    QUrl defaultWallpaperDarkUrl() const;
+
+    QString lockBackdrop() const { return m_lockBackdrop; }
+    void setLockBackdrop(const QString &backdrop);
+    bool lockAnimate() const { return m_lockAnimate; }
+    void setLockAnimate(bool animate);
 
     QString terminal() const { return m_terminal; }
     void setTerminal(const QString &command);
@@ -96,6 +110,7 @@ public:
 Q_SIGNALS:
     void darkModeChanged();
     void wallpaperChanged();
+    void lockScreenChanged();
     void terminalChanged();
     void desktopChanged();
     // Any key changed, here or in the file.
@@ -114,6 +129,8 @@ private:
 
     bool m_darkMode = false;
     QString m_wallpaper;
+    QString m_lockBackdrop = QStringLiteral("hive");
+    bool m_lockAnimate = true;
     QString m_terminal = QString::fromLatin1(defaultTerminal);
     bool m_showHome = true;
     QVariantMap m_values;  // every key, as last read
