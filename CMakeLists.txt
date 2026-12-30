@@ -50,16 +50,17 @@ endif()
 
 # ---------------------------------------------------------------- Mahina
 option(FREESBEE_USE_SYSTEM_MAHINA "Use an installed Mahina (find_package) instead of fetching it" OFF)
-# Mahina 0.45.32: MAHINA_SHARED, Mahina::All in the build tree, the
+# Mahina 0.45.33: MAHINA_SHARED, Mahina::All in the build tree, the
 # model-fed FileManager (framed: false) the Files app builds on,
 # ContextMenu.popup, a SearchInput that takes focus, and the CodeEditor
 # (word wrap, edit API), TabDock (modified dot, "+") and ToolBar icons the
 # text editor uses, and a MenuBar whose items size without their parent (the
 # desktop's Help menu), and an install with MahinaExtras and Inter (the
-# FreeBSD port builds against an installed Mahina).
+# FreeBSD port builds against an installed Mahina), and menus that cast a
+# Shadow.
 # Not a cache variable: a cached pin would stay in existing build directories
 # when it changes here. FREESBEE_MAHINA_TAG overrides it.
-set(_freesbee_mahina_pin "0.45.32")
+set(_freesbee_mahina_pin "0.45.33")
 set(FREESBEE_MAHINA_TAG "" CACHE STRING "Mahina tag or commit to fetch instead of the pinned one")
 if(FREESBEE_MAHINA_TAG)
     set(_freesbee_mahina_tag ${FREESBEE_MAHINA_TAG})
