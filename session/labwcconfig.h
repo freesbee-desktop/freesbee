@@ -10,6 +10,8 @@
 // this generator.
 //
 // From settings.ini:
+//   appearance/dark      true               <theme><name>freesbee-dark (when
+//                                           rc.xml names freesbee)
 //   keyboard/layouts     "br,us"            XKB_DEFAULT_LAYOUT (environment)
 //   keyboard/variants    "abnt2,"           XKB_DEFAULT_VARIANT
 //   keyboard/options     "grp:win_space_toggle"  XKB_DEFAULT_OPTIONS

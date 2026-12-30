@@ -40,25 +40,21 @@ install(PROGRAMS ${_labwc}/autostart
 # under $XDG_DATA_DIRS/themes, which freesbee-session points at this prefix.
 # The title bar buttons are Phosphor icons (as in the apps), written by
 # tools/labwc-theme-icons.py; Phosphor's MIT license goes beside them.
-install(FILES ${PROJECT_SOURCE_DIR}/config/labwc-theme/themerc
-    ${PROJECT_SOURCE_DIR}/config/labwc-theme/close-active.svg
-    ${PROJECT_SOURCE_DIR}/config/labwc-theme/close_hover-active.svg
-    ${PROJECT_SOURCE_DIR}/config/labwc-theme/close-inactive.svg
-    ${PROJECT_SOURCE_DIR}/config/labwc-theme/close_hover-inactive.svg
-    ${PROJECT_SOURCE_DIR}/config/labwc-theme/iconify-active.svg
-    ${PROJECT_SOURCE_DIR}/config/labwc-theme/iconify_hover-active.svg
-    ${PROJECT_SOURCE_DIR}/config/labwc-theme/iconify-inactive.svg
-    ${PROJECT_SOURCE_DIR}/config/labwc-theme/iconify_hover-inactive.svg
-    ${PROJECT_SOURCE_DIR}/config/labwc-theme/max-active.svg
-    ${PROJECT_SOURCE_DIR}/config/labwc-theme/max_hover-active.svg
-    ${PROJECT_SOURCE_DIR}/config/labwc-theme/max-inactive.svg
-    ${PROJECT_SOURCE_DIR}/config/labwc-theme/max_hover-inactive.svg
-    ${PROJECT_SOURCE_DIR}/config/labwc-theme/max_toggled-active.svg
-    ${PROJECT_SOURCE_DIR}/config/labwc-theme/max_toggled_hover-active.svg
-    ${PROJECT_SOURCE_DIR}/config/labwc-theme/max_toggled-inactive.svg
-    ${PROJECT_SOURCE_DIR}/config/labwc-theme/max_toggled_hover-inactive.svg
-    ${PROJECT_SOURCE_DIR}/config/labwc-theme/Phosphor-MIT.txt
-    DESTINATION ${CMAKE_INSTALL_DATADIR}/themes/freesbee/labwc)
+set(_labwc_theme_files themerc Phosphor-MIT.txt)
+foreach(_button close iconify max max_toggled)
+    foreach(_state active inactive)
+        list(APPEND _labwc_theme_files ${_button}-${_state}.svg ${_button}_hover-${_state}.svg)
+    endforeach()
+endforeach()
+# Dark mode has a theme of its own, the same files in its colors, which
+# freesbee-labwc-config names in rc.xml while dark mode is on.
+foreach(_theme freesbee:labwc-theme freesbee-dark:labwc-theme-dark)
+    string(REPLACE ":" ";" _theme ${_theme})
+    list(GET _theme 0 _name)
+    list(GET _theme 1 _dir)
+    list(TRANSFORM _labwc_theme_files PREPEND ${PROJECT_SOURCE_DIR}/config/${_dir}/ OUTPUT_VARIABLE _files)
+    install(FILES ${_files} DESTINATION ${CMAKE_INSTALL_DATADIR}/themes/${_name}/labwc)
+endforeach()
 
 # Default apps (the file manager) for xdg-open, which looks for
 # freesbee-mimeapps.list under $XDG_DATA_DIRS/applications.

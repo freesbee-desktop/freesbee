@@ -1,0 +1,105 @@
+# labwc theme for freesbee in dark mode, installed to
+# share/themes/freesbee-dark/labwc/. The light theme (config/labwc-theme) with
+# FreesbeeTheme's dark palette: sizes, padding and layout are the same, so
+# keep the two in step. freesbee-labwc-config names this theme in rc.xml
+# while dark mode is on, and labwc reloads it when the mode changes.
+
+# ---------------------------------------------------------------- Frame
+border.width: 1
+# A light edge, as on the shell's raised surfaces (FreesbeeTheme.edge): on
+# navy the shadow alone does not separate a window.
+window.active.border.color: #FFFFFF1F
+window.inactive.border.color: #FFFFFF14
+window.active.indicator.toggled-keybind.color: #F5B700
+
+# Title bar: 26 px buttons + 2 × 7 px padding = 40 px.
+window.titlebar.padding.width: 6
+window.titlebar.padding.height: 7
+window.active.title.bg: Solid
+window.active.title.bg.color: #1A2433
+window.inactive.title.bg: Solid
+# An inactive window steps back, darker than the active one.
+window.inactive.title.bg.color: #161F2B
+window.active.label.text.color: #EEF1F4
+window.inactive.label.text.color: #6B7480
+window.label.text.justify: Left
+
+# ---------------------------------------------------------------- Buttons
+# The icons are the SVG files beside this one, from Phosphor as in the apps:
+# a bar at the bottom (minimize, down to the bottom bar), arrows out
+# (maximize), arrows in (restore) and an x, in the two colors below. They are
+# written by tools/labwc-theme-icons.py; run it after changing a color or the
+# button size.
+window.button.width: 26
+window.button.height: 26
+window.button.spacing: 2
+# The hover background is in the _hover SVG files, behind the icon; labwc
+# paints this color over icons only for buttons without one, so it is
+# see-through.
+window.button.hover.bg.color: #FFFFFF22
+window.button.hover.bg.corner-radius: 6
+window.active.button.unpressed.image.color: #C3CBD5
+window.inactive.button.unpressed.image.color: #6B7480
+
+# ---------------------------------------------------------------- Shadows
+# A shadow shows far less on navy, so the shell casts about three times as
+# much in dark mode (ElevationShadow); these match its level 3 there, as the
+# light theme's do in light mode (measured on labwc 0.20). An inactive window
+# steps back with half of it.
+window.active.shadow.size: 58
+window.inactive.shadow.size: 32
+window.active.shadow.color: #03070D7B
+window.inactive.shadow.color: #03070D5C
+
+# ---------------------------------------------------------------- Menus
+menu.border.width: 1
+menu.border.color: #2A323D
+menu.items.padding.x: 12
+menu.items.padding.y: 6
+menu.items.bg.color: #1D2838
+menu.items.text.color: #EEF1F4
+menu.items.active.bg.color: #2A3A50
+menu.items.active.text.color: #EEF1F4
+menu.separator.width: 1
+menu.separator.padding.width: 6
+menu.separator.padding.height: 4
+menu.separator.color: #2A323D
+menu.title.bg.color: #223044
+menu.title.text.color: #AEB7C2
+
+# ---------------------------------------------------------------- OSD
+# Window switcher (Alt+Tab) and workspace switcher.
+osd.bg.color: #1D2838
+osd.border.color: #2A323D
+osd.border.width: 1
+osd.label.text.color: #EEF1F4
+
+# Alt+Tab, "thumbnail" style (rc.xml): the windows' pictures in a grid, the
+# chosen one with a honey border, as selected items in Freesbee's apps in
+# dark mode.
+osd.window-switcher.style-thumbnail.width.max: 80%
+osd.window-switcher.style-thumbnail.padding: 12
+osd.window-switcher.style-thumbnail.item.width: 232
+osd.window-switcher.style-thumbnail.item.height: 188
+osd.window-switcher.style-thumbnail.item.padding: 10
+osd.window-switcher.style-thumbnail.item.active.border.width: 2
+osd.window-switcher.style-thumbnail.item.active.border.color: #F5B700
+osd.window-switcher.style-thumbnail.item.active.bg.color: #2A3A50
+osd.window-switcher.style-thumbnail.item.icon.size: 36
+
+# The "classic" style, for those who switch to it in their own rc.xml: a list
+# with roomier rows and the same selection.
+osd.window-switcher.style-classic.width: 480
+osd.window-switcher.style-classic.padding: 8
+osd.window-switcher.style-classic.item.padding.x: 12
+osd.window-switcher.style-classic.item.padding.y: 6
+osd.window-switcher.style-classic.item.active.border.width: 0
+osd.window-switcher.style-classic.item.active.bg.color: #2A3A50
+osd.window-switcher.style-classic.item.icon.size: 20
+
+# ---------------------------------------------------------------- Snapping
+# The preview shown while dragging a window to an edge.
+snapping.overlay.region.bg.color: #2F6FDE33
+snapping.overlay.edge.bg.color: #2F6FDE33
+snapping.overlay.region.border.color: #2F6FDE
+snapping.overlay.edge.border.color: #2F6FDE

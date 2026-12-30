@@ -3,7 +3,7 @@
 # mocked in tools/desktop-preview/WindowDecoration.qml: a 40 px title bar,
 # title on the left, minimize, maximize and close on the right.
 # The title bar layout, corner radius and font are set in rc.xml (<theme>).
-# labwc themes are static, so frames stay light in dark mode for now.
+# Dark mode has its own theme, config/labwc-theme-dark: keep the two in step.
 
 # ---------------------------------------------------------------- Frame
 border.width: 1

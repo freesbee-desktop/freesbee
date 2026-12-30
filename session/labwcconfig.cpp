@@ -82,6 +82,13 @@ QByteArray rcXml(const QByteArray &templ, QString *error)
     }
     QDomElement root = doc.documentElement();
 
+    // Dark mode: freesbee's dark theme. Only in place of freesbee's own, so a
+    // theme the user picked in their copy of rc.xml stays.
+    const QDomElement theme = root.firstChildElement(QStringLiteral("theme"));
+    if (settings()->darkMode()
+        && theme.firstChildElement(QStringLiteral("name")).text().trimmed() == QLatin1String("freesbee"))
+        setText(doc, theme, QStringLiteral("name"), QStringLiteral("freesbee-dark"));
+
     if (settings()->contains(QStringLiteral("keyboard/repeatRate")) || settings()->contains(QStringLiteral("keyboard/repeatDelay"))) {
         QDomElement keyboard = child(doc, root, QStringLiteral("keyboard"));
         if (settings()->contains(QStringLiteral("keyboard/repeatRate")))
