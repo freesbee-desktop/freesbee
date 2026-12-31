@@ -1,8 +1,9 @@
 # FreesbeeSound: event sounds by their freedesktop names, from a sound theme
 # (Nectar, config/sound-theme), played on OSS (sound(4)), and the main volume
 # (the mixer), for the shell and Settings › Sound.
-# Decoding the theme's Ogg Vorbis needs libvorbisfile; without it nothing
-# plays, and the rest works the same.
+# Decoding the theme's Ogg Vorbis needs libvorbisfile, found with pkg-config.
+# On FreeBSD it is required: a build without it plays nothing and says so
+# nowhere. Elsewhere (the Linux preview) it is optional.
 
 add_library(FreesbeeSound STATIC sound.h sound.cpp mixer.h mixer.cpp)
 target_include_directories(FreesbeeSound PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
@@ -15,6 +16,9 @@ endif()
 if(VORBISFILE_FOUND)
     target_link_libraries(FreesbeeSound PRIVATE PkgConfig::VORBISFILE)
     target_compile_definitions(FreesbeeSound PRIVATE FREESBEE_HAVE_VORBIS)
+elseif(CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
+    message(FATAL_ERROR "freesbee needs libvorbisfile (and pkg-config to find it) to play its sounds: "
+                        "pkg install libvorbis pkgconf")
 else()
     message(STATUS "freesbee: libvorbisfile NOT found, the shell will play no sounds")
 endif()
