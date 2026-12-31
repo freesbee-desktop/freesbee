@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 521.0,
+  "commit": "59bfe5fb1c5084467bdfe150f5ca8785305f75f7",
+  "date": "2026-12-31T14:10:37Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 224168,
+    "resident": 224792
+  },
+  "objects": {
+    "items": 2358,
+    "qobjects": 6016
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 3060,
+    "freesbee-shell": 2303,
+    "libFreesbeeUI.so": 935,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 0.98,
+    "engine": 6.86,
+    "first_frame": 194.18,
+    "qml": 164.85
+  },
+  "subject": "test(settings): clicking Test's Play on the Sound page starts the sound"
+}
