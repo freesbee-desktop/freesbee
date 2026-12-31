@@ -35,15 +35,37 @@ int CapsLock::fromKey(const QKeyEvent *event, bool nativeModifiers)
     return upper != shift ? 1 : 0;
 }
 
+void CapsLock::feed(const QKeyEvent *event)
+{
+    if (event->key() == Qt::Key_CapsLock) {
+        if (event->isAutoRepeat())
+            return;
+        if (event->type() == QEvent::KeyPress) {
+            // Outside Wayland, what was known before.
+            m_pressedLocked = m_native ? fromKey(event, true) : int(m_on);
+        } else if (m_pressedLocked >= 0) {
+            set(!m_pressedLocked);
+            m_pressedLocked = -1;
+        }
+        return;
+    }
+    const int state = fromKey(event, m_native);
+    if (state >= 0)
+        set(state);
+}
+
+void CapsLock::set(bool on)
+{
+    if (on == m_on)
+        return;
+    m_on = on;
+    emit changed();
+}
+
 bool CapsLock::eventFilter(QObject *watched, QEvent *event)
 {
     // A key reaches the window, then the item: the window is enough.
-    if ((event->type() == QEvent::KeyPress || event->type() == QEvent::KeyRelease) && watched->isWindowType()) {
-        const int state = fromKey(static_cast<QKeyEvent *>(event), m_native);
-        if (state >= 0 && bool(state) != m_on) {
-            m_on = state;
-            emit changed();
-        }
-    }
+    if ((event->type() == QEvent::KeyPress || event->type() == QEvent::KeyRelease) && watched->isWindowType())
+        feed(static_cast<QKeyEvent *>(event));
     return QObject::eventFilter(watched, event);
 }

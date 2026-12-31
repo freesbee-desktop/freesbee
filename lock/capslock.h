@@ -14,6 +14,12 @@ class QKeyEvent;
 // Lock is always xkb's second modifier: the answer is there from the first
 // key, Caps Lock itself or Shift. Elsewhere a letter's case against Shift
 // tells it, from the first letter. Unknown (off) until a key is pressed.
+//
+// Caps Lock's own key is the exception: xkb locks on its press but unlocks
+// on its release, and the compositor sends the new modifiers after the key
+// event, so turning it off, both its press and its release still say locked.
+// The press says which way it goes: locked then, it turns off on release;
+// not locked, it turns on.
 class CapsLock : public QObject
 {
     Q_OBJECT
@@ -35,6 +41,11 @@ public:
     // its modifiers are the compositor's.
     static int fromKey(const QKeyEvent *event, bool nativeModifiers);
 
+    // A key event, as the window gets it.
+    void feed(const QKeyEvent *event);
+    // Whether key events carry the compositor's modifiers (on Wayland).
+    void setNativeModifiers(bool native) { m_native = native; }
+
 signals:
     void changed();
 
@@ -42,7 +53,10 @@ protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
+    void set(bool on);
+
     bool m_native = false;
+    int m_pressedLocked = -1;   // at Caps Lock's press: 1, 0; -1 not pressed
     bool m_on = false;
     bool m_sample = false;
 };

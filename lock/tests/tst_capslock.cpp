@@ -36,6 +36,45 @@ private slots:
         QCOMPARE(caps(false, Qt::Key_Shift, QString(), Qt::ShiftModifier), -1);
     }
 
+    // Caps Lock's own key on Wayland, as the compositor orders it: turning
+    // on, the press says unlocked and the release locked; turning off, both
+    // say locked (the unlock comes after the release).
+    void capsLockKey()
+    {
+        CapsLock caps;
+        caps.setNativeModifiers(true);
+        const auto send = [&caps](QEvent::Type type, quint32 native) {
+            const QKeyEvent event(type, Qt::Key_CapsLock, Qt::NoModifier, 58, 0xffe5, native);
+            caps.feed(&event);
+        };
+        send(QEvent::KeyPress, 0x0);
+        send(QEvent::KeyRelease, 0x2);
+        QVERIFY(caps.on());
+        send(QEvent::KeyPress, 0x2);
+        QVERIFY(caps.on());
+        send(QEvent::KeyRelease, 0x2);
+        QVERIFY(!caps.on());
+        // And typing after it agrees.
+        const QKeyEvent a(QEvent::KeyPress, Qt::Key_A, Qt::NoModifier, 38, 0x61, 0x0, QStringLiteral("a"));
+        caps.feed(&a);
+        QVERIFY(!caps.on());
+    }
+
+    // Outside Wayland, Caps Lock's key flips what is known.
+    void capsLockKeyElsewhere()
+    {
+        CapsLock caps;
+        caps.setNativeModifiers(false);
+        const QKeyEvent press(QEvent::KeyPress, Qt::Key_CapsLock, Qt::NoModifier);
+        const QKeyEvent release(QEvent::KeyRelease, Qt::Key_CapsLock, Qt::NoModifier);
+        caps.feed(&press);
+        caps.feed(&release);
+        QVERIFY(caps.on());
+        caps.feed(&press);
+        caps.feed(&release);
+        QVERIFY(!caps.on());
+    }
+
     // Key events to a window change `on`, once per change.
     void followsKeys()
     {
