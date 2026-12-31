@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 779.0,
+  "commit": "86a9c7afaf832aa0a69ed374ba237762d8627af2",
+  "date": "2026-12-31T22:04:17Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 228036,
+    "resident": 228188
+  },
+  "objects": {
+    "items": 2688,
+    "qobjects": 6521
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-desktop-preview": 3078,
+    "freesbee-shell": 2312,
+    "libFreesbeeUI.so": 960,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 0.95,
+    "engine": 8.23,
+    "first_frame": 252.75,
+    "qml": 216.42
+  },
+  "subject": "chore(release): 0.46.0"
+}
