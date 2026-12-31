@@ -1,0 +1,26 @@
+# FreesbeeSound: event sounds by their freedesktop names, from a sound theme
+# (Nectar, config/sound-theme), played on OSS (sound(4)), for the shell.
+# Decoding the theme's Ogg Vorbis needs libvorbisfile; without it nothing
+# plays, and the rest works the same.
+
+add_library(FreesbeeSound STATIC sound.h sound.cpp)
+target_include_directories(FreesbeeSound PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(FreesbeeSound PUBLIC Qt6::Core)
+
+find_package(PkgConfig QUIET)
+if(PkgConfig_FOUND)
+    pkg_check_modules(VORBISFILE QUIET IMPORTED_TARGET vorbisfile)
+endif()
+if(VORBISFILE_FOUND)
+    target_link_libraries(FreesbeeSound PRIVATE PkgConfig::VORBISFILE)
+    target_compile_definitions(FreesbeeSound PRIVATE FREESBEE_HAVE_VORBIS)
+else()
+    message(STATUS "freesbee: libvorbisfile NOT found, the shell will play no sounds")
+endif()
+
+find_package(Qt6 QUIET COMPONENTS Test)
+if(TARGET Qt6::Test)
+    qt_add_executable(tst_sound tests/tst_sound.cpp)
+    target_link_libraries(tst_sound PRIVATE FreesbeeSound Qt6::Test)
+    target_compile_definitions(tst_sound PRIVATE FREESBEE_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+endif()

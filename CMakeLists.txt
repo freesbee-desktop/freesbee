@@ -96,6 +96,7 @@ add_subdirectory(ui)
 add_subdirectory(common/displays)
 add_subdirectory(common/helperclient)
 add_subdirectory(common/power)
+add_subdirectory(common/sound)
 
 # ---------------------------------------------------------------- Apps
 if(FREESBEE_BUILD_APPS)
