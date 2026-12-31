@@ -14,7 +14,8 @@ import Freesbee.Lock
 // shut down question, --lock-screen shows the lock screen over everything
 // (with --caps-lock, its Caps Lock warning),
 // --battery-warning the warning shown at 5% battery, --notifications two
-// notification banners, --tray-menu an app's tray icon with its menu open.
+// notification banners, --calendar the calendar with the notification
+// center, --tray-menu an app's tray icon with its menu open.
 // What labwc would draw (window frames) is mocked.
 //
 // Screenshot it with:
@@ -28,6 +29,7 @@ FreesbeeWindow {
     title: lockScreenShown ? "lock screen"
          : batteryWarningShown ? "desktop battery warning"
          : notificationsShown ? "desktop notifications"
+         : calendarShown ? "desktop calendar"
          : powerDialogShown ? "desktop power dialog"
          : systemMenuOpen ? "desktop system menu"
          : trayMenuShown ? "desktop tray menu"
@@ -45,6 +47,7 @@ FreesbeeWindow {
     readonly property bool lockScreenShown: Qt.application.arguments.indexOf("--lock-screen") >= 0
     readonly property bool batteryWarningShown: Qt.application.arguments.indexOf("--battery-warning") >= 0
     readonly property bool notificationsShown: Qt.application.arguments.indexOf("--notifications") >= 0
+    readonly property bool calendarShown: Qt.application.arguments.indexOf("--calendar") >= 0
     readonly property bool trayMenuShown: Qt.application.arguments.indexOf("--tray-menu") >= 0
     readonly property bool desktopShown: bottomPanel.desktopShown
     readonly property string openMenu: {
@@ -262,6 +265,28 @@ FreesbeeWindow {
             body: "Open Settings to see and install them."
             hasDefault: true
             time: new Date(2026, 11, 6, 14, 25)
+        }
+    }
+
+    // The calendar under the clock, with the notification center.
+    Column {
+        visible: desktop.calendarShown
+        anchors.top: topPanel.bottom
+        anchors.topMargin: 8
+        anchors.right: parent.right
+        anchors.rightMargin: 12
+        spacing: 8
+
+        CalendarPanel {
+            id: sampleCalendar
+        }
+        NotificationList {
+            width: sampleCalendar.width
+            model: ListModel {
+                ListElement { notificationId: 1; appName: "Settings"; summary: "Updates installed"; body: "The system as it was before is kept as freesbee-2026-12-06-1425. If something went wrong, boot into it from Settings → Updates."; iconSource: ""; hasDefault: false; urgency: 1; time: "2026-12-06T14:31:00" }
+                ListElement { notificationId: 2; appName: "Mail"; summary: "Ana Souza"; body: "Can we move Thursday's meeting to 3 PM?"; iconSource: ""; hasDefault: true; urgency: 1; time: "2026-12-06T14:20:00" }
+                ListElement { notificationId: 3; appName: "Battery"; summary: "Battery low"; body: "5% left. Plug in the charger."; iconSource: ""; hasDefault: false; urgency: 2; time: "2026-12-06T13:05:00" }
+            }
         }
     }
 

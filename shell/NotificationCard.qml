@@ -29,9 +29,11 @@ Rectangle {
     width: 360
     height: content.implicitHeight + (compact ? Theme.sp3 : Theme.sp4) * 2
     radius: Theme.radiusLg
-    color: hover.hovered && hasDefault ? Theme.hover : FreesbeeTheme.raised
+    // A banner floats on its own; in the center (compact) it is a group on
+    // the panel, as in quick settings, with a border only when critical.
+    color: hover.hovered && hasDefault ? Theme.hover : compact ? Theme.surfaceVariant : FreesbeeTheme.raised
     border.color: critical ? Theme.error : FreesbeeTheme.edge
-    border.width: 1
+    border.width: compact && !critical ? 0 : 1
 
     ElevationShadow {
         visible: !root.compact

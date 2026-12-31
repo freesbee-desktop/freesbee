@@ -18,10 +18,20 @@ Rectangle {
 
     width: 300
     height: header.height + Math.min(list.contentHeight, maxHeight) + 28 + (empty.visible ? empty.height : 0)
+    // The same surface as the calendar above it and quick settings.
     radius: 14
-    color: Theme.surface
-    border.color: "#0E1A27"
+    color: FreesbeeTheme.raised
+    border.color: FreesbeeTheme.edge
     border.width: 1
+
+    ElevationShadow {
+        level: 2
+        radius: root.radius
+    }
+
+    LitEdge {
+        cornerRadius: root.radius
+    }
 
     Accessible.role: Accessible.List
     Accessible.name: qsTr("Notifications")
@@ -82,7 +92,7 @@ Rectangle {
             summary: model.summary
             body: model.body
             iconSource: model.iconSource
-            actions: model.actions
+            actions: model.actions ?? []
             hasDefault: model.hasDefault
             urgency: model.urgency
             time: model.time
