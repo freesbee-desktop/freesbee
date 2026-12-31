@@ -97,7 +97,9 @@ SettingsPage {
                         required property color modelData
                         width: 18; height: 18; radius: 9
                         color: modelData
-                        border.color: Theme.border
+                        // On the dark card the navy swatch needs a light
+                        // ring, or it disappears.
+                        border.color: Theme.dark ? Qt.rgba(1, 1, 1, 0.22) : Theme.border
                     }
                 }
             }
