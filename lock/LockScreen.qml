@@ -28,6 +28,13 @@ Item {
     property date now: sample ? new Date(2026, 11, 6, 14, 32) : new Date()
     property string error: ""
 
+    // The battery, for the corner; low as the shell's warning has it (10%,
+    // on battery). The lock is always on navy, where Theme.warning is too
+    // dark: this amber reads on it.
+    PowerStatus { id: power; sample: root.sample }
+    readonly property bool batteryLow: power.battery >= 0 && power.battery <= 10 && !power.onAC
+    readonly property color lowColor: "#FFB070"
+
     Component.onCompleted: FreesbeeTheme.apply()
 
     function focusField() {
@@ -118,6 +125,37 @@ Item {
             color: "#FFFFFF"
             font.family: Theme.fontFamily
             font.pixelSize: 96
+            font.weight: Font.DemiBold
+        }
+    }
+
+    // -------------------------------------------------------- Status corner
+    // Where the top bar has it, so the eye finds it: the battery on a
+    // laptop, nothing on a desktop. Quieter than the clock.
+    Row {
+        visible: power.battery >= 0
+        anchors { top: parent.top; right: parent.right; topMargin: 18; rightMargin: 24 }
+        spacing: 6
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: power.onAC ? Icons.batteryCharging
+                : root.batteryLow ? Icons.batteryWarning
+                : power.battery > 60 ? Icons.batteryHigh
+                : power.battery > 25 ? Icons.batteryMedium
+                : Icons.batteryLow
+            color: root.batteryLow ? root.lowColor : "#FFFFFF"
+            opacity: root.batteryLow ? 1 : 0.72
+            font.family: "Phosphor"
+            font.pixelSize: 20
+        }
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: qsTr("%1%").arg(power.battery)
+            color: root.batteryLow ? root.lowColor : "#FFFFFF"
+            opacity: root.batteryLow ? 1 : 0.72
+            font.family: Theme.fontFamily
+            font.pixelSize: 13
             font.weight: Font.DemiBold
         }
     }
@@ -261,6 +299,29 @@ Item {
             opacity: root.error !== "" ? 1 : 0.7
             font.family: Theme.fontFamily
             font.pixelSize: 13
+        }
+
+        // A low battery is worth saying where the eye is: under the field.
+        Row {
+            anchors.horizontalCenter: parent.horizontalCenter
+            visible: root.batteryLow
+            spacing: 6
+
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: Icons.batteryWarning
+                color: root.lowColor
+                font.family: "Phosphor"
+                font.pixelSize: 16
+            }
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: qsTr("Battery low, %1%. Plug in the charger.").arg(power.battery)
+                color: root.lowColor
+                font.family: Theme.fontFamily
+                font.pixelSize: 13
+                font.weight: Font.Medium
+            }
         }
     }
 }

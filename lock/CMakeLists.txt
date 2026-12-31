@@ -18,6 +18,8 @@ qt_add_qml_module(FreesbeeLock
     SOURCES
         authenticator.h
         authenticator.cpp
+        powerstatus.h
+        powerstatus.cpp
 )
 
 find_path(PAM_INCLUDE_DIR security/pam_appl.h)
@@ -27,7 +29,7 @@ if(NOT PAM_INCLUDE_DIR OR NOT PAM_LIBRARY)
                         "part of FreeBSD's base system; set PAM_INCLUDE_DIR and PAM_LIBRARY elsewhere")
 endif()
 target_include_directories(FreesbeeLock PRIVATE ${PAM_INCLUDE_DIR})
-target_link_libraries(FreesbeeLock PUBLIC Qt6::Quick FreesbeeUI::FreesbeeUI ${PAM_LIBRARY})
+target_link_libraries(FreesbeeLock PUBLIC Qt6::Quick FreesbeeUI::FreesbeeUI FreesbeePower ${PAM_LIBRARY})
 
 add_library(FreesbeeLock_All INTERFACE)
 target_link_libraries(FreesbeeLock_All INTERFACE FreesbeeLock FreesbeeLockplugin FreesbeeLockplugin_init)
