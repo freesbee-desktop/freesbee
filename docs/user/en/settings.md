@@ -18,8 +18,8 @@ there is no Apply button. Type in the search field to find a setting.
   leave a screen blank asks to be kept, and goes back by itself after 15
   seconds.
 - **Sound**: the volume and mute, and the sound effects: whether notifications,
-  the volume, the charger and the low battery make a sound, how loud (a share
-  of the volume), and whether changing the volume plays one. Do Not Disturb
+  the volume, the charger, USB devices and the low battery make a sound, how
+  loud (a share of the volume), and whether changing the volume plays one. Do Not Disturb
   silences them, except the low battery warning.
 - **Energy**: brightness, the battery, and when the screen turns off and the
   computer sleeps. See [Battery, sleep and locking](topics/energy.md).

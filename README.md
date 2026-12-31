@@ -194,7 +194,8 @@ freedesktop names, over `freedesktop-sound-theme`. The shell plays them on
 sound(4) (`common/sound`, with `libvorbisfile`): a notification as it shows (a
 critical one with the warning, an app's own `sound-name` from the theme, none
 for `suppress-sound`), the volume once it stops moving, the charger plugged
-in, and the low battery warning, the one sound Do Not Disturb lets through.
+in, a USB device plugged in or taken out (from devd's socket; not hubs, nor as
+the computer wakes), and the low battery warning, the one sound Do Not Disturb lets through.
 Each sound opens `/dev/dsp`, plays and closes it, so sounds that overlap are
 mixed by the kernel and a missing or busy device plays nothing.
 `freesbee-gtk-settings` points GTK apps at the theme too. **Settings ›

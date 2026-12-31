@@ -3163,7 +3163,7 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../shell/main.cpp" line="+230"/>
+        <location filename="../shell/main.cpp" line="+233"/>
         <source>Updates</source>
         <translation>Atualizações</translation>
     </message>
@@ -3816,8 +3816,8 @@
     </message>
     <message>
         <location line="+1"/>
-        <source>Notifications, the volume, the charger and the low battery</source>
-        <translation>Notificações, o volume, o carregador e a bateria fraca</translation>
+        <source>Notifications, the volume, the charger, USB devices and the low battery</source>
+        <translation>Notificações, o volume, o carregador, os dispositivos USB e a bateria fraca</translation>
     </message>
     <message>
         <location line="+7"/>

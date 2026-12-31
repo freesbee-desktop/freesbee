@@ -15,6 +15,7 @@
 #include "desktopfolder.h"
 #include "idle.h"
 #include "notifications.h"
+#include "devicesounds.h"
 #include "sounds.h"
 #include "tray.h"
 #include "mediaplayers.h"
@@ -213,9 +214,11 @@ int main(int argc, char *argv[])
     // show as banners (NotificationBanners) and in the center under the clock.
     auto *notifications = engine.singletonInstance<Notifications *>("Freesbee.Shell", "Notifications");
     notifications->start();
-    // Sounds: notifications, the volume, the charger, the low battery
-    // (Nectar, share/sounds/nectar). Previews stay silent.
+    // Sounds: notifications, the volume, the charger, the low battery, USB
+    // devices (Nectar, share/sounds/nectar). Previews stay silent.
     Sounds::instance()->start();
+    DeviceSounds deviceSounds;
+    deviceSounds.start();
 
     // The system tray: apps' icons in the top bar (StatusNotifierItem).
     engine.singletonInstance<Tray *>("Freesbee.Shell", "Tray")->start();

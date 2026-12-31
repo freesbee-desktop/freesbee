@@ -91,7 +91,7 @@ SettingsPage {
 
         SettingToggle {
             label: qsTr("Play sound effects")
-            description: qsTr("Notifications, the volume, the charger and the low battery")
+            description: qsTr("Notifications, the volume, the charger, USB devices and the low battery")
             checked: page.effectsOn
             onToggled: checked => FreesbeeSettings.setValue("sound/effects", checked, Sound.effects)
         }

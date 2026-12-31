@@ -99,6 +99,8 @@ qt_add_qml_module(FreesbeeShell
         mediaplayers.cpp
         sounds.h
         sounds.cpp
+        devicesounds.h
+        devicesounds.cpp
 )
 
 target_link_libraries(FreesbeeShell PUBLIC Qt6::Gui Qt6::Quick FreesbeeUI::FreesbeeUI
@@ -137,6 +139,9 @@ if(TARGET Qt6::Test)
     qt_add_executable(tst_shell_system tests/tst_system.cpp)
     target_include_directories(tst_shell_system PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
     target_link_libraries(tst_shell_system PRIVATE FreesbeeShell Qt6::Test)
+    qt_add_executable(tst_devicesounds tests/tst_devicesounds.cpp)
+    target_include_directories(tst_devicesounds PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    target_link_libraries(tst_devicesounds PRIVATE FreesbeeShell Qt6::Test)
     qt_add_executable(tst_notifications tests/tst_notifications.cpp)
     target_include_directories(tst_notifications PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
     target_link_libraries(tst_notifications PRIVATE FreesbeeShell Qt6::Test)
