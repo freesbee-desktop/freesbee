@@ -30,5 +30,6 @@ service netif restart
 
 (`rtw890` is an example: use the name your computer shows.)
 
-When a network cable is plugged in too, the computer may keep using the
-cable. If the internet stops when you unplug it, restart the computer.
+When a network cable is plugged in too, the computer uses the cable. Unplug
+it and the connection moves to Wi-Fi within a few seconds; plug it back and
+it returns to the cable once the cable has an address again.

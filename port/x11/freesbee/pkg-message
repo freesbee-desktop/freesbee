@@ -17,6 +17,11 @@ members of the wheel group with their own password (as with sudo):
   sysrc freesbee_helperd_enable=YES
   service freesbee_helperd start
 
+So that pulling the network cable moves the connection to Wi-Fi (a devd
+rule), restart devd once:
+
+  service devd restart
+
 Log out and back in (reboot, for the driver), then run freesbee-session.
 
 To get a graphical login at boot, install a display manager that lists
@@ -30,6 +35,7 @@ EOM
 Restart the system helper so it matches the new apps:
 
   service freesbee_helperd restart
+  service devd restart
 
 and log out and back in for the new shell.
 EOM

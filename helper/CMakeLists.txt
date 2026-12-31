@@ -25,6 +25,11 @@ install(FILES pam/freesbee-helper DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/pam.d)
 # rc.d scripts live in etc/rc.d under the prefix (/usr/local/etc/rc.d).
 configure_file(rc.d/freesbee_helperd.in ${CMAKE_CURRENT_BINARY_DIR}/freesbee_helperd @ONLY)
 install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/freesbee_helperd DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/rc.d)
+# The default route on a link that works (#3): a devd rule (devd reads
+# /usr/local/etc/devd) and the script it runs.
+install(PROGRAMS route/freesbee-route DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})
+configure_file(route/freesbee-route.conf.in ${CMAKE_CURRENT_BINARY_DIR}/freesbee-route.conf @ONLY)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/freesbee-route.conf DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/devd)
 
 find_package(Qt6 QUIET COMPONENTS Test)
 if(TARGET Qt6::Test)

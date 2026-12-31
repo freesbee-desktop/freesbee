@@ -250,7 +250,12 @@ computer's administrators. Wi-Fi itself needs no password, as on macOS. See
 (the key derived from the password, not the password; the first original is
 kept as `wpa_supplicant.conf.freesbee-backup`), so the Wi-Fi interface must be
 set up as the FreeBSD installer does (`wlans_<card>="wlan0"`,
-`ifconfig_wlan0="WPA DHCP"`). Turn the helper on once, as root:
+`ifconfig_wlan0="WPA DHCP"`). Pulling the network cable moves the default
+route to Wi-Fi, and plugging it back returns it once the cable has its DHCP
+lease: a devd rule (`etc/devd/freesbee-route.conf`) runs
+`libexec/freesbee-route`, which uses only routes that came from DHCP and never
+one set by hand; `service devd restart` once after installing. Turn the helper
+on once, as root:
 
 ```sh
 sysrc freesbee_helperd_enable=YES   # freesbee_helperd_group=<group> for another group

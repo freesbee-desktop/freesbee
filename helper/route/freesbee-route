@@ -1,0 +1,117 @@
+#!/bin/sh
+#
+# freesbee-route <interface> <up|down>: keeps the default route on a link
+# that works. devd runs it (freesbee-route.conf) when a network port's link
+# goes down or comes up.
+#
+# FreeBSD leaves the default route on a cable port after its cable is pulled,
+# even with Wi-Fi up: dhclient on the Wi-Fi cannot add one while it exists,
+# and nothing works until the route is fixed by hand. Here:
+#
+#   down  the link that has the default route went away: move the route to
+#         another interface that is up and has an address from DHCP (a cable
+#         port first, then Wi-Fi), through the router of its lease.
+#   up    a cable port came back: once dhclient has its lease (devd's
+#         dhclient.conf starts it), take the default route back from an
+#         interface whose route also came from DHCP. A default route set by
+#         hand (defaultrouter in rc.conf) is never taken.
+#
+# Only interfaces configured by DHCP are used: their leases say the router.
+# Each move goes to syslog (freesbee-route).
+
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+LEASES=${FREESBEE_ROUTE_LEASES:-/var/db}
+WAIT=${FREESBEE_ROUTE_WAIT:-30}
+
+iface=${1:-}
+event=${2:-}
+case "$iface" in
+    ""|*[!a-z0-9_.]*) echo "usage: freesbee-route <interface> <up|down>" >&2; exit 64 ;;
+esac
+
+# The interface the default route goes through, or nothing.
+default_interface() {
+    route -n get default 2>/dev/null | awk '$1 == "interface:" { print $2 }'
+}
+
+default_gateway() {
+    route -n get default 2>/dev/null | awk '$1 == "gateway:" { print $2 }'
+}
+
+# A field of the interface's last DHCP lease: "routers" (the first one) or
+# "fixed-address".
+lease() {
+    file="$LEASES/dhclient.leases.$1"
+    [ -r "$file" ] || return 1
+    awk -v want="$2" '
+        want == "routers" && $1 == "option" && $2 == "routers" { v = $3 }
+        want == "fixed-address" && $1 == "fixed-address" { v = $2 }
+        END { sub(/[;,].*/, "", v); if (v == "") exit 1; print v }' "$file"
+}
+
+# Up with a link, and holding the address of its lease: a router to use.
+usable() {
+    ifconfig "$1" 2>/dev/null | grep -Eq '^[[:space:]]*status: (active|associated)$' || return 1
+    address=$(lease "$1" fixed-address) || return 1
+    lease "$1" routers >/dev/null || return 1
+    ifconfig "$1" inet 2>/dev/null | grep -q "inet $address "
+}
+
+wireless() {
+    case "$1" in wlan*) return 0 ;; esac
+    return 1
+}
+
+move_to() {
+    router=$(lease "$1" routers) || return 1
+    if route -nq change default "$router" >/dev/null 2>&1 || route -nq add default "$router" >/dev/null 2>&1; then
+        logger -t freesbee-route "default route moved to $1 (router $router)"
+    elif [ "$(default_gateway)" != "$router" ]; then
+        # (dhclient may have set the same route a moment before: not a failure.)
+        logger -t freesbee-route "could not move the default route to $1 (router $router)"
+    fi
+}
+
+case "$event" in
+down)
+    [ "$(default_interface)" = "$iface" ] || exit 0
+    best=""
+    for other in $(ifconfig -l -u); do
+        case "$other" in "$iface"|lo*) continue ;; esac
+        usable "$other" || continue
+        if ! wireless "$other"; then
+            best=$other
+            break
+        fi
+        [ -n "$best" ] || best=$other
+    done
+    if [ -n "$best" ]; then
+        move_to "$best"
+    else
+        logger -t freesbee-route "$iface is down and no other interface has a router"
+    fi
+    ;;
+up)
+    wireless "$iface" && exit 0
+    # Waiting for dhclient takes a while: not in devd's way.
+    (
+        n=0
+        until usable "$iface"; do
+            n=$((n + 1))
+            [ "$n" -ge "$WAIT" ] && exit 0
+            sleep 1
+        done
+        current=$(default_interface)
+        [ "$current" = "$iface" ] && exit 0
+        # Only a route that came from DHCP: the one of its interface's lease.
+        if [ -n "$current" ] && [ "$(default_gateway)" != "$(lease "$current" routers 2>/dev/null)" ]; then
+            exit 0
+        fi
+        move_to "$iface"
+    ) </dev/null >/dev/null 2>&1 &
+    ;;
+*)
+    echo "usage: freesbee-route <interface> <up|down>" >&2
+    exit 64
+    ;;
+esac

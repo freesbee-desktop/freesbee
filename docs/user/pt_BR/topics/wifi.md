@@ -32,6 +32,6 @@ service netif restart
 
 (`rtw890` é um exemplo: use o nome que o seu computador mostrar.)
 
-Quando um cabo de rede também está ligado, o computador pode continuar usando
-o cabo. Se a internet parar quando você desligar o cabo, reinicie o
-computador.
+Quando um cabo de rede também está ligado, o computador usa o cabo. Ao
+desligá-lo, a conexão passa para o Wi-Fi em alguns segundos; ao ligá-lo de
+novo, ela volta para o cabo assim que ele tiver um endereço de novo.

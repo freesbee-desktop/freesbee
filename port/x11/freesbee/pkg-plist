@@ -11,11 +11,13 @@ bin/freesbee-session
 bin/freesbee-settings
 bin/freesbee-shell
 bin/freesbee-text-editor
+etc/devd/freesbee-route.conf
 etc/pam.d/freesbee-helper
 etc/pam.d/freesbee-lock
 etc/rc.d/freesbee_helperd
 lib/freesbee/libFreesbeeUI.so.%%SOVERSION%%
 lib/freesbee/libFreesbeeUI.so.%%VERSION%%
+libexec/freesbee-route
 sbin/freesbee-helperd
 share/applications/freesbee-calculator.desktop
 share/applications/freesbee-filemanager.desktop

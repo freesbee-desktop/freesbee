@@ -1,0 +1,15 @@
+# Freesbee: keep the default route on a link that works when a network
+# port's link goes down or comes up (@CMAKE_INSTALL_FULL_LIBEXECDIR@/freesbee-route).
+# After installing: service devd restart
+
+notify 100 {
+	match "system"		"IFNET";
+	match "type"		"LINK_DOWN";
+	action "@CMAKE_INSTALL_FULL_LIBEXECDIR@/freesbee-route $subsystem down";
+};
+
+notify 100 {
+	match "system"		"IFNET";
+	match "type"		"LINK_UP";
+	action "@CMAKE_INSTALL_FULL_LIBEXECDIR@/freesbee-route $subsystem up";
+};
