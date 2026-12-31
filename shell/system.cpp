@@ -1,6 +1,8 @@
 #include "system.h"
 #include "sounds.h"
 
+#include <mixer.h>
+
 #include <power.h>
 #include <systemhelper.h>
 
@@ -10,75 +12,16 @@
 #include <QRegularExpression>
 
 #ifdef __FreeBSD__
-#include <sys/types.h>
-#include <sys/ioctl.h>
-#include <sys/soundcard.h>
-#include <fcntl.h>
-#include <unistd.h>
+#include <unistd.h>   // access(), for canPowerOff()
 #endif
 
 namespace {
 
 #ifdef __FreeBSD__
-// OSS mixer ioctls on /dev/mixer: left and right in 0..100, one byte each.
-int readVolume()
-{
-    const int fd = open("/dev/mixer", O_RDONLY | O_CLOEXEC);
-    if (fd < 0)
-        return -1;
-    int value = 0;
-    const bool ok = ioctl(fd, SOUND_MIXER_READ_VOLUME, &value) == 0;
-    close(fd);
-    return ok ? qMax(value & 0x7f, (value >> 8) & 0x7f) : -1;
-}
-
-bool writeVolume(int percent)
-{
-    const int fd = open("/dev/mixer", O_RDWR | O_CLOEXEC);
-    if (fd < 0)
-        return false;
-    int value = percent | (percent << 8);
-    const bool ok = ioctl(fd, SOUND_MIXER_WRITE_VOLUME, &value) == 0;
-    close(fd);
-    return ok;
-}
-
-// The kernel's mute (FreeBSD 14 and later): a mask of muted devices, which
-// `mixer vol.mute` reads and writes too. 0 or 1, or -1 when there is none.
-int readMute()
-{
-#ifdef SOUND_MIXER_READ_MUTE
-    const int fd = open("/dev/mixer", O_RDONLY | O_CLOEXEC);
-    if (fd < 0)
-        return -1;
-    int mask = 0;
-    const bool ok = ioctl(fd, SOUND_MIXER_READ_MUTE, &mask) == 0;
-    close(fd);
-    return ok ? ((mask & (1 << SOUND_MIXER_VOLUME)) ? 1 : 0) : -1;
-#else
-    return -1;
-#endif
-}
-
-bool writeMute(bool muted)
-{
-#ifdef SOUND_MIXER_WRITE_MUTE
-    const int fd = open("/dev/mixer", O_RDWR | O_CLOEXEC);
-    if (fd < 0)
-        return false;
-    int mask = 0;
-    bool ok = ioctl(fd, SOUND_MIXER_READ_MUTE, &mask) == 0;
-    if (ok) {
-        mask = muted ? (mask | (1 << SOUND_MIXER_VOLUME)) : (mask & ~(1 << SOUND_MIXER_VOLUME));
-        ok = ioctl(fd, SOUND_MIXER_WRITE_MUTE, &mask) == 0;
-    }
-    close(fd);
-    return ok;
-#else
-    Q_UNUSED(muted);
-    return false;
-#endif
-}
+int readVolume() { return Freesbee::Sound::Mixer::volume(); }
+bool writeVolume(int percent) { return Freesbee::Sound::Mixer::setVolume(percent); }
+int readMute() { return Freesbee::Sound::Mixer::muted(); }
+bool writeMute(bool muted) { return Freesbee::Sound::Mixer::setMuted(muted); }
 #endif
 
 } // namespace

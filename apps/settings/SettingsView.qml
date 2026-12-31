@@ -24,6 +24,8 @@ Item {
           keywords: qsTr("home trash icons folder") },
         { id: "displays", label: qsTr("Displays"), glyph: Icons.monitor,
           keywords: qsTr("screen monitor resolution scale size zoom refresh rate hz rotation arrangement external") },
+        { id: "sound", label: qsTr("Sound"), glyph: Icons.speakerHigh,
+          keywords: qsTr("volume mute speakers headphones output effects alerts notification beep") },
         { id: "energy", label: qsTr("Energy"), glyph: Icons.batteryHigh,
           keywords: qsTr("battery power brightness screen off sleep suspend idle inactive lock charge capacity") },
         { id: "keyboard", label: qsTr("Keyboard"), glyph: Icons.keyboard,
@@ -204,6 +206,7 @@ Item {
     Component { id: wifiPage; WifiPage {} }
     Component { id: networkPage; NetworkPage {} }
     Component { id: dateTimePage; DateTimePage {} }
+    Component { id: soundPage; SoundPage {} }
     Component { id: energyPage; EnergyPage {} }
     Component { id: updatesPage; UpdatesPage {} }
     Component { id: freebsdPage; FreeBSDPage {} }
@@ -214,7 +217,7 @@ Item {
         anchors { left: sidebar.right; right: parent.right; top: parent.top; bottom: parent.bottom }
         sourceComponent: ({ appearance: appearancePage,
                             desktop: desktopPage, displays: displaysPage, keyboard: keyboardPage, language: languagePage,
-                            mouse: mousePage, apps: appsPage, datetime: dateTimePage, wifi: wifiPage, network: networkPage, energy: energyPage, updates: updatesPage, freebsd: freebsdPage, about: aboutPage })[root.currentSection.id]
+                            mouse: mousePage, apps: appsPage, datetime: dateTimePage, wifi: wifiPage, network: networkPage, sound: soundPage, energy: energyPage, updates: updatesPage, freebsd: freebsdPage, about: aboutPage })[root.currentSection.id]
     }
 
     // The part asked for, for a page that has one (AppearancePage).

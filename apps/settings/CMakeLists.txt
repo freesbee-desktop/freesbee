@@ -34,6 +34,7 @@ qt_add_qml_module(FreesbeeSettingsApp
         JoinSheet.qml
         RenameSheet.qml
         EnergyPage.qml
+        SoundPage.qml
         UpdatesPage.qml
         FreeBSDPage.qml
     SOURCES
@@ -48,6 +49,8 @@ qt_add_qml_module(FreesbeeSettingsApp
         datetime.cpp
         energy.h
         energy.cpp
+        soundsettings.h
+        soundsettings.cpp
         network.h
         network.cpp
 )
@@ -55,7 +58,7 @@ qt_add_qml_module(FreesbeeSettingsApp
 target_compile_definitions(FreesbeeSettingsApp PRIVATE FREESBEE_VERSION="${PROJECT_VERSION}"
     FREESBEE_HOMEPAGE="${PROJECT_HOMEPAGE_URL}")
 target_link_libraries(FreesbeeSettingsApp PUBLIC Qt6::Quick FreesbeeUI::FreesbeeUI FreesbeeDisplays
-    FreesbeeHelperClient FreesbeeHelperQml_All FreesbeePower)
+    FreesbeeHelperClient FreesbeeHelperQml_All FreesbeePower FreesbeeSound)
 
 add_library(FreesbeeSettingsApp_All INTERFACE)
 target_link_libraries(FreesbeeSettingsApp_All INTERFACE

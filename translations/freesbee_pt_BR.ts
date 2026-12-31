@@ -151,7 +151,7 @@
         <translation>Signature</translation>
     </message>
     <message>
-        <location line="+169"/>
+        <location line="+171"/>
         <source>Off-white, with navy</source>
         <translation>Branco-gelo, com azul-marinho</translation>
     </message>
@@ -2731,7 +2731,7 @@
 <context>
     <name>NotificationBanners</name>
     <message>
-        <location filename="../shell/NotificationBanners.qml" line="+48"/>
+        <location filename="../shell/NotificationBanners.qml" line="+50"/>
         <source>Freesbee notifications</source>
         <translation>Notificações do Freesbee</translation>
     </message>
@@ -3152,7 +3152,7 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../shell/main.cpp" line="+226"/>
+        <location filename="../shell/main.cpp" line="+230"/>
         <source>Updates</source>
         <translation>Atualizações</translation>
     </message>
@@ -3477,6 +3477,16 @@
     </message>
     <message>
         <location line="+1"/>
+        <source>Sound</source>
+        <translation>Som</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>volume mute speakers headphones output effects alerts notification beep</source>
+        <translation>volume mudo alto-falantes fones de ouvido saída efeitos alertas notificação bipe sound</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Energy</source>
         <translation>Energia</translation>
     </message>
@@ -3743,6 +3753,76 @@
         <location line="+0"/>
         <source>Show in Files</source>
         <translation>Mostrar no Arquivos</translation>
+    </message>
+</context>
+<context>
+    <name>SoundPage</name>
+    <message>
+        <location filename="../apps/settings/SoundPage.qml" line="+13"/>
+        <source>Sound</source>
+        <translation>Som</translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>Output</source>
+        <translation>Saída</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>No sound device was found.</source>
+        <translation>Nenhum dispositivo de som foi encontrado.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location line="+25"/>
+        <source>Volume</source>
+        <translation>Volume</translation>
+    </message>
+    <message>
+        <location line="-24"/>
+        <source>Not available</source>
+        <translation>Indisponível</translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>Mute</source>
+        <translation>Mudo</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Sound Effects</source>
+        <translation>Efeitos Sonoros</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Do Not Disturb silences sound effects, except the low battery warning.</source>
+        <translation>O Não Perturbe silencia os efeitos sonoros, menos o aviso de bateria fraca.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Play sound effects</source>
+        <translation>Tocar efeitos sonoros</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Notifications, the volume, the charger and the low battery</source>
+        <translation>Notificações, o volume, o carregador e a bateria fraca</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <location line="+25"/>
+        <source>Effects volume</source>
+        <translation>Volume dos efeitos</translation>
+    </message>
+    <message>
+        <location line="-24"/>
+        <source>A share of the main volume</source>
+        <translation>Uma parte do volume principal</translation>
+    </message>
+    <message>
+        <location line="+37"/>
+        <source>Play sound when the volume changes</source>
+        <translation>Tocar um som ao mudar o volume</translation>
     </message>
 </context>
 <context>

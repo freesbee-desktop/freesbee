@@ -1,3 +1,4 @@
+#include "mixer.h"
 #include "sound.h"
 
 #include <QDir>
@@ -87,6 +88,19 @@ private slots:
         QVERIFY(pcm.size() > 48000 * 2 * 0.3);
         QVERIFY(pcm.size() < 48000 * 2 * 1.0);
         QVERIFY(decode(QStringLiteral(FREESBEE_SOURCE_DIR "/README.md")).isEmpty());
+    }
+
+    void outputName()
+    {
+        // As FreeBSD 15.1 writes /dev/sndstat: the default device's
+        // description, without hardware ids.
+        const QString sndstat = QStringLiteral(
+            "Installed devices:\n"
+            "pcm0: <Generic (0x1af40012) (Analog Line-out)> (play)\n"
+            "pcm1: <Realtek ALC257 (0x10ec0257) (Analog)> (play/rec) default\n"
+            "No devices installed from userspace.\n");
+        QCOMPARE(Mixer::outputNameFromSndstat(sndstat), QStringLiteral("Realtek ALC257 (Analog)"));
+        QVERIFY(Mixer::outputNameFromSndstat(QStringLiteral("Installed devices:\n")).isEmpty());
     }
 
     void plays()

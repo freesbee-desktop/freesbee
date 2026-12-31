@@ -19,6 +19,10 @@ encontrar um ajuste.
 - **Telas**: resolução, tamanho das coisas na tela (escala), rotação e onde
   cada tela fica quando há várias. Uma mudança que pode deixar uma tela em
   branco pede para ser mantida e volta sozinha depois de 15 segundos.
+- **Som**: o volume e o mudo, e os efeitos sonoros: se as notificações, o
+  volume, o carregador e a bateria fraca fazem som, a que altura (uma parte do
+  volume) e se mudar o volume toca um som. O Não Perturbe os silencia, menos o
+  aviso de bateria fraca.
 - **Energia**: brilho, a bateria e quando a tela apaga e o computador entra
   em repouso. Veja [Bateria, repouso e bloqueio](topics/energy.md).
 - **Teclado**: layouts, o atalho que alterna entre eles, Caps Lock e

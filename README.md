@@ -197,10 +197,10 @@ for `suppress-sound`), the volume once it stops moving, the charger plugged
 in, and the low battery warning, the one sound Do Not Disturb lets through.
 Each sound opens `/dev/dsp`, plays and closes it, so sounds that overlap are
 mixed by the kernel and a missing or busy device plays nothing.
-`freesbee-gtk-settings` points GTK apps at the theme too. The switches are in
-`settings.ini` (`[sound]`: `effects`, `effectsVolume`, `volumeFeedback`) until
-Settings › Sound
-([#54](https://github.com/freesbee-desktop/freesbee/issues/54)).
+`freesbee-gtk-settings` points GTK apps at the theme too. **Settings ›
+Sound** has the main volume and mute, the output device, and the sound effects:
+on or off, their own volume (a share of the main one) and the volume change
+sound, saved in `settings.ini` (`[sound]`).
 
 Apps reach the desktop through XDG desktop portals: `xdg-desktop-portal-gtk`
 for file choosers and the colour scheme, `xdg-desktop-portal-wlr` for
@@ -345,7 +345,7 @@ the shell when the user is away (ext-idle-notify-v1) and turns the screens off
 **Settings:** freesbee keeps its own settings in `~/.config/freesbee/settings.ini`
 (FreesbeeUI's `FreesbeeSettings`, `ui/settings/`), which the shell and every
 freesbee app read and follow as it changes. **Settings** (`freesbee-settings
-[wifi|appearance|wallpaper|desktop|displays|energy|keyboard|mouse|apps|datetime|updates|about]`) edits it: light
+[wifi|appearance|wallpaper|desktop|displays|sound|energy|keyboard|mouse|apps|datetime|updates|about]`) edits it: light
 or dark mode, the wallpaper (freesbee's own or any picture; right-click the
 desktop → Change Wallpaper…), Home and Trash on the desktop, displays, energy (battery charge and
 capacity, brightness, when the screen turns off and the computer suspends,
