@@ -193,18 +193,18 @@ a device or the charger plugged in, and a few optional ones, by their
 freedesktop names, over `freedesktop-sound-theme`. The shell plays them on
 sound(4) (`common/sound`, with `libvorbisfile`): a notification as it shows (a
 critical one with the warning, an app's own `sound-name` from the theme, none
-for `suppress-sound`), the volume once it stops moving, the charger plugged
-in, a USB device plugged in or taken out (from devd's socket; not hubs, nor as
-the computer wakes), and the low battery warning, the one sound Do Not Disturb
-lets through. Apps ask for theme sounds by name over D-Bus
+for `suppress-sound`), the volume once it stops moving, the charger plugged in,
+a USB device plugged in or taken out (from devd's socket; not hubs, nor as the
+computer wakes), and the low battery warning, the one sound Do Not Disturb lets
+through. Apps ask for theme sounds by name over D-Bus
 (`org.freesbee.Shell.Sounds.Play`, `Freesbee::playSound()` in FreesbeeUI),
-except the shell's own: Screenshot plays `screen-capture` and Files
-`trash-empty`. Each sound opens `/dev/dsp`, plays and closes it, so sounds that overlap are
-mixed by the kernel and a missing or busy device plays nothing.
-`freesbee-gtk-settings` points GTK apps at the theme too. **Settings ›
-Sound** has the main volume and mute, the output device, and the sound effects:
-on or off, their own volume (a share of the main one) and the volume change
-sound, saved in `settings.ini` (`[sound]`).
+except the shell's own: Files plays `trash-empty`, and Screenshot's
+notification carries `screen-capture` as its `sound-name`. Each sound opens
+`/dev/dsp`, plays and closes it, so sounds that overlap are mixed by the kernel
+and a missing or busy device plays nothing. `freesbee-gtk-settings` points GTK
+apps at the theme too. **Settings › Sound** has the main volume and mute, the
+output device, and the sound effects: on or off, their own volume (a share of
+the main one) and the volume change sound, saved in `settings.ini` (`[sound]`).
 
 Apps reach the desktop through XDG desktop portals: `xdg-desktop-portal-gtk`
 for file choosers and the colour scheme, `xdg-desktop-portal-wlr` for
