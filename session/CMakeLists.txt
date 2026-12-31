@@ -69,6 +69,12 @@ install(FILES ${PROJECT_SOURCE_DIR}/config/xdg-desktop-portal/freesbee-portals.c
 install(DIRECTORY ${PROJECT_SOURCE_DIR}/config/icon-theme/
     DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/freesbee)
 
+# The sound theme, Nectar: the notification, the bell, the volume, the low
+# battery and the rest, by their freedesktop names, over the freedesktop
+# theme (tools/sound-theme.py).
+install(DIRECTORY ${PROJECT_SOURCE_DIR}/config/sound-theme/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/sounds/nectar)
+
 # Default apps (the file manager) for xdg-open, which looks for
 # freesbee-mimeapps.list under $XDG_DATA_DIRS/applications.
 install(FILES ${PROJECT_SOURCE_DIR}/config/mime/freesbee-mimeapps.list

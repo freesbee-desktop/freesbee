@@ -187,6 +187,12 @@ sets it at login and when dark mode changes, and leaves alone anything you
 chose yourself. Qt apps built without Mahina follow GTK
 (`QT_QPA_PLATFORMTHEME=gtk3`, unless you set your own).
 
+Freesbee's sounds are the Nectar sound theme (`share/sounds/nectar`, made by
+`tools/sound-theme.py`): a notification, the bell, the volume, the low battery,
+a device or the charger plugged in, and a few optional ones, by their
+freedesktop names. Nothing plays them yet; the shell and Settings › Sound are
+[#54](https://github.com/freesbee-desktop/freesbee/issues/54).
+
 Apps reach the desktop through XDG desktop portals: `xdg-desktop-portal-gtk`
 for file choosers and the colour scheme, `xdg-desktop-portal-wlr` for
 screenshots and screen sharing. `share/xdg-desktop-portal/freesbee-portals.conf`

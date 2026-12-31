@@ -1,0 +1,8 @@
+[Sound Theme]
+Name=Nectar
+Comment=Freesbee's sounds
+Inherits=freedesktop
+Directories=stereo
+
+[stereo]
+OutputProfile=stereo
