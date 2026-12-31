@@ -124,3 +124,4 @@ share/themes/freesbee/labwc/max_toggled-inactive.svg
 share/themes/freesbee/labwc/max_toggled_hover-inactive.svg
 share/themes/freesbee/labwc/themerc
 share/wayland-sessions/freesbee.desktop
+share/xdg-desktop-portal/freesbee-portals.conf

@@ -19,6 +19,9 @@ RUN_DEPENDS=	dconf:devel/dconf \
 		seatd:sysutils/seatd \
 		xdg-open:devel/xdg-utils \
 		${LOCALBASE}/libexec/unix-selfauth-helper:security/unix-selfauth-helper \
+		${LOCALBASE}/libexec/xdg-desktop-portal:deskutils/xdg-desktop-portal \
+		${LOCALBASE}/libexec/xdg-desktop-portal-gtk:x11/xdg-desktop-portal-gtk \
+		${LOCALBASE}/libexec/xdg-desktop-portal-wlr:x11/xdg-desktop-portal-wlr \
 		${LOCALBASE}/share/fonts/dejavu/DejaVuSans.ttf:x11-fonts/dejavu \
 		${LOCALBASE}/share/icons/Adwaita/index.theme:x11-themes/adwaita-icon-theme \
 		${LOCALBASE}/share/icons/Bibata-Modern-Classic/index.theme:x11-themes/bibata-cursor-theme

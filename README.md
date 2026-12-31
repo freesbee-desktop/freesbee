@@ -143,7 +143,7 @@ the system helper and the session entry. To build from the sources:
 ```sh
 pkg install cmake ninja git qt6-base qt6-declarative qt6-tools labwc seatd foot dejavu xdg-utils pcmanfm-qt bibata-cursor-theme
 pkg install qt6-wayland plasma6-layer-shell-qt unix-selfauth-helper pkgconf wayland
-pkg install adwaita-icon-theme dconf
+pkg install adwaita-icon-theme dconf xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr
 ```
 
 To run the session on real hardware, set up the graphics driver and seatd
@@ -182,6 +182,11 @@ read all of it from GSettings, which `dconf` keeps: `freesbee-gtk-settings`
 sets it at login and when dark mode changes, and leaves alone anything you
 chose yourself. Qt apps built without Mahina follow GTK
 (`QT_QPA_PLATFORMTHEME=gtk3`, unless you set your own).
+
+Apps reach the desktop through XDG desktop portals: `xdg-desktop-portal-gtk`
+for file choosers and the colour scheme, `xdg-desktop-portal-wlr` for
+screenshots and screen sharing. `share/xdg-desktop-portal/freesbee-portals.conf`
+says which serves what.
 
 CMake fetches Mahina automatically (FetchContent). To use an installed Mahina,
 pass `-DFREESBEE_USE_SYSTEM_MAHINA=ON`. To build against a Mahina checkout you

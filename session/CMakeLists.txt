@@ -58,6 +58,11 @@ foreach(_theme freesbee:labwc-theme freesbee-dark:labwc-theme-dark)
     install(FILES ${_files} DESTINATION ${CMAKE_INSTALL_DATADIR}/themes/${_name}/labwc)
 endforeach()
 
+# Which desktop portal backend serves which portal (file chooser, colour
+# scheme, screen sharing) in a Freesbee session.
+install(FILES ${PROJECT_SOURCE_DIR}/config/xdg-desktop-portal/freesbee-portals.conf
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/xdg-desktop-portal)
+
 # The icon theme, freesbee: the desktop's folders, files and trash for GTK
 # and Qt apps and their file dialogs, over Adwaita (tools/icon-theme.py).
 # freesbee-gtk-settings points GTK at it, and Qt apps follow GTK.
