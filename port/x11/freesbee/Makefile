@@ -24,6 +24,7 @@ RUN_DEPENDS=	dconf:devel/dconf \
 		${LOCALBASE}/libexec/xdg-desktop-portal-wlr:x11/xdg-desktop-portal-wlr \
 		${LOCALBASE}/share/fonts/dejavu/DejaVuSans.ttf:x11-fonts/dejavu \
 		${LOCALBASE}/share/icons/Adwaita/index.theme:x11-themes/adwaita-icon-theme \
+		${LOCALBASE}/share/themes/Adwaita-dark/gtk-3.0/gtk.css:x11-themes/gnome-themes-extra \
 		${LOCALBASE}/share/icons/Bibata-Modern-Classic/index.theme:x11-themes/bibata-cursor-theme
 
 USES=		cmake compiler:c++20-lang gl pkgconfig qt:6
