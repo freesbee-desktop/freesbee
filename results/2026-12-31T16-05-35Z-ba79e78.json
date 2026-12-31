@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 576.0,
+  "commit": "ba79e78bf3d751b15e095ce1c54ef9bcb3e58b90",
+  "date": "2026-12-31T16:05:35Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 223068,
+    "resident": 228148
+  },
+  "objects": {
+    "items": 2688,
+    "qobjects": 6521
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-desktop-preview": 3078,
+    "freesbee-shell": 2312,
+    "libFreesbeeUI.so": 935,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 1.04,
+    "engine": 6.94,
+    "first_frame": 209.29,
+    "qml": 180.7
+  },
+  "subject": "feat(ui): FreesbeeUI installs as a CMake package, so apps in their own repositories build on an installed Freesbee"
+}
