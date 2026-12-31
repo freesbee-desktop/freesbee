@@ -11,6 +11,10 @@ Open [Settings](../settings.md) → Updates. It lists what will change; click
 **Install** and type your password. The packages being installed show as they
 go. When FreeBSD itself was updated, restart the computer to use it.
 
+You can close Settings while it installs: the install goes on, and when it
+ends a notification says so, with the name of the boot environment kept
+before it (below).
+
 To stop looking every day, turn off **Check automatically**. You can still
 look by hand.
 

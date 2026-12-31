@@ -12,6 +12,10 @@ mudar; clique em **Instalar** e digite sua senha. Os pacotes aparecem à medida
 que são instalados. Quando o próprio FreeBSD foi atualizado, reinicie o
 computador para usá-lo.
 
+Você pode fechar as Configurações durante a instalação: ela continua, e
+quando termina uma notificação avisa, com o nome do ambiente de boot guardado
+antes (abaixo).
+
 Para não procurar todo dia, desative **Verificar automaticamente**. Você ainda
 pode procurar manualmente.
 

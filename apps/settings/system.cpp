@@ -3,6 +3,10 @@
 #include <freesbee/application.h>
 #include <freesbee/freesbeesettings.h>
 
+#ifdef FREESBEE_HAVE_DBUS
+#include <QDBusConnection>
+#include <QDBusMessage>
+#endif
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -288,4 +292,23 @@ bool SettingsSystem::restart() const
     if (!canRestart())
         return false;
     return QProcess::startDetached(QStringLiteral("/sbin/shutdown"), {QStringLiteral("-r"), QStringLiteral("now")});
+}
+
+void SettingsSystem::notify(const QString &summary, const QString &body, bool critical) const
+{
+#ifdef FREESBEE_HAVE_DBUS
+    QDBusMessage call = QDBusMessage::createMethodCall(
+        QStringLiteral("org.freedesktop.Notifications"), QStringLiteral("/org/freedesktop/Notifications"),
+        QStringLiteral("org.freedesktop.Notifications"), QStringLiteral("Notify"));
+    QVariantMap hints{{QStringLiteral("desktop-entry"), QStringLiteral("freesbee-settings")}};
+    if (critical)
+        hints.insert(QStringLiteral("urgency"), QVariant::fromValue(uchar(2)));
+    call << tr("Settings") << uint(0) << QStringLiteral("freesbee-settings") << summary << body
+         << QStringList() << hints << int(-1);
+    QDBusConnection::sessionBus().call(call, QDBus::Block, 2000);
+#else
+    Q_UNUSED(summary)
+    Q_UNUSED(body)
+    Q_UNUSED(critical)
+#endif
 }

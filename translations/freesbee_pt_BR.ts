@@ -2285,6 +2285,34 @@
     </message>
 </context>
 <context>
+    <name>Installs</name>
+    <message>
+        <location filename="../apps/settings/Installs.qml" line="+34"/>
+        <source>The system as it was before is kept as %1. If something went wrong, boot into it from Settings → Updates.</source>
+        <translation>O sistema como estava antes foi guardado como %1. Se algo deu errado, inicie por ele em Configurações → Atualizações.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>FreeBSD itself was updated: restart to finish.</source>
+        <translation>O próprio FreeBSD foi atualizado: reinicie para concluir.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Updates installed</source>
+        <translation>Atualizações instaladas</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cancelled.</source>
+        <translation>Cancelado.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Updates could not be installed</source>
+        <translation>Não foi possível instalar as atualizações</translation>
+    </message>
+</context>
+<context>
     <name>JoinSheet</name>
     <message>
         <location filename="../apps/settings/JoinSheet.qml" line="+62"/>
@@ -2577,7 +2605,7 @@
         <translation>Arquivos</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="+15"/>
+        <location filename="../apps/settings/Main.qml" line="+16"/>
         <source>Settings</source>
         <translation>Configurações</translation>
     </message>
@@ -3408,7 +3436,7 @@
 <context>
     <name>SettingsSystem</name>
     <message numerus="yes">
-        <location filename="../apps/settings/system.cpp" line="+143"/>
+        <location filename="../apps/settings/system.cpp" line="+147"/>
         <source>%n threads</source>
         <translation>
             <numerusform>%n thread</numerusform>
@@ -3427,6 +3455,11 @@
         <location line="+6"/>
         <source>%1 available of %2</source>
         <translation>%1 livres de %2</translation>
+    </message>
+    <message>
+        <location line="+152"/>
+        <source>Settings</source>
+        <translation>Configurações</translation>
     </message>
 </context>
 <context>
@@ -3805,7 +3838,7 @@
         <translation>Um som no volume principal</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Play</source>
         <translation>Tocar</translation>
     </message>
@@ -4432,7 +4465,7 @@
         <translation>Hoje às %1</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+35"/>
         <location line="+16"/>
         <source>Cancelled.</source>
         <translation>Cancelado.</translation>

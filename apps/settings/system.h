@@ -86,6 +86,10 @@ public:
     Q_INVOKABLE bool logOut() const;
     // After the computer was renamed.
     Q_INVOKABLE void refreshHostName() { emit hostNameChanged(); }
+    // A notification from Settings (org.freedesktop.Notifications), as after
+    // an update. It waits for the shell to take it (a moment), so Settings can
+    // quit right after.
+    Q_INVOKABLE void notify(const QString &summary, const QString &body, bool critical = false) const;
 
 signals:
     void hostNameChanged();

@@ -47,7 +47,7 @@ SettingsPage {
         installError = ""
         installed = null
         log = []
-        SystemHelper.run("updates.install")
+        Installs.start()
     }
 
     function describe(p) {
@@ -70,8 +70,11 @@ SettingsPage {
     }
 
     Component.onCompleted: {
+        // Back to this page during an install: it is still going.
+        installing = Installs.installing
         SystemHelper.query("be.list")
-        check()
+        if (!installing)
+            check()
     }
 
     Connections {

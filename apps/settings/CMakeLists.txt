@@ -3,6 +3,9 @@
 
 qt_add_library(FreesbeeSettingsApp STATIC)
 
+# Installs: one for the app, outliving the Updates page.
+set_source_files_properties(Installs.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+
 qt_add_qml_module(FreesbeeSettingsApp
     URI Freesbee.Settings
     VERSION 1.0
@@ -36,6 +39,7 @@ qt_add_qml_module(FreesbeeSettingsApp
         EnergyPage.qml
         SoundPage.qml
         UpdatesPage.qml
+        Installs.qml
         FreeBSDPage.qml
     SOURCES
         system.h
@@ -60,6 +64,12 @@ target_compile_definitions(FreesbeeSettingsApp PRIVATE FREESBEE_VERSION="${PROJE
 target_link_libraries(FreesbeeSettingsApp PUBLIC Qt6::Quick FreesbeeUI::FreesbeeUI FreesbeeDisplays
     FreesbeeHelperClient FreesbeeHelperQml_All FreesbeePower FreesbeeSound)
 
+# Notifications (SettingsSystem.notify), over D-Bus when Qt has it.
+if(TARGET Qt6::DBus)
+    target_link_libraries(FreesbeeSettingsApp PRIVATE Qt6::DBus)
+    target_compile_definitions(FreesbeeSettingsApp PRIVATE FREESBEE_HAVE_DBUS)
+endif()
+
 add_library(FreesbeeSettingsApp_All INTERFACE)
 target_link_libraries(FreesbeeSettingsApp_All INTERFACE
     FreesbeeSettingsApp FreesbeeSettingsAppplugin FreesbeeSettingsAppplugin_init)
@@ -79,6 +89,9 @@ if(TARGET Qt6::Test)
     # The Sound page clicked: Test's Play starts the player (needs a mixer).
     qt_add_executable(tst_settings_sound tests/tst_sound.cpp)
     target_link_libraries(tst_settings_sound PRIVATE FreesbeeSettingsApp_All Qt6::Test)
+    # Closed during an update: hidden until the install ends, then quits.
+    qt_add_executable(tst_settings_installs tests/tst_installs.cpp)
+    target_link_libraries(tst_settings_installs PRIVATE FreesbeeSettingsApp_All Qt6::Test)
 endif()
 
 include(GNUInstallDirs)
