@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 1145.0,
+  "commit": "fb7d045b61e916ed4f94248045308554b60cee13",
+  "date": "2026-12-31T10:54:55Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 223916,
+    "resident": 224428
+  },
+  "objects": {
+    "items": 2351,
+    "qobjects": 6006
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2944,
+    "freesbee-shell": 2251,
+    "libFreesbeeUI.so": 935,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 1.19,
+    "engine": 10.03,
+    "first_frame": 313.57,
+    "qml": 269.6
+  },
+  "subject": "feat(preview): stand-in art for the third-party apps"
+}
