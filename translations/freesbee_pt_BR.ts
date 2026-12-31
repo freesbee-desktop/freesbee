@@ -120,7 +120,7 @@
         <translation>Buscar apps…</translation>
     </message>
     <message>
-        <location line="+91"/>
+        <location line="+92"/>
         <source>Open</source>
         <translation>Abrir</translation>
     </message>
@@ -175,7 +175,7 @@
 <context>
     <name>Apps</name>
     <message>
-        <location filename="../shell/Apps.qml" line="+26"/>
+        <location filename="../shell/Apps.qml" line="+13"/>
         <source>All</source>
         <translation>Todos</translation>
     </message>
@@ -205,7 +205,7 @@
         <translation>Sistema</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+11"/>
         <source>Browser</source>
         <translation>Navegador</translation>
     </message>
@@ -478,7 +478,7 @@
 <context>
     <name>BatteryWarningCard</name>
     <message>
-        <location filename="../shell/BatteryWarningCard.qml" line="+58"/>
+        <location filename="../shell/BatteryWarningCard.qml" line="+68"/>
         <source>Battery almost empty</source>
         <translation>Bateria quase acabando</translation>
     </message>
@@ -524,7 +524,7 @@
         <translation>Apps</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+51"/>
         <source>Restore Windows</source>
         <translation>Restaurar Janelas</translation>
     </message>
@@ -619,7 +619,7 @@
 <context>
     <name>CalendarPanel</name>
     <message>
-        <location filename="../shell/CalendarPanel.qml" line="+36"/>
+        <location filename="../shell/CalendarPanel.qml" line="+45"/>
         <source>Calendar</source>
         <translation>Calendário</translation>
     </message>
@@ -885,7 +885,7 @@
 <context>
     <name>DesktopFolder</name>
     <message>
-        <location filename="../shell/desktopfolder.cpp" line="+229"/>
+        <location filename="../shell/desktopfolder.cpp" line="+251"/>
         <source>Home</source>
         <translation>Pasta Pessoal</translation>
     </message>
@@ -918,7 +918,7 @@
         <translation>Terminal</translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+34"/>
         <source>Open</source>
         <translation>Abrir</translation>
     </message>
@@ -979,7 +979,7 @@
         <translation>Novo Arquivo de Texto.txt</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+54"/>
         <source>Launch “%1”?</source>
         <translation>Abrir “%1”?</translation>
     </message>
@@ -2442,7 +2442,12 @@
 <context>
     <name>LockScreen</name>
     <message>
-        <location filename="../lock/LockScreen.qml" line="+167"/>
+        <location filename="../lock/LockScreen.qml" line="+154"/>
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message>
+        <location line="+57"/>
         <source>Enter Password</source>
         <translation>Digitar Senha</translation>
     </message>
@@ -2460,6 +2465,11 @@
         <location line="+16"/>
         <source>Type your password to unlock</source>
         <translation>Digite sua senha para desbloquear</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Battery low, %1%. Plug in the charger.</source>
+        <translation>Bateria fraca, %1%. Conecte o carregador.</translation>
     </message>
 </context>
 <context>
@@ -2646,7 +2656,7 @@
 <context>
     <name>NotificationBanners</name>
     <message>
-        <location filename="../shell/NotificationBanners.qml" line="+46"/>
+        <location filename="../shell/NotificationBanners.qml" line="+48"/>
         <source>Freesbee notifications</source>
         <translation>Notificações do Freesbee</translation>
     </message>
@@ -2654,7 +2664,7 @@
 <context>
     <name>NotificationCard</name>
     <message>
-        <location filename="../shell/NotificationCard.qml" line="+162"/>
+        <location filename="../shell/NotificationCard.qml" line="+173"/>
         <source>Dismiss</source>
         <translation>Dispensar</translation>
     </message>
@@ -3059,7 +3069,7 @@
         <translation>Encerrar Sessão</translation>
     </message>
     <message>
-        <location line="+70"/>
+        <location line="+81"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
@@ -3067,7 +3077,7 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../shell/main.cpp" line="+203"/>
+        <location filename="../shell/main.cpp" line="+226"/>
         <source>Updates</source>
         <translation>Atualizações</translation>
     </message>
@@ -3090,7 +3100,7 @@
 <context>
     <name>QuickSettings</name>
     <message>
-        <location filename="../shell/QuickSettings.qml" line="+58"/>
+        <location filename="../shell/QuickSettings.qml" line="+83"/>
         <source>Quick settings</source>
         <translation>Configurações rápidas</translation>
     </message>
@@ -3155,7 +3165,57 @@
         <translation>Tirar o som</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+38"/>
+        <source>Now playing</source>
+        <translation>Tocando agora</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>Show %1</source>
+        <translation>Mostrar %1</translation>
+    </message>
+    <message>
+        <location line="+40"/>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Playing</source>
+        <translation>Tocando</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Not playing</source>
+        <translation>Parado</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Other player</source>
+        <translation>Outro player</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Previous</source>
+        <translation>Anterior</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Play</source>
+        <translation>Tocar</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Next</source>
+        <translation>Próxima</translation>
+    </message>
+    <message>
+        <location line="+10"/>
         <source>Battery · charging</source>
         <translation>Bateria · carregando</translation>
     </message>
@@ -3474,7 +3534,7 @@
 <context>
     <name>ShellState</name>
     <message>
-        <location filename="../shell/ShellState.qml" line="+68"/>
+        <location filename="../shell/ShellState.qml" line="+94"/>
         <source>Freesbee</source>
         <translation>Freesbee</translation>
     </message>
@@ -3683,7 +3743,7 @@
         <translation>Encerrar Sessão…</translation>
     </message>
     <message>
-        <location line="+89"/>
+        <location line="+99"/>
         <source>To sleep, restart or shut down from here, add your user to the operator group (pw groupmod operator -m %1).</source>
         <translation>Para entrar em repouso, reiniciar ou desligar por aqui, adicione seu usuário ao grupo operator (pw groupmod operator -m %1).</translation>
     </message>
@@ -4075,12 +4135,12 @@
         <translation>Freesbee</translation>
     </message>
     <message>
-        <location line="+72"/>
+        <location line="+82"/>
         <source>System menu</source>
         <translation>Menu do sistema</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+109"/>
         <source>Running from boot environment %1</source>
         <translation>Rodando do ambiente de boot %1</translation>
     </message>
@@ -4148,6 +4208,14 @@
         <location line="+21"/>
         <source>Could not delete %1 items.</source>
         <translation>Não foi possível apagar %1 itens.</translation>
+    </message>
+</context>
+<context>
+    <name>TrayMenu</name>
+    <message>
+        <location filename="../shell/TrayMenu.qml" line="+79"/>
+        <source>Back</source>
+        <translation>Voltar</translation>
     </message>
 </context>
 <context>
@@ -4573,7 +4641,7 @@
         <translation>Espaços de trabalho do Freesbee</translation>
     </message>
     <message>
-        <location line="+126"/>
+        <location line="+118"/>
         <source>Workspace %1</source>
         <translation>Espaço de trabalho %1</translation>
     </message>
