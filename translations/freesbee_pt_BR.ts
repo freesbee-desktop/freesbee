@@ -141,18 +141,103 @@
 <context>
     <name>AppearancePage</name>
     <message>
-        <location filename="../apps/settings/AppearancePage.qml" line="+10"/>
-        <location line="+67"/>
+        <location filename="../apps/settings/AppearancePage.qml" line="+14"/>
         <source>Appearance</source>
         <translation>Aparência</translation>
     </message>
     <message>
-        <location line="-3"/>
+        <location line="+19"/>
+        <source>Signature</source>
+        <translation>Signature</translation>
+    </message>
+    <message>
+        <location line="+169"/>
+        <source>Off-white, with navy</source>
+        <translation>Branco-gelo, com azul-marinho</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Navy, with honey</source>
+        <translation>Azul-marinho, com mel</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>Freesbee&apos;s own apps and the desktop change at once. Other apps follow once they support it.</source>
         <translation>Os apps do Freesbee e a área de trabalho mudam na hora. Outros apps acompanham quando tiverem suporte.</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+14"/>
+        <source>Wallpaper</source>
+        <translation>Papel de Parede</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 is missing; the desktop shows Freesbee&apos;s wallpaper until you choose another.</source>
+        <translation>%1 não foi encontrado; a área de trabalho mostra o papel de parede do Freesbee até você escolher outro.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Signature follows light and dark mode.</source>
+        <translation>O Signature acompanha o modo claro e o escuro.</translation>
+    </message>
+    <message>
+        <location line="+74"/>
+        <location line="+16"/>
+        <source>Choose a Picture…</source>
+        <translation>Escolher uma Imagem…</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Lock Screen</source>
+        <translation>Tela de Bloqueio</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Background</source>
+        <translation>Fundo</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>What appears behind the clock and password prompt.</source>
+        <translation>O que aparece atrás do relógio e do campo de senha.</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Hive</source>
+        <translation>Colmeia</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Current Wallpaper</source>
+        <translation>Papel de parede atual</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Solid Color</source>
+        <translation>Cor sólida</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Animate honeycomb</source>
+        <translation>Animar colmeia</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Gently light up individual cells at random.</source>
+        <translation>Ilumina suavemente células individuais de forma aleatória.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Choose a Picture</source>
+        <translation>Escolher uma Imagem</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
+        <translation>Imagens (*.jpg *.jpeg *.png *.webp)</translation>
+    </message>
+    <message>
+        <location line="-152"/>
         <source>Light</source>
         <translation>Claro</translation>
     </message>
@@ -160,16 +245,6 @@
         <location line="+1"/>
         <source>Dark</source>
         <translation>Escuro</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>Accent color</source>
-        <translation>Cor de destaque</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Freesbee&apos;s colors: navy in light mode, honey in dark mode.</source>
-        <translation>As cores do Freesbee: azul-marinho no modo claro, mel no modo escuro.</translation>
     </message>
 </context>
 <context>
@@ -3322,7 +3397,7 @@
 <context>
     <name>SettingsSystem</name>
     <message numerus="yes">
-        <location filename="../apps/settings/system.cpp" line="+142"/>
+        <location filename="../apps/settings/system.cpp" line="+143"/>
         <source>%n threads</source>
         <translation>
             <numerusform>%n thread</numerusform>
@@ -3376,14 +3451,9 @@
         <translation>dark light mode theme color accent escuro claro modo tema cor destaque</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Wallpaper</source>
-        <translation>Papel de Parede</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>background picture photo desktop</source>
-        <translation>background picture photo desktop fundo imagem foto área de trabalho papel de parede</translation>
+        <location line="+0"/>
+        <source>wallpaper background picture photo desktop lock screen</source>
+        <translation>papel de parede fundo imagem foto área de trabalho tela de bloqueio wallpaper</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -3496,7 +3566,7 @@
         <translation>freebsd foundation donate donation support handbook forums help community fundação doar doação apoio fóruns ajuda comunidade</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+43"/>
         <source>File</source>
         <translation>Arquivo</translation>
     </message>
@@ -4430,89 +4500,6 @@
         <location line="+5"/>
         <source>Use at Next Boot</source>
         <translation>Usar no Próximo Boot</translation>
-    </message>
-</context>
-<context>
-    <name>WallpaperPage</name>
-    <message>
-        <location filename="../apps/settings/WallpaperPage.qml" line="+12"/>
-        <source>Wallpaper</source>
-        <translation>Papel de Parede</translation>
-    </message>
-    <message>
-        <location line="+15"/>
-        <source>Freesbee</source>
-        <translation>Freesbee</translation>
-    </message>
-    <message>
-        <location line="+19"/>
-        <source>Pictures</source>
-        <translation>Imagens</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>%1 is missing; the desktop shows Freesbee&apos;s wallpaper until you choose another.</source>
-        <translation>%1 não foi encontrado; a área de trabalho mostra o papel de parede do Freesbee até você escolher outro.</translation>
-    </message>
-    <message>
-        <location line="+75"/>
-        <source>Choose a Picture…</source>
-        <translation>Escolher uma Imagem…</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>Choose…</source>
-        <translation>Escolher…</translation>
-    </message>
-    <message>
-        <location line="+11"/>
-        <source>Lock &amp; Login Screen</source>
-        <translation>Tela de Bloqueio e Login</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Background</source>
-        <translation>Fundo</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>What appears behind the clock and password prompt.</source>
-        <translation>O que aparece atrás do relógio e do campo de senha.</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Hive</source>
-        <translation>Colmeia</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Current Wallpaper</source>
-        <translation>Papel de parede atual</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Solid Color</source>
-        <translation>Cor sólida</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Animate honeycomb</source>
-        <translation>Animar colmeia</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Gently light up individual cells at random.</source>
-        <translation>Ilumina suavemente células individuais de forma aleatória.</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Choose a Picture</source>
-        <translation>Escolher uma Imagem</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
-        <translation>Imagens (*.jpg *.jpeg *.png *.webp)</translation>
     </message>
 </context>
 <context>

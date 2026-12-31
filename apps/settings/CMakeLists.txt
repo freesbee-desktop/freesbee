@@ -19,7 +19,6 @@ qt_add_qml_module(FreesbeeSettingsApp
         DisplaysPage.qml
         WallpaperView.qml
         AppearancePage.qml
-        WallpaperPage.qml
         DesktopPage.qml
         AboutPage.qml
         DefaultAppsPage.qml

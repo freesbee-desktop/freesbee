@@ -19,9 +19,7 @@ Item {
         { id: "network", label: qsTr("Network"), glyph: Icons.network,
           keywords: qsTr("ethernet cable wired lan internet ip address dhcp router gateway dns usb tethering") },
         { id: "appearance", label: qsTr("Appearance"), glyph: Icons.circleHalf,
-          keywords: qsTr("dark light mode theme color accent") },
-        { id: "wallpaper", label: qsTr("Wallpaper"), glyph: Icons.image,
-          keywords: qsTr("background picture photo desktop") },
+          keywords: qsTr("dark light mode theme color accent") + " " + qsTr("wallpaper background picture photo desktop lock screen") },
         { id: "desktop", label: qsTr("Desktop"), glyph: Icons.desktop,
           keywords: qsTr("home trash icons folder") },
         { id: "displays", label: qsTr("Displays"), glyph: Icons.monitor,
@@ -46,7 +44,12 @@ Item {
           keywords: qsTr("freebsd foundation donate donation support handbook forums help community") }
     ]
 
-    property string current: SettingsSystem.startPage || sections[0].id
+    // Pages that are part of another: the id opens that page, at the part
+    // (AppearancePage's anchor). "wallpaper" was a page of its own, and
+    // freesbee-settings wallpaper (the desktop's Change Wallpaper…) opens it.
+    readonly property var parts: ({ wallpaper: "appearance" })
+    property string anchor: SettingsSystem.startPage in parts ? SettingsSystem.startPage : ""
+    property string current: parts[SettingsSystem.startPage] ?? (SettingsSystem.startPage || sections[0].id)
     readonly property var currentSection: sections.find(s => s.id === current) ?? sections[0]
     readonly property string title: currentSection.label
 
@@ -63,14 +66,16 @@ Item {
     }
 
     function show(id) {
-        if (sections.some(s => s.id === id))
-            current = id
+        anchor = id in parts ? id : ""
+        const section = parts[id] ?? id
+        if (sections.some(s => s.id === section))
+            current = section
     }
     // Opened again ("Change Wallpaper…", Wi-Fi in quick settings): that page.
     Connections {
         target: AppInstance
         function onOpened(request) {
-            const page = request.map(a => a.toLowerCase()).find(a => root.sections.some(s => s.id === a))
+            const page = request.map(a => a.toLowerCase()).find(a => a in root.parts || root.sections.some(s => s.id === a))
             if (page !== undefined) {
                 search.text = ""
                 root.show(page)
@@ -190,7 +195,6 @@ Item {
 
     // ----------------------------------------------------------------- Page
     Component { id: appearancePage; AppearancePage {} }
-    Component { id: wallpaperPage; WallpaperPage {} }
     Component { id: desktopPage; DesktopPage {} }
     Component { id: displaysPage; DisplaysPage {} }
     Component { id: keyboardPage; KeyboardPage {} }
@@ -208,8 +212,16 @@ Item {
     Loader {
         id: page
         anchors { left: sidebar.right; right: parent.right; top: parent.top; bottom: parent.bottom }
-        sourceComponent: ({ appearance: appearancePage, wallpaper: wallpaperPage,
+        sourceComponent: ({ appearance: appearancePage,
                             desktop: desktopPage, displays: displaysPage, keyboard: keyboardPage, language: languagePage,
                             mouse: mousePage, apps: appsPage, datetime: dateTimePage, wifi: wifiPage, network: networkPage, energy: energyPage, updates: updatesPage, freebsd: freebsdPage, about: aboutPage })[root.currentSection.id]
+    }
+
+    // The part asked for, for a page that has one (AppearancePage).
+    Binding {
+        target: page.item
+        property: "anchor"
+        value: root.anchor
+        when: page.item !== null && page.item.hasOwnProperty("anchor")
     }
 }
