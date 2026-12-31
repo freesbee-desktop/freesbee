@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 803.0,
+  "commit": "687928c9cbb61be730ed65bba603314c7be41abc",
+  "date": "2026-12-31T12:57:06Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 225060,
+    "resident": 225244
+  },
+  "objects": {
+    "items": 2357,
+    "qobjects": 6013
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 3028,
+    "freesbee-shell": 2291,
+    "libFreesbeeUI.so": 935,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 1.39,
+    "engine": 10.87,
+    "first_frame": 303.54,
+    "qml": 259.32
+  },
+  "subject": "feat(shell): notifications, the volume, the charger and the low battery make their sounds"
+}
