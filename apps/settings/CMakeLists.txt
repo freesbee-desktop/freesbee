@@ -76,6 +76,9 @@ if(TARGET Qt6::Test)
     target_compile_definitions(tst_settings_network PRIVATE
         NETWORK_SAMPLE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/network-sample")
     target_link_libraries(tst_settings_network PRIVATE Qt6::Qml Qt6::Test)
+    # The Sound page clicked: Test's Play starts the player (needs a mixer).
+    qt_add_executable(tst_settings_sound tests/tst_sound.cpp)
+    target_link_libraries(tst_settings_sound PRIVATE FreesbeeSettingsApp_All Qt6::Test)
 endif()
 
 include(GNUInstallDirs)

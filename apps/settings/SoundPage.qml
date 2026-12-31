@@ -83,6 +83,7 @@ SettingsPage {
             description: qsTr("A sound at the main volume")
 
             Button {
+                objectName: "soundTest"
                 text: qsTr("Play")
                 variant: Button.Variant.Outlined
                 size: Button.Size.Sm
