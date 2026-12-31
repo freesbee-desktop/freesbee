@@ -20,6 +20,8 @@ qt_add_qml_module(FreesbeeLock
         authenticator.cpp
         powerstatus.h
         powerstatus.cpp
+        capslock.h
+        capslock.cpp
 )
 
 find_path(PAM_INCLUDE_DIR security/pam_appl.h)
@@ -33,6 +35,14 @@ target_link_libraries(FreesbeeLock PUBLIC Qt6::Quick FreesbeeUI::FreesbeeUI Free
 
 add_library(FreesbeeLock_All INTERFACE)
 target_link_libraries(FreesbeeLock_All INTERFACE FreesbeeLock FreesbeeLockplugin FreesbeeLockplugin_init)
+
+find_package(Qt6 QUIET COMPONENTS Test)
+if(TARGET Qt6::Test)
+    # Caps Lock from key events, on Wayland and elsewhere.
+    qt_add_executable(tst_capslock tests/tst_capslock.cpp capslock.cpp)
+    target_include_directories(tst_capslock PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    target_link_libraries(tst_capslock PRIVATE Qt6::Gui Qt6::Qml Qt6::Test)
+endif()
 
 # Qt 6.10 and later ask for private modules by name (and warn that their API
 # may change between Qt versions: known, as for layer-shell-qt).

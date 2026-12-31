@@ -335,7 +335,8 @@ for your password through PAM (the `freesbee-lock` service, installed in
 Sleep locks first, then suspends. If the lock screen crashes, it starts again
 by itself; the session stays locked meanwhile. On a laptop the lock screen
 shows the battery in its top right corner, and below 10% on battery says so
-under the password field. Running on battery, a warning
+under the password field; when Caps Lock is on, the field shows ⇪ and says so
+under it. Running on battery, a warning
 shows at 10% and another at 5%. Left alone, the computer locks and turns the
 screens off (after 5 minutes on battery, 10 plugged in) and, if chosen in
 Settings → Energy, suspends later; a playing video keeps it awake. labwc tells

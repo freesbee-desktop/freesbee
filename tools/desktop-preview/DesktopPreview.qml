@@ -11,7 +11,8 @@ import Freesbee.Lock
 // --text-editor shows the text editor maximized instead of the calculator, and
 // --menu <name> opens one of the focused app's menus in the top bar.
 // --system-menu opens the menu under freesbee's mark, --power-dialog the
-// shut down question, --lock-screen shows the lock screen over everything,
+// shut down question, --lock-screen shows the lock screen over everything
+// (with --caps-lock, its Caps Lock warning),
 // --battery-warning the warning shown at 5% battery, --notifications two
 // notification banners, --tray-menu an app's tray icon with its menu open.
 // What labwc would draw (window frames) is mocked.
@@ -273,5 +274,6 @@ FreesbeeWindow {
         anchors.fill: parent
         visible: desktop.lockScreenShown
         sample: true
+        sampleCapsLock: Qt.application.arguments.indexOf("--caps-lock") >= 0
     }
 }

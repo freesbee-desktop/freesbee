@@ -8,12 +8,14 @@ import Freesbee.UI
 // the field is wherever the keyboard goes.
 //
 // `auth` checks the password (Authenticator); with `sample` the clock is
-// fixed, for the desktop preview and screenshots.
+// fixed, for the desktop preview and screenshots, and `sampleCapsLock` shows
+// the Caps Lock warning.
 Item {
     id: root
 
     property var auth: null
     property bool sample: false
+    property bool sampleCapsLock: false
 
     // The user, from auth (or sample names).
     readonly property string fullName: auth ? auth.fullName : "Jamie Rivera"
@@ -34,6 +36,10 @@ Item {
     PowerStatus { id: power; sample: root.sample }
     readonly property bool batteryLow: power.battery >= 0 && power.battery <= 10 && !power.onAC
     readonly property color lowColor: "#FFB070"
+
+    // Caps Lock, said in the field and under it: a password typed in
+    // capitals fails without showing why.
+    CapsLock { id: caps; sample: root.sample && root.sampleCapsLock }
 
     Component.onCompleted: FreesbeeTheme.apply()
 
@@ -216,7 +222,7 @@ Item {
                 font.family: Theme.fontFamily
                 font.pixelSize: 15
                 leftPadding: 16
-                rightPadding: 44
+                rightPadding: caps.on ? 70 : 44
                 verticalAlignment: TextInput.AlignVCenter
                 inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
                 Accessible.name: qsTr("Password")
@@ -237,6 +243,20 @@ Item {
                         return
                     root.auth.check(field.text)
                 }
+            }
+
+            // Caps Lock: left of Enter, or where Enter goes while the field
+            // is empty.
+            Text {
+                anchors { right: parent.right; rightMargin: go.visible ? 38 : 13; verticalCenter: parent.verticalCenter }
+                visible: caps.on
+                text: Icons.arrowFatLineUp
+                color: "#FFFFFF"
+                opacity: 0.8
+                font.family: "Phosphor"
+                font.pixelSize: 16
+                Accessible.role: Accessible.StaticText
+                Accessible.name: qsTr("Caps Lock is on")
             }
 
             // Enter, as a button; a spinner while checking.
@@ -291,12 +311,15 @@ Item {
             }
         }
 
-        // The last failure, or a hint.
+        // The last failure, Caps Lock, or a hint.
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: root.error !== "" ? root.error : qsTr("Type your password to unlock")
+            text: root.error !== "" && caps.on ? qsTr("%1 · Caps Lock is on").arg(root.error)
+                : root.error !== "" ? root.error
+                : caps.on ? qsTr("Caps Lock is on")
+                : qsTr("Type your password to unlock")
             color: "#FFFFFF"
-            opacity: root.error !== "" ? 1 : 0.7
+            opacity: root.error !== "" || caps.on ? 1 : 0.7
             font.family: Theme.fontFamily
             font.pixelSize: 13
         }

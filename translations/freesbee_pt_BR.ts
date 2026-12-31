@@ -2517,7 +2517,7 @@
 <context>
     <name>LockScreen</name>
     <message>
-        <location filename="../lock/LockScreen.qml" line="+154"/>
+        <location filename="../lock/LockScreen.qml" line="+160"/>
         <source>%1%</source>
         <translation>%1%</translation>
     </message>
@@ -2532,12 +2532,23 @@
         <translation>Senha</translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+31"/>
+        <location line="+60"/>
+        <source>Caps Lock is on</source>
+        <translation>Caps Lock ativado</translation>
+    </message>
+    <message>
+        <location line="-18"/>
         <source>Unlock</source>
         <translation>Desbloquear</translation>
     </message>
     <message>
         <location line="+16"/>
+        <source>%1 · Caps Lock is on</source>
+        <translation>%1 · Caps Lock ativado</translation>
+    </message>
+    <message>
+        <location line="+3"/>
         <source>Type your password to unlock</source>
         <translation>Digite sua senha para desbloquear</translation>
     </message>
