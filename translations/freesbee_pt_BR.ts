@@ -3163,7 +3163,7 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../shell/main.cpp" line="+233"/>
+        <location filename="../shell/main.cpp" line="+237"/>
         <source>Updates</source>
         <translation>Atualizações</translation>
     </message>
@@ -3669,19 +3669,19 @@
 <context>
     <name>Shooter</name>
     <message>
-        <location filename="../apps/screenshot/shooter.cpp" line="+172"/>
+        <location filename="../apps/screenshot/shooter.cpp" line="+173"/>
         <source>Screenshots</source>
         <extracomment>The folder in Pictures where screenshots are saved.</extracomment>
         <translation>Capturas de Tela</translation>
     </message>
     <message>
         <location line="+53"/>
-        <location line="+203"/>
+        <location line="+208"/>
         <source>Screenshot</source>
         <translation>Captura de Tela</translation>
     </message>
     <message>
-        <location line="-202"/>
+        <location line="-207"/>
         <source>Could not take the screenshot</source>
         <translation>Não foi possível tirar a captura de tela</translation>
     </message>
@@ -3707,7 +3707,7 @@
     </message>
     <message>
         <location line="+20"/>
-        <location line="+23"/>
+        <location line="+25"/>
         <source>Could not save %1.</source>
         <translation>Não foi possível salvar %1.</translation>
     </message>
@@ -3796,6 +3796,26 @@
     </message>
     <message>
         <location line="+36"/>
+        <source>Test</source>
+        <translation>Teste</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A sound at the main volume</source>
+        <translation>Um som no volume principal</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Play</source>
+        <translation>Tocar</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Play a test sound</source>
+        <translation>Tocar um som de teste</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>Mute</source>
         <translation>Mudo</translation>
     </message>
@@ -4349,7 +4369,7 @@
 <context>
     <name>TrashModel</name>
     <message>
-        <location filename="../apps/filemanager/trashmodel.cpp" line="+323"/>
+        <location filename="../apps/filemanager/trashmodel.cpp" line="+325"/>
         <source>“%1” does not say where it came from.</source>
         <translation>“%1” não diz de onde veio.</translation>
     </message>
@@ -4360,13 +4380,13 @@
     </message>
     <message>
         <location line="+26"/>
-        <location line="+21"/>
+        <location line="+23"/>
         <source>Could not delete one item.</source>
         <translation>Não foi possível apagar um item.</translation>
     </message>
     <message>
-        <location line="-20"/>
-        <location line="+21"/>
+        <location line="-22"/>
+        <location line="+23"/>
         <source>Could not delete %1 items.</source>
         <translation>Não foi possível apagar %1 itens.</translation>
     </message>

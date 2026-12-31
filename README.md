@@ -203,8 +203,9 @@ notification carries `screen-capture` as its `sound-name`. Each sound opens
 `/dev/dsp`, plays and closes it, so sounds that overlap are mixed by the kernel
 and a missing or busy device plays nothing. `freesbee-gtk-settings` points GTK
 apps at the theme too. **Settings › Sound** has the main volume and mute, the
-output device, and the sound effects: on or off, their own volume (a share of
-the main one) and the volume change sound, saved in `settings.ini` (`[sound]`).
+output device with a test sound, and the sound effects: on or off, their own
+volume (a share of the main one) and the volume change sound, saved in
+`settings.ini` (`[sound]`).
 
 Apps reach the desktop through XDG desktop portals: `xdg-desktop-portal-gtk`
 for file choosers and the colour scheme, `xdg-desktop-portal-wlr` for

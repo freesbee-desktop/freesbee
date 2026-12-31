@@ -77,6 +77,22 @@ SettingsPage {
                 }
             }
         }
+        SettingRow {
+            visible: page.hasOutput
+            label: qsTr("Test")
+            description: qsTr("A sound at the main volume")
+
+            Button {
+                text: qsTr("Play")
+                variant: Button.Variant.Outlined
+                size: Button.Size.Sm
+                anchors.verticalCenter: parent.verticalCenter
+                // Settings plays it itself, on the device the shell uses:
+                // what you hear is the output, not the shell.
+                onClicked: Sound.preview("desktop-login", 100)
+                Accessible.name: qsTr("Play a test sound")
+            }
+        }
         SettingToggle {
             visible: page.hasOutput && Sound.canMute
             label: qsTr("Mute")

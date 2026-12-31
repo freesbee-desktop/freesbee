@@ -17,7 +17,7 @@ there is no Apply button. Type in the search field to find a setting.
   and where each screen sits when there are several. A change that could
   leave a screen blank asks to be kept, and goes back by itself after 15
   seconds.
-- **Sound**: the volume and mute, and the sound effects: whether notifications,
+- **Sound**: the volume and mute, a test sound, and the sound effects: whether notifications,
   the volume, the charger, USB devices and the low battery make a sound, how
   loud (a share of the volume), and whether changing the volume plays one. Do Not Disturb
   silences them, except the low battery warning.

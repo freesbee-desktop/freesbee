@@ -38,8 +38,9 @@ public:
     Q_INVOKABLE void setVolume(int percent);
     Q_INVOKABLE void setMuted(bool muted);
     // A sound of the theme at the effects volume given (0..100), even when
-    // effects are off: the page lets you hear what you choose.
-    Q_INVOKABLE void preview(const QString &name, int effectsVolume);
+    // effects are off: the page lets you hear what you choose. False when it
+    // cannot (not in the theme, just played).
+    Q_INVOKABLE bool preview(const QString &name, int effectsVolume);
     Q_INVOKABLE void refresh();
 
 signals:

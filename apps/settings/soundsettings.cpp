@@ -43,12 +43,12 @@ void SoundSettings::setMuted(bool muted)
         refresh();
 }
 
-void SoundSettings::preview(const QString &name, int effectsVolume)
+bool SoundSettings::preview(const QString &name, int effectsVolume)
 {
     auto *player = Freesbee::Sound::Player::instance();
     player->setEnabled(true);
     player->setVolume(effectsVolume);
-    player->play(name);
+    return player->play(name);
 }
 
 bool SoundSettings::effects() const
