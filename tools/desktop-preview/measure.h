@@ -5,7 +5,7 @@
 
 class QQmlApplicationEngine;
 
-// freesbee-preview --measure <file>: times startup by phase, then, once the
+// freesbee-desktop-preview --measure <file>: times startup by phase, then, once the
 // first frame is on screen and the desktop has settled, writes memory use and
 // object counts to <file> as JSON and quits. One run is one sample;
 // tools/perf/perf.py runs it several times and keeps the median.

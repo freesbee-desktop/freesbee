@@ -2,7 +2,7 @@
 """Freesbee's performance measurements (standard library only).
 
     perf.py measure --build build --out result.json [--runs 5] [--build-seconds N]
-        Runs `freesbee-preview --measure` several times, keeps the median of
+        Runs `freesbee-desktop-preview --measure` several times, keeps the median of
         every number, adds binary sizes, the commit and the date.
 
     perf.py compare baseline.json result.json
@@ -26,9 +26,15 @@ import tempfile
 BINARIES = {
     "freesbee-shell": "shell/freesbee-shell",
     "freesbee-calculator": "apps/calculator/freesbee-calculator",
-    "freesbee-preview": "tools/desktop-preview/freesbee-preview",
+    "freesbee-desktop-preview": "tools/desktop-preview/freesbee-desktop-preview",
     "libFreesbeeUI.so": "ui/libFreesbeeUI.so",
     "libMahina.so": "_deps/mahina-build/libMahina.so",
+}
+
+# Metrics renamed since a baseline was stored: the old path is read when the
+# new one is missing (the desktop preview was freesbee-preview until 0.46).
+RENAMED = {
+    "size_kib/freesbee-desktop-preview": "size_kib/freesbee-preview",
 }
 
 # Metrics shown by `compare`, in order: (path in the JSON, "/"-separated since
@@ -44,7 +50,7 @@ METRICS = [
     ("objects/items", "Visual items", ""),
     ("size_kib/freesbee-shell", "Size: freesbee-shell", "KiB"),
     ("size_kib/freesbee-calculator", "Size: freesbee-calculator", "KiB"),
-    ("size_kib/freesbee-preview", "Size: freesbee-preview", "KiB"),
+    ("size_kib/freesbee-desktop-preview", "Size: freesbee-desktop-preview", "KiB"),
     ("size_kib/libFreesbeeUI.so", "Size: libFreesbeeUI.so", "KiB"),
     ("size_kib/libMahina.so", "Size: libMahina.so", "KiB"),
     ("build_s", "Build time", "s"),
@@ -83,7 +89,7 @@ def median_of(samples):
 
 
 def measure(args):
-    preview = os.path.join(args.build, BINARIES["freesbee-preview"])
+    preview = os.path.join(args.build, BINARIES["freesbee-desktop-preview"])
     env = dict(os.environ, QT_QPA_PLATFORM="offscreen")
     env.setdefault("XDG_RUNTIME_DIR", tempfile.mkdtemp())
     samples = []
@@ -156,6 +162,8 @@ def compare(args):
             print(f"| {label} | {fmt(now, unit)} |")
             continue
         before = lookup(baseline, path)
+        if before is None and path in RENAMED:
+            before = lookup(baseline, RENAMED[path])
         change = "–"
         if isinstance(before, (int, float)) and before:
             change = f"{(now - before) / before * 100:+.1f}%"

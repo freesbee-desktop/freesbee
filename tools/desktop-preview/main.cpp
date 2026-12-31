@@ -5,14 +5,14 @@
 
 #include "measure.h"
 
-// freesbee-preview: the desktop mocked up in one window from the real QML.
+// freesbee-desktop-preview: the desktop mocked up in one window from the real QML.
 // Development tool only; not installed.
 int main(int argc, char *argv[])
 {
     Measure::start();
 
     QGuiApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("freesbee-preview"));
+    app.setApplicationName(QStringLiteral("freesbee-desktop-preview"));
     Measure::mark("app");
 
     // --measure <file>: write startup, memory and object counts to <file>.
@@ -20,7 +20,7 @@ int main(int argc, char *argv[])
     const int measureAt = args.indexOf(QStringLiteral("--measure"));
     const QString measureFile = measureAt >= 0 && measureAt + 1 < args.size() ? args[measureAt + 1] : QString();
     if (measureAt >= 0 && measureFile.isEmpty()) {
-        qCritical("freesbee-preview: --measure needs a file name");
+        qCritical("freesbee-desktop-preview: --measure needs a file name");
         return 2;
     }
 

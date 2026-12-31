@@ -118,7 +118,7 @@ freesbee/
 ├── apps/screenshot/          # freesbee-screenshot, shown as Screenshot (protocols/: capture, window list, clipboard)
 ├── apps/settings/            # freesbee-settings, shown as Settings
 ├── apps/text-editor/         # freesbee-text-editor, shown as Text Editor
-├── tools/desktop-preview/    # freesbee-preview: the whole desktop in one window, for reviews
+├── tools/desktop-preview/    # freesbee-desktop-preview: the whole desktop in one window, for reviews
 ├── tools/ci/                 # smoke test run by CI
 ├── tools/perf/               # performance measurements (perf.py, DTrace scripts)
 ├── tools/labwc-theme-icons.py  # writes the title bar buttons' SVGs from Mahina's Phosphor font
@@ -227,7 +227,7 @@ cmake --build build
 ```
 
 This builds `freesbee-shell`, `freesbee-calculator`, `freesbee-filemanager`,
-`freesbee-settings`, `freesbee-text-editor`, `freesbee-preview` and the
+`freesbee-settings`, `freesbee-text-editor`, `freesbee-desktop-preview` and the
 `hello-freesbee` example.
 
 ## Running
@@ -493,7 +493,7 @@ build. `--file PATH` saves without any interface (`screen`, and `window
 under a headless labwc in CI; `--demo` shows the interface with made-up
 pictures.
 
-**Desktop preview:** `build/tools/desktop-preview/freesbee-preview` shows the
+**Desktop preview:** `build/tools/desktop-preview/freesbee-desktop-preview` shows the
 whole desktop (wallpaper, bars, an app window) in one 1440×900 window, built
 from the real QML. Add `--app-grid` to open the app grid, `--quick-settings`
 to open quick settings, `--dark` for dark mode, `--text-editor` to show the
@@ -503,7 +503,7 @@ bar, `--system-menu`, `--power-dialog`, `--lock-screen` or `--battery-warning`
 to show those, or `--wallpaper <image>` to try an image as wallpaper. Window frames are
 mocked, since labwc draws them.
 
-**Performance:** `freesbee-preview --measure <file>` writes startup time by
+**Performance:** `freesbee-desktop-preview --measure <file>` writes startup time by
 phase, memory use and object counts as JSON. `tools/perf/perf.py measure
 --build build --out result.json` runs it five times and keeps the median;
 `perf.py compare old.json new.json` prints the difference. CI measures every

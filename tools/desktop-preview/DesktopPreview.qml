@@ -18,7 +18,7 @@ import Freesbee.Lock
 // What labwc would draw (window frames) is mocked.
 //
 // Screenshot it with:
-//   QT_QPA_PLATFORM=offscreen FREESBEE_SCREENSHOT=shots freesbee-preview [--app-grid]
+//   QT_QPA_PLATFORM=offscreen FREESBEE_SCREENSHOT=shots freesbee-desktop-preview [--app-grid]
 FreesbeeWindow {
     id: desktop
 

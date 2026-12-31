@@ -5,7 +5,7 @@
 set -u
 
 build=${1:-build}
-preview="$build/tools/desktop-preview/freesbee-preview"
+preview="$build/tools/desktop-preview/freesbee-desktop-preview"
 out=$(mktemp)
 
 if [ "$(uname)" != FreeBSD ]; then
@@ -22,7 +22,7 @@ cat "$out"
 
 missing=""
 for phase in engine window first-frame; do
-    grep -q "freesbee-preview *$phase\$" "$out" || missing="$missing $phase"
+    grep -q "freesbee-desktop-preview *$phase\$" "$out" || missing="$missing $phase"
 done
 rm -f "$out" "$out.json"
 

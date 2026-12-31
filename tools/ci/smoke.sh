@@ -34,7 +34,7 @@ run() {
     echo "ok   $name"
 }
 
-preview="$build/tools/desktop-preview/freesbee-preview"
+preview="$build/tools/desktop-preview/freesbee-desktop-preview"
 run desktop          "$preview"
 run desktop-dark     "$preview" --dark
 run app-grid         "$preview" --app-grid

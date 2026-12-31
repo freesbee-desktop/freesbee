@@ -111,12 +111,12 @@ void writeReport(QQmlApplicationEngine &engine, const QString &file)
 
     QFile out(file);
     if (!out.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
-        qCritical("freesbee-preview: cannot write %s", qPrintable(file));
+        qCritical("freesbee-desktop-preview: cannot write %s", qPrintable(file));
         QCoreApplication::exit(1);
         return;
     }
     out.write(QJsonDocument(report).toJson());
-    qInfo("freesbee-preview: measurements written to %s", qPrintable(file));
+    qInfo("freesbee-desktop-preview: measurements written to %s", qPrintable(file));
     QCoreApplication::quit();
 }
 
@@ -140,7 +140,7 @@ void finish(QQmlApplicationEngine &engine, const QString &file)
             break;
     }
     if (!window) {
-        qCritical("freesbee-preview: --measure needs a window");
+        qCritical("freesbee-desktop-preview: --measure needs a window");
         QCoreApplication::exit(1);
         return;
     }

@@ -14,6 +14,6 @@ BEGIN
 
 freesbee*:::startup
 {
-	printf("%8d.%03d ms  %-22s %s\n", (timestamp - start) / 1000000,
+	printf("%8d.%03d ms  %-26s %s\n", (timestamp - start) / 1000000,
 	    ((timestamp - start) / 1000) % 1000, copyinstr(arg0), copyinstr(arg1));
 }
