@@ -23,6 +23,11 @@ QtObject {
     // tiles inside them are Theme.surfaceVariant, and must stay apart.
     readonly property color raised: Theme.dark ? "#1D2838" : Theme.surface
 
+    // The plate of Freesbee's app icons: the guidelines' #1B3552, a step
+    // lighter in dark mode, where #1B3552 sinks into the grid and the bar.
+    // AppIcon loads the art through image://freesbee-plate there.
+    readonly property color plate: Theme.dark ? "#24456B" : "#1B3552"
+
     // Glyph sizes (Icon { size }), one job each. Any other number fails
     // tools/ci/icon-sizes.py. App, folder and file icons are art, drawn in
     // proportion to their own size, and are not glyphs.

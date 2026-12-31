@@ -267,7 +267,7 @@ Rectangle {
                     implicitWidth: 44
                     implicitHeight: 44
                     radius: 8
-                    color: "#1B3552"
+                    color: FreesbeeTheme.plate
                     clip: true
 
                     Accessible.role: Accessible.Button

@@ -4,17 +4,22 @@
 #include <QDir>
 #include <QFontDatabase>
 #include <QGuiApplication>
+#include <QBuffer>
+#include <QFile>
 #include <QImage>
+#include <QImageReader>
 #include <QLibraryInfo>
 #include <QLocale>
 #include <QQmlApplicationEngine>
 #include <QQmlEngine>
+#include <QQuickImageProvider>
 #include <QQuickItem>
 #include <QQuickWindow>
 #include <QRegularExpression>
 #include <QStandardPaths>
 #include <QTimer>
 #include <QTranslator>
+#include <QUrl>
 
 namespace Freesbee {
 
@@ -82,6 +87,42 @@ void scheduleScreenshots(const QString &dir)
     QTimer::singleShot(ok && delay > 0 ? delay : 1000, qGuiApp, [dir] { saveWhenLoaded(dir, 0); });
 }
 
+// image://freesbee-plate/<url>: a Freesbee app icon (an SVG, file: or qrc:,
+// percent-encoded) with its navy plate lightened for dark mode. The plate is
+// #1B3552 in the art, as the guidelines draw it; on the dark grid and bar
+// that is 1.5:1, and the icons read as loose glyphs. #24456B is 1.9:1, and
+// still navy. Anything else loads unchanged.
+class PlateImageProvider : public QQuickImageProvider
+{
+public:
+    PlateImageProvider() : QQuickImageProvider(QQuickImageProvider::Image) {}
+
+    QImage requestImage(const QString &id, QSize *size, const QSize &requestedSize) override
+    {
+        const QUrl url(QUrl::fromPercentEncoding(id.toUtf8()));
+        const QString path = url.scheme() == QLatin1String("qrc")
+            ? QLatin1Char(':') + url.path()
+            : url.toLocalFile();
+        QFile file(path);
+        if (!file.open(QIODevice::ReadOnly))
+            return {};
+        QByteArray data = file.readAll();
+        const bool svg = path.endsWith(QLatin1String(".svg"), Qt::CaseInsensitive);
+        if (svg) {
+            data.replace("#1B3552", "#24456B");
+            data.replace("#1b3552", "#24456B");
+        }
+        QBuffer buffer(&data);
+        buffer.open(QIODevice::ReadOnly);
+        QImageReader reader(&buffer, svg ? QByteArray("svg") : QByteArray());
+        if (size)
+            *size = reader.size();
+        if (requestedSize.width() > 0 && requestedSize.height() > 0)
+            reader.setScaledSize(requestedSize);
+        return reader.read();
+    }
+};
+
 // Where the .qm files are looked for, first match winning:
 // FREESBEE_TRANSLATIONS, the install (<bindir>/../share/freesbee/translations),
 // the data directories, then the build tree.
@@ -142,6 +183,9 @@ void prepareEngine(QQmlEngine &engine)
     Q_UNUSED(once);
 
     engine.addImportPath(QStringLiteral("qrc:/qt/qml"));
+    // Freesbee's app icons on the lighter dark-mode plate (AppIcon).
+    if (!engine.imageProvider(QStringLiteral("freesbee-plate")))
+        engine.addImageProvider(QStringLiteral("freesbee-plate"), new PlateImageProvider);
 
     Probe::startup("engine");
     if (auto *appEngine = qobject_cast<QQmlApplicationEngine *>(&engine)) {

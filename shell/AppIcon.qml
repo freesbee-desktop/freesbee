@@ -11,8 +11,9 @@ import Freesbee.UI
 // - Without an image (none, or not loaded yet) a Freesbee app is its navy
 //   plate with a white glyph (icon), and any other app a quiet stand-in:
 //   the neutral plate with the glyph in the secondary text colour.
-// In dark mode a light rim and a lit top edge keep the plate apart from the
-// dark grid and bar.
+// In dark mode the navy plate is a step lighter (FreesbeeTheme.plate), and a
+// light rim and a lit top edge keep the plate apart from the dark grid and
+// bar.
 Item {
     id: root
 
@@ -39,7 +40,7 @@ Item {
         anchors.fill: parent
         radius: root._radius
         visible: root._inset || !root.hasImage
-        color: root.plate ? (Theme.dark ? Theme.surfaceVariant : Theme.surface) : "#1B3552"
+        color: root.plate ? (Theme.dark ? Theme.surfaceVariant : Theme.surface) : FreesbeeTheme.plate
     }
 
     Icon {
@@ -56,7 +57,11 @@ Item {
         width: root._inset ? Math.round(root.size * 0.74) : root.size
         height: width
         visible: root.hasImage
-        source: root.source
+        // A Freesbee icon in dark mode, with its plate a step lighter
+        // (FreesbeeTheme.plate).
+        source: !root.plate && Theme.dark && root.source.toString().endsWith(".svg")
+            ? "image://freesbee-plate/" + encodeURIComponent(root.source.toString())
+            : root.source
         sourceSize.width: Math.ceil(width * Screen.devicePixelRatio)
         sourceSize.height: Math.ceil(height * Screen.devicePixelRatio)
         fillMode: Image.PreserveAspectFit
