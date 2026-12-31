@@ -71,7 +71,8 @@ freesbee/
 │   ├── desktop/              # .desktop file reading, for the app grid and default apps
 │   ├── FreesbeeTheme.qml     # Freesbee colors, applied with Theme.load(); dark mode from settings
 │   ├── FreesbeeWindow.qml    # base window for apps
-│   ├── LogoMark.qml          # the top bar's mark: the bee's striped body
+│   ├── HiveMark.qml          # the top bar's mark: a hive cell in the accent colour
+│   ├── LogoMark.qml          # the bee's striped body, for the About page
 │   ├── Wallpaper.qml         # the desktop background: the bee and the tagline, or an image (desktop, Settings)
 │   ├── Tagline.qml           # the wallpaper's art: the bee and the tagline, centered
 │   └── Logo.qml              # Freesbee logo: the bee

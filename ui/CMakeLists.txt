@@ -160,6 +160,7 @@ qt_add_qml_module(FreesbeeUI
         FreesbeeTheme.qml
         FreesbeeWindow.qml
         HiveBackdrop.qml
+        HiveMark.qml
         LitEdge.qml
         Logo.qml
         LogoMark.qml

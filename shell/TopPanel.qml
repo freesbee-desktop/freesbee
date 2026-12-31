@@ -1,7 +1,7 @@
 import QtQuick
 import Freesbee.UI
 
-// Contents of the top bar: Freesbee's mark, focused app and its menus, status and clock.
+// Contents of the top bar: Freesbee's mark (a hive cell), focused app and its menus, status and clock.
 // TopBar puts it in a layer-shell window; the desktop preview uses it directly.
 Rectangle {
     id: root
@@ -91,7 +91,7 @@ Rectangle {
             Accessible.role: Accessible.Button
             Accessible.name: qsTr("System menu")
 
-            LogoMark {
+            HiveMark {
                 size: 14
                 anchors.centerIn: parent
             }

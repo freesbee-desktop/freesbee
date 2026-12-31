@@ -1,6 +1,7 @@
 import QtQuick
 
-// The small Freesbee mark for the top bar: the bee's body as a honey circle.
+// The bee's body as a honey circle, the mascot's small form (Settings → About;
+// the top bar has HiveMark).
 // With `striped` it carries the body's two navy stripes, so it reads as the
 // bee and not as a status light; without, it is a plain circle.
 Canvas {
