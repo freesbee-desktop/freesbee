@@ -238,3 +238,12 @@ if(FREESBEE_INSTALL_UI_PACKAGE)
         ${CMAKE_CURRENT_BINARY_DIR}/FreesbeeUIConfigVersion.cmake
         DESTINATION ${_freesbee_ui_cmakedir})
 endif()
+
+# Tests, only in freesbee's own build (not when an app fetches it).
+if(PROJECT_IS_TOP_LEVEL)
+    find_package(Qt6 QUIET COMPONENTS Test)
+endif()
+if(PROJECT_IS_TOP_LEVEL AND TARGET Qt6::Test)
+    qt_add_executable(tst_desktopfile tests/tst_desktopfile.cpp)
+    target_link_libraries(tst_desktopfile PRIVATE FreesbeeUI::FreesbeeUI Qt6::Test)
+endif()

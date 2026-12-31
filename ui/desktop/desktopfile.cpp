@@ -6,7 +6,10 @@
 #include <QFileInfo>
 #include <QLocale>
 #include <QSet>
+#include <QMimeDatabase>
+#include <QProcess>
 #include <QStandardPaths>
+#include <QUrl>
 
 #include <algorithm>
 
@@ -115,9 +118,11 @@ bool isTrue(const Group &group, const QString &key)
     return group.value(key) == QLatin1String("true");
 }
 
-// Splits Exec into program and arguments (quoting rules of the spec) and
-// drops the field codes: the shell launches apps without files or URLs.
-QStringList parseExec(const QString &exec)
+namespace {
+
+// Splits Exec into its arguments, following the spec's quoting rules; field
+// codes are left in place.
+QStringList splitExec(const QString &exec)
 {
     QStringList args;
     QString arg;
@@ -149,6 +154,40 @@ QStringList parseExec(const QString &exec)
     if (inArg)
         args << arg;
 
+    return args;
+}
+
+// One argument with its field codes (%f, %U…) replaced: files and URLs by the
+// file, other codes dropped, %% as %. Sets usedFile when a file code was in it.
+QString expandArgument(const QString &a, const QString &file, bool &usedFile)
+{
+    QString out;
+    for (qsizetype i = 0; i < a.size(); ++i) {
+        if (a.at(i) != u'%' || i + 1 == a.size()) {
+            out += a.at(i);
+            continue;
+        }
+        const QChar code = a.at(++i);
+        if (code == u'%') {
+            out += u'%';
+        } else if (code == u'f' || code == u'F') {
+            out += file;
+            usedFile = true;
+        } else if (code == u'u' || code == u'U') {
+            out += QUrl::fromLocalFile(file).toString();
+            usedFile = true;
+        }
+    }
+    return out;
+}
+
+} // namespace
+
+// Splits Exec into program and arguments (quoting rules of the spec) and
+// drops the field codes: the shell launches apps without files or URLs.
+QStringList parseExec(const QString &exec)
+{
+    const QStringList args = splitExec(exec);
     QStringList out;
     for (const QString &a : std::as_const(args)) {
         // A whole argument that is a field code (%f, %U, %i...) goes away.
@@ -166,6 +205,24 @@ QStringList parseExec(const QString &exec)
         }
         out << cleaned;
     }
+    return out;
+}
+
+QStringList execForFile(const QString &exec, const QString &file)
+{
+    QStringList out;
+    bool usedFile = false;
+    for (const QString &a : splitExec(exec)) {
+        // A whole argument that is a code with nothing to put there (%i, %k…)
+        // goes away rather than becoming an empty argument.
+        const bool code = a.size() == 2 && a.at(0) == u'%' && a.at(1) != u'%';
+        const QString expanded = expandArgument(a, file, usedFile);
+        if (!code || !expanded.isEmpty())
+            out << expanded;
+    }
+    // An app whose Exec takes no file still gets it, as xdg-open does.
+    if (!out.isEmpty() && !usedFile)
+        out << file;
     return out;
 }
 
@@ -270,6 +327,118 @@ QList<Entry> installed(bool withNoDisplay)
         }
     }
     return entries;
+}
+
+QStringList mimeappsFiles()
+{
+    QStringList desktops;
+    for (const QString &d : currentDesktops())
+        desktops << d.toLower();
+
+    QStringList files;
+    auto add = [&](const QString &dir) {
+        for (const QString &d : std::as_const(desktops))
+            files << dir + u'/' + d + QStringLiteral("-mimeapps.list");
+        files << dir + QStringLiteral("/mimeapps.list");
+    };
+    for (const QString &dir : QStandardPaths::standardLocations(QStandardPaths::GenericConfigLocation))
+        add(dir);
+    for (const QString &dir : QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation))
+        add(dir + QStringLiteral("/applications"));
+    return files;
+}
+
+QHash<QString, QStringList> readDefaults(const QString &path)
+{
+    QHash<QString, QStringList> defaults;
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+        return defaults;
+    bool inGroup = false;
+    const QStringList lines = QString::fromUtf8(file.readAll()).split(u'\n');
+    for (QString line : lines) {
+        line = line.trimmed();
+        if (line.isEmpty() || line.startsWith(u'#'))
+            continue;
+        if (line.startsWith(u'[')) {
+            inGroup = line == QLatin1String("[Default Applications]");
+            continue;
+        }
+        const qsizetype eq = line.indexOf(u'=');
+        if (!inGroup || eq <= 0)
+            continue;
+        QStringList ids;
+        for (QString id : splitList(line.mid(eq + 1).trimmed())) {
+            if (id.endsWith(QLatin1String(".desktop")))
+                id.chop(int(qstrlen(".desktop")));
+            ids << id;
+        }
+        defaults.insert(line.left(eq).trimmed(), ids);
+    }
+    return defaults;
+}
+
+QString defaultApp(const QString &mimeType, const QList<Entry> &apps)
+{
+    // The type, then the types it is a kind of: C source is plain text.
+    // Everything is application/octet-stream at the end, which says nothing
+    // about which app fits.
+    QStringList types{mimeType};
+    const QMimeType type = QMimeDatabase().mimeTypeForName(mimeType);
+    if (type.isValid()) {
+        if (type.name() != mimeType)
+            types << type.name();  // an alias: application/x-sh is application/x-shellscript
+        types << type.allAncestors();
+    }
+    types.removeAll(QStringLiteral("application/octet-stream"));
+    types.removeDuplicates();
+
+    QSet<QString> ids;
+    for (const Entry &e : apps)
+        ids.insert(e.id);
+    QList<QHash<QString, QStringList>> files;
+    for (const QString &path : mimeappsFiles())
+        files << readDefaults(path);
+
+    for (const QString &t : std::as_const(types)) {
+        // The default set for the type, the first installed one, file by file.
+        for (const auto &defaults : std::as_const(files)) {
+            for (const QString &id : defaults.value(t)) {
+                if (ids.contains(id))
+                    return id;
+            }
+        }
+        // None set: an app that says it opens the type.
+        for (const Entry &e : apps) {
+            if (splitList(e.group.value(QStringLiteral("MimeType"))).contains(t))
+                return e.id;
+        }
+    }
+    return {};
+}
+
+bool openFile(const QString &path)
+{
+    const QFileInfo info(path);
+    if (!info.exists())
+        return false;
+    const QString file = info.absoluteFilePath();
+    const QString dir = info.isDir() ? file : info.absolutePath();
+
+    // By name first, then by content, as the desktop's and Files' icons
+    // are chosen: an empty notes.txt is text, a main.c is C source.
+    const QMimeType type = QMimeDatabase().mimeTypeForFile(info);
+    const QList<Entry> apps = installed(true);
+    const QString id = defaultApp(type.name(), apps);
+    const auto app = std::find_if(apps.begin(), apps.end(), [&](const Entry &e) { return e.id == id; });
+    // A terminal app needs a terminal around it, which xdg-open knows how
+    // to find; so does a type with no app at all.
+    if (app != apps.end() && !isTrue(app->group, QStringLiteral("Terminal"))) {
+        const QStringList argv = execForFile(app->group.value(QStringLiteral("Exec")), file);
+        if (!argv.isEmpty() && QProcess::startDetached(argv.first(), argv.mid(1), dir))
+            return true;
+    }
+    return QProcess::startDetached(QStringLiteral("xdg-open"), {file}, dir);
 }
 
 } // namespace Freesbee::DesktopFile

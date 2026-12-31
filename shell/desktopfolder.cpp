@@ -2,6 +2,7 @@
 
 #include <algorithm>
 
+#include <freesbee/desktopfile.h>
 #include <freesbee/freesbeesettings.h>
 
 #include "desktopentries.h"
@@ -28,8 +29,8 @@ bool isSystem(const QString &key)
     return key == homeKey || key == trashKey;
 }
 
-// Programs open files, folders and the trash through xdg-open (xdg-utils),
-// which asks mimeapps.list for the default app.
+// The Trash opens through xdg-open, as a trash:/// URL; files and folders go
+// through Freesbee::DesktopFile::openFile.
 bool xdgOpen(const QString &path)
 {
     return QProcess::startDetached(QStringLiteral("xdg-open"), {path}, QDir::homePath());
@@ -377,9 +378,7 @@ bool DesktopFolder::open(const QString &key)
         return !argv.isEmpty()
             && QProcess::startDetached(argv.first(), argv.mid(1), QDir::homePath());
     }
-    if (!info.exists())
-        return false;
-    return xdgOpen(path);
+    return Freesbee::DesktopFile::openFile(path);
 }
 
 bool DesktopFolder::trustAndOpen(const QString &key)

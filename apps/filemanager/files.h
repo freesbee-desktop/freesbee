@@ -26,7 +26,8 @@ public:
     QString startPath() const;
     static QString trashPath() { return QStringLiteral("trash:///"); }
 
-    // Opens a file with its default app (xdg-open, mimeapps.list).
+    // Opens a file with its default app (mimeapps.list), by its type from
+    // its name, then its content (Freesbee::DesktopFile::openFile).
     Q_INVOKABLE bool open(const QString &path);
     // Another Files window, at path.
     Q_INVOKABLE bool newWindow(const QString &path);

@@ -47,58 +47,6 @@ const QList<Category> &categoryList()
     return list;
 }
 
-// The mimeapps.list files in the order the spec reads them: per directory,
-// the desktop's own file (freesbee-mimeapps.list) before the generic one.
-QStringList mimeappsFiles()
-{
-    QStringList desktops;
-    for (const QString &d : currentDesktops())
-        desktops << d.toLower();
-
-    QStringList files;
-    auto add = [&](const QString &dir) {
-        for (const QString &d : std::as_const(desktops))
-            files << dir + u'/' + d + QStringLiteral("-mimeapps.list");
-        files << dir + QStringLiteral("/mimeapps.list");
-    };
-    for (const QString &dir : QStandardPaths::standardLocations(QStandardPaths::GenericConfigLocation))
-        add(dir);
-    for (const QString &dir : QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation))
-        add(dir + QStringLiteral("/applications"));
-    return files;
-}
-
-// [Default Applications] of one file: type → app ids, in order.
-QHash<QString, QStringList> readDefaults(const QString &path)
-{
-    QHash<QString, QStringList> defaults;
-    QFile file(path);
-    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
-        return defaults;
-    bool inGroup = false;
-    const QStringList lines = QString::fromUtf8(file.readAll()).split(u'\n');
-    for (QString line : lines) {
-        line = line.trimmed();
-        if (line.isEmpty() || line.startsWith(u'#'))
-            continue;
-        if (line.startsWith(u'[')) {
-            inGroup = line == QLatin1String("[Default Applications]");
-            continue;
-        }
-        const qsizetype eq = line.indexOf(u'=');
-        if (!inGroup || eq <= 0)
-            continue;
-        QStringList ids;
-        for (QString id : splitList(line.mid(eq + 1).trimmed())) {
-            if (id.endsWith(QLatin1String(".desktop")))
-                id.chop(int(qstrlen(".desktop")));
-            ids << id;
-        }
-        defaults.insert(line.left(eq).trimmed(), ids);
-    }
-    return defaults;
-}
-
 // A command line for an argv, quoting words with spaces.
 QString commandLine(const QStringList &argv)
 {

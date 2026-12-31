@@ -1,5 +1,7 @@
 #include "files.h"
 
+#include <freesbee/desktopfile.h>
+
 #include <QCoreApplication>
 #include <QDir>
 #include <QFileInfo>
@@ -41,9 +43,7 @@ QString Files::startPath() const
 
 bool Files::open(const QString &path)
 {
-    if (!QFileInfo::exists(path))
-        return false;
-    return QProcess::startDetached(QStringLiteral("xdg-open"), {path}, QFileInfo(path).absolutePath());
+    return Freesbee::DesktopFile::openFile(path);
 }
 
 bool Files::newWindow(const QString &path)
