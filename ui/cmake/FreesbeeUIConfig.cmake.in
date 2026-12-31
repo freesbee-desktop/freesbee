@@ -1,0 +1,35 @@
+# FreesbeeUI, installed: what a Freesbee app outside this repository builds
+# on (find_package(FreesbeeUI), then link FreesbeeUI::FreesbeeUI). The QML
+# module (Freesbee.UI, which re-exports Mahina) lives in the library's
+# resources and registers when it loads; apps call Freesbee::prepareEngine.
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(Qt6 6.5 COMPONENTS Gui Qml Quick)
+find_dependency(Mahina @_freesbee_mahina_pin@)
+
+# The library is private to Freesbee (lib/freesbee): the app gets an rpath
+# to it, as Freesbee's own programs do.
+set_and_check(_freesbee_ui_libdir  "@PACKAGE_FREESBEE_LIBDIR@")
+set_and_check(_freesbee_ui_library "${_freesbee_ui_libdir}/libFreesbeeUI.so.@PROJECT_VERSION@")
+set_and_check(_freesbee_ui_include "@PACKAGE_CMAKE_INSTALL_INCLUDEDIR@")
+
+if(NOT TARGET FreesbeeUI::Library)
+    add_library(FreesbeeUI::Library SHARED IMPORTED)
+    set_target_properties(FreesbeeUI::Library PROPERTIES
+        IMPORTED_LOCATION "${_freesbee_ui_library}"
+        IMPORTED_SONAME "libFreesbeeUI.so.@PROJECT_VERSION_MAJOR@.@PROJECT_VERSION_MINOR@"
+        INTERFACE_INCLUDE_DIRECTORIES "${_freesbee_ui_include}"
+        INTERFACE_COMPILE_DEFINITIONS "FREESBEE_UI_SHARED"
+        INTERFACE_COMPILE_FEATURES "cxx_std_20"
+        INTERFACE_LINK_LIBRARIES "Qt6::Gui;Qt6::Qml;Qt6::Quick;Mahina::All"
+        INTERFACE_LINK_OPTIONS "LINKER:-rpath,${_freesbee_ui_libdir}")
+endif()
+
+if(NOT TARGET FreesbeeUI::FreesbeeUI)
+    add_library(FreesbeeUI::FreesbeeUI INTERFACE IMPORTED)
+    set_target_properties(FreesbeeUI::FreesbeeUI PROPERTIES
+        INTERFACE_LINK_LIBRARIES "FreesbeeUI::Library")
+endif()
+
+check_required_components(FreesbeeUI)

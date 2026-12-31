@@ -186,3 +186,52 @@ if(NOT FREESBEE_SHARED)
     target_link_libraries(FreesbeeUI_All INTERFACE FreesbeeUIplugin FreesbeeUIplugin_init)
 endif()
 add_library(FreesbeeUI::FreesbeeUI ALIAS FreesbeeUI_All)
+
+# ---------------------------------------------------------------- Package
+# FreesbeeUI installed for apps in their own repositories (their ports build
+# with find_package(FreesbeeUI), without fetching this repository): the
+# headers, a CMake package and the QML module's qmldir and types (for
+# qmlcachegen and qmllint). Only in the shared build over an installed Mahina,
+# as the port builds: with a fetched Mahina there is no Mahina package for
+# FreesbeeUI's to depend on. Before 1.0 the soname follows the minor version,
+# so apps rebuild with each Freesbee release.
+if(FREESBEE_SHARED AND NOT TARGET Mahina AND PROJECT_IS_TOP_LEVEL)
+    set(_freesbee_ui_package_default ON)
+else()
+    set(_freesbee_ui_package_default OFF)
+endif()
+option(FREESBEE_INSTALL_UI_PACKAGE "Install FreesbeeUI's headers and CMake package" ${_freesbee_ui_package_default})
+if(FREESBEE_INSTALL_UI_PACKAGE)
+    if(NOT FREESBEE_SHARED OR TARGET Mahina)
+        message(FATAL_ERROR "FREESBEE_INSTALL_UI_PACKAGE needs FREESBEE_SHARED and an installed Mahina (FREESBEE_USE_SYSTEM_MAHINA)")
+    endif()
+    include(CMakePackageConfigHelpers)
+    set(_freesbee_ui_cmakedir "${CMAKE_INSTALL_LIBDIR}/cmake/FreesbeeUI")
+
+    install(FILES
+        include/freesbee/application.h
+        include/freesbee/dbus.h
+        include/freesbee/desktopfile.h
+        include/freesbee/export.h
+        include/freesbee/freesbeesettings.h
+        include/freesbee/probes.h
+        include/freesbee/sound.h
+        DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/freesbee)
+
+    get_target_property(_freesbee_ui_qml_dir FreesbeeUI QT_QML_MODULE_OUTPUT_DIRECTORY)
+    install(FILES ${_freesbee_ui_qml_dir}/qmldir ${_freesbee_ui_qml_dir}/FreesbeeUI.qmltypes
+        DESTINATION ${CMAKE_INSTALL_LIBDIR}/qt6/qml/Freesbee/UI)
+
+    configure_package_config_file(cmake/FreesbeeUIConfig.cmake.in
+        ${CMAKE_CURRENT_BINARY_DIR}/FreesbeeUIConfig.cmake
+        INSTALL_DESTINATION ${_freesbee_ui_cmakedir}
+        PATH_VARS FREESBEE_LIBDIR CMAKE_INSTALL_INCLUDEDIR)
+    # Before 1.0 a minor release can change the API, as the soname says.
+    write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/FreesbeeUIConfigVersion.cmake
+        VERSION ${PROJECT_VERSION}
+        COMPATIBILITY SameMinorVersion)
+    install(FILES
+        ${CMAKE_CURRENT_BINARY_DIR}/FreesbeeUIConfig.cmake
+        ${CMAKE_CURRENT_BINARY_DIR}/FreesbeeUIConfigVersion.cmake
+        DESTINATION ${_freesbee_ui_cmakedir})
+endif()
