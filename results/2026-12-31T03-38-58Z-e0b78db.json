@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 591.0,
+  "commit": "e0b78db8e6512d636031ca6e7bb0e01ea4d89c40",
+  "date": "2026-12-31T03:38:58Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 221772,
+    "resident": 222372
+  },
+  "objects": {
+    "items": 2191,
+    "qobjects": 5730
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2596,
+    "freesbee-shell": 1915,
+    "libFreesbeeUI.so": 884,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 1.08,
+    "engine": 8.5,
+    "first_frame": 218.68,
+    "qml": 186.58
+  },
+  "subject": "feat(session): name the desktop portals Freesbee uses, so GTK apps get a file chooser and screens can be shared"
+}
