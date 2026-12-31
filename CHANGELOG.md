@@ -3,6 +3,73 @@
 All notable changes to Freesbee are documented here. Versions are tagged
 `vX.Y.Z`.
 
+## 0.46.0 (2026-12-31)
+
+Freesbee's apps outside this repository install from ports, built on an
+installed Freesbee, and the desktop gains sounds, a system tray and media
+controls.
+
+### Desktop
+
+- Sounds: Nectar, Freesbee's own sound theme, by the freedesktop names, played
+  on sound(4) for notifications, the volume, the charger, a low battery, USB
+  devices plugged in and taken out, the screenshot shutter and the Trash. Apps
+  play theme sounds through the shell, and a notification's `sound-name`
+  plays with it.
+- A system tray in the top bar, with apps' icons and their menus.
+- What is playing, in quick settings, with play, pause, next and previous.
+- A hive cell as Freesbee's mark in the top bar, in the accent colour.
+- One shape for every app icon; the core apps redrawn in one style, on a
+  lighter navy plate in dark mode. Folders, files and the Trash are drawn as
+  themselves on the desktop.
+- Soft shadows by elevation on menus, popovers, dialogs, windows and both
+  bars, matched to labwc's window shadows; dark title bars follow dark mode.
+- The notification center has the calendar's surface, with its notifications
+  as groups on it.
+- 4K light and dark signature wallpapers as the default background.
+- A double-clicked file opens in the default app for its type, found by its
+  name first: an empty `.txt` or a `.c` opens in the Text Editor, on the
+  desktop and in Files.
+- The empty desktop has no menus in the top bar.
+- The lock screen shows the battery in its corner and warns when it is low,
+  says when Caps Lock is on, and can have an animated hive backdrop.
+
+### Settings
+
+- **Sound**: the volume and mute, the output device, the sound effects with
+  their own volume, and a test sound.
+- **Appearance** holds the mode, the wallpaper and the lock screen, chosen on
+  pictures of the desktop. Wallpaper is no longer a page of its own.
+- Section headings a step above their rows, on every page.
+- When an install from Updates ends, a notification says so, names the boot
+  environment kept before it and says when FreeBSD needs a restart, even with
+  Settings closed.
+
+### Other apps
+
+- GTK and Qt apps draw Freesbee's folders, files and trash, follow its light
+  or dark mode, font and title bar buttons, and GTK 3 apps follow dark mode.
+- Freesbee names the desktop portals it uses, so GTK apps get a file chooser
+  and screens can be shared.
+
+### FreeBSD
+
+- With the cable and Wi-Fi both up, pulling the cable moves the connection to
+  Wi-Fi, and plugging it back returns it, also with both on one network. It
+  needs `service devd restart` once after installing.
+
+### For developers
+
+- FreesbeeUI installs as a CMake package (`find_package(FreesbeeUI)`), so
+  apps in their own repositories build on an installed Freesbee, with
+  nothing downloaded during the build. Before 1.0 its soname follows the
+  minor version (`libFreesbeeUI.so.0.46`): apps rebuild with each release.
+- Ports for Terminal, Preview, Monitor, Notes and Weather in `port/`.
+- C++20 without GNU extensions; FreesbeeUI requires it of the apps that link
+  it. Six glyph sizes as tokens, and CI checks for glyphs and app icons.
+- Mahina 0.45.33.
+- The desktop preview tool is `freesbee-desktop-preview`.
+
 ## 0.45.0 (2026-12-28)
 
 The first public release. Freesbee runs on FreeBSD 15 with an Intel or AMD
