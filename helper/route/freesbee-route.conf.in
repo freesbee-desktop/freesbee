@@ -1,6 +1,10 @@
 # Freesbee: keep the default route on a link that works when a network
 # port's link goes down or comes up (@CMAKE_INSTALL_FULL_LIBEXECDIR@/freesbee-route).
 # After installing: service devd restart
+#
+# devd runs only the highest-priority rule matching an event, so on LINK_UP
+# this replaces /etc/devd/dhclient.conf (priority 0): freesbee-route starts
+# dhclient as that rule does.
 
 notify 100 {
 	match "system"		"IFNET";

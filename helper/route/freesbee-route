@@ -10,9 +10,16 @@
 #
 #   down  the link that has the default route went away: move the route to
 #         another interface that is up and has an address from DHCP (a cable
-#         port first, then Wi-Fi), through the router of its lease.
-#   up    a cable port came back: once dhclient has its lease (devd's
-#         dhclient.conf starts it), take the default route back from an
+#         port first, then Wi-Fi), through the router of its lease. The dead
+#         link's DHCP address goes first: at home the cable and the Wi-Fi are
+#         on the same network, and while the cable holds an address on it the
+#         kernel reaches the router through the cable, whatever route is
+#         added. Without it, FreeBSD hands the network's route to the
+#         interface still up. dhclient gets the address again when the link
+#         comes back (devd's dhclient.conf).
+#   up    first what devd's dhclient.conf would do (this rule replaces it,
+#         see below): start dhclient on the interface. Then, for a cable
+#         port, once dhclient has its lease, take the default route back from an
 #         interface whose route also came from DHCP. A default route set by
 #         hand (defaultrouter in rc.conf) is never taken.
 #
@@ -64,11 +71,21 @@ wireless() {
 
 move_to() {
     router=$(lease "$1" routers) || return 1
-    if route -nq change default "$router" >/dev/null 2>&1 || route -nq add default "$router" >/dev/null 2>&1; then
+    route -nq change default "$router" >/dev/null 2>&1 || route -nq add default "$router" >/dev/null 2>&1
+    if [ "$(default_interface)" = "$1" ]; then
         logger -t freesbee-route "default route moved to $1 (router $router)"
-    elif [ "$(default_gateway)" != "$router" ]; then
-        # (dhclient may have set the same route a moment before: not a failure.)
+    else
         logger -t freesbee-route "could not move the default route to $1 (router $router)"
+    fi
+}
+
+# Takes the address the interface got from DHCP off it (an address set by
+# hand stays), and with it every route through it.
+drop_lease_address() {
+    address=$(lease "$1" fixed-address) || return 0
+    if ifconfig "$1" inet 2>/dev/null | grep -q "inet $address "; then
+        ifconfig "$1" inet "$address" delete && \
+            logger -t freesbee-route "$1 is down: its address $address is released until the link comes back"
     fi
 }
 
@@ -86,12 +103,19 @@ down)
         [ -n "$best" ] || best=$other
     done
     if [ -n "$best" ]; then
+        drop_lease_address "$iface"
         move_to "$best"
     else
         logger -t freesbee-route "$iface is down and no other interface has a router"
     fi
     ;;
 up)
+    # devd runs only the highest-priority rule that matches an event, so this
+    # rule takes the place of devd's own dhclient.conf on LINK_UP: do what it
+    # does first, for the same interfaces (Ethernet and Wi-Fi).
+    if ifconfig "$iface" 2>/dev/null | grep -Eq '^[[:space:]]*media: (Ethernet|IEEE 802\.11)'; then
+        service dhclient quietstart "$iface"
+    fi
     wireless "$iface" && exit 0
     # Waiting for dhclient takes a while: not in devd's way.
     (
