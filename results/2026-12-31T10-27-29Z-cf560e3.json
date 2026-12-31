@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 513.0,
+  "commit": "cf560e362607f857bf0096c4461ced58e2eccc4e",
+  "date": "2026-12-31T10:27:29Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 221760,
+    "resident": 224200
+  },
+  "objects": {
+    "items": 2351,
+    "qobjects": 6006
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2937,
+    "freesbee-shell": 2243,
+    "libFreesbeeUI.so": 925,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 1.01,
+    "engine": 6.88,
+    "first_frame": 195.54,
+    "qml": 167.39
+  },
+  "subject": "fix(port): GTK 3 apps follow dark mode, with Adwaita-dark from gnome-themes-extra"
+}
