@@ -226,10 +226,13 @@ if(FREESBEE_INSTALL_UI_PACKAGE)
         ${CMAKE_CURRENT_BINARY_DIR}/FreesbeeUIConfig.cmake
         INSTALL_DESTINATION ${_freesbee_ui_cmakedir}
         PATH_VARS FREESBEE_LIBDIR CMAKE_INSTALL_INCLUDEDIR)
-    # Before 1.0 a minor release can change the API, as the soname says.
+    # An app asking for 0.45 takes any later 0.x: its port rebuilds with each
+    # Freesbee release (the soname follows the minor version), and a release
+    # that changed the API it uses shows as a build error, not as a port that
+    # cannot find FreesbeeUI. 1.0 is turned away until the app asks for it.
     write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/FreesbeeUIConfigVersion.cmake
         VERSION ${PROJECT_VERSION}
-        COMPATIBILITY SameMinorVersion)
+        COMPATIBILITY SameMajorVersion)
     install(FILES
         ${CMAKE_CURRENT_BINARY_DIR}/FreesbeeUIConfig.cmake
         ${CMAKE_CURRENT_BINARY_DIR}/FreesbeeUIConfigVersion.cmake
