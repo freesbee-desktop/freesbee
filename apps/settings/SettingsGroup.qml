@@ -2,7 +2,8 @@ import QtQuick
 import Freesbee.UI
 
 // A rounded box of rows (SettingRow), with an optional heading above and a
-// note below, as in macOS System Settings.
+// note below, as in macOS System Settings. The heading is a step between the
+// page's title (textXl) and the rows' labels (textSm): textBase.
 Column {
     id: group
 
@@ -19,7 +20,7 @@ Column {
         leftPadding: Theme.sp1
         color: Theme.textPrimary
         font.family: Theme.fontFamily
-        font.pixelSize: Theme.textSm
+        font.pixelSize: Theme.textBase
         font.weight: Font.DemiBold
     }
 
