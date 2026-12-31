@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 847.0,
+  "commit": "fd427bdfe2e4a1e620159565f5926e68eb1fc0ac",
+  "date": "2026-12-31T20:34:56Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 228040,
+    "resident": 228624
+  },
+  "objects": {
+    "items": 2688,
+    "qobjects": 6521
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-desktop-preview": 3078,
+    "freesbee-shell": 2312,
+    "libFreesbeeUI.so": 935,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 1.45,
+    "engine": 11.09,
+    "first_frame": 324.35,
+    "qml": 275.5
+  },
+  "subject": "fix(network): with the cable and Wi-Fi on one network, pulling the cable moves the connection, and a link coming up starts dhclient again"
+}
