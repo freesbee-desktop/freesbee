@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 591.0,
+  "commit": "bc07fd90e4f2c542fa7915b2b71eb092b012e0a5",
+  "date": "2026-12-31T11:23:53Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 224620,
+    "resident": 224848
+  },
+  "objects": {
+    "items": 2357,
+    "qobjects": 6013
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-preview": 2988,
+    "freesbee-shell": 2251,
+    "libFreesbeeUI.so": 935,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 1.07,
+    "engine": 8.43,
+    "first_frame": 227.37,
+    "qml": 194.91
+  },
+  "subject": "feat(settings): section headings a step above their rows, on every page"
+}
