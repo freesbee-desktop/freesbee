@@ -1,0 +1,6 @@
+bin/freesbee-monitor
+share/applications/freesbee-monitor.desktop
+share/freesbee-monitor/translations/freesbee-monitor_pt_BR.qm
+share/freesbee/help/en/monitor.md
+share/freesbee/help/pt_BR/monitor.md
+share/icons/hicolor/scalable/apps/freesbee-monitor.svg

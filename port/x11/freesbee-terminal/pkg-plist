@@ -1,0 +1,6 @@
+bin/freesbee-terminal
+share/applications/freesbee-terminal.desktop
+share/freesbee-terminal/translations/freesbee-terminal_pt_BR.qm
+share/freesbee/help/en/terminal.md
+share/freesbee/help/pt_BR/terminal.md
+share/icons/hicolor/scalable/apps/freesbee-terminal.svg

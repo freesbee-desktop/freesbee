@@ -1,0 +1,2 @@
+Terminal is the Freesbee desktop's terminal: tabs, the shell's menus in the
+top bar, and Freesbee's light and dark themes. It draws with libvterm.

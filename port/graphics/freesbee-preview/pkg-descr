@@ -1,0 +1,3 @@
+Preview opens images (PNG, JPEG, WebP, SVG and others Qt reads) and PDF
+documents, through poppler, on the Freesbee desktop: zoom, pages, rotation
+and the file's details.

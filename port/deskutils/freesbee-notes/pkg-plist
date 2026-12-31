@@ -1,0 +1,6 @@
+bin/freesbee-notes
+share/applications/freesbee-notes.desktop
+share/freesbee-notes/translations/freesbee-notes_pt_BR.qm
+share/freesbee/help/en/notes.md
+share/freesbee/help/pt_BR/notes.md
+share/icons/hicolor/scalable/apps/freesbee-notes.svg

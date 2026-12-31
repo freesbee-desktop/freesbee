@@ -1,0 +1,6 @@
+bin/freesbee-preview
+share/applications/freesbee-preview.desktop
+share/freesbee-preview/translations/freesbee-preview_pt_BR.qm
+share/freesbee/help/en/preview.md
+share/freesbee/help/pt_BR/preview.md
+share/icons/hicolor/scalable/apps/freesbee-preview.svg

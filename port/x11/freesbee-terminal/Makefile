@@ -1,0 +1,33 @@
+PORTNAME=	freesbee-terminal
+DISTVERSIONPREFIX=	v
+DISTVERSION=	0.45.0
+CATEGORIES=	x11
+
+MAINTAINER=	maintainer@freesbee.dev
+COMMENT=	Terminal with tabs for the Freesbee desktop
+WWW=		https://github.com/freesbee-desktop/terminal
+
+LICENSE=	BSD2CLAUSE
+LICENSE_FILE=	${WRKSRC}/LICENSE
+
+# FreesbeeUI comes from an installed Freesbee (its CMake package). Before 1.0
+# its soname follows Freesbee's minor version: bump PORTREVISION here with
+# each Freesbee release.
+BUILD_DEPENDS=	${LOCALBASE}/lib/cmake/FreesbeeUI/FreesbeeUIConfig.cmake:x11/freesbee
+LIB_DEPENDS=	libMahina.so:x11-toolkits/mahina \
+		libvterm.so:devel/libvterm
+RUN_DEPENDS=	${LOCALBASE}/lib/cmake/FreesbeeUI/FreesbeeUIConfig.cmake:x11/freesbee
+
+USES=		cmake compiler:c++20-lang gl pkgconfig qt:6
+USE_GITHUB=	yes
+GH_ACCOUNT=	freesbee-desktop
+GH_PROJECT=	terminal
+USE_GL=		gl opengl
+USE_QT=		base declarative tools:build
+
+# Nothing is downloaded while building: without FreesbeeUI's package the
+# build stops instead of fetching freesbee.
+CMAKE_ON=	FETCHCONTENT_FULLY_DISCONNECTED
+CMAKE_OFF=	BUILD_TESTING
+
+.include <bsd.port.mk>

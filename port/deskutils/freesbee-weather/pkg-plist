@@ -1,0 +1,6 @@
+bin/freesbee-weather
+share/applications/freesbee-weather.desktop
+share/freesbee-weather/translations/freesbee-weather_pt_BR.qm
+share/freesbee/help/en/weather.md
+share/freesbee/help/pt_BR/weather.md
+share/icons/hicolor/scalable/apps/freesbee-weather.svg
