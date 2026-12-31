@@ -122,6 +122,21 @@ Window {
         onPicked: action => menus.session(action)
     }
 
+    // A tray icon's menu, under its icon, kept on screen.
+    TrayMenu {
+        visible: ShellState.topPanel === "tray" && entries.length > 0
+        anchors.top: panel.bottom
+        anchors.topMargin: 4
+        x: Math.max(8, Math.min(ShellState.trayMenuX, menus.width - width - 8))
+
+        entries: Tray.menu
+        onClicked: id => {
+            Tray.clicked(id)
+            ShellState.closeTop()
+        }
+        onSubmenuOpened: id => Tray.aboutToShow(id)
+    }
+
     // Restart, shut down, log out: ask first, go ahead after a minute.
     PowerDialog {
         anchors.fill: parent

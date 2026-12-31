@@ -13,7 +13,7 @@ import Freesbee.Lock
 // --system-menu opens the menu under freesbee's mark, --power-dialog the
 // shut down question, --lock-screen shows the lock screen over everything,
 // --battery-warning the warning shown at 5% battery, --notifications two
-// notification banners.
+// notification banners, --tray-menu an app's tray icon with its menu open.
 // What labwc would draw (window frames) is mocked.
 //
 // Screenshot it with:
@@ -29,6 +29,7 @@ FreesbeeWindow {
          : notificationsShown ? "desktop notifications"
          : powerDialogShown ? "desktop power dialog"
          : systemMenuOpen ? "desktop system menu"
+         : trayMenuShown ? "desktop tray menu"
          : appGridOpen ? "desktop app grid"
          : quickSettingsOpen ? "desktop quick settings"
          : textEditorOpen ? (openMenu !== "" ? "desktop text editor menu" : "desktop text editor")
@@ -43,6 +44,7 @@ FreesbeeWindow {
     readonly property bool lockScreenShown: Qt.application.arguments.indexOf("--lock-screen") >= 0
     readonly property bool batteryWarningShown: Qt.application.arguments.indexOf("--battery-warning") >= 0
     readonly property bool notificationsShown: Qt.application.arguments.indexOf("--notifications") >= 0
+    readonly property bool trayMenuShown: Qt.application.arguments.indexOf("--tray-menu") >= 0
     readonly property bool desktopShown: bottomPanel.desktopShown
     readonly property string openMenu: {
         const args = Qt.application.arguments
@@ -148,6 +150,40 @@ FreesbeeWindow {
         onQuickSettingsRequested: desktop.quickSettingsOpen = !desktop.quickSettingsOpen
         systemMenuOpen: desktop.systemMenuOpen
         onSystemMenuRequested: desktop.systemMenuOpen = !desktop.systemMenuOpen
+        trayItems: desktop.trayMenuShown ? trayItems : null
+        trayMenuKey: desktop.trayMenuShown ? 1 : -1
+        onTrayMenuRequested: (key, x) => trayMenu.x = x
+    }
+
+    // A music player's tray icon (Tray in freesbee-shell) and its menu, as
+    // a real one sends them.
+    ListModel {
+        id: trayItems
+        ListElement {
+            key: 1
+            title: "Music"
+            iconSource: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PGNpcmNsZSBjeD0iOCIgY3k9IjgiIHI9IjciIGZpbGw9IiMyRTdEM0UiLz48cGF0aCBkPSJNNi41IDQuNXY1LjJhMS44IDEuOCAwIDEgMCAxLjIgMS43VjYuNmwzLTAuOVY0eiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg=="
+            status: "Active"
+        }
+    }
+
+    TrayMenu {
+        id: trayMenu
+        visible: desktop.trayMenuShown
+        anchors.top: topPanel.bottom
+        anchors.topMargin: 4
+        // Under the icon: the tray comes first on the right of the bar.
+        x: topPanel.width - 307
+        entries: [
+            { id: 1, label: qsTr("Show Player"), enabled: true, toggle: "" },
+            { id: 2, label: qsTr("Pause"), enabled: true, toggle: "" },
+            { id: 3, label: qsTr("Next Track"), enabled: true, toggle: "" },
+            { id: 4, separator: true },
+            { id: 5, label: qsTr("Shuffle"), enabled: true, toggle: "checkmark", checked: true },
+            { id: 6, label: qsTr("Playlists"), enabled: true, toggle: "", submenu: [] },
+            { id: 7, separator: true },
+            { id: 8, label: qsTr("Quit"), enabled: true, toggle: "" }
+        ]
     }
 
     SystemMenu {

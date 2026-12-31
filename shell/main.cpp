@@ -1,6 +1,7 @@
 #include <QGuiApplication>
 #include <QProcess>
 #include <QQmlApplicationEngine>
+#include <QQuickImageProvider>
 #include <QQuickWindow>
 #include <QScreen>
 #include <QTimer>
@@ -14,6 +15,7 @@
 #include "desktopfolder.h"
 #include "idle.h"
 #include "notifications.h"
+#include "tray.h"
 #include "updatechecker.h"
 #include "system.h"
 #include "windows.h"
@@ -65,6 +67,8 @@ int main(int argc, char *argv[])
 
     QQmlApplicationEngine engine;
     Freesbee::prepareEngine(engine);
+    // The tray's icons, which apps send as names or pixels (Tray).
+    engine.addImageProvider(QStringLiteral("tray"), Tray::imageProvider());
 
     // The installed apps, before any window reads them (Apps.qml).
     engine.singletonInstance<DesktopEntries *>("Freesbee.Shell", "DesktopEntries")->scan();
@@ -207,6 +211,9 @@ int main(int argc, char *argv[])
     // show as banners (NotificationBanners) and in the center under the clock.
     auto *notifications = engine.singletonInstance<Notifications *>("Freesbee.Shell", "Notifications");
     notifications->start();
+
+    // The system tray: apps' icons in the top bar (StatusNotifierItem).
+    engine.singletonInstance<Tray *>("Freesbee.Shell", "Tray")->start();
 
     // Screens off, lock and suspend after a while without input (Settings → Energy).
     Idle idle(engine.singletonInstance<System *>("Freesbee.Shell", "System"));

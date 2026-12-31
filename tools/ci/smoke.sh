@@ -42,6 +42,7 @@ run quick-settings   "$preview" --quick-settings --dark
 run text-editor-menu "$preview" --text-editor --menu File
 run show-desktop     "$preview" --show-desktop
 run system-menu      "$preview" --system-menu
+run tray-menu        "$preview" --tray-menu --dark
 run power-dialog     "$preview" --power-dialog
 run lock-screen      "$preview" --lock-screen
 run notifications    "$preview" --notifications --dark

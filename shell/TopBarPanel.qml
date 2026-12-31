@@ -29,6 +29,18 @@ TopPanel {
     onQuickSettingsRequested: ShellState.togglePanel("quickSettings")
     onCalendarRequested: ShellState.togglePanel("calendar")
 
+    trayItems: Tray
+    trayMenuKey: ShellState.topPanel === "tray" ? Tray.menuKey : -1
+    onTrayActivated: (key, x) => {
+        ShellState.closeTop()
+        Tray.activate(key, Math.round(x), panel.height)
+    }
+    onTraySecondaryActivated: (key, x) => {
+        ShellState.closeTop()
+        Tray.secondaryActivate(key, Math.round(x), panel.height)
+    }
+    onTrayMenuRequested: (key, x) => ShellState.openTrayMenu(key, x)
+
     // MenuBar sets its activeMenu itself on clicks, which would undo a
     // binding: keep the two in step both ways instead.
     onActiveMenuChanged: ShellState.topMenu = activeMenu

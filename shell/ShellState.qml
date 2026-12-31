@@ -59,6 +59,32 @@ QtObject {
         topPanel = ""
     }
 
+    // A tray icon's menu ("tray" panel), under the icon at x. The same icon
+    // again closes it; an app with no menu of its own kind shows its own.
+    property real trayMenuX: 0
+
+    function openTrayMenu(key, x) {
+        if (topPanel === "tray" && Tray.menuKey === key) {
+            closeTop()
+            return
+        }
+        if (!Tray.openMenu(key, Math.round(x), 32)) {
+            closeTop()
+            return
+        }
+        topMenu = -1
+        trayMenuX = x
+        topPanel = "tray"
+    }
+
+    onTopPanelChanged: if (topPanel !== "tray") Tray.closeMenu()
+
+    // A left click that only the app's menu answers.
+    readonly property Connections trayWatcher: Connections {
+        target: Tray
+        function onMenuWanted(key, x) { state.openTrayMenu(key, x) }
+    }
+
     // ------------------------------------------- The focused app, for the bar
     readonly property string appId: Windows.activeAppId
     readonly property int windowId: Windows.activeId

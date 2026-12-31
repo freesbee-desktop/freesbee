@@ -83,6 +83,7 @@ freesbee/
 │   ├── windows.h/.cpp        # open windows from labwc (foreign-toplevel): focus, minimize, Show Desktop
 │   ├── workspaces.h/.cpp     # labwc's workspaces (ext-workspace)
 │   ├── shellmenus.h/.cpp     # app menus for the top bar, received over D-Bus
+│   ├── tray.h/.cpp           # the system tray: apps' icons and menus (StatusNotifierItem, dbusmenu)
 │   ├── protocols/            # Wayland protocol files (wlr-protocols, wayland-protocols)
 │   ├── TopPanel.qml          # top bar: Freesbee's mark, focused app's menus, status icons, clock
 │   ├── BottomPanel.qml       # bottom bar: Apps, open apps, Show Desktop
@@ -99,6 +100,7 @@ freesbee/
 │   ├── QuickToggle.qml       # one toggle tile in quick settings
 │   ├── NotificationBanners.qml # banners in the top right corner (and the battery warning)
 │   ├── NotificationList.qml  # the notification center under the calendar
+│   ├── TrayMenu.qml          # a tray icon's menu, as the app sent it
 │   ├── Apps.qml              # the app catalog: installed apps, or a fixed sample in the preview
 │   ├── TopBar.qml            # layer-shell window for the top panel
 │   ├── TopBarPanel.qml       # the top panel bound to ShellState, for TopBar and TopMenus
@@ -290,6 +292,14 @@ until dismissed, and can carry action buttons; Do Not Disturb holds back all
 but critical ones. Text is shown as plain text: no markup, no images loaded
 from a notification. If another notification daemon (mako, dunst) already
 runs, it keeps the job.
+
+**System tray:** apps that put an icon in the tray (Telegram, KeePassXC,
+Nextcloud, Steam) show it in the top bar, left of the status icons. The
+shell is the StatusNotifierItem watcher and host; if another watcher already
+runs, it shows that one's icons. A click asks the app to show its window, a
+right click opens the app's menu (dbusmenu), drawn like the system menu,
+with submenus opening in place; a middle click is the app's secondary
+action. An app that only marks its icon as passive is not shown.
 
 **Session:** freesbee's mark in the top bar opens the system menu: About This
 Computer, Settings, Sleep, Restart…, Shut Down…, Lock Screen and Log Out….

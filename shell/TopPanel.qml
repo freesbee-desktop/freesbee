@@ -42,6 +42,16 @@ Rectangle {
     property bool calendarOpen: false
     property bool systemMenuOpen: false
 
+    // The system tray: apps' icons (Tray, in freesbee-shell), a model with
+    // key, title, iconSource and status; the key of the one whose menu is
+    // open. A left click asks the app to show itself, a right click opens
+    // its menu (x: the icon's left edge in the window).
+    property var trayItems: null
+    property int trayMenuKey: -1
+    signal trayActivated(int key, real x)
+    signal traySecondaryActivated(int key, real x)
+    signal trayMenuRequested(int key, real x)
+
     signal quickSettingsRequested()
     signal calendarRequested()
     signal bootEnvironmentRequested()
@@ -122,6 +132,61 @@ Rectangle {
         anchors.rightMargin: 6
         anchors.verticalCenter: parent.verticalCenter
         spacing: 14
+
+        // The tray, left of everything Freesbee's own, as menu extras on macOS.
+        // An app that only wants to be seen (Passive) is not shown.
+        Row {
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 2
+            visible: root.trayItems !== null
+
+            Repeater {
+                model: root.trayItems
+
+                delegate: Rectangle {
+                    id: trayIcon
+
+                    required property int key
+                    required property string title
+                    required property string iconSource
+                    required property string status
+
+                    visible: status !== "Passive"
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 28
+                    height: 26
+                    radius: 6
+                    color: root.trayMenuKey === key || trayHover.hovered ? Theme.hover : "transparent"
+
+                    Accessible.role: Accessible.Button
+                    Accessible.name: title
+
+                    Image {
+                        anchors.centerIn: parent
+                        width: FreesbeeTheme.iconSm
+                        height: FreesbeeTheme.iconSm
+                        sourceSize: Qt.size(FreesbeeTheme.iconSm * 2, FreesbeeTheme.iconSm * 2)
+                        source: trayIcon.iconSource
+                        smooth: true
+                        mipmap: true
+                    }
+
+                    HoverHandler { id: trayHover }
+                    TapHandler {
+                        acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
+                        onTapped: (point, button) => {
+                            const x = trayIcon.mapToItem(null, 0, 0).x
+                            if (button === Qt.RightButton)
+                                root.trayMenuRequested(trayIcon.key, x)
+                            else if (button === Qt.MiddleButton)
+                                root.traySecondaryActivated(trayIcon.key, x)
+                            else
+                                root.trayActivated(trayIcon.key, x)
+                        }
+                    }
+                }
+            }
+        }
 
         // Not the default boot environment: a reminder that opens Updates.
         Rectangle {

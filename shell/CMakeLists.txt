@@ -58,6 +58,7 @@ qt_add_qml_module(FreesbeeShell
         NotificationList.qml
         BatteryWarningCard.qml
         WorkspacePopup.qml
+        TrayMenu.qml
     RESOURCES
         ${_preview_icons}
         desktop-icons/document.svg
@@ -86,6 +87,8 @@ qt_add_qml_module(FreesbeeShell
         updatechecker.cpp
         notifications.h
         notifications.cpp
+        tray.h
+        tray.cpp
 )
 
 target_link_libraries(FreesbeeShell PUBLIC Qt6::Gui Qt6::Quick FreesbeeUI::FreesbeeUI
@@ -109,7 +112,7 @@ else()
     message(STATUS "freesbee: Qt Wayland client NOT found, the shell will not see windows or workspaces")
 endif()
 
-# App menus in the top bar arrive over D-Bus (ShellMenus).
+# App menus in the top bar (ShellMenus) and tray icons (Tray) arrive over D-Bus.
 if(Qt6DBus_FOUND)
     target_link_libraries(FreesbeeShell PUBLIC Qt6::DBus)
     target_compile_definitions(FreesbeeShell PRIVATE FREESBEE_HAVE_DBUS)
@@ -126,6 +129,12 @@ if(TARGET Qt6::Test)
     qt_add_executable(tst_notifications tests/tst_notifications.cpp)
     target_include_directories(tst_notifications PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
     target_link_libraries(tst_notifications PRIVATE FreesbeeShell Qt6::Test)
+    if(Qt6DBus_FOUND)
+        qt_add_executable(tst_tray tests/tst_tray.cpp)
+        target_include_directories(tst_tray PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+        target_compile_definitions(tst_tray PRIVATE FREESBEE_HAVE_DBUS)
+        target_link_libraries(tst_tray PRIVATE FreesbeeShell Qt6::Test)
+    endif()
 endif()
 
 # ---------------------------------------------------------------- freesbee-shell
