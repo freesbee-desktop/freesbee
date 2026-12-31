@@ -16,6 +16,7 @@
 #include "idle.h"
 #include "notifications.h"
 #include "tray.h"
+#include "mediaplayers.h"
 #include "updatechecker.h"
 #include "system.h"
 #include "windows.h"
@@ -214,6 +215,8 @@ int main(int argc, char *argv[])
 
     // The system tray: apps' icons in the top bar (StatusNotifierItem).
     engine.singletonInstance<Tray *>("Freesbee.Shell", "Tray")->start();
+    // What is playing, for quick settings (MPRIS).
+    engine.singletonInstance<MediaPlayers *>("Freesbee.Shell", "MediaPlayers")->start();
 
     // Screens off, lock and suspend after a while without input (Settings → Energy).
     Idle idle(engine.singletonInstance<System *>("Freesbee.Shell", "System"));

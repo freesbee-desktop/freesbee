@@ -207,6 +207,13 @@ FreesbeeWindow {
         battery: 86
         updates: 12
         userName: "jr"
+        // A web player in Firefox, as MediaPlayers would show it.
+        mediaShown: true
+        mediaPlayer: "Firefox"
+        mediaTitle: "Weightless"
+        mediaArtist: "Marconi Union"
+        mediaPlaying: true
+        mediaCanPrevious: false
     }
 
     BottomPanel {

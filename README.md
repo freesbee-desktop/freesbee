@@ -84,6 +84,7 @@ freesbee/
 │   ├── workspaces.h/.cpp     # labwc's workspaces (ext-workspace)
 │   ├── shellmenus.h/.cpp     # app menus for the top bar, received over D-Bus
 │   ├── tray.h/.cpp           # the system tray: apps' icons and menus (StatusNotifierItem, dbusmenu)
+│   ├── mediaplayers.h/.cpp   # what is playing, for quick settings (MPRIS)
 │   ├── protocols/            # Wayland protocol files (wlr-protocols, wayland-protocols)
 │   ├── TopPanel.qml          # top bar: Freesbee's mark, focused app's menus, status icons, clock
 │   ├── BottomPanel.qml       # bottom bar: Apps, open apps, Show Desktop
@@ -280,8 +281,15 @@ protocols (foreign-toplevel, ext-workspace), so they need a build with Qt's
 Wayland client (`qt6-wayland`). The status icons open quick settings (volume
 through the sound(4) mixer, brightness through backlight(9), Wi-Fi on and off
 through the system helper, with its arrow opening the networks in Settings,
-battery, dark mode, Do Not Disturb, available updates) and the clock opens a
-month calendar with the notification center under it.
+battery, dark mode, Do Not Disturb, what is playing, available updates) and
+the clock opens a month calendar with the notification center under it.
+
+**Now playing:** quick settings shows what a media player plays (any MPRIS
+player: Firefox and Chromium for web players, VLC, mpv with its MPRIS script,
+Media), with previous, play/pause and next; a click on the art brings the
+player forward. The current player is the one that started playing last;
+with several, a button steps through them. Cover art is shown only from a
+local file: nothing is fetched from the network.
 
 **Notifications:** the shell is the session's notification server
 (`org.freedesktop.Notifications`, Desktop Notifications spec 1.2), so

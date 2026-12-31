@@ -27,6 +27,17 @@ Rectangle {
     property bool charging: false
     property int updates: 0           // pending updates; 0 hides the card
     property string userName: ""
+    // What is playing (in freesbee-shell, MediaPlayers): hidden with no player.
+    property bool mediaShown: false
+    property string mediaPlayer: ""    // the player's name
+    property string mediaTitle: ""
+    property string mediaArtist: ""
+    property url mediaArt: ""          // cover art, a local file; "" shows a note
+    property bool mediaPlaying: false
+    property bool mediaCanPlayPause: true
+    property bool mediaCanNext: true
+    property bool mediaCanPrevious: true
+    property int mediaPlayers: 0       // more than one: a button steps through them
 
     signal brightnessMoved(real value)
     signal volumeMoved(real value)
@@ -38,6 +49,11 @@ Rectangle {
     signal openUpdates()
     signal lock()
     signal powerOff()
+    signal mediaPlayPause()
+    signal mediaNext()
+    signal mediaPrevious()
+    signal mediaRaise()            // the art: bring the player forward
+    signal mediaSwitch()
 
     width: 340
 
@@ -225,6 +241,126 @@ Rectangle {
                 to: 100
                 value: Math.max(0, root.volume)
                 onMoved: root.volumeMoved(value)
+            }
+        }
+
+        // Now playing: the current player, its art and its controls.
+        Rectangle {
+            Layout.fillWidth: true
+            visible: root.mediaShown
+            implicitHeight: mediaRow.implicitHeight + 20
+            radius: 12
+            color: Theme.surfaceVariant
+
+            Accessible.role: Accessible.Grouping
+            Accessible.name: qsTr("Now playing")
+
+            RowLayout {
+                id: mediaRow
+
+                anchors.fill: parent
+                anchors.margins: 10
+                spacing: 12
+
+                // The art, or a note on Freesbee's navy; a click shows the player.
+                Rectangle {
+                    implicitWidth: 44
+                    implicitHeight: 44
+                    radius: 8
+                    color: "#1B3552"
+                    clip: true
+
+                    Accessible.role: Accessible.Button
+                    Accessible.name: qsTr("Show %1").arg(root.mediaPlayer)
+
+                    Icon {
+                        visible: art.status !== Image.Ready
+                        anchors.centerIn: parent
+                        name: Icons.musicNotes
+                        size: FreesbeeTheme.iconLg
+                        color: "#FFFFFF"
+                    }
+                    Image {
+                        id: art
+                        anchors.fill: parent
+                        source: root.mediaArt
+                        sourceSize: Qt.size(88, 88)
+                        fillMode: Image.PreserveAspectCrop
+                        asynchronous: true
+                    }
+                    MouseArea {
+                        anchors.fill: parent
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.mediaRaise()
+                    }
+                }
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 2
+
+                    Text {
+                        Layout.fillWidth: true
+                        text: root.mediaTitle !== "" ? root.mediaTitle : root.mediaPlayer
+                        elide: Text.ElideRight
+                        font.family: Theme.fontFamily
+                        font.pixelSize: Theme.textSm
+                        font.weight: Font.DemiBold
+                        color: Theme.textPrimary
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        text: root.mediaTitle !== "" && root.mediaArtist !== ""
+                              ? qsTr("%1 · %2").arg(root.mediaArtist).arg(root.mediaPlayer)
+                              : root.mediaTitle !== "" ? root.mediaPlayer
+                              : root.mediaPlaying ? qsTr("Playing") : qsTr("Not playing")
+                        elide: Text.ElideRight
+                        font.family: Theme.fontFamily
+                        font.pixelSize: Theme.textXs
+                        color: Theme.textSecondary
+                    }
+                }
+
+                Row {
+                    spacing: 0
+
+                    Button {
+                        visible: root.mediaPlayers > 1
+                        iconName: Icons.arrowsLeftRight
+                        iconOnly: true
+                        size: Button.Size.Sm
+                        variant: Button.Variant.Ghost
+                        Accessible.name: qsTr("Other player")
+                        onClicked: root.mediaSwitch()
+                    }
+                    Button {
+                        iconName: Icons.skipBack
+                        iconOnly: true
+                        size: Button.Size.Sm
+                        variant: Button.Variant.Ghost
+                        enabled: root.mediaCanPrevious
+                        Accessible.name: qsTr("Previous")
+                        onClicked: root.mediaPrevious()
+                    }
+                    Button {
+                        iconName: root.mediaPlaying ? Icons.pause : Icons.play
+                        iconOnly: true
+                        size: Button.Size.Sm
+                        variant: Button.Variant.Ghost
+                        enabled: root.mediaCanPlayPause
+                        Accessible.name: root.mediaPlaying ? qsTr("Pause") : qsTr("Play")
+                        onClicked: root.mediaPlayPause()
+                    }
+                    Button {
+                        iconName: Icons.skipForward
+                        iconOnly: true
+                        size: Button.Size.Sm
+                        variant: Button.Variant.Ghost
+                        enabled: root.mediaCanNext
+                        Accessible.name: qsTr("Next")
+                        onClicked: root.mediaNext()
+                    }
+                }
             }
         }
 

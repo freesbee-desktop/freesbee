@@ -70,6 +70,25 @@ Window {
         }
         onLock: menus.session("lock")
         onPowerOff: menus.session("shutDown")
+
+        mediaShown: MediaPlayers.count > 0
+        mediaPlayer: MediaPlayers.identity
+        mediaTitle: MediaPlayers.title
+        mediaArtist: MediaPlayers.artist
+        mediaArt: MediaPlayers.artUrl
+        mediaPlaying: MediaPlayers.playing
+        mediaCanPlayPause: MediaPlayers.canPlayPause
+        mediaCanNext: MediaPlayers.canNext
+        mediaCanPrevious: MediaPlayers.canPrevious
+        mediaPlayers: MediaPlayers.count
+        onMediaPlayPause: MediaPlayers.playPause()
+        onMediaNext: MediaPlayers.next()
+        onMediaPrevious: MediaPlayers.previous()
+        onMediaSwitch: MediaPlayers.switchPlayer()
+        onMediaRaise: {
+            ShellState.closeTop()
+            MediaPlayers.raise()
+        }
     }
 
     // What the system menu and quick settings' session row ask for.

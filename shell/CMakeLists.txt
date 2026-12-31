@@ -89,6 +89,8 @@ qt_add_qml_module(FreesbeeShell
         notifications.cpp
         tray.h
         tray.cpp
+        mediaplayers.h
+        mediaplayers.cpp
 )
 
 target_link_libraries(FreesbeeShell PUBLIC Qt6::Gui Qt6::Quick FreesbeeUI::FreesbeeUI
@@ -112,7 +114,8 @@ else()
     message(STATUS "freesbee: Qt Wayland client NOT found, the shell will not see windows or workspaces")
 endif()
 
-# App menus in the top bar (ShellMenus) and tray icons (Tray) arrive over D-Bus.
+# App menus in the top bar (ShellMenus), tray icons (Tray) and media players
+# (MediaPlayers) arrive over D-Bus.
 if(Qt6DBus_FOUND)
     target_link_libraries(FreesbeeShell PUBLIC Qt6::DBus)
     target_compile_definitions(FreesbeeShell PRIVATE FREESBEE_HAVE_DBUS)
@@ -134,6 +137,10 @@ if(TARGET Qt6::Test)
         target_include_directories(tst_tray PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
         target_compile_definitions(tst_tray PRIVATE FREESBEE_HAVE_DBUS)
         target_link_libraries(tst_tray PRIVATE FreesbeeShell Qt6::Test)
+        qt_add_executable(tst_mediaplayers tests/tst_mediaplayers.cpp)
+        target_include_directories(tst_mediaplayers PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+        target_compile_definitions(tst_mediaplayers PRIVATE FREESBEE_HAVE_DBUS)
+        target_link_libraries(tst_mediaplayers PRIVATE FreesbeeShell Qt6::Test)
     endif()
 endif()
 
