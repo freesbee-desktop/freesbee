@@ -1,4 +1,7 @@
 #include "notifications.h"
+#include "sounds.h"
+
+#include <sound.h>
 
 #include <freesbee/desktopfile.h>
 #include <freesbee/freesbeesettings.h>
@@ -288,6 +291,7 @@ uint Notifications::notify(const QString &appName, uint replacesId, const QStrin
     item.resident = hints.value(QStringLiteral("resident")).toBool();
     item.transient = hints.value(QStringLiteral("transient")).toBool();
     item.timeoutMs = expireTimeout < 0 ? (item.urgency == 2 ? 0 : defaultTimeoutMs) : expireTimeout;
+    item.sound = soundFor(item.urgency, hints);
     return show(item, replacesId);
 }
 
@@ -303,6 +307,7 @@ uint Notifications::post(const QString &appName, const QString &summary, const Q
     item.hasDefault = !argv.isEmpty();
     item.urgency = qBound(0, urgency, 2);
     item.timeoutMs = item.urgency == 2 ? 0 : defaultTimeoutMs;
+    item.sound = soundFor(item.urgency, {});
     return show(item, 0);
 }
 
@@ -343,7 +348,19 @@ uint Notifications::show(NotificationModel::Item item, uint replacesId)
             emit notificationClosed(oldest, Expired);
     }
     startTimer(item);
+    if (!replacing && !item.sound.isEmpty())
+        Sounds::instance()->play(item.sound);
     return item.id;
+}
+
+QString Notifications::soundFor(int urgency, const QVariantMap &hints)
+{
+    if (hints.value(QStringLiteral("suppress-sound")).toBool() || urgency == 0)
+        return {};
+    const QString name = hints.value(QStringLiteral("sound-name")).toString();
+    if (Freesbee::Sound::validName(name))
+        return name;
+    return urgency == 2 ? QStringLiteral("dialog-warning") : QStringLiteral("message-new-instant");
 }
 
 void Notifications::startTimer(const NotificationModel::Item &item)

@@ -190,8 +190,17 @@ chose yourself. Qt apps built without Mahina follow GTK
 Freesbee's sounds are the Nectar sound theme (`share/sounds/nectar`, made by
 `tools/sound-theme.py`): a notification, the bell, the volume, the low battery,
 a device or the charger plugged in, and a few optional ones, by their
-freedesktop names. Nothing plays them yet; the shell and Settings › Sound are
-[#54](https://github.com/freesbee-desktop/freesbee/issues/54).
+freedesktop names, over `freedesktop-sound-theme`. The shell plays them on
+sound(4) (`common/sound`, with `libvorbisfile`): a notification as it shows (a
+critical one with the warning, an app's own `sound-name` from the theme, none
+for `suppress-sound`), the volume once it stops moving, the charger plugged
+in, and the low battery warning, the one sound Do Not Disturb lets through.
+Each sound opens `/dev/dsp`, plays and closes it, so sounds that overlap are
+mixed by the kernel and a missing or busy device plays nothing.
+`freesbee-gtk-settings` points GTK apps at the theme too. The switches are in
+`settings.ini` (`[sound]`: `effects`, `effectsVolume`, `volumeFeedback`) until
+Settings › Sound
+([#54](https://github.com/freesbee-desktop/freesbee/issues/54)).
 
 Apps reach the desktop through XDG desktop portals: `xdg-desktop-portal-gtk`
 for file choosers and the colour scheme, `xdg-desktop-portal-wlr` for

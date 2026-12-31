@@ -7,7 +7,7 @@ import Freesbee.UI
 // tall as what it shows and hides when there is nothing.
 //
 // The battery warning comes once at 10% (low) and once at 5% (critical)
-// while on battery. It stays until dismissed or the charger is plugged in;
+// while on battery, with the low battery sound (even in Do Not Disturb). It stays until dismissed or the charger is plugged in;
 // plugging in also resets it, so the next discharge warns again.
 //
 // main.cpp puts it on the overlay layer, without the keyboard.
@@ -29,9 +29,11 @@ Window {
         if (battery <= 5 && win.warned > 5) {
             win.warned = 5
             win.level = "critical"
+            Sounds.play("battery-low")
         } else if (battery <= 10 && win.warned > 10) {
             win.warned = 10
             win.level = "low"
+            Sounds.play("battery-low")
         }
     }
 

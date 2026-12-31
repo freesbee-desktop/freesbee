@@ -52,6 +52,10 @@ else
     set_key $ui gtk-theme Adwaita Adwaita-dark
 fi
 
+# Freesbee's sounds (share/sounds/nectar), over freedesktop's: the bell and
+# other event sounds GTK apps play through libcanberra.
+set_key org.gnome.desktop.sound theme-name nectar freedesktop ""
+
 # Freesbee's UI font (Theme.fontFamily), at its text size: 13 px is 10 pt.
 set_key $ui font-name "Inter Variable 10" "Cantarell 11"
 

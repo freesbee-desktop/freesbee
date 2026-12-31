@@ -56,7 +56,9 @@ public:
 
     // Reads everything again now (quick settings calls it when it opens).
     Q_INVOKABLE void refresh();
-    // Moving the volume unmutes, as on macOS.
+    // Moving the volume unmutes, as on macOS. When it stops moving (a
+    // moment after the last call: the end of a drag, a key press), the volume
+    // change sound plays at the new level.
     Q_INVOKABLE void setVolume(int percent);
     Q_INVOKABLE void setMuted(bool muted);
     Q_INVOKABLE void setBrightness(int percent);
@@ -114,4 +116,6 @@ private:
     SystemHelper *m_helper = nullptr;
     QTimer m_timer;
     QTimer m_powerTimer;
+    QTimer m_volumeSound;
+    bool m_powerRead = false;   // readPower() has run once (no sound for the first)
 };

@@ -33,6 +33,7 @@ public:
         QStringList argv;          // freesbee's own: what "default" runs
         QDateTime time;
         int timeoutMs = 0;         // banner time; 0 never goes by itself
+        QString sound;             // played when it shows (soundFor()); "" none
     };
 
     enum Role { IdRole = Qt::UserRole + 1, AppNameRole, SummaryRole, BodyRole, IconRole, ActionsRole,
@@ -69,6 +70,9 @@ private:
 //
 // Plain text only: apps are told there is no body markup, so a notification
 // can load nothing from anywhere.
+//
+// A notification that shows makes a sound (soundFor(), through Sounds); an
+// update to one already showing (replaces_id) doesn't.
 class Notifications : public QObject
 {
     Q_OBJECT
@@ -123,6 +127,11 @@ public:
 
     // An icon for app_icon / image-path / desktop-entry: a file URL or "".
     static QString resolveIcon(const QString &appIcon, const QVariantMap &hints);
+    // The sound a notification plays, by its hints: none for suppress-sound
+    // or low urgency, the app's sound-name when it is a valid theme name,
+    // dialog-warning when critical, else message-new-instant. sound-file is
+    // ignored: no app makes the shell read a file it names.
+    static QString soundFor(int urgency, const QVariantMap &hints);
 
 signals:
     void servingChanged();

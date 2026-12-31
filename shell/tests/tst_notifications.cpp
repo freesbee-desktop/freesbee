@@ -1,3 +1,5 @@
+#include <QDir>
+#include <QFile>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
@@ -5,12 +7,16 @@
 #include <freesbee/freesbeesettings.h>
 
 #include "notifications.h"
+#include "sounds.h"
+
+#include <sound.h>
 
 class TestNotifications : public QObject
 {
     Q_OBJECT
 
     QTemporaryDir m_config;
+    QTemporaryDir m_data;
 
     uint send(Notifications &n, const QString &summary, const QStringList &actions = {},
               const QVariantMap &hints = {}, int timeout = -1, uint replaces = 0)
@@ -24,6 +30,19 @@ private slots:
     {
         // settings.ini in a folder of our own, before anything reads it.
         qputenv("XDG_CONFIG_HOME", m_config.path().toLocal8Bit());
+        // A sound theme of empty files (the player looks them up by name; no
+        // device, so nothing plays).
+        qputenv("XDG_DATA_HOME", m_data.path().toLocal8Bit());
+        qputenv("FREESBEE_SOUND_DEVICE", m_data.filePath(QStringLiteral("no-dsp")).toLocal8Bit());
+        const QString theme = m_data.filePath(QStringLiteral("sounds/nectar"));
+        QDir().mkpath(theme + QStringLiteral("/stereo"));
+        QFile index(theme + QStringLiteral("/index.theme"));
+        QVERIFY(index.open(QIODevice::WriteOnly));
+        index.write("[Sound Theme]\nName=Nectar\nDirectories=stereo\n\n[stereo]\nOutputProfile=stereo\n");
+        for (const char *name : {"message-new-instant", "dialog-warning", "complete"}) {
+            QFile file(theme + QStringLiteral("/stereo/") + QLatin1String(name) + QStringLiteral(".oga"));
+            QVERIFY(file.open(QIODevice::WriteOnly));
+        }
     }
 
     void init()
@@ -141,6 +160,54 @@ private slots:
         QCOMPARE(n.banners()->count(), 1);
         QCOMPARE(n.history()->count(), 3);
         n.setDoNotDisturb(false);
+    }
+
+    void soundForHints()
+    {
+        QCOMPARE(Notifications::soundFor(1, {}), QStringLiteral("message-new-instant"));
+        QCOMPARE(Notifications::soundFor(2, {}), QStringLiteral("dialog-warning"));
+        QCOMPARE(Notifications::soundFor(0, {}), QString());   // low urgency: silent
+        QCOMPARE(Notifications::soundFor(1, {{QStringLiteral("suppress-sound"), true}}), QString());
+        QCOMPARE(Notifications::soundFor(1, {{QStringLiteral("sound-name"), QStringLiteral("complete-download")}}),
+                 QStringLiteral("complete-download"));
+        // Not a name: the usual sound, never a path.
+        QCOMPARE(Notifications::soundFor(1, {{QStringLiteral("sound-name"), QStringLiteral("../../x")}}),
+                 QStringLiteral("message-new-instant"));
+        // sound-file is ignored.
+        QCOMPARE(Notifications::soundFor(1, {{QStringLiteral("sound-file"), QStringLiteral("/etc/passwd")}}),
+                 QStringLiteral("message-new-instant"));
+    }
+
+    void soundsWhenShown()
+    {
+        Sounds::instance()->start();
+        auto *player = Freesbee::Sound::Player::instance();
+        QSignalSpy started(player, &Freesbee::Sound::Player::started);
+        const auto rest = [] { QTest::qWait(Freesbee::Sound::Player::cooldownMs + 50); };
+        Notifications n;
+
+        const uint id = send(n, QStringLiteral("one"));
+        QCOMPARE(started.size(), 1);
+        QCOMPARE(started.last().at(0).toString(), QStringLiteral("message-new-instant"));
+        // An update to it (a download's progress) is silent.
+        rest();
+        send(n, QStringLiteral("one, updated"), {}, {}, -1, id);
+        QCOMPARE(started.size(), 1);
+
+        // Do Not Disturb: silent, even when critical.
+        n.setDoNotDisturb(true);
+        send(n, QStringLiteral("quiet"));
+        send(n, QStringLiteral("critical"), {}, {{QStringLiteral("urgency"), 2}});
+        QCOMPARE(started.size(), 1);
+        n.setDoNotDisturb(false);
+
+        send(n, QStringLiteral("critical"), {}, {{QStringLiteral("urgency"), 2}});
+        QCOMPARE(started.size(), 2);
+        QCOMPARE(started.last().at(0).toString(), QStringLiteral("dialog-warning"));
+        send(n, QStringLiteral("done"), {}, {{QStringLiteral("sound-name"), QStringLiteral("complete-download")}});
+        QCOMPARE(started.size(), 3);
+        QVERIFY(started.last().at(1).toString().endsWith(QStringLiteral("/stereo/complete.oga")));
+        player->waitForDone();
     }
 
     void plainTextOnly()

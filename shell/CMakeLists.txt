@@ -97,10 +97,12 @@ qt_add_qml_module(FreesbeeShell
         tray.cpp
         mediaplayers.h
         mediaplayers.cpp
+        sounds.h
+        sounds.cpp
 )
 
 target_link_libraries(FreesbeeShell PUBLIC Qt6::Gui Qt6::Quick FreesbeeUI::FreesbeeUI
-    FreesbeeHelperClient FreesbeePower)
+    FreesbeeHelperClient FreesbeePower FreesbeeSound)
 target_compile_definitions(FreesbeeShell PRIVATE FREESBEE_VERSION="${PROJECT_VERSION}")
 
 # Windows and workspaces come from the compositor over Wayland protocols

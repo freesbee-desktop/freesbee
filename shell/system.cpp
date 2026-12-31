@@ -1,4 +1,5 @@
 #include "system.h"
+#include "sounds.h"
 
 #include <power.h>
 #include <systemhelper.h>
@@ -96,6 +97,13 @@ System::System(QObject *parent)
     connect(&m_powerTimer, &QTimer::timeout, this, &System::readPower);
     connect(&m_powerTimer, &QTimer::timeout, this, &System::readSound);
     m_powerTimer.start();
+    // The volume change sound, once the volume stops moving.
+    m_volumeSound.setSingleShot(true);
+    m_volumeSound.setInterval(250);
+    connect(&m_volumeSound, &QTimer::timeout, this, [this] {
+        if (!m_muted && m_volume > 0 && Sounds::instance()->volumeFeedback())
+            Sounds::instance()->play(QStringLiteral("audio-volume-change"));
+    });
     refresh();
 }
 
@@ -121,6 +129,11 @@ void System::refresh()
 void System::readPower()
 {
     const Freesbee::Power::Battery b = Freesbee::Power::battery();
+    // The charger plugged in, on a computer with a battery (unplugging has
+    // a sound of its own, off by default).
+    if (m_powerRead && b.percent >= 0 && b.onAC && !m_onAC)
+        Sounds::instance()->play(QStringLiteral("power-plug"));
+    m_powerRead = true;
     if (b.percent != m_battery || b.onAC != m_onAC || b.charging != m_charging) {
         m_battery = b.percent;
         m_onAC = b.onAC;
@@ -164,6 +177,7 @@ void System::setVolume(int percent)
     }
     if (moved)
         emit changed();
+    m_volumeSound.start();
 #else
     Q_UNUSED(percent);
 #endif

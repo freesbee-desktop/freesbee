@@ -12,6 +12,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libLayerShellQtInterface.so:x11/plasma6-layer-shell-qt \
 		libMahina.so:x11-toolkits/mahina \
+		libvorbisfile.so:audio/libvorbis \
 		libwayland-client.so:graphics/wayland
 RUN_DEPENDS=	dconf:devel/dconf \
 		foot:x11/foot \
@@ -25,7 +26,8 @@ RUN_DEPENDS=	dconf:devel/dconf \
 		${LOCALBASE}/share/fonts/dejavu/DejaVuSans.ttf:x11-fonts/dejavu \
 		${LOCALBASE}/share/icons/Adwaita/index.theme:x11-themes/adwaita-icon-theme \
 		${LOCALBASE}/share/themes/Adwaita-dark/gtk-3.0/gtk.css:x11-themes/gnome-themes-extra \
-		${LOCALBASE}/share/icons/Bibata-Modern-Classic/index.theme:x11-themes/bibata-cursor-theme
+		${LOCALBASE}/share/icons/Bibata-Modern-Classic/index.theme:x11-themes/bibata-cursor-theme \
+		${LOCALBASE}/share/sounds/freedesktop/index.theme:audio/freedesktop-sound-theme
 
 USES=		cmake compiler:c++20-lang gl pkgconfig qt:6
 USE_GITHUB=	yes
