@@ -9,6 +9,7 @@
 #include <QLocale>
 #include <QQmlApplicationEngine>
 #include <QQmlEngine>
+#include <QQuickItem>
 #include <QQuickWindow>
 #include <QRegularExpression>
 #include <QStandardPaths>
@@ -19,29 +20,66 @@ namespace Freesbee {
 
 namespace {
 
-// FREESBEE_SCREENSHOT=<dir>: one second after start, save every visible window
-// to <dir>/<n>-<title>.png and quit. For docs, CI and reviewing changes.
-// Pair it with QT_QPA_PLATFORM=offscreen to render without a display.
-// FREESBEE_SCREENSHOT_DELAY=<ms> waits longer, for pages that load data.
+// Whether an Image under item is still loading (asynchronous: true, as the
+// wallpaper's 4K picture is). QQuickImageBase's status: 2 is Loading.
+bool imageLoading(QQuickItem *item)
+{
+    if (item->inherits("QQuickImageBase") && item->property("status").toInt() == 2)
+        return true;
+    const QList<QQuickItem *> children = item->childItems();
+    for (QQuickItem *child : children) {
+        if (imageLoading(child))
+            return true;
+    }
+    return false;
+}
+
+void saveScreenshots(const QString &dir)
+{
+    QDir().mkpath(dir);
+    int n = 0;
+    for (QWindow *window : QGuiApplication::topLevelWindows()) {
+        auto *quickWindow = qobject_cast<QQuickWindow *>(window);
+        if (!quickWindow || !quickWindow->isVisible())
+            continue;
+        QString name = quickWindow->title().toLower();
+        name.replace(QRegularExpression(QStringLiteral("[^a-z0-9]+")), QStringLiteral("-"));
+        const QString file = QDir(dir).filePath(QStringLiteral("%1-%2.png").arg(++n).arg(name));
+        const bool saved = quickWindow->grabWindow().save(file);
+        qInfo("freesbee: %s %s", saved ? "saved" : "could not save", qPrintable(file));
+    }
+    QCoreApplication::quit();
+}
+
+// After the delay, until no visible window has an image still loading (at
+// most 10 s more), so a slow picture is not caught half there.
+void saveWhenLoaded(const QString &dir, int waited)
+{
+    bool loading = false;
+    for (QWindow *window : QGuiApplication::topLevelWindows()) {
+        auto *quickWindow = qobject_cast<QQuickWindow *>(window);
+        if (quickWindow && quickWindow->isVisible() && imageLoading(quickWindow->contentItem()))
+            loading = true;
+    }
+    if (!loading || waited >= 10000) {
+        if (loading)
+            qWarning("freesbee: an image is still loading after 10 s; saving anyway");
+        saveScreenshots(dir);
+        return;
+    }
+    QTimer::singleShot(100, qGuiApp, [dir, waited] { saveWhenLoaded(dir, waited + 100); });
+}
+
+// FREESBEE_SCREENSHOT=<dir>: one second after start, once the images have
+// loaded, save every visible window to <dir>/<n>-<title>.png and quit. For
+// docs, CI and reviewing changes. Pair it with QT_QPA_PLATFORM=offscreen to
+// render without a display. FREESBEE_SCREENSHOT_DELAY=<ms> waits longer, for
+// pages that load data.
 void scheduleScreenshots(const QString &dir)
 {
     bool ok = false;
     const int delay = qEnvironmentVariableIntValue("FREESBEE_SCREENSHOT_DELAY", &ok);
-    QTimer::singleShot(ok && delay > 0 ? delay : 1000, qGuiApp, [dir] {
-        QDir().mkpath(dir);
-        int n = 0;
-        for (QWindow *window : QGuiApplication::topLevelWindows()) {
-            auto *quickWindow = qobject_cast<QQuickWindow *>(window);
-            if (!quickWindow || !quickWindow->isVisible())
-                continue;
-            QString name = quickWindow->title().toLower();
-            name.replace(QRegularExpression(QStringLiteral("[^a-z0-9]+")), QStringLiteral("-"));
-            const QString file = QDir(dir).filePath(QStringLiteral("%1-%2.png").arg(++n).arg(name));
-            const bool saved = quickWindow->grabWindow().save(file);
-            qInfo("freesbee: %s %s", saved ? "saved" : "could not save", qPrintable(file));
-        }
-        QCoreApplication::quit();
-    });
+    QTimer::singleShot(ok && delay > 0 ? delay : 1000, qGuiApp, [dir] { saveWhenLoaded(dir, 0); });
 }
 
 // Where the .qm files are looked for, first match winning:
