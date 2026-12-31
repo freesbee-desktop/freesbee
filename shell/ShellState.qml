@@ -100,15 +100,11 @@ QtObject {
     // then a Window menu every app gets, before Help as on macOS.
     readonly property var menus: buildMenus(appId, windowId, Windows.activeMaximized, ShellMenus.revision)
 
-    // The desktop itself, with no window focused: a Help menu, as Finder has
-    // on macOS.
-    readonly property var desktopMenus: [{ label: qsTr("Help"), items: [
-        { label: qsTr("Freesbee Help"), action: function() { AppHelp.open("") } }
-    ]}]
-
     function buildMenus(appId, windowId, maximized, revision) {
+        // The desktop itself, with no window focused, has no menus: there is
+        // no app for them to belong to. Help stays in the app grid.
         if (windowId < 0)
-            return desktopMenus
+            return []
         const own = ShellMenus.menus(appId).map((menu, i) => ({
             label: menu.label,
             items: menu.items.map((item, j) => item.separator ? { separator: true } : {
