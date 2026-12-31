@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 1200.0,
+  "commit": "b1254f99f2c0895d2a18f924e52b53039c2ed373",
+  "date": "2026-12-31T15:38:30Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 227600,
+    "resident": 228212
+  },
+  "objects": {
+    "items": 2688,
+    "qobjects": 6521
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-desktop-preview": 3078,
+    "freesbee-shell": 2312,
+    "libFreesbeeUI.so": 935,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 1.21,
+    "engine": 10.06,
+    "first_frame": 342.84,
+    "qml": 295.95
+  },
+  "subject": "fix(shell): the notification center has the calendar's surface, with its notifications as groups on it"
+}
