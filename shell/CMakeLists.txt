@@ -22,7 +22,13 @@ endforeach()
 list(APPEND _preview_icons
     preview-icons/freesbee-terminal.svg
     preview-icons/freesbee-weather.svg
-    preview-icons/freesbee-monitor.svg)
+    preview-icons/freesbee-monitor.svg
+    # Stand-ins for the third-party apps (generic art, no project's mark).
+    preview-icons/standin-browser.svg
+    preview-icons/standin-mail.svg
+    preview-icons/standin-code.svg
+    preview-icons/standin-media.svg
+    preview-icons/standin-image.svg)
 
 qt_add_qml_module(FreesbeeShell
     URI Freesbee.Shell

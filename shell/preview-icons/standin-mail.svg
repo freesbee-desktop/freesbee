@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<!-- A stand-in for a third-party app in the desktop preview (Apps.qml):
+     generic art, no project's mark. Real apps bring their own icons. -->
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F26B4F"/><stop offset="1" stop-color="#D2442B"/></linearGradient></defs>
+  <rect x="4" y="12" width="56" height="40" rx="7" fill="url(#g)"/>
+  <path d="M7 16l25 20 25-20" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M8 49l17-15M56 49L39 34" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="4" y="12" width="56" height="40" rx="7" fill="none" stroke="#14283D" stroke-opacity=".2"/>
+</svg>

@@ -21,20 +21,21 @@ QtObject {
     // The preview's apps: Freesbee's own and the official apps with their
     // real icons (iconSource; icon only stands in until the image is
     // there), in the grid category their .desktop files give them;
-    // third-party apps as the quiet stand-in, since their icons are their
-    // projects' and the preview ships none (plate, set below).
+    // third-party apps with generic stand-in art (standin-*.svg, plate:
+    // true), since their real icons are their projects' and the preview
+    // ships none.
     readonly property string _icons: "qrc:/qt/qml/Freesbee/Shell/preview-icons/"
     readonly property var sample: [
-        { id: "browser",    name: qsTr("Browser"),        category: "internet",    icon: Icons.globe, command: "firefox" },
-        { id: "mail",       name: qsTr("Mail"),           category: "internet",    icon: Icons.envelopeSimple, command: "thunderbird" },
+        { id: "browser",    name: qsTr("Browser"),        category: "internet",    icon: Icons.globe, iconSource: _icons + "standin-browser.svg", plate: true, command: "firefox" },
+        { id: "mail",       name: qsTr("Mail"),           category: "internet",    icon: Icons.envelopeSimple, iconSource: _icons + "standin-mail.svg", plate: true, command: "thunderbird" },
         { id: "weather",    name: qsTr("Weather"),        category: "internet",    icon: Icons.cloudSun, iconSource: _icons + "freesbee-weather.svg",      command: "freesbee-weather" },
-        { id: "code",       name: qsTr("Code Editor"),    category: "development", icon: Icons.code, command: "code-oss" },
+        { id: "code",       name: qsTr("Code Editor"),    category: "development", icon: Icons.code, iconSource: _icons + "standin-code.svg", plate: true, command: "code-oss" },
         { id: "text",       name: qsTr("Text Editor"),    category: "office",      icon: Icons.fileText, iconSource: _icons + "freesbee-text-editor.svg",  command: "freesbee-text-editor" },
         { id: "calculator", name: qsTr("Calculator"),     category: "office",      icon: Icons.calculator, iconSource: _icons + "freesbee-calculator.svg",   command: "freesbee-calculator" },
         { id: "screenshot", name: qsTr("Screenshot"),     category: "office",      icon: Icons.camera, iconSource: _icons + "freesbee-screenshot.svg",   command: "freesbee-screenshot" },
         { id: "help",       name: qsTr("Help"),           category: "office",      icon: Icons.question, iconSource: _icons + "freesbee-help.svg",         command: "freesbee-help" },
-        { id: "video",      name: qsTr("Media Player"),   category: "multimedia",  icon: Icons.playCircle, command: "vlc" },
-        { id: "image",      name: qsTr("Image Editor"),   category: "multimedia",  icon: Icons.paintBrush, command: "gimp" },
+        { id: "video",      name: qsTr("Media Player"),   category: "multimedia",  icon: Icons.playCircle, iconSource: _icons + "standin-media.svg", plate: true, command: "vlc" },
+        { id: "image",      name: qsTr("Image Editor"),   category: "multimedia",  icon: Icons.paintBrush, iconSource: _icons + "standin-image.svg", plate: true, command: "gimp" },
         { id: "files",      name: qsTr("Files"),          category: "system",      icon: Icons.folder, iconSource: _icons + "freesbee-filemanager.svg",  command: "freesbee-filemanager" },
         { id: "terminal",   name: qsTr("Terminal"),       category: "system",      icon: Icons.terminalWindow, iconSource: _icons + "freesbee-terminal.svg",     command: "freesbee-terminal" },
         { id: "monitor",    name: qsTr("System Monitor"), category: "system",      icon: Icons.pulse, iconSource: _icons + "freesbee-monitor.svg",      command: "freesbee-monitor" },
