@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <!-- The trash, with something in it: the lid lifted, paper showing -->
-  <path d="M22 26l3-9.5 10 2.5-2 7z" fill="#FFFFFF" stroke="#14283D" stroke-opacity=".22"/>
-  <path d="M31 26l8-11 8 6-4 5z" fill="#EEF1F4" stroke="#14283D" stroke-opacity=".22"/>
-  <path d="M15 25h34l-3 28.4a4 4 0 0 1-4 3.6H22a4 4 0 0 1-4-3.6z" fill="#C3CAD3" stroke="#14283D" stroke-opacity=".22"/>
-  <path d="M25.5 31l1 18M32 31v18M38.5 31l-1 18" stroke="#8C97A5" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M22 26l3-9.5 10 2.5-2 7z" fill="#FFFFFF" stroke="#14283D" stroke-opacity=".3"/>
+  <path d="M31 26l8-11 8 6-4 5z" fill="#EEF1F4" stroke="#14283D" stroke-opacity=".3"/>
+  <path d="M15 25h34l-3 28.4a4 4 0 0 1-4 3.6H22a4 4 0 0 1-4-3.6z" fill="#A9B3BF" stroke="#14283D" stroke-opacity=".42"/>
+  <path d="M25.5 31l1 18M32 31v18M38.5 31l-1 18" stroke="#738093" stroke-width="2.5" stroke-linecap="round"/>
   <g transform="rotate(-16 11 18)">
     <path d="M26 10.5v-1a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v1" fill="none" stroke="#C98F00" stroke-width="3"/>
     <rect x="11" y="10" width="42" height="7" rx="3.5" fill="#F5B700" stroke="#14283D" stroke-opacity=".18"/>
