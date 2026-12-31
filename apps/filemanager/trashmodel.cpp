@@ -1,5 +1,7 @@
 #include "trashmodel.h"
 
+#include <freesbee/sound.h>
+
 #include <QCollator>
 #include <QDir>
 #include <QDirIterator>
@@ -373,6 +375,8 @@ int TrashModel::empty()
     for (const QString &dir : trashDirs())
         QFile::remove(dir + QStringLiteral("/directorysizes"));
     refresh();
+    if (done > 0)
+        Freesbee::playSound(QStringLiteral("trash-empty"));
     if (done < all.size())
         emit failed(all.size() - done == 1 ? tr("Could not delete one item.")
                                        : tr("Could not delete %1 items.").arg(all.size() - done));

@@ -18,4 +18,11 @@ inline constexpr char menusInterface[] = "org.freesbee.Shell.Menus";
 // workspace and unminimizing as needed (a single-window app opened again).
 inline constexpr char appsPath[] = "/org/freesbee/Shell/Apps";
 inline constexpr char appsInterface[] = "org.freesbee.Shell.Apps";
+// Play(s name) -> b: a sound of the theme by its freedesktop name
+// ("screen-capture"), following Settings and Do Not Disturb; false when
+// nothing plays. The shell's own sounds (the volume, the battery, the charger,
+// devices, locking, login and logout) are refused. Apps call
+// Freesbee::playSound() (freesbee/sound.h).
+inline constexpr char soundsPath[] = "/org/freesbee/Shell/Sounds";
+inline constexpr char soundsInterface[] = "org.freesbee.Shell.Sounds";
 } // namespace Freesbee::DBus

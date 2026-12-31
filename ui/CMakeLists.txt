@@ -45,7 +45,8 @@ else()
     )
 endif()
 
-# Menus in the top bar (MenuExport): over D-Bus when Qt has it.
+# Menus in the top bar (MenuExport) and sounds (playSound): over D-Bus when
+# Qt has it.
 target_sources(FreesbeeUI PRIVATE
     include/freesbee/dbus.h
     menus/menuexport.h
@@ -53,7 +54,9 @@ target_sources(FreesbeeUI PRIVATE
     help/apphelp.h
     help/apphelp.cpp
     instance/appinstance.h
-    instance/appinstance.cpp)
+    instance/appinstance.cpp
+    include/freesbee/sound.h
+    sound/sound.cpp)
 find_package(Qt6 REQUIRED COMPONENTS Network)
 target_link_libraries(FreesbeeUI PRIVATE Qt6::Network)
 if(Qt6DBus_FOUND)

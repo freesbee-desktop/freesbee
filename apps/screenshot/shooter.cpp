@@ -2,6 +2,7 @@
 #include "capture.h"
 
 #include <freesbee/freesbeesettings.h>
+#include <freesbee/sound.h>
 
 #include <QBuffer>
 #include <QCoreApplication>
@@ -356,6 +357,7 @@ void Shooter::deliver(const QList<QImage> &images)
             files << path;
         }
         m_saved = files;
+        Freesbee::playSound(QStringLiteral("screen-capture"));
         emit finished();
         quit();
         return;
@@ -392,6 +394,9 @@ void Shooter::deliver(const QList<QImage> &images)
     if (clipboardOnly && !copied)
         return fail(tr("Could not copy the screenshot."));
 
+    // The shutter, as the picture is kept; the notification stays silent.
+    if (!m_demo)
+        Freesbee::playSound(QStringLiteral("screen-capture"));
     notify(files, copied);
     emit finished();
     // Serve the clipboard until another copy takes it (copyEnded quits);
@@ -417,7 +422,8 @@ void Shooter::notify(const QStringList &files, bool copied)
     QStringList actions;
     if (!files.isEmpty())
         actions << QStringLiteral("default") << tr("Open") << QStringLiteral("show") << tr("Show in Files");
-    QVariantMap hints{{QStringLiteral("desktop-entry"), QStringLiteral("freesbee-screenshot")}};
+    QVariantMap hints{{QStringLiteral("desktop-entry"), QStringLiteral("freesbee-screenshot")},
+                      {QStringLiteral("suppress-sound"), true}};
     if (!files.isEmpty())
         hints.insert(QStringLiteral("image-path"), QUrl::fromLocalFile(files.first()).toString());
 

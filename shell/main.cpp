@@ -16,6 +16,7 @@
 #include "idle.h"
 #include "notifications.h"
 #include "devicesounds.h"
+#include "shellsounds.h"
 #include "sounds.h"
 #include "tray.h"
 #include "mediaplayers.h"
@@ -219,6 +220,9 @@ int main(int argc, char *argv[])
     Sounds::instance()->start();
     DeviceSounds deviceSounds;
     deviceSounds.start();
+    // Apps' sounds, by name over D-Bus (Freesbee::playSound).
+    ShellSounds shellSounds;
+    shellSounds.start();
 
     // The system tray: apps' icons in the top bar (StatusNotifierItem).
     engine.singletonInstance<Tray *>("Freesbee.Shell", "Tray")->start();
