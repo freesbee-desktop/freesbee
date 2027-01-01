@@ -112,17 +112,29 @@ Rectangle {
         }
 
         // MenuBar puts its click-outside-to-close area in its parent, with
-        // anchors.fill, which a Row does not allow; this Item is that parent.
-        // In freesbee-shell, TopMenus closes menus on clicks elsewhere.
+        // anchors.fill, which a Row does not allow; this Item holds that
+        // parent. In freesbee-shell, TopMenus closes menus on clicks elsewhere.
         Item {
             width: menuBar.implicitWidth
             height: 24
             anchors.verticalCenter: parent.verticalCenter
 
-            MenuBar {
-                id: menuBar
-                anchors.fill: parent
-                menus: root.menus
+            // The MenuBar's parent reaches past the bar, down and to the
+            // right, over where a dropdown opens: Qt Quick gives a click on
+            // a dropdown item to the item only when this parent holds the
+            // point too (checked with Qt 6.12), so with a parent the size of
+            // the bar every click on a menu item fell through to TopMenus'
+            // backdrop and only closed the menu.
+            Item {
+                width: menuBar.implicitWidth + 240
+                height: 24 + 2000
+
+                MenuBar {
+                    id: menuBar
+                    width: implicitWidth
+                    height: 24
+                    menus: root.menus
+                }
             }
         }
     }
