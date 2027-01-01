@@ -3,7 +3,7 @@ DISTVERSIONPREFIX=	v
 DISTVERSION=	0.47.0
 CATEGORIES=	x11 wayland
 
-MAINTAINER=	maintainer@freesbee.dev
+MAINTAINER=	jr@ieee.org
 COMMENT=	Desktop environment made for FreeBSD
 WWW=		https://freesbee.dev/
 

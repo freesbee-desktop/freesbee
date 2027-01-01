@@ -4,7 +4,7 @@ DISTVERSION=	0.45.0
 PORTREVISION=	2
 CATEGORIES=	deskutils
 
-MAINTAINER=	maintainer@freesbee.dev
+MAINTAINER=	jr@ieee.org
 COMMENT=	Weather forecasts for the Freesbee desktop
 WWW=		https://github.com/freesbee-desktop/weather
 
