@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(freesbee VERSION 0.46.0
+project(freesbee VERSION 0.47.0
     HOMEPAGE_URL "https://github.com/freesbee-desktop/freesbee"
     LANGUAGES CXX)
 

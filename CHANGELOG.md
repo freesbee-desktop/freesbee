@@ -3,6 +3,33 @@
 All notable changes to Freesbee are documented here. Versions are tagged
 `vX.Y.Z`.
 
+## 0.47.0 (2027-01-01)
+
+The top bar's menus take clicks again, and the standard folders, Downloads
+among them, are made at login and read in the user's language.
+
+### Desktop
+
+- A click on an item of an app's menu in the top bar reaches it. In 0.46.0
+  the menus opened but every item, in every app and in the Window menu, only
+  closed the menu.
+- The standard folders (Desktop, Documents, Downloads, Music, Pictures,
+  Videos, Templates, Public) are made at login, named in English whatever the
+  language, so paths are the same in the terminal and in scripts; folders
+  already set up, in any language, are left as they are. The freesbee port
+  depends on `xdg-user-dirs` for it.
+- Files and the file chooser show the standard folders in the user's
+  language, in the sidebar, the title, the path bar and the file list, which
+  sorts by the name shown: Documentos, Imagens, Vídeos in Portuguese.
+
+### For developers
+
+- `Freesbee::Places::displayName()` (`freesbee/places.h`) gives a folder's
+  name as the interface shows it.
+- Mahina 0.45.34, whose `FileManager` shows an optional `displayName`.
+- A build without Qt LinguistTools warns that it runs in English only and
+  says how to add it (`pkg install qt6-tools`).
+
 ## 0.46.0 (2026-12-31)
 
 Freesbee's apps outside this repository install from ports, built on an

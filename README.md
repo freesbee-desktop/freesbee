@@ -32,7 +32,7 @@ apps already do those jobs, and Freesbee makes them fit in instead.
 
 ## Status
 
-**0.46.0** (December 31, 2026); 0.45.0, the first public release, came out on December 28, 2026. I use and test
+**0.47.0** (January 1, 2027); 0.45.0, the first public release, came out on December 28, 2026. I use and test
 Freesbee on a FreeBSD 15 laptop, but it is young: expect rough edges.
 What it does and what it does not do yet are in the [CHANGELOG](CHANGELOG.md).
 
@@ -566,7 +566,7 @@ Start from [`examples/hello-freesbee`](examples/hello-freesbee). In short:
 5. **Desktop integration:** install a `.desktop` file and an SVG icon (hicolor theme) so the app shows up in the app grid.
 6. **One window, if it fits the app:** call `Freesbee::openedElsewhere(arguments)` after `setDesktopFileName()` and exit when it returns true. Opening the app again then brings its window forward (the shell switches workspace and unminimizes it) and hands the arguments to `AppInstance.opened(request)` in QML, as Help, Packages and Settings do. `FREESBEE_NEW_INSTANCE=1` starts a copy of its own anyway, for testing beside an installed one.
 
-Freesbee's own apps share Mahina and FreesbeeUI as shared libraries, installed privately in `lib/freesbee/` (`FREESBEE_SHARED`, on by default). An app that fetches freesbee into its own build gets both as static libraries instead, so it is self-contained and needs nothing installed beside it. A shared build over an installed Mahina (`FREESBEE_USE_SYSTEM_MAHINA`, as the port builds) also installs FreesbeeUI's package (`FREESBEE_INSTALL_UI_PACKAGE`): the headers in `include/freesbee/`, `lib/cmake/FreesbeeUI/`, and the `Freesbee.UI` qmldir and types in Qt's QML directory, for qmlcachegen and qmllint. It is what app ports build on, with nothing downloaded during the build. The library stays in `lib/freesbee/`, and apps get an rpath to it. Before 1.0 its soname follows the minor version (`libFreesbeeUI.so.0.46`), so apps rebuild with each Freesbee release.
+Freesbee's own apps share Mahina and FreesbeeUI as shared libraries, installed privately in `lib/freesbee/` (`FREESBEE_SHARED`, on by default). An app that fetches freesbee into its own build gets both as static libraries instead, so it is self-contained and needs nothing installed beside it. A shared build over an installed Mahina (`FREESBEE_USE_SYSTEM_MAHINA`, as the port builds) also installs FreesbeeUI's package (`FREESBEE_INSTALL_UI_PACKAGE`): the headers in `include/freesbee/`, `lib/cmake/FreesbeeUI/`, and the `Freesbee.UI` qmldir and types in Qt's QML directory, for qmlcachegen and qmllint. It is what app ports build on, with nothing downloaded during the build. The library stays in `lib/freesbee/`, and apps get an rpath to it. Before 1.0 its soname follows the minor version (`libFreesbeeUI.so.0.47`), so apps rebuild with each Freesbee release.
 
 ## Roadmap
 

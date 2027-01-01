@@ -1,6 +1,6 @@
 PORTNAME=	freesbee
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.46.0
+DISTVERSION=	0.47.0
 CATEGORIES=	x11 wayland
 
 MAINTAINER=	maintainer@freesbee.dev

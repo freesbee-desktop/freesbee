@@ -1,7 +1,7 @@
 PORTNAME=	freesbee-preview
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.45.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	graphics
 
 MAINTAINER=	maintainer@freesbee.dev

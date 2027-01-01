@@ -1,7 +1,7 @@
 PORTNAME=	freesbee-notes
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.45.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	deskutils
 
 MAINTAINER=	maintainer@freesbee.dev
