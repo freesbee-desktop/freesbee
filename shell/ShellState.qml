@@ -45,7 +45,12 @@ QtObject {
     property string topPanel: ""
     readonly property bool topExpanded: topMenu >= 0 || topPanel !== ""
 
-    onTopMenuChanged: if (topMenu >= 0) topPanel = ""
+    onTopMenuChanged: {
+        if (topMenu >= 0)
+            topPanel = ""
+        else
+            updateMenus()  // what changed while a menu was open
+    }
 
     function togglePanel(name) {
         topMenu = -1
@@ -98,7 +103,25 @@ QtObject {
 
     // Its menus: the ones the app sent (ShellMenus, for FreesbeeUI apps),
     // then a Window menu every app gets, before Help as on macOS.
-    readonly property var menus: buildMenus(appId, windowId, Windows.activeMaximized, ShellMenus.revision)
+    //
+    // Rebuilt only when what they show changes, and never while one is open:
+    // any window's title or state change re-evaluates the binding, and a new
+    // array makes the menu bar remake its items, so an item pressed then
+    // would be gone before the release and the click lost.
+    property var menus: []
+    readonly property var liveMenus: buildMenus(appId, windowId, Windows.activeMaximized, ShellMenus.revision)
+    property string _menusKey: ""
+    function updateMenus() {
+        if (topMenu >= 0)
+            return
+        const key = JSON.stringify([appId, windowId, Windows.activeMaximized, ShellMenus.menus(appId)])
+        if (key === _menusKey)
+            return
+        _menusKey = key
+        menus = liveMenus
+    }
+    onLiveMenusChanged: updateMenus()
+    Component.onCompleted: updateMenus()
 
     function buildMenus(appId, windowId, maximized, revision) {
         // The desktop itself, with no window focused, has no menus: there is
