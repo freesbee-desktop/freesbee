@@ -1,9 +1,9 @@
 # Boas-vindas ao Freesbee
 
 O Freesbee é um desktop para o FreeBSD. A barra superior mostra, à esquerda,
-o app que você está usando e os menus dele; à direita, o relógio, as
-configurações rápidas e as notificações. A barra inferior tem os apps abertos
-no espaço de trabalho atual, o botão Apps e os seus espaços de trabalho.
+o aplicativo que você está usando e os menus dele; à direita, o relógio, as
+configurações rápidas e as notificações. A barra inferior tem os aplicativos abertos
+no espaço de trabalho atual, o botão Aplicativos e os seus espaços de trabalho.
 
 Chegou agora? Comece pela [área de trabalho](topics/desktop.md) e pelos
 [atalhos de teclado](topics/shortcuts.md). Todas estas páginas também estão no
@@ -18,7 +18,7 @@ Para encontrar algo, digite no campo de busca no alto da barra lateral.
 - [Atalhos de teclado](topics/shortcuts.md)
 - [Notificações](topics/notifications.md)
 
-## Apps
+## Aplicativos
 
 - [Arquivos](filemanager.md)
 - [Editor de Texto](text-editor.md)

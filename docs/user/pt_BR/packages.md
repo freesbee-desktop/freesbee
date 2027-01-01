@@ -3,26 +3,26 @@
 O Pacotes encontra, instala e remove programas do repositório do FreeBSD, os
 mesmos pacotes que o comando `pkg` instala.
 
-## Encontrar apps
+## Encontrar aplicativos
 
-- **Descobrir** mostra apps populares, por tipo: navegadores, escritório,
+- **Descobrir** mostra aplicativos populares, por tipo: navegadores, escritório,
   gráficos, áudio e vídeo, e mais.
 - O campo de **busca** procura em todos os pacotes do repositório, cerca de
   35.000, pelo nome e pela descrição.
-- **Instalados** lista os apps do computador. Escolha **Todos os Pacotes**
-  para ver tudo o que você instalou, não só apps (os pacotes instalados só
+- **Instalados** lista os aplicativos do computador. Escolha **Todos os Pacotes**
+  para ver tudo o que você instalou, não só aplicativos (os pacotes instalados só
   porque outro precisa deles ficam de fora).
 
-Clique num app ou pacote para ver a página dele: o que é, a versão, o tamanho,
+Clique num aplicativo ou pacote para ver a página dele: o que é, a versão, o tamanho,
 a licença e o site.
 
 ## Instalar e remover
 
 Clique em **Obter** no Descobrir, ou em **Instalar** na página de um pacote. O
 Pacotes mostra o que será instalado (muitas vezes, alguns pacotes a mais que o
-app precisa) e quanto será baixado, e então pede sua senha. O progresso
-aparece na página do pacote. Quando termina, **Abrir** inicia o app; ele
-também fica em Apps, na barra inferior.
+aplicativo precisa) e quanto será baixado, e então pede sua senha. O progresso
+aparece na página do pacote. Quando termina, **Abrir** inicia o aplicativo; ele
+também fica em Aplicativos, na barra inferior.
 
 **Remover…** na página de um pacote instalado mostra o que vai sair: os
 pacotes que dependem dele também são removidos. Antes de remover, o Freesbee

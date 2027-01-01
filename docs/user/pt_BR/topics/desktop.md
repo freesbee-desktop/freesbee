@@ -7,7 +7,7 @@ Computador, Configurações, Repouso, Reiniciar, Desligar, Bloquear Tela e
 Encerrar Sessão. Reiniciar, Desligar e Encerrar Sessão perguntam antes e
 seguem sozinhos depois de um minuto.
 
-Ao lado ficam o nome do app que você está usando e os menus dele. Todo app
+Ao lado ficam o nome do aplicativo que você está usando e os menus dele. Todo aplicativo
 também ganha um menu **Janela**, para minimizar, dar zoom ou fechar a janela.
 
 À direita:
@@ -20,11 +20,11 @@ também ganha um menu **Janela**, para minimizar, dar zoom ou fechar a janela.
 
 ## A barra inferior
 
-- **Apps** abre todos os apps instalados. Digite para buscar, tecle Enter para
+- **Aplicativos** abre todos os aplicativos instalados. Digite para buscar, tecle Enter para
   abrir o primeiro resultado ou Esc para fechar. Clique com o botão direito
-  num app e escolha **Adicionar à Área de Trabalho** para pôr um atalho na
+  num aplicativo e escolha **Adicionar à Área de Trabalho** para pôr um atalho na
   área de trabalho.
-- Os **apps abertos** no espaço de trabalho atual. Clique num deles para
+- Os **aplicativos abertos** no espaço de trabalho atual. Clique num deles para
   trazê-lo para a frente, ou clique no que já está na frente para minimizá-lo.
 - **Mostrar Área de Trabalho** tira do caminho todas as janelas do espaço de
   trabalho; um segundo clique as traz de volta.

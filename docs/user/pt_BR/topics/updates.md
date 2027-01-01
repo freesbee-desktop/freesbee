@@ -1,7 +1,7 @@
 # Atualizações e ambientes de boot
 
-As atualizações corrigem problemas e mantêm o FreeBSD e os seus apps seguros.
-(Para instalar apps novos, veja [Pacotes](../packages.md).) O Freesbee procura
+As atualizações corrigem problemas e mantêm o FreeBSD e os seus aplicativos seguros.
+(Para instalar aplicativos novos, veja [Pacotes](../packages.md).) O Freesbee procura
 atualizações uma vez por dia, e as configurações rápidas da barra superior
 mostram quantas há. Quando ele encontra novas, uma notificação avisa você.
 

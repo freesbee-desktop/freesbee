@@ -8,4 +8,4 @@ Exec=freesbee-packages
 Icon=freesbee-packages
 Categories=System;PackageManager;
 Keywords=software;install;remove;uninstall;pkg;apps;store;
-Keywords[pt_BR]=programas;software;instalar;remover;desinstalar;pkg;apps;loja;
+Keywords[pt_BR]=programas;software;instalar;remover;desinstalar;pkg;aplicativos;apps;loja;

@@ -1,7 +1,7 @@
 # Configurações
 
 As Configurações mudam a aparência e o funcionamento do computador. Abra pelo
-menu do sistema (a marca do Freesbee na barra superior) ou por Apps. As
+menu do sistema (a marca do Freesbee na barra superior) ou por Aplicativos. As
 mudanças valem na hora; não há botão Aplicar. Digite no campo de busca para
 encontrar um ajuste.
 
@@ -27,11 +27,11 @@ encontrar um ajuste.
   em repouso. Veja [Bateria, repouso e bloqueio](topics/energy.md).
 - **Teclado**: layouts, o atalho que alterna entre eles, Caps Lock e
   repetição de teclas.
-- **Idioma**: o idioma do Freesbee e dos seus apps. Vale a partir do próximo
+- **Idioma**: o idioma do Freesbee e dos seus aplicativos. Vale a partir do próximo
   login; a página oferece encerrar a sessão.
 - **Mouse e Touchpad**: velocidade, rolagem natural, tocar para clicar, clique
   secundário.
-- **Apps Padrão**: qual app abre páginas web, e-mail, imagens, músicas, PDFs e
+- **Aplicativos Padrão**: qual aplicativo abre páginas web, e-mail, imagens, músicas, PDFs e
   mais, e qual terminal usar.
 - **Data e Hora**: o fuso horário e o ajuste automático da hora.
 - **Atualizações**: veja [Atualizações e ambientes de boot](topics/updates.md).

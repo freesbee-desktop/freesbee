@@ -13,8 +13,8 @@ O Arquivos mostra as pastas e os arquivos do seu computador.
   menu **Visualizar**. Ctrl+H mostra os arquivos ocultos.
 - Ctrl+N abre outra janela.
 
-Clique duas vezes num arquivo para abri-lo no app dele. Qual app abre cada tipo
-de arquivo é escolhido em [Configurações](settings.md) → Apps Padrão.
+Clique duas vezes num arquivo para abri-lo no aplicativo dele. Qual aplicativo abre cada tipo
+de arquivo é escolhido em [Configurações](settings.md) → Aplicativos Padrão.
 
 ## Criar e mudar
 

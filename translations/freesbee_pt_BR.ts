@@ -117,7 +117,7 @@
     <message>
         <location filename="../shell/AppGrid.qml" line="+64"/>
         <source>Search apps…</source>
-        <translation>Buscar apps…</translation>
+        <translation>Buscar aplicativos…</translation>
     </message>
     <message>
         <location line="+92"/>
@@ -135,7 +135,7 @@
     <message>
         <location filename="../shell/AppGridWindow.qml" line="+14"/>
         <source>Freesbee apps</source>
-        <translation>Apps do Freesbee</translation>
+        <translation>Aplicativos do Freesbee</translation>
     </message>
 </context>
 <context>
@@ -163,7 +163,7 @@
     <message>
         <location line="+5"/>
         <source>Freesbee&apos;s own apps and the desktop change at once. Other apps follow once they support it.</source>
-        <translation>Os apps do Freesbee e a área de trabalho mudam na hora. Outros apps acompanham quando tiverem suporte.</translation>
+        <translation>Os aplicativos do Freesbee e a área de trabalho mudam na hora. Outros aplicativos acompanham quando tiverem suporte.</translation>
     </message>
     <message>
         <location line="+14"/>
@@ -596,7 +596,7 @@
     <message>
         <location filename="../shell/BottomPanel.qml" line="+40"/>
         <source>Apps</source>
-        <translation>Apps</translation>
+        <translation>Aplicativos</translation>
     </message>
     <message>
         <location line="+51"/>
@@ -921,17 +921,17 @@
     <message>
         <location filename="../apps/settings/DefaultAppsPage.qml" line="+11"/>
         <source>Default Apps</source>
-        <translation>Apps Padrão</translation>
+        <translation>Aplicativos Padrão</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>Saved in ~/.config/mimeapps.list, which other desktops and xdg-open read too. The terminal opens with Super+Return and runs terminal apps.</source>
-        <translation>Salvo em ~/.config/mimeapps.list, que outros desktops e o xdg-open também leem. O terminal abre com Super+Return e roda os apps de terminal.</translation>
+        <translation>Salvo em ~/.config/mimeapps.list, que outros desktops e o xdg-open também leem. O terminal abre com Super+Return e roda os aplicativos de terminal.</translation>
     </message>
     <message>
         <location line="+15"/>
         <source>No installed app can do this</source>
-        <translation>Nenhum app instalado faz isso</translation>
+        <translation>Nenhum aplicativo instalado faz isso</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -946,7 +946,7 @@
     <message>
         <location line="+22"/>
         <source>Choose an app</source>
-        <translation>Escolha um app</translation>
+        <translation>Escolha um aplicativo</translation>
     </message>
 </context>
 <context>
@@ -1076,7 +1076,7 @@
     <message>
         <location line="+1"/>
         <source>The app or file this shortcut points to is gone. Remove the shortcut from the desktop?</source>
-        <translation>O app ou arquivo deste atalho não existe mais. Remover o atalho da área de trabalho?</translation>
+        <translation>O aplicativo ou arquivo deste atalho não existe mais. Remover o atalho da área de trabalho?</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -1124,7 +1124,7 @@
     <message>
         <location line="+7"/>
         <source>Files, folders and shortcuts on the desktop live in this folder. Add an app from the app grid with &quot;Add to Desktop&quot;.</source>
-        <translation>Os arquivos, pastas e atalhos da área de trabalho ficam nesta pasta. Adicione um app pela grade de apps com &quot;Adicionar à Área de Trabalho&quot;.</translation>
+        <translation>Os arquivos, pastas e atalhos da área de trabalho ficam nesta pasta. Adicione um aplicativo pela grade de aplicativos com &quot;Adicionar à Área de Trabalho&quot;.</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -1157,7 +1157,7 @@
     <message>
         <location line="+1"/>
         <source>They need the freesbee session (labwc), which lets apps change the screens.</source>
-        <translation>Eles precisam da sessão do Freesbee (labwc), que permite aos apps mudar as telas.</translation>
+        <translation>Eles precisam da sessão do Freesbee (labwc), que permite aos aplicativos mudar as telas.</translation>
     </message>
     <message numerus="yes">
         <location line="+21"/>
@@ -1439,7 +1439,7 @@
         <location line="+1"/>
         <location line="+1"/>
         <source>Freesbee Apps</source>
-        <translation>Apps do Freesbee</translation>
+        <translation>Aplicativos do Freesbee</translation>
     </message>
     <message>
         <location line="-7"/>
@@ -2181,7 +2181,7 @@
     <message>
         <location filename="../apps/help/helplibrary.cpp" line="+145"/>
         <source>More Apps</source>
-        <translation>Mais Apps</translation>
+        <translation>Mais Aplicativos</translation>
     </message>
 </context>
 <context>
@@ -2491,7 +2491,7 @@
     <message>
         <location line="-3"/>
         <source>Freesbee and its apps use this language from the next time you log in. Other apps follow it too when they are translated.</source>
-        <translation>O Freesbee e seus apps usam este idioma a partir do próximo login. Outros apps também o seguem quando estão traduzidos.</translation>
+        <translation>O Freesbee e seus aplicativos usam este idioma a partir do próximo login. Outros aplicativos também o seguem quando estão traduzidos.</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -2506,7 +2506,7 @@
     <message>
         <location line="+1"/>
         <source>Save your work first: open apps close.</source>
-        <translation>Salve seu trabalho antes: os apps abertos serão fechados.</translation>
+        <translation>Salve seu trabalho antes: os aplicativos abertos serão fechados.</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -2987,7 +2987,7 @@
     <message>
         <location line="+10"/>
         <source>Apps</source>
-        <translation>Apps</translation>
+        <translation>Aplicativos</translation>
     </message>
     <message>
         <location line="+0"/>
@@ -3610,7 +3610,7 @@
     <message>
         <location line="+1"/>
         <source>Default Apps</source>
-        <translation>Apps Padrão</translation>
+        <translation>Aplicativos Padrão</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -3818,7 +3818,7 @@
     <message>
         <location line="+2"/>
         <source>Paste it into any app.</source>
-        <translation>Cole em qualquer app.</translation>
+        <translation>Cole em qualquer aplicativo.</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -4344,7 +4344,7 @@
     <message>
         <location line="+13"/>
         <source>Screenshots go only to the clipboard, to paste into any app.</source>
-        <translation>As capturas vão só para a área de transferência, para colar em qualquer app.</translation>
+        <translation>As capturas vão só para a área de transferência, para colar em qualquer aplicativo.</translation>
     </message>
     <message>
         <location line="+2"/>

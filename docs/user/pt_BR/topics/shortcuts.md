@@ -32,7 +32,7 @@ Veja [Captura de Tela](../screenshot.md).
 | Alt+F4 | Fechar |
 | Alt+Espaço | O menu da janela |
 
-## Na maioria dos apps
+## Na maioria dos aplicativos
 
 | Atalho | O que faz |
 |---|---|
@@ -41,8 +41,8 @@ Veja [Captura de Tela](../screenshot.md).
 | Ctrl+F | Buscar |
 | Ctrl+C, Ctrl+X, Ctrl+V | Copiar, recortar, colar |
 | Ctrl+Z, Ctrl+Shift+Z | Desfazer, refazer |
-| F1 | Ajuda do app |
+| F1 | Ajuda do aplicativo |
 
-Os atalhos de cada app aparecem ao lado dos comandos nos menus dele, na barra
+Os atalhos de cada aplicativo aparecem ao lado dos comandos nos menus dele, na barra
 superior. O atalho que alterna os layouts de teclado fica em
 [Configurações](../settings.md) → Teclado.

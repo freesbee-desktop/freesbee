@@ -1,11 +1,11 @@
 # Notificações
 
-Os apps avisam você sobre coisas (um download terminou, chegou uma mensagem,
+Os aplicativos avisam você sobre coisas (um download terminou, chegou uma mensagem,
 há atualizações para o computador) com notificações.
 
 Uma notificação aparece por alguns segundos no canto superior direito da
 tela. Deixe o ponteiro sobre ela para que ela fique. Algumas têm botões, como
-**Responder**; clicar na notificação em si costuma abrir o app. As urgentes
+**Responder**; clicar na notificação em si costuma abrir o aplicativo. As urgentes
 ficam até você fechá-las.
 
 ## A central de notificações

@@ -16,7 +16,7 @@ cancelar.
 
 ## A barra de captura
 
-Abra com Super+Shift+5, a tecla Print ou Captura de Tela em Apps.
+Abra com Super+Shift+5, a tecla Print ou Captura de Tela em Aplicativos.
 
 - **Tela Inteira** captura todas as telas.
 - **Janela** mostra as janelas abertas: clique numa para capturá-la, sozinha,
@@ -35,7 +35,7 @@ Abra com Super+Shift+5, a tecla Print ou Captura de Tela em Apps.
 
 Cada captura é salva como um arquivo PNG com a data e a hora no nome, como
 `Captura de Tela 2026-12-28 às 14.32.10.png`, e copiada para a área de
-transferência, para você colar em outro app na hora.
+transferência, para você colar em outro aplicativo na hora.
 
 Uma notificação avisa que foi salva. Clique nela para abrir a imagem, ou em
 **Mostrar no Arquivos** para ver a pasta.
