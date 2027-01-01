@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QHash>
 #include <QString>
 
 #include <freesbee/export.h>
@@ -14,5 +15,9 @@ namespace Freesbee::Places {
 // called on disk, as the session makes them in English; any other folder,
 // its own name.
 FREESBEE_UI_EXPORT QString displayName(const QString &path);
+// The standard folders that are not home itself, by clean path, with their
+// names in the user's language: for naming many entries at once without
+// reading user-dirs.dirs for each.
+FREESBEE_UI_EXPORT QHash<QString, QString> standardFolders();
 
 } // namespace Freesbee::Places

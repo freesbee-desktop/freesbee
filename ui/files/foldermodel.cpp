@@ -73,6 +73,7 @@ QVariant FolderModel::data(const QModelIndex &index, int role) const
     case SizeRole: return e.size;
     case ModifiedRole: return e.modified;
     case PathRole: return QDir(m_path).filePath(e.name);
+    case DisplayNameRole: return e.shown;
     }
     return {};
 }
@@ -85,6 +86,7 @@ QHash<int, QByteArray> FolderModel::roleNames() const
         {SizeRole, "size"},
         {ModifiedRole, "modified"},
         {PathRole, "path"},
+        {DisplayNameRole, "displayName"},
     };
 }
 
@@ -226,7 +228,8 @@ bool FolderModel::lessThan(const Entry &a, const Entry &b) const
     else if (m_sortField == QLatin1String("modified"))
         r = a.modified < b.modified ? -1 : a.modified > b.modified ? 1 : 0;
     if (r == 0)
-        r = collator.compare(a.name, b.name);
+        // By the name on screen: Imagens sorts where the eye looks for it.
+        r = collator.compare(a.shown.isEmpty() ? a.name : a.shown, b.shown.isEmpty() ? b.name : b.shown);
     return m_ascending ? r < 0 : r > 0;
 }
 
@@ -250,8 +253,17 @@ QList<FolderModel::Entry> FolderModel::list() const
         filters |= QDir::Hidden;
     const QFileInfoList infos = QDir(m_path).entryInfoList(filters, QDir::NoSort);
     entries.reserve(infos.size());
-    for (const QFileInfo &info : infos)
-        entries.append({info.fileName(), info.isDir(), info.isDir() ? 0 : info.size(), info.lastModified()});
+    const QHash<QString, QString> standard = Freesbee::Places::standardFolders();
+    const QDir dir(m_path);
+    for (const QFileInfo &info : infos) {
+        QString shown;
+        if (info.isDir()) {
+            shown = standard.value(QDir::cleanPath(dir.filePath(info.fileName())));
+            if (shown == info.fileName())
+                shown.clear();
+        }
+        entries.append({info.fileName(), info.isDir(), shown, info.isDir() ? 0 : info.size(), info.lastModified()});
+    }
     std::sort(entries.begin(), entries.end(),
               [this](const Entry &a, const Entry &b) { return lessThan(a, b); });
     return entries;

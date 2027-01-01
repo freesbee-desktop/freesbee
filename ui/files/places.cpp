@@ -9,11 +9,8 @@
 
 namespace Freesbee::Places {
 
-QString displayName(const QString &path)
+QHash<QString, QString> standardFolders()
 {
-    const QString clean = QDir::cleanPath(path);
-    if (clean == QDir::homePath())
-        return QCoreApplication::translate("Places", "Home");
     const QList<QPair<QStandardPaths::StandardLocation, const char *>> names = {
         {QStandardPaths::DesktopLocation, QT_TRANSLATE_NOOP("Places", "Desktop")},
         {QStandardPaths::DocumentsLocation, QT_TRANSLATE_NOOP("Places", "Documents")},
@@ -24,13 +21,23 @@ QString displayName(const QString &path)
         {QStandardPaths::TemplatesLocation, QT_TRANSLATE_NOOP("Places", "Templates")},
         {QStandardPaths::PublicShareLocation, QT_TRANSLATE_NOOP("Places", "Public")},
     };
-    // A standard folder that is home itself (no user-dirs.dirs entry) is home.
+    const QString home = QDir::cleanPath(QDir::homePath());
+    QHash<QString, QString> folders;
     for (const auto &[location, name] : names) {
-        const QString standard = QDir::cleanPath(QStandardPaths::writableLocation(location));
-        if (standard == clean)
-            return QCoreApplication::translate("Places", name);
+        const QString path = QDir::cleanPath(QStandardPaths::writableLocation(location));
+        // One that is home itself (no user-dirs.dirs entry) is home.
+        if (!path.isEmpty() && path != home && !folders.contains(path))
+            folders.insert(path, QCoreApplication::translate("Places", name));
     }
-    return QFileInfo(clean).fileName();
+    return folders;
+}
+
+QString displayName(const QString &path)
+{
+    const QString clean = QDir::cleanPath(path);
+    if (clean == QDir::cleanPath(QDir::homePath()))
+        return QCoreApplication::translate("Places", "Home");
+    return standardFolders().value(clean, QFileInfo(clean).fileName());
 }
 
 } // namespace Freesbee::Places

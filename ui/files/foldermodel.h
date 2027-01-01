@@ -30,7 +30,10 @@ class FolderModel : public QAbstractListModel
     Q_PROPERTY(qint64 freeSpace READ freeSpace NOTIFY pathChanged)
 
 public:
-    enum Role { NameRole = Qt::UserRole + 1, TypeRole, SizeRole, ModifiedRole, PathRole };
+    // displayName: a standard folder's name in the user's language
+    // (Freesbee::Places), "" for any other entry; Mahina's FileManager shows
+    // it in place of name.
+    enum Role { NameRole = Qt::UserRole + 1, TypeRole, SizeRole, ModifiedRole, PathRole, DisplayNameRole };
 
     explicit FolderModel(QObject *parent = nullptr);
 
@@ -87,11 +90,12 @@ private:
     struct Entry {
         QString name;
         bool dir = false;
+        QString shown;  // displayName, "" when the same as name
         qint64 size = 0;
         QDateTime modified;
         bool operator==(const Entry &o) const
         {
-            return name == o.name && dir == o.dir && size == o.size && modified == o.modified;
+            return name == o.name && dir == o.dir && shown == o.shown && size == o.size && modified == o.modified;
         }
     };
 
