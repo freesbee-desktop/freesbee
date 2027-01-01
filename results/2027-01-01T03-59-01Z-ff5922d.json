@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 834.0,
+  "commit": "ff5922df5a2d75e5c9a06d34b9007df178ee4163",
+  "date": "2027-01-01T03:59:01Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 227652,
+    "resident": 228228
+  },
+  "objects": {
+    "items": 2688,
+    "qobjects": 6521
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-desktop-preview": 3082,
+    "freesbee-shell": 2316,
+    "libFreesbeeUI.so": 960,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 1.06,
+    "engine": 8.63,
+    "first_frame": 272.08,
+    "qml": 231.36
+  },
+  "subject": "feat(session): the standard folders, Downloads among them, are made at login, named in English"
+}
