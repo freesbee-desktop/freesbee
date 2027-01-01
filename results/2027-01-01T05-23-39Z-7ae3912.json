@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 805.0,
+  "commit": "7ae3912e08ec6c4b1bdc3a170939ea0bf41e0d8f",
+  "date": "2027-01-01T05:23:39Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 227728,
+    "resident": 228248
+  },
+  "objects": {
+    "items": 2689,
+    "qobjects": 6522
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-desktop-preview": 3083,
+    "freesbee-shell": 2317,
+    "libFreesbeeUI.so": 964,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 1.01,
+    "engine": 8.32,
+    "first_frame": 259.33,
+    "qml": 220.98
+  },
+  "subject": "fix(shell): a click on an app menu's item reaches it, as the menu bar's parent covers the open dropdown"
+}
