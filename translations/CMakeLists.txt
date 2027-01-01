@@ -10,7 +10,11 @@
 
 find_package(Qt6 6.7 QUIET COMPONENTS LinguistTools)
 if(NOT Qt6LinguistTools_FOUND)
-    message(STATUS "freesbee: Qt LinguistTools (6.7+) NOT found, building without translations")
+    # Loud, as a build without it runs in English only and says nothing
+    # else; a failed find_package is cached, hence the -U.
+    message(WARNING "freesbee: Qt LinguistTools (6.7+) not found, so Freesbee builds without "
+        "translations and runs in English only. On FreeBSD: pkg install qt6-tools, then "
+        "reconfigure the build directory: cmake -U 'Qt6LinguistTools*' build")
     return()
 endif()
 
