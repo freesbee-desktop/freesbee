@@ -55,6 +55,8 @@ public:
     // Whether `name` is in the folder (a file, a folder or a dangling link).
     Q_INVOKABLE bool exists(const QString &name) const;
     Q_INVOKABLE bool isDir(const QString &name) const;
+    // A folder's name as the interface shows it (Freesbee::Places).
+    Q_INVOKABLE QString displayName(const QString &path) const;
     // The usual places for a sidebar: one map per existing folder, {key,
     // name, path}; key is "home", "desktop", "documents", "downloads",
     // "music", "pictures" or "videos". Shown once when one is home itself.

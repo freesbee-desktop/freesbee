@@ -960,7 +960,7 @@
 <context>
     <name>DesktopFolder</name>
     <message>
-        <location filename="../shell/desktopfolder.cpp" line="+251"/>
+        <location filename="../shell/desktopfolder.cpp" line="+252"/>
         <source>Home</source>
         <translation>Pasta Pessoal</translation>
     </message>
@@ -1672,17 +1672,12 @@
 <context>
     <name>Files</name>
     <message>
-        <location filename="../apps/filemanager/files.cpp" line="+57"/>
+        <location filename="../apps/filemanager/files.cpp" line="+58"/>
         <source>Trash</source>
         <translation>Lixeira</translation>
     </message>
     <message>
         <location line="+3"/>
-        <source>Home</source>
-        <translation>Pasta Pessoal</translation>
-    </message>
-    <message>
-        <location line="+2"/>
         <source>Computer</source>
         <translation>Computador</translation>
     </message>
@@ -2020,7 +2015,7 @@
 <context>
     <name>FolderModel</name>
     <message>
-        <location filename="../ui/files/foldermodel.cpp" line="+172"/>
+        <location filename="../ui/files/foldermodel.cpp" line="+174"/>
         <location line="+120"/>
         <source>“%1” is not a valid name.</source>
         <translation>“%1” não é um nome válido.</translation>
@@ -2067,11 +2062,6 @@
         <location line="+0"/>
         <source>Could not make a file here.</source>
         <translation>Não foi possível criar um arquivo aqui.</translation>
-    </message>
-    <message>
-        <location line="+27"/>
-        <source>Home</source>
-        <translation>Pasta Pessoal</translation>
     </message>
 </context>
 <context>
@@ -2778,7 +2768,7 @@
 <context>
     <name>NotificationCard</name>
     <message>
-        <location filename="../shell/NotificationCard.qml" line="+173"/>
+        <location filename="../shell/NotificationCard.qml" line="+175"/>
         <source>Dismiss</source>
         <translation>Dispensar</translation>
     </message>
@@ -2786,7 +2776,7 @@
 <context>
     <name>NotificationList</name>
     <message>
-        <location filename="../shell/NotificationList.qml" line="+27"/>
+        <location filename="../shell/NotificationList.qml" line="+37"/>
         <location line="+10"/>
         <source>Notifications</source>
         <translation>Notificações</translation>
@@ -3028,6 +3018,54 @@
         <location line="+7"/>
         <source>Packages</source>
         <translation>Pacotes</translation>
+    </message>
+</context>
+<context>
+    <name>Places</name>
+    <message>
+        <location filename="../ui/files/places.cpp" line="+16"/>
+        <source>Home</source>
+        <translation>Pasta Pessoal</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Desktop</source>
+        <translation>Área de Trabalho</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Documents</source>
+        <translation>Documentos</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Downloads</source>
+        <translation>Downloads</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Music</source>
+        <translation>Músicas</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pictures</source>
+        <translation>Imagens</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Videos</source>
+        <translation>Vídeos</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Templates</source>
+        <translation>Modelos</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Public</source>
+        <translation>Público</translation>
     </message>
 </context>
 <context>
@@ -3658,23 +3696,17 @@
 <context>
     <name>ShellState</name>
     <message>
-        <location filename="../shell/ShellState.qml" line="+94"/>
+        <location filename="../shell/ShellState.qml" line="+99"/>
         <source>Freesbee</source>
         <translation>Freesbee</translation>
     </message>
     <message>
-        <location line="+11"/>
-        <location line="+25"/>
+        <location line="+50"/>
         <source>Help</source>
         <translation>Ajuda</translation>
     </message>
     <message>
-        <location line="-24"/>
-        <source>Freesbee Help</source>
-        <translation>Ajuda do Freesbee</translation>
-    </message>
-    <message>
-        <location line="+15"/>
+        <location line="-9"/>
         <source>Window</source>
         <translation>Janela</translation>
     </message>

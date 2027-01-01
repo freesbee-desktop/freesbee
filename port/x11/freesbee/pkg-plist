@@ -20,6 +20,7 @@ include/freesbee/dbus.h
 include/freesbee/desktopfile.h
 include/freesbee/export.h
 include/freesbee/freesbeesettings.h
+include/freesbee/places.h
 include/freesbee/probes.h
 include/freesbee/sound.h
 lib/cmake/FreesbeeUI/FreesbeeUIConfig.cmake

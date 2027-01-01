@@ -1,6 +1,7 @@
 #include "files.h"
 
 #include <freesbee/desktopfile.h>
+#include <freesbee/places.h>
 
 #include <QCoreApplication>
 #include <QDir>
@@ -56,11 +57,9 @@ QString Files::displayName(const QString &path) const
     if (path == trashPath())
         return tr("Trash");
     const QString clean = QDir::cleanPath(path);
-    if (clean == QDir::homePath())
-        return tr("Home");
     if (clean == QLatin1String("/"))
         return tr("Computer");
-    return QFileInfo(clean).fileName();
+    return Freesbee::Places::displayName(clean);
 }
 
 QString Files::formatSize(qint64 bytes) const

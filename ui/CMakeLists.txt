@@ -15,6 +15,7 @@ if(FREESBEE_SHARED)
         include/freesbee/probes.h
         include/freesbee/freesbeesettings.h
         include/freesbee/desktopfile.h
+        include/freesbee/places.h
         application.cpp
         probes/probes.cpp
         probes/probes_qml.h
@@ -22,6 +23,7 @@ if(FREESBEE_SHARED)
         desktop/desktopfile.cpp
         files/foldermodel.h
         files/foldermodel.cpp
+        files/places.cpp
     )
     set_target_properties(FreesbeeUI PROPERTIES
         VERSION   ${PROJECT_VERSION}
@@ -35,6 +37,7 @@ else()
         include/freesbee/probes.h
         include/freesbee/freesbeesettings.h
         include/freesbee/desktopfile.h
+        include/freesbee/places.h
         application.cpp
         probes/probes.cpp
         probes/probes_qml.h
@@ -42,6 +45,7 @@ else()
         desktop/desktopfile.cpp
         files/foldermodel.h
         files/foldermodel.cpp
+        files/places.cpp
     )
 endif()
 
@@ -214,6 +218,7 @@ if(FREESBEE_INSTALL_UI_PACKAGE)
         include/freesbee/desktopfile.h
         include/freesbee/export.h
         include/freesbee/freesbeesettings.h
+        include/freesbee/places.h
         include/freesbee/probes.h
         include/freesbee/sound.h
         DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/freesbee)
@@ -246,4 +251,6 @@ endif()
 if(PROJECT_IS_TOP_LEVEL AND TARGET Qt6::Test)
     qt_add_executable(tst_desktopfile tests/tst_desktopfile.cpp)
     target_link_libraries(tst_desktopfile PRIVATE FreesbeeUI::FreesbeeUI Qt6::Test)
+    qt_add_executable(tst_places tests/tst_places.cpp)
+    target_link_libraries(tst_places PRIVATE FreesbeeUI::FreesbeeUI Qt6::Test)
 endif()

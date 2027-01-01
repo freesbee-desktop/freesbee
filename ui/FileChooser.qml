@@ -157,7 +157,7 @@ QQC.Popup {
                         let built = ""
                         for (const part of parts) {
                             built += "/" + part
-                            out.push({ path: built, name: part })
+                            out.push({ path: built, name: model.displayName(built) })
                         }
                         return out.reverse()
                     }

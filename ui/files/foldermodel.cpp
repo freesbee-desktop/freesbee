@@ -1,5 +1,7 @@
 #include "foldermodel.h"
 
+#include <freesbee/places.h>
+
 #include <QCollator>
 #include <QDir>
 #include <QFile>
@@ -309,6 +311,11 @@ QString FolderModel::create(const QString &name, bool folder)
     return chosen;
 }
 
+QString FolderModel::displayName(const QString &path) const
+{
+    return Freesbee::Places::displayName(path);
+}
+
 QVariantList FolderModel::places()
 {
     const QList<QPair<const char *, QStandardPaths::StandardLocation>> list = {
@@ -329,7 +336,7 @@ QVariantList FolderModel::places()
         seen << path;
         out << QVariantMap{
             {QStringLiteral("key"), QLatin1String(key)},
-            {QStringLiteral("name"), path == QDir::homePath() ? tr("Home") : QFileInfo(path).fileName()},
+            {QStringLiteral("name"), Freesbee::Places::displayName(path)},
             {QStringLiteral("path"), path},
         };
     }
