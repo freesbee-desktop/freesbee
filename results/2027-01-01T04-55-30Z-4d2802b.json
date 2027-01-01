@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 627.0,
+  "commit": "4d2802b192b08054df1a051cffa5946526707bc8",
+  "date": "2027-01-01T04:55:30Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 228484,
+    "resident": 228664
+  },
+  "objects": {
+    "items": 2688,
+    "qobjects": 6521
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-desktop-preview": 3082,
+    "freesbee-shell": 2316,
+    "libFreesbeeUI.so": 964,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 1.19,
+    "engine": 8.95,
+    "first_frame": 256.18,
+    "qml": 218.16
+  },
+  "subject": "build: Mahina 0.45.34, whose FileManager shows the standard folders in the user's language"
+}
