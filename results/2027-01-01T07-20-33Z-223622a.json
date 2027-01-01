@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 1065.0,
+  "commit": "223622a311c9bab3f19f62c4cb382a5c219864f9",
+  "date": "2027-01-01T07:20:33Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 227956,
+    "resident": 228200
+  },
+  "objects": {
+    "items": 2689,
+    "qobjects": 6522
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-desktop-preview": 3083,
+    "freesbee-shell": 2317,
+    "libFreesbeeUI.so": 964,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 1.21,
+    "engine": 10.75,
+    "first_frame": 329.32,
+    "qml": 283.64
+  },
+  "subject": "build(port): Mahina 0.45.35 ready for the ports tree, with distinfo, USE_GL=opengl and a real maintainer"
+}
