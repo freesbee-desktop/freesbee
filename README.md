@@ -145,7 +145,7 @@ it uses the ports in [`port/`](port/README.md), which bring every dependency,
 the system helper and the session entry. To build from the sources:
 
 ```sh
-pkg install cmake ninja git qt6-base qt6-declarative qt6-tools labwc seatd foot dejavu xdg-utils pcmanfm-qt bibata-cursor-theme
+pkg install cmake ninja git qt6-base qt6-declarative qt6-tools labwc seatd foot dejavu xdg-utils xdg-user-dirs pcmanfm-qt bibata-cursor-theme
 pkg install qt6-wayland plasma6-layer-shell-qt unix-selfauth-helper pkgconf wayland
 pkg install adwaita-icon-theme dconf xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr
 pkg install libvorbis freedesktop-sound-theme

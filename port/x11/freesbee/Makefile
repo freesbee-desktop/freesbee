@@ -19,6 +19,7 @@ RUN_DEPENDS=	dconf:devel/dconf \
 		labwc:x11-wm/labwc \
 		seatd:sysutils/seatd \
 		xdg-open:devel/xdg-utils \
+		xdg-user-dirs-update:devel/xdg-user-dirs \
 		${LOCALBASE}/libexec/unix-selfauth-helper:security/unix-selfauth-helper \
 		${LOCALBASE}/libexec/xdg-desktop-portal:deskutils/xdg-desktop-portal \
 		${LOCALBASE}/libexec/xdg-desktop-portal-gtk:x11/xdg-desktop-portal-gtk \

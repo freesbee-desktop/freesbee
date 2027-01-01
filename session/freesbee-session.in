@@ -113,6 +113,16 @@ if [ -z "${XCURSOR_THEME:-}" ]; then
 fi
 export XCURSOR_SIZE="${XCURSOR_SIZE:-24}"
 
+# The standard folders (Desktop, Documents, Downloads, Music, Pictures,
+# Videos, Templates, Public), named in English whatever the language, as on
+# macOS, so paths are the same in the terminal and in scripts.
+# xdg-user-dirs-update makes the missing ones and writes
+# ~/.config/user-dirs.dirs, where apps look for them (a browser's downloads);
+# folders already set there, in any language, are left as they are.
+if command -v xdg-user-dirs-update >/dev/null 2>&1; then
+    LC_ALL=C xdg-user-dirs-update >/dev/null 2>&1 || true
+fi
+
 # labwc's configuration, written by freesbee-labwc-config from freesbee's
 # files (or your copy in ~/.config/freesbee/labwc/) and the choices made in
 # Settings, to ~/.local/state/freesbee/labwc/. If that fails, labwc gets the
