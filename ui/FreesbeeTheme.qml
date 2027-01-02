@@ -103,6 +103,14 @@ QtObject {
         textOnPrimary: "#14283D"
     })
 
+    // Motion: how long panels, menus and the app grid take to appear and to
+    // go. Short, so frequent tasks never wait. Settings → Appearance →
+    // Reduce motion (appearance/reduceMotion) makes them appear at once.
+    readonly property bool reduceMotion: FreesbeeSettings.revision >= 0
+                                         && FreesbeeSettings.value("appearance/reduceMotion", false)
+    readonly property int motionIn: reduceMotion ? 0 : 180
+    readonly property int motionOut: reduceMotion ? 0 : 120
+
     property bool applied: false
 
     // Dark mode follows FreesbeeSettings (quick settings, later Settings →

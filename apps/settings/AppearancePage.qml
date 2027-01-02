@@ -349,6 +349,18 @@ SettingsPage {
         }
     }
 
+    // ------------------------------------------------------------- Motion
+    SettingsGroup {
+        heading: qsTr("Motion")
+
+        SettingToggle {
+            label: qsTr("Reduce motion")
+            description: qsTr("Menus, panels and the app grid appear at once, without fading.")
+            checked: FreesbeeSettings.revision >= 0 && FreesbeeSettings.value("appearance/reduceMotion", false)
+            onToggled: checked => FreesbeeSettings.setValue("appearance/reduceMotion", checked, false)
+        }
+    }
+
     FileDialog {
         id: dialog
         title: qsTr("Choose a Picture")

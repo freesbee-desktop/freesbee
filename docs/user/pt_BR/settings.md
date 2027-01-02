@@ -12,8 +12,9 @@ encontrar um ajuste.
   endereço, o roteador e os servidores DNS. **Obter endereço
   automaticamente** pede um ao roteador (DHCP); mudar isso pede a sua senha.
 - **Aparência**: modo claro ou escuro, o papel de parede (o do Freesbee, que
-  acompanha o modo, ou qualquer imagem) e o que a tela de bloqueio mostra
-  atrás do relógio.
+  acompanha o modo, ou qualquer imagem), o que a tela de bloqueio mostra
+  atrás do relógio e Reduzir movimento, que faz menus, painéis e a grade de
+  aplicativos aparecerem de uma vez, sem transição.
 - **Área de Trabalho**: se a Pasta Pessoal e a Lixeira aparecem na área de
   trabalho.
 - **Telas**: resolução, tamanho das coisas na tela (escala), rotação e onde

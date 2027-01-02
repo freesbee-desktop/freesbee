@@ -10,7 +10,9 @@ import Freesbee.UI
 Window {
     id: menus
 
-    visible: ShellState.topExpanded
+    // Up while something is open, and while it is still fading out.
+    visible: ShellState.topExpanded || quickSettingsReveal.busy || systemReveal.busy
+             || trayReveal.busy || calendarReveal.busy || notificationsReveal.busy
     color: "transparent"
     title: qsTr("Freesbee top bar menus")
     flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.WindowDoesNotAcceptFocus
@@ -20,6 +22,7 @@ Window {
     // Behind everything: a click outside what is open closes it.
     MouseArea {
         anchors.fill: parent
+        enabled: ShellState.topExpanded
         onPressed: ShellState.closeTop()
     }
 
@@ -34,7 +37,8 @@ Window {
     }
 
     QuickSettings {
-        visible: ShellState.topPanel === "quickSettings"
+        id: quickSettings
+        transformOrigin: Item.TopRight
         anchors.top: panel.bottom
         anchors.topMargin: 8
         anchors.right: parent.right
@@ -128,8 +132,15 @@ Window {
         }
     }
 
+    Reveal {
+        id: quickSettingsReveal
+        target: quickSettings
+        shown: ShellState.topPanel === "quickSettings"
+    }
+
     SystemMenu {
-        visible: ShellState.topPanel === "system"
+        id: systemMenu
+        transformOrigin: Item.TopLeft
         anchors.top: panel.bottom
         anchors.topMargin: 4
         anchors.left: parent.left
@@ -142,8 +153,15 @@ Window {
     }
 
     // A tray icon's menu, under its icon, kept on screen.
+    Reveal {
+        id: systemReveal
+        target: systemMenu
+        shown: ShellState.topPanel === "system"
+    }
+
     TrayMenu {
-        visible: ShellState.topPanel === "tray" && entries.length > 0
+        id: trayMenu
+        transformOrigin: Item.Top
         anchors.top: panel.bottom
         anchors.topMargin: 4
         x: Math.max(8, Math.min(ShellState.trayMenuX, menus.width - width - 8))
@@ -154,6 +172,12 @@ Window {
             ShellState.closeTop()
         }
         onSubmenuOpened: id => Tray.aboutToShow(id)
+    }
+
+    Reveal {
+        id: trayReveal
+        target: trayMenu
+        shown: ShellState.topPanel === "tray" && trayMenu.entries.length > 0
     }
 
     // Restart, shut down, log out: ask first, go ahead after a minute.
@@ -174,7 +198,7 @@ Window {
 
     CalendarPanel {
         id: calendar
-        visible: ShellState.topPanel === "calendar"
+        transformOrigin: Item.TopRight
         anchors.top: panel.bottom
         anchors.topMargin: 8
         anchors.right: parent.right
@@ -186,8 +210,15 @@ Window {
         }
     }
 
+    Reveal {
+        id: calendarReveal
+        target: calendar
+        shown: ShellState.topPanel === "calendar"
+    }
+
     NotificationList {
-        visible: calendar.visible
+        id: notifications
+        transformOrigin: Item.TopRight
         anchors.top: calendar.bottom
         anchors.topMargin: 8
         anchors.right: calendar.right
@@ -198,5 +229,11 @@ Window {
         onActionClicked: (id, key) => Notifications.invoke(id, key)
         onDismissed: id => Notifications.dismiss(id)
         onCleared: Notifications.clearHistory()
+    }
+
+    Reveal {
+        id: notificationsReveal
+        target: notifications
+        shown: ShellState.topPanel === "calendar"
     }
 }

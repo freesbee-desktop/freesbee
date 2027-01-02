@@ -62,7 +62,7 @@ Window {
         target: panel
         property: "opacity"
         to: 1
-        duration: 120
+        duration: FreesbeeTheme.reduceMotion ? 0 : 120
         easing.type: Easing.OutCubic
     }
     SequentialAnimation {
@@ -71,7 +71,7 @@ Window {
             target: panel
             property: "opacity"
             to: 0
-            duration: 220
+            duration: FreesbeeTheme.reduceMotion ? 0 : 220
             easing.type: Easing.InCubic
         }
         ScriptAction { script: win.visible = false }

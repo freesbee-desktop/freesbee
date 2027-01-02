@@ -10,8 +10,9 @@ there is no Apply button. Type in the search field to find a setting.
   address, the router and the DNS servers. **Get an address automatically**
   asks the router for one (DHCP); changing it asks for your password.
 - **Appearance**: light or dark mode, the wallpaper (Freesbee's own, which
-  follows the mode, or any picture) and what the lock screen shows behind the
-  clock.
+  follows the mode, or any picture), what the lock screen shows behind the
+  clock, and Reduce motion, which makes menus, panels and the app grid
+  appear at once instead of fading in.
 - **Desktop**: whether Home and the Trash show on the desktop.
 - **Displays**: resolution, size of things on the screen (scale), rotation,
   and where each screen sits when there are several. A change that could

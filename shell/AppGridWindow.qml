@@ -10,7 +10,9 @@ import Freesbee.Shell
 Window {
     id: window
 
-    visible: ShellState.appGridOpen
+    // Up while open, and while the grid fades out.
+    visible: ShellState.appGridOpen || reveal.busy
+    color: "transparent"
     title: qsTr("Freesbee apps")
     flags: Qt.FramelessWindowHint
 
@@ -22,6 +24,14 @@ Window {
         Probes.event("app-grid-opened")
         grid.reset()
     }
+    // Opened again while it was still fading out: the window never hid.
+    Connections {
+        target: ShellState
+        function onAppGridOpenChanged() {
+            if (ShellState.appGridOpen && window.visible)
+                grid.reset()
+        }
+    }
 
     AppGrid {
         id: grid
@@ -30,6 +40,13 @@ Window {
             Apps.launch(app)
             ShellState.appGridOpen = false
         }
+    }
+
+    Reveal {
+        id: reveal
+        target: grid
+        shown: ShellState.appGridOpen
+        from: 1    // full screen: a fade only
     }
 
     Shortcut {

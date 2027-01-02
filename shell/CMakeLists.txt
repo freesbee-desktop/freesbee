@@ -65,6 +65,7 @@ qt_add_qml_module(FreesbeeShell
         BatteryWarningCard.qml
         WorkspacePopup.qml
         TrayMenu.qml
+        Reveal.qml
     RESOURCES
         ${_preview_icons}
         desktop-icons/document.svg
@@ -149,6 +150,8 @@ if(TARGET Qt6::Test)
     target_link_libraries(tst_devicesounds PRIVATE FreesbeeShell Qt6::Test)
     qt_add_executable(tst_topmenus tests/tst_topmenus.cpp)
     target_link_libraries(tst_topmenus PRIVATE FreesbeeShell_All Qt6::Quick Qt6::Test)
+    qt_add_executable(tst_reveal tests/tst_reveal.cpp)
+    target_link_libraries(tst_reveal PRIVATE FreesbeeShell_All Qt6::Quick Qt6::Test)
     qt_add_executable(tst_notifications tests/tst_notifications.cpp)
     target_include_directories(tst_notifications PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
     target_link_libraries(tst_notifications PRIVATE FreesbeeShell Qt6::Test)

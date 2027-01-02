@@ -133,7 +133,7 @@
 <context>
     <name>AppGridWindow</name>
     <message>
-        <location filename="../shell/AppGridWindow.qml" line="+14"/>
+        <location filename="../shell/AppGridWindow.qml" line="+16"/>
         <source>Freesbee apps</source>
         <translation>Aplicativos do Freesbee</translation>
     </message>
@@ -228,6 +228,21 @@
     </message>
     <message>
         <location line="+8"/>
+        <source>Motion</source>
+        <translation>Movimento</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Reduce motion</source>
+        <translation>Reduzir movimento</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Menus, panels and the app grid appear at once, without fading.</source>
+        <translation>Menus, painéis e a grade de aplicativos aparecem de uma vez, sem transição.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
         <source>Choose a Picture</source>
         <translation>Escolher uma Imagem</translation>
     </message>
@@ -237,7 +252,7 @@
         <translation>Imagens (*.jpg *.jpeg *.png *.webp)</translation>
     </message>
     <message>
-        <location line="-152"/>
+        <location line="-164"/>
         <source>Light</source>
         <translation>Claro</translation>
     </message>
@@ -2015,13 +2030,13 @@
 <context>
     <name>FolderModel</name>
     <message>
-        <location filename="../ui/files/foldermodel.cpp" line="+174"/>
-        <location line="+120"/>
+        <location filename="../ui/files/foldermodel.cpp" line="+176"/>
+        <location line="+130"/>
         <source>“%1” is not a valid name.</source>
         <translation>“%1” não é um nome válido.</translation>
     </message>
     <message>
-        <location line="-115"/>
+        <location line="-125"/>
         <source>“%1” already exists here.</source>
         <translation>“%1” já existe aqui.</translation>
     </message>
@@ -2039,7 +2054,7 @@
         </translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+40"/>
         <source>“%1” does not exist.</source>
         <translation>“%1” não existe.</translation>
     </message>
@@ -2054,7 +2069,7 @@
         <translation>Você não tem permissão para ver o conteúdo de “%1”.</translation>
     </message>
     <message>
-        <location line="+64"/>
+        <location line="+73"/>
         <source>Could not make a folder here.</source>
         <translation>Não foi possível criar uma pasta aqui.</translation>
     </message>
@@ -3023,12 +3038,12 @@
 <context>
     <name>Places</name>
     <message>
-        <location filename="../ui/files/places.cpp" line="+16"/>
+        <location filename="../ui/files/places.cpp" line="+39"/>
         <source>Home</source>
         <translation>Pasta Pessoal</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-24"/>
         <source>Desktop</source>
         <translation>Área de Trabalho</translation>
     </message>
@@ -4368,7 +4383,7 @@
 <context>
     <name>TopMenus</name>
     <message>
-        <location filename="../shell/TopMenus.qml" line="+15"/>
+        <location filename="../shell/TopMenus.qml" line="+17"/>
         <source>Freesbee top bar menus</source>
         <translation>Menus da barra superior do Freesbee</translation>
     </message>
@@ -4386,7 +4401,7 @@
         <translation>Menu do sistema</translation>
     </message>
     <message>
-        <location line="+109"/>
+        <location line="+121"/>
         <source>Running from boot environment %1</source>
         <translation>Rodando do ambiente de boot %1</translation>
     </message>
