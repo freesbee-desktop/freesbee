@@ -1,0 +1,35 @@
+{
+  "arch": "x86_64",
+  "build_s": 799.0,
+  "commit": "a1cf5fb75a5ed774d121dea6ee4985ae724365f9",
+  "date": "2027-01-02T06:22:26Z",
+  "graphics": "software",
+  "kernel": "freebsd 15.1-RELEASE-p8",
+  "memory_kib": {
+    "peak": 226428,
+    "resident": 228360
+  },
+  "objects": {
+    "items": 2689,
+    "qobjects": 6522
+  },
+  "os": "FreeBSD 15.1-RELEASE-p8",
+  "platform": "offscreen",
+  "qt": "6.12.1",
+  "runs": 5,
+  "schema": 1,
+  "size_kib": {
+    "freesbee-calculator": 106,
+    "freesbee-desktop-preview": 3144,
+    "freesbee-shell": 2378,
+    "libFreesbeeUI.so": 978,
+    "libMahina.so": 32646
+  },
+  "startup_ms": {
+    "app": 1.01,
+    "engine": 8.35,
+    "first_frame": 259.83,
+    "qml": 221.84
+  },
+  "subject": "feat(shell): menus, panels and the app grid open and close with short transitions, and Settings can reduce motion"
+}
